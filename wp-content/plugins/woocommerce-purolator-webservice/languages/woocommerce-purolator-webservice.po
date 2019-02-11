@@ -1,0 +1,1760 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Purolator Shipping Plugin for WooCommerce\n"
+"POT-Creation-Date: 2016-05-16 22:17-0400\n"
+"PO-Revision-Date: 2016-05-16 22:17-0400\n"
+"Last-Translator: TrueMedia <support@truemedia.ca>\n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.8.7\n"
+"X-Poedit-KeywordsList: __;_e\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: framework/orderdetails.php:41 framework/shippingmethod.php:90
+msgid "Are you sure you wish to delete?"
+msgstr ""
+
+#: framework/orderdetails.php:43
+msgid "Are you sure you wish to remove this draft Shipment Package?"
+msgstr ""
+
+#: framework/orderdetails.php:130
+msgid "Order Shipping Details"
+msgstr ""
+
+#: framework/orderdetails.php:149 framework/orderdetails.php:242
+msgid "Guaranteed"
+msgstr ""
+
+#: framework/orderdetails.php:149 framework/orderdetails.php:242
+#: framework/shippingmethod.php:1560 woocommerce-purolator-webservice.php:192
+msgid "Delivered by"
+msgstr ""
+
+#: framework/orderdetails.php:150
+msgid "if mailed by"
+msgstr ""
+
+#: framework/orderdetails.php:155
+msgid "Send From (Origin Address)"
+msgstr ""
+
+#: framework/orderdetails.php:173
+msgid "No shipment information saved with order"
+msgstr ""
+
+#: framework/orderdetails.php:181
+msgid "Create New Shipment"
+msgstr ""
+
+#: framework/orderdetails.php:191 framework/shippingmethod.php:924
+msgid "Packages"
+msgstr ""
+
+#: framework/orderdetails.php:192
+msgid "to be shipped by"
+msgstr ""
+
+#: framework/orderdetails.php:198 framework/shipments.php:323
+#: framework/shipments.php:332 framework/shipments.php:368
+msgid "Package"
+msgstr ""
+
+#: framework/orderdetails.php:198 framework/shipments.php:368
+#: framework/shippingmethod.php:913 framework/shippingmethod.php:924
+msgid "Dimensions"
+msgstr ""
+
+#: framework/orderdetails.php:198 framework/shippingmethod.php:924
+msgid "Shipping Weight"
+msgstr ""
+
+#: framework/orderdetails.php:198
+msgid "Volume/Cubic"
+msgstr ""
+
+#: framework/orderdetails.php:199 framework/shipments.php:308
+#: framework/shipments.php:740
+msgid "Service"
+msgstr ""
+
+#: framework/orderdetails.php:200
+msgid "Products Packed"
+msgstr ""
+
+#: framework/orderdetails.php:212
+msgid "Shipment Label"
+msgstr ""
+
+#: framework/orderdetails.php:214 framework/shipments.php:182
+#: framework/shipments.php:666
+msgid "Create Shipment"
+msgstr ""
+
+#: framework/orderdetails.php:215 framework/shippingmethod.php:240
+#: framework/shippingmethod.php:504 framework/shippingmethod.php:591
+#: framework/tracking.php:160
+msgid "Remove"
+msgstr ""
+
+#: framework/orderdetails.php:220
+msgid "Box Name"
+msgstr ""
+
+#: framework/orderdetails.php:221
+msgid "Prepackaged"
+msgstr ""
+
+#: framework/orderdetails.php:223 framework/shippingmethod.php:927
+msgid "Actual"
+msgstr ""
+
+#: framework/orderdetails.php:241
+msgid "My Cost"
+msgstr ""
+
+#: framework/orderdetails.php:284 framework/products.php:89
+#: framework/shipments.php:78 framework/shipments.php:705
+#: framework/shipments.php:989 framework/shipments.php:1024
+#: framework/shipments.php:1420 framework/shipments.php:1425
+#: framework/shipments.php:1430 framework/shipments.php:1484
+#: framework/shipments.php:1489 framework/shipments.php:1494
+#: framework/shipments.php:1640 framework/shipments.php:1645
+#: framework/shipments.php:1650 framework/shipments.php:1722
+#: framework/shipments.php:1727 framework/shipments.php:1732
+#: framework/shippingmethod.php:895 framework/shippingmethod.php:900
+#: framework/shippingmethod.php:905 framework/shippingmethod.php:1027
+#: framework/shippingmethod.php:1032 framework/shippingmethod.php:1037
+#: framework/shippingmethod.php:1051 framework/tracking.php:213
+#: framework/tracking.php:218 framework/tracking.php:223
+#: framework/tracking.php:228
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: framework/orderdetails.php:294
+msgid "No information available"
+msgstr ""
+
+#: framework/products.php:58 framework/products.php:124
+msgid "Package Separately (Pre-packaged)"
+msgstr ""
+
+#: framework/products.php:69 framework/products.php:133
+msgid "Sender Address/Warehouse"
+msgstr ""
+
+#: framework/products.php:70 framework/products.php:134
+msgid "Any Sender Address/Warehouse"
+msgstr ""
+
+#: framework/resources.php:20
+msgid "(ie. if Ground and Express are same cost, keep the Express Service.)"
+msgstr ""
+
+#: framework/resources.php:21 framework/shippingmethod.php:582
+#: models/woocommerce_purowebservice_resources.php:23
+msgid "Lettermail"
+msgstr ""
+
+#: framework/resources.php:26
+msgid "Warning: Postal Code is invalid."
+msgstr ""
+
+#: framework/shipments.php:86
+msgid "Are you sure you wish to apply this?"
+msgstr ""
+
+#: framework/shipments.php:88
+msgid "Saved Shipment as Draft"
+msgstr ""
+
+#: framework/shipments.php:89
+msgid "Submitted Shipment"
+msgstr ""
+
+#: framework/shipments.php:89
+msgid "Please check required fields."
+msgstr ""
+
+#: framework/shipments.php:90
+msgid "Are you sure you wish to request a refund of this Shipment/Label?"
+msgstr ""
+
+#: framework/shipments.php:90
+msgid "Submitted Refund"
+msgstr ""
+
+#: framework/shipments.php:117 framework/shipments.php:293
+#: framework/shipments.php:846 framework/shipments.php:901
+#: framework/shipments.php:953 framework/tracking.php:149
+msgid "Shipment"
+msgstr ""
+
+#: framework/shipments.php:133
+msgid "Print Shipment Label"
+msgstr ""
+
+#: framework/shipments.php:136
+msgid "Refund Shipment Label"
+msgstr ""
+
+#: framework/shipments.php:188
+msgid ""
+"Please ensure you have set up your account details to create paid shipping "
+"labels."
+msgstr ""
+
+#: framework/shipments.php:190
+msgid "Production/Live Mode"
+msgstr ""
+
+#: framework/shipments.php:191
+msgid ""
+"This function will create a paid shipping label that will be billed to your "
+"account."
+msgstr ""
+
+#: framework/shipments.php:193 framework/shippingmethod.php:209
+msgid "Development Mode"
+msgstr ""
+
+#: framework/shipments.php:194
+msgid "Only test labels will be created."
+msgstr ""
+
+#: framework/shipments.php:198
+msgid ""
+"As a Contract customer, shipments will be transmitted immediately and will "
+"not need a Manifest document. If you use traditional contract shipping and "
+"manifest processes (e.g. you ship more than 50 parcels per day from a "
+"central warehouse), this process will not work. Manifest support will be "
+"added to this plugin soon."
+msgstr ""
+
+#: framework/shipments.php:208 framework/shippingmethod.php:225
+#: framework/shippingmethod.php:239
+msgid "Sender Address"
+msgstr ""
+
+#: framework/shipments.php:231 framework/shipments.php:664
+msgid "Please enter your Sender Address information in the plugin settings."
+msgstr ""
+
+#: framework/shipments.php:237
+msgid "Shipping Point"
+msgstr ""
+
+#: framework/shipments.php:239
+#, php-format
+msgid "Drop off at %s Location"
+msgstr ""
+
+#: framework/shipments.php:241
+#, php-format
+msgid "%s to Pickup"
+msgstr ""
+
+#: framework/shipments.php:246
+msgid "Dropoff Location (Optional)"
+msgstr ""
+
+#: framework/shipments.php:248
+msgid "4-digit Site #"
+msgstr ""
+
+#: framework/shipments.php:251
+msgid "Lookup Dropoff Location"
+msgstr ""
+
+#: framework/shipments.php:261
+msgid "Recipient Name"
+msgstr ""
+
+#: framework/shipments.php:261
+msgid "Ship-to Address"
+msgstr ""
+
+#: framework/shipments.php:264
+msgid ""
+"If you need to change this Destination address, please update the Shipping "
+"address on the Order"
+msgstr ""
+
+#: framework/shipments.php:268
+msgid "Recipient Phone"
+msgstr ""
+
+#: framework/shipments.php:274
+msgid "Recipient Email"
+msgstr ""
+
+#: framework/shipments.php:282
+msgid "Email on Shipment"
+msgstr ""
+
+#: framework/shipments.php:283
+msgid "Email if Exception"
+msgstr ""
+
+#: framework/shipments.php:284
+msgid "Email on Delivery"
+msgstr ""
+
+#: framework/shipments.php:285
+msgid "Email will be delivered to email address above."
+msgstr ""
+
+#: framework/shipments.php:298
+msgid "Transmit Method"
+msgstr ""
+
+#: framework/shipments.php:301
+msgid "Transmit immediately"
+msgstr ""
+
+#: framework/shipments.php:302
+msgid "Use Manifest - (Feature coming soon.)"
+msgstr ""
+
+#: framework/shipments.php:323
+msgid "Type"
+msgstr ""
+
+#: framework/shipments.php:332 framework/shippingmethod.php:913
+msgid "Weight"
+msgstr ""
+
+#: framework/shipments.php:345
+msgid "Use box dimensions"
+msgstr ""
+
+#: framework/shipments.php:355
+msgid "Box"
+msgstr ""
+
+#: framework/shipments.php:374
+msgid "Length"
+msgstr ""
+
+#: framework/shipments.php:381
+msgid "Width"
+msgstr ""
+
+#: framework/shipments.php:388
+msgid "Height"
+msgstr ""
+
+#: framework/shipments.php:403
+msgid "Tracking Information"
+msgstr ""
+
+#: framework/shipments.php:407
+msgid "Reference number"
+msgstr ""
+
+#: framework/shipments.php:408
+msgid "up to 35 characters"
+msgstr ""
+
+#: framework/shipments.php:414
+msgid "Cost centre reference"
+msgstr ""
+
+#: framework/shipments.php:420
+msgid "Additional reference number"
+msgstr ""
+
+#: framework/shipments.php:431
+msgid "Options"
+msgstr ""
+
+#: framework/shipments.php:434
+msgid "Signature"
+msgstr ""
+
+#: framework/shipments.php:435
+msgid "Delivery Confirmation"
+msgstr ""
+
+#: framework/shipments.php:436
+msgid "Show Packing instructions on Mailing Label"
+msgstr ""
+
+#: framework/shipments.php:437
+msgid "Show Postage Rate on Mailing Label"
+msgstr ""
+
+#: framework/shipments.php:438
+msgid "Display Insured value on Mailing Label"
+msgstr ""
+
+#: framework/shipments.php:443
+msgid "Requirement Option"
+msgstr ""
+
+#: framework/shipments.php:453
+msgid "Delivery Option"
+msgstr ""
+
+#: framework/shipments.php:464
+msgid "Insurance Coverage"
+msgstr ""
+
+#: framework/shipments.php:472
+msgid "Printing Format"
+msgstr ""
+
+#: framework/shipments.php:475
+msgid "8.5x10 PDF"
+msgstr ""
+
+#: framework/shipments.php:476
+msgid "4x6 PDF"
+msgstr ""
+
+#: framework/shipments.php:481 framework/shipments.php:791
+msgid "Payment Method"
+msgstr ""
+
+#: framework/shipments.php:484
+msgid "Credit Card"
+msgstr ""
+
+#: framework/shipments.php:485
+msgid "Account"
+msgstr ""
+
+#: framework/shipments.php:491
+msgid "Promotional discount code"
+msgstr ""
+
+#: framework/shipments.php:502
+msgid "Border Customs"
+msgstr ""
+
+#: framework/shipments.php:506
+msgid "Currency"
+msgstr ""
+
+#: framework/shipments.php:509
+msgid "CAD - Canadian Dollars"
+msgstr ""
+
+#: framework/shipments.php:510
+msgid "USD - US Dollars"
+msgstr ""
+
+#: framework/shipments.php:515
+msgid "Reason for Export"
+msgstr ""
+
+#: framework/shipments.php:519
+msgid "Gift"
+msgstr ""
+
+#: framework/shipments.php:520
+msgid "Document"
+msgstr ""
+
+#: framework/shipments.php:521
+msgid "Commercial sample"
+msgstr ""
+
+#: framework/shipments.php:522
+msgid "Repair or warranty"
+msgstr ""
+
+#: framework/shipments.php:523
+msgid "Sale of goods"
+msgstr ""
+
+#: framework/shipments.php:524
+msgid "Other (Please specify)"
+msgstr ""
+
+#: framework/shipments.php:527
+msgid "Other"
+msgstr ""
+
+#: framework/shipments.php:533
+msgid "Non-Delivery"
+msgstr ""
+
+#: framework/shipments.php:537
+msgid "Return at Sender’s Expense"
+msgstr ""
+
+#: framework/shipments.php:538
+msgid "Return to Sender"
+msgstr ""
+
+#: framework/shipments.php:539
+msgid "Abandon"
+msgstr ""
+
+#: framework/shipments.php:544
+msgid "Invoice No."
+msgstr ""
+
+#: framework/shipments.php:550
+msgid "Number of the government or agency certificate or permit"
+msgstr ""
+
+#: framework/shipments.php:553 framework/shipments.php:560
+msgid "If required by customs at the destination"
+msgstr ""
+
+#: framework/shipments.php:557
+msgid "The number of the government or agency import or export licence"
+msgstr ""
+
+#: framework/shipments.php:564
+msgid "Contents"
+msgstr ""
+
+#: framework/shipments.php:576 framework/shipments.php:602
+#: framework/shipments.php:606
+msgid "Optional"
+msgstr ""
+
+#: framework/shipments.php:576
+msgid "Sku"
+msgstr ""
+
+#: framework/shipments.php:580
+msgid "Quantity"
+msgstr ""
+
+#: framework/shipments.php:584
+msgid "Description"
+msgstr ""
+
+#: framework/shipments.php:588
+msgid "Unit Value"
+msgstr ""
+
+#: framework/shipments.php:595
+msgid "Unit Weight"
+msgstr ""
+
+#: framework/shipments.php:602
+msgid "HS Code"
+msgstr ""
+
+#: framework/shipments.php:606
+msgid "Country of Origin"
+msgstr ""
+
+#: framework/shipments.php:617
+msgid "Province of Origin"
+msgstr ""
+
+#: framework/shipments.php:635 framework/shippingmethod.php:291
+#: framework/shippingmethod.php:508 framework/shippingmethod.php:595
+msgid "Add More"
+msgstr ""
+
+#: framework/shipments.php:637
+msgid "HS Code Search"
+msgstr ""
+
+#: framework/shipments.php:648
+msgid "Summary"
+msgstr ""
+
+#: framework/shipments.php:653
+msgid "Refresh"
+msgstr ""
+
+#: framework/shipments.php:661 framework/shipments.php:689
+#: framework/shipments.php:937
+msgid "Cancel"
+msgstr ""
+
+#: framework/shipments.php:662
+msgid "Save as Draft"
+msgstr ""
+
+#: framework/shipments.php:685
+msgid "Order not found.  Please check your link or reload the page."
+msgstr ""
+
+#: framework/shipments.php:748
+msgid "Delivery Guarantee"
+msgstr ""
+
+#: framework/shipments.php:754
+msgid "Base"
+msgstr ""
+
+#: framework/shipments.php:758
+msgid "Tax (GST)"
+msgstr ""
+
+#: framework/shipments.php:763
+msgid "Tax (HST)"
+msgstr ""
+
+#: framework/shipments.php:768
+msgid "Tax (PST)"
+msgstr ""
+
+#: framework/shipments.php:775 framework/shipments.php:783
+msgid "Fee"
+msgstr ""
+
+#: framework/shipments.php:788
+msgid "Grand Total (CAD)"
+msgstr ""
+
+#: framework/shipments.php:803
+msgid "The selected service did not have rates for the package entered"
+msgstr ""
+
+#: framework/shipments.php:805
+msgid "Try selecting a different service"
+msgstr ""
+
+#: framework/shipments.php:807
+msgid "Summary Pending.."
+msgstr ""
+
+#: framework/shipments.php:810
+msgid "Please choose a Shipping Service / Method"
+msgstr ""
+
+#: framework/shipments.php:851 framework/shipments.php:907
+#: framework/shipments.php:958
+msgid "Tracking number"
+msgstr ""
+
+#: framework/shipments.php:857
+msgid "Created on"
+msgstr ""
+
+#: framework/shipments.php:861 framework/shipments.php:911
+#: framework/shipments.php:962
+msgid "Shipment from"
+msgstr ""
+
+#: framework/shipments.php:866 framework/shipments.php:913
+#: framework/shipments.php:964 framework/shippingmethod.php:924
+msgid "Destination"
+msgstr ""
+
+#: framework/shipments.php:875 framework/shippingmethod.php:583
+msgid "Cost"
+msgstr ""
+
+#: framework/shipments.php:876
+msgid "Billed to"
+msgstr ""
+
+#: framework/shipments.php:882
+msgid "Download Shipping Label PDF"
+msgstr ""
+
+#: framework/shipments.php:920
+msgid "Request Refund for Shipment"
+msgstr ""
+
+#: framework/shipments.php:923
+msgid ""
+"Use this form to request a refund for a shipment/label that you created in "
+"error. You can only request a refund for a shipment that has not been sent "
+"and has no scan events associated with the label."
+msgstr ""
+
+#: framework/shipments.php:928
+msgid "Email for notification of successful refund"
+msgstr ""
+
+#: framework/shipments.php:936
+msgid "Request Refund"
+msgstr ""
+
+#: framework/shipments.php:971
+msgid "Request Refund Complete"
+msgstr ""
+
+#: framework/shipments.php:972
+msgid "Request has been sent."
+msgstr ""
+
+#: framework/shipments.php:973
+msgid "Service Ticket"
+msgstr ""
+
+#: framework/shipments.php:974
+msgid "Date"
+msgstr ""
+
+#: framework/shipments.php:975
+msgid "Email to be Notified"
+msgstr ""
+
+#: framework/shipments.php:992 framework/shipments.php:1027
+msgid "Invalid request."
+msgstr ""
+
+#: framework/shipments.php:1066
+msgid "Error occured. Error details has been logged. "
+msgstr ""
+
+#: framework/shipments.php:1069
+msgid "HTTP Connection or timeout error occured."
+msgstr ""
+
+#: framework/shipments.php:1079
+msgid "Error occured. Error details has been logged."
+msgstr ""
+
+#: framework/shipments.php:1437
+msgid "Shipment Log at"
+msgstr ""
+
+#: framework/shipments.php:1439 framework/shippingmethod.php:921
+msgid "Request / API Response"
+msgstr ""
+
+#: framework/shipments.php:1456
+msgid ""
+"No log information.. yet.  Go to an order and click on the \"Create Shipment"
+"\" button."
+msgstr ""
+
+#: framework/shipments.php:1552
+msgid "PDF file not found. "
+msgstr ""
+
+#: framework/shipments.php:1697 framework/shipments.php:1703
+msgid "Error: Refund request was invalid."
+msgstr ""
+
+#: framework/shipments.php:1698 framework/shipments.php:1704
+msgid "Please request a refund by contacting"
+msgstr ""
+
+#: framework/shipments.php:1710
+msgid "Error: Cannot refund. Shipment label has not been created."
+msgstr ""
+
+#: framework/shipments.php:1747
+msgid "Success! Draft shipment was deleted."
+msgstr ""
+
+#: framework/shipments.php:1751
+msgid "Error: Cannot remove. Shipment label has already been created."
+msgstr ""
+
+#: framework/shippingmethod.php:123 framework/shippingmethod.php:130
+msgid "Settings"
+msgstr ""
+
+#: framework/shippingmethod.php:124
+msgid "Shipping Rates / Boxes"
+msgstr ""
+
+#: framework/shippingmethod.php:125
+msgid "Lettermail/Flat Rates"
+msgstr ""
+
+#: framework/shippingmethod.php:126 framework/shippingmethod.php:210
+msgid "Shipment Labels"
+msgstr ""
+
+#: framework/shippingmethod.php:127 framework/shippingmethod.php:515
+msgid "Tracking"
+msgstr ""
+
+#: framework/shippingmethod.php:133 framework/shippingmethod.php:135
+#: framework/shippingmethod.php:139
+msgid "Enable/Disable"
+msgstr ""
+
+#: framework/shippingmethod.php:137
+#, php-format
+msgid "Enable %s Webservice"
+msgstr ""
+
+#: framework/shippingmethod.php:141
+msgid "Enable Creation of Shipment Labels"
+msgstr ""
+
+#: framework/shippingmethod.php:144
+#, php-format
+msgid "Enable %s Tracking number feature on Orders"
+msgstr ""
+
+#: framework/shippingmethod.php:149
+msgid "Method Title"
+msgstr ""
+
+#: framework/shippingmethod.php:151
+msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+#: framework/shippingmethod.php:155
+msgid "Webservice Account Settings"
+msgstr ""
+
+#: framework/shippingmethod.php:158
+msgid "Customer Account Number"
+msgstr ""
+
+#: framework/shippingmethod.php:162
+msgid "Personal/Small Business Customer"
+msgstr ""
+
+#: framework/shippingmethod.php:164
+msgid "Commercial/Contract Customer"
+msgstr ""
+
+#: framework/shippingmethod.php:167
+msgid "Contract ID (Optional, Only if a Contract Customer)"
+msgstr ""
+
+#: framework/shippingmethod.php:169
+msgid "Production Credentials"
+msgstr ""
+
+#: framework/shippingmethod.php:170 framework/shippingmethod.php:183
+msgid "API Username"
+msgstr ""
+
+#: framework/shippingmethod.php:173 framework/shippingmethod.php:186
+msgid "API Password/Key"
+msgstr ""
+
+#: framework/shippingmethod.php:175 framework/shippingmethod.php:188
+msgid "Validate Credentials"
+msgstr ""
+
+#: framework/shippingmethod.php:180 framework/shippingmethod.php:183
+#: framework/shippingmethod.php:186 framework/shippingmethod.php:198
+#: framework/shippingmethod.php:212
+msgid "Development"
+msgstr ""
+
+#: framework/shippingmethod.php:182
+msgid "Development Credentials"
+msgstr ""
+
+#: framework/shippingmethod.php:193 framework/shippingmethod.php:195
+msgid "Webservice API Mode"
+msgstr ""
+
+#: framework/shippingmethod.php:196
+msgid "Rates Lookup / Tracking"
+msgstr ""
+
+#: framework/shippingmethod.php:199 framework/shippingmethod.php:213
+msgid "Production/Live"
+msgstr ""
+
+#: framework/shippingmethod.php:202 framework/shippingmethod.php:216
+msgid "Test Mode"
+msgstr ""
+
+#: framework/shippingmethod.php:202
+msgid "Rates will not reflect actual account prices. Tracking disabled."
+msgstr ""
+
+#: framework/shippingmethod.php:205 framework/shippingmethod.php:219
+msgid "Live Mode"
+msgstr ""
+
+#: framework/shippingmethod.php:205
+msgid "Rates reflect your account prices. Package Tracking is available."
+msgstr ""
+
+#: framework/shippingmethod.php:216
+msgid "Only test labels will be created"
+msgstr ""
+
+#: framework/shippingmethod.php:219
+msgid "Paid shipping labels can be created and will be billed to your account"
+msgstr ""
+
+#: framework/shippingmethod.php:241
+msgid ""
+"Source address to be used for Rates lookup and Sender Address to be printed "
+"on Shipment label"
+msgstr ""
+
+#: framework/shippingmethod.php:244
+msgid "Sender Zip/Postal Code"
+msgstr ""
+
+#: framework/shippingmethod.php:244
+msgid "Required"
+msgstr ""
+
+#: framework/shippingmethod.php:246
+msgid "Approximate Latitude/Longitude"
+msgstr ""
+
+#: framework/shippingmethod.php:248
+msgid "Rates lookup require an Origin Postal Code"
+msgstr ""
+
+#: framework/shippingmethod.php:250
+msgid "Use as Origin Postal Code for Rates Lookup"
+msgstr ""
+
+#: framework/shippingmethod.php:253
+msgid "Sender Contact Name/Company"
+msgstr ""
+
+#: framework/shippingmethod.php:256
+msgid "Contact Phone"
+msgstr ""
+
+#: framework/shippingmethod.php:259
+msgid "Address"
+msgstr ""
+
+#: framework/shippingmethod.php:262
+msgid "Address2"
+msgstr ""
+
+#: framework/shippingmethod.php:265
+msgid "City"
+msgstr ""
+
+#: framework/shippingmethod.php:268
+msgid "State/Province"
+msgstr ""
+
+#: framework/shippingmethod.php:279 framework/shippingmethod.php:924
+msgid "Country"
+msgstr ""
+
+#: framework/shippingmethod.php:285
+msgid "Default Sending Address"
+msgstr ""
+
+#: framework/shippingmethod.php:295
+msgid "Origin Postal Code"
+msgstr ""
+
+#: framework/shippingmethod.php:298
+msgid "Use multiple Origin Postal Codes for Rates Lookup"
+msgstr ""
+
+#: framework/shippingmethod.php:300
+msgid ""
+"This will use the \"closest\" origin postal code to the entered postal code "
+"when looking up rates. If the approximate lat/long for the postal code "
+"cannot be found, it will use the \"Default Sending Address\" Postal code."
+msgstr ""
+
+#: framework/shippingmethod.php:301
+msgid ""
+"Limit Sending Address/Warehouses on Products (Enables selection on Product "
+"Edit page)"
+msgstr ""
+
+#: framework/shippingmethod.php:304
+msgid ""
+"Currently using the following Postal Code(s) as Origins when looking up rates"
+msgstr ""
+
+#: framework/shippingmethod.php:306
+msgid "The Postal Code that items will be shipped from."
+msgstr ""
+
+#: framework/shippingmethod.php:320
+msgid "Rates Lookup"
+msgstr ""
+
+#: framework/shippingmethod.php:324 framework/shippingmethod.php:647
+msgid "Logging"
+msgstr ""
+
+#: framework/shippingmethod.php:328
+msgid "Enable Rates Lookup Logging"
+msgstr ""
+
+#: framework/shippingmethod.php:329
+msgid ""
+"Captures most recent shipping rate lookup.  Recommended to be disabled when "
+"website development is complete. This option does not display any messages "
+"on frontend."
+msgstr ""
+
+#: framework/shippingmethod.php:331
+msgid "Display most recent request"
+msgstr ""
+
+#: framework/shippingmethod.php:341
+msgid "Add Margin"
+msgstr ""
+
+#: framework/shippingmethod.php:343
+msgid "Margin can be used for Currency Conversion (ex. CAD to USD)"
+msgstr ""
+
+#: framework/shippingmethod.php:345
+msgid "Add Margin Percentage (ex. 5% or -2%) to Shipping Cost"
+msgstr ""
+
+#: framework/shippingmethod.php:346
+msgid "Add Margin Amount (ex. $4 or -$1) to Shipping Cost"
+msgstr ""
+
+#: framework/shippingmethod.php:350
+msgid "Delivery Dates"
+msgstr ""
+
+#: framework/shippingmethod.php:353
+msgid "Enable Estimated Delivery Dates"
+msgstr ""
+
+#: framework/shippingmethod.php:355
+msgid "Show Estimated Delivery only on Guaranteed Services"
+msgstr ""
+
+#: framework/shippingmethod.php:356
+msgid ""
+"Number of Days to Ship after order placed.  Used to calculate date mailed."
+msgstr ""
+
+#: framework/shippingmethod.php:358
+msgid "Default (ex: 2020-02-29)"
+msgstr ""
+
+#: framework/shippingmethod.php:359
+msgid "Full Date (ex: Mon Feb 29, 2020)"
+msgstr ""
+
+#: framework/shippingmethod.php:360
+msgid "Date (ex: February 29, 2020)"
+msgstr ""
+
+#: framework/shippingmethod.php:361
+msgid "Date (ex: Feb 29, 2020)"
+msgstr ""
+
+#: framework/shippingmethod.php:362
+msgid "Date format for Delivery Estimate"
+msgstr ""
+
+#: framework/shippingmethod.php:366
+msgid "Validation"
+msgstr ""
+
+#: framework/shippingmethod.php:369
+msgid "Validate Zip / Postal code as required in Calculate Shipping form"
+msgstr ""
+
+#: framework/shippingmethod.php:373 framework/shippingmethod.php:428
+msgid "Parcel Services"
+msgstr ""
+
+#: framework/shippingmethod.php:377
+msgid "Method Availability"
+msgstr ""
+
+#: framework/shippingmethod.php:380
+msgid "Any Country"
+msgstr ""
+
+#: framework/shippingmethod.php:381
+msgid "Only Selected countries"
+msgstr ""
+
+#: framework/shippingmethod.php:382
+msgid "Excluding selected countries"
+msgstr ""
+
+#: framework/shippingmethod.php:389
+msgid "Choose countries.."
+msgstr ""
+
+#: framework/shippingmethod.php:398
+msgid "Enable Parcel Services"
+msgstr ""
+
+#: framework/shippingmethod.php:400
+msgid "Shipping Services"
+msgstr ""
+
+#: framework/shippingmethod.php:416
+msgid "Package Type"
+msgstr ""
+
+#: framework/shippingmethod.php:423
+msgid "Packaging used with Parcel Services"
+msgstr ""
+
+#: framework/shippingmethod.php:431
+msgid "If services are the same cost, only display the better service."
+msgstr ""
+
+#: framework/shippingmethod.php:438
+msgid "Shipping Class Rules"
+msgstr ""
+
+#: framework/shippingmethod.php:442
+msgid "Enable Shipping Class rules for Parcel Services"
+msgstr ""
+
+#: framework/shippingmethod.php:442
+msgid "Assign products to these shipping classes to apply these rules."
+msgstr ""
+
+#: framework/shippingmethod.php:449
+msgid "Boxes / Packing"
+msgstr ""
+
+#: framework/shippingmethod.php:452
+msgid "Box/Envelope Weight"
+msgstr ""
+
+#: framework/shippingmethod.php:454
+#, php-format
+msgid "Envelope/Box weight with bill/notes/advertising inserts (ex. 0.02%s)"
+msgstr ""
+
+#: framework/shippingmethod.php:458
+msgid "Box Packing"
+msgstr ""
+
+#: framework/shippingmethod.php:462
+msgid "Advanced Box-Packing Algorithm used to pack products."
+msgstr ""
+
+#: framework/shippingmethod.php:466
+msgid ""
+"After packing, use Volumetric weight (if it is more than the actual weight) "
+"when requesting package rates"
+msgstr ""
+
+#: framework/shippingmethod.php:467
+#, php-format
+msgid ""
+"Most shipping couriers, including %s charge by volumetric weight (the size "
+"of the package) when it is greater than the actual weight."
+msgstr ""
+
+#: framework/shippingmethod.php:470
+msgid "Allow products with weight-only (no dimensions) to still be calculated."
+msgstr ""
+
+#: framework/shippingmethod.php:474
+msgid "Enable the option to mark products as Package Separately (Pre-packaged)"
+msgstr ""
+
+#: framework/shippingmethod.php:476
+msgid "This option will be displayed on the Product Edit page in Woocommerce."
+msgstr ""
+
+#: framework/shippingmethod.php:481
+msgid "Shipping Package/Box sizes"
+msgstr ""
+
+#: framework/shippingmethod.php:489
+msgid "Enable Shipping Box Sizes"
+msgstr ""
+
+#: framework/shippingmethod.php:490
+msgid ""
+"Please define a number of envelope/package/box sizes that you use to ship. "
+"These will be used to ship but if a large enough box is not found for a "
+"product, the system will use a calculate one."
+msgstr ""
+
+#: framework/shippingmethod.php:495
+msgid "Box Dimensions"
+msgstr ""
+
+#: framework/shippingmethod.php:499
+#, php-format
+msgid "LxWxH %s decimal form"
+msgstr ""
+
+#: framework/shippingmethod.php:500
+msgid "Box Name (internal)"
+msgstr ""
+
+#: framework/shippingmethod.php:502
+msgid "Box Weight"
+msgstr ""
+
+#: framework/shippingmethod.php:503
+msgid "Add Cost/Margin $"
+msgstr ""
+
+#: framework/shippingmethod.php:518 framework/tracking.php:67
+#: framework/tracking.php:75
+msgid "Order Shipping Tracking"
+msgstr ""
+
+#: framework/shippingmethod.php:520
+msgid "Enable Email notification when Parcel Tracking updates"
+msgstr ""
+
+#: framework/shippingmethod.php:521
+msgid ""
+"Automatic email notifications to customers when \"Mailed on\" or \"Delivered"
+"\" date is updated"
+msgstr ""
+
+#: framework/shippingmethod.php:522
+msgid "Display icons with Tracking information"
+msgstr ""
+
+#: framework/shippingmethod.php:531
+msgid "Lettermail / Flat Rates"
+msgstr ""
+
+#: framework/shippingmethod.php:551
+msgid "Enable Lettermail / Flat Rates"
+msgstr ""
+
+#: framework/shippingmethod.php:552
+#, php-format
+msgid "Define Lettermail rates based on Weight Range (%s)"
+msgstr ""
+
+#: framework/shippingmethod.php:553
+#, php-format
+msgid "Example: 0.1%s to 0.2%s: $3.80 Lettermail"
+msgstr ""
+
+#: framework/shippingmethod.php:569 models/woocommerce_purowebservice.php:112
+msgid "International"
+msgstr ""
+
+#: framework/shippingmethod.php:581
+msgid "Label"
+msgstr ""
+
+#: framework/shippingmethod.php:584
+msgid "Weight Range"
+msgstr ""
+
+#: framework/shippingmethod.php:585 framework/shippingmethod.php:589
+#: framework/tracking.php:176
+msgid "to"
+msgstr ""
+
+#: framework/shippingmethod.php:587
+msgid "Max items (0 for no limit)"
+msgstr ""
+
+#: framework/shippingmethod.php:588
+msgid "Cart subtotal"
+msgstr ""
+
+#: framework/shippingmethod.php:599
+msgid ""
+"Maximum dimensions for Lettermail/Flat Rates (Also maximum volumetric weight)"
+msgstr ""
+
+#: framework/shippingmethod.php:604
+#, php-format
+msgid "(%s) LxWxH decimal form"
+msgstr ""
+
+#: framework/shippingmethod.php:608
+msgid "Override Box/Envelope Weights for Lettermail/Flat Rates"
+msgstr ""
+
+#: framework/shippingmethod.php:610
+msgid ""
+"Envelope/Box weight. This is used instead of above Box/Envelope Weight, but "
+"only for calculating Lettermail/Flat Rates."
+msgstr ""
+
+#: framework/shippingmethod.php:617
+msgid "Shipments"
+msgstr ""
+
+#: framework/shippingmethod.php:621
+msgid "Creating Shipments"
+msgstr ""
+
+#: framework/shippingmethod.php:623
+msgid ""
+"The ability to Create Shipments (Paid shipping labels) is provided on the "
+"&quot;Edit Order&quot; page in Woocommerce. You will see a &quot;Create "
+"Shipment&quot; button."
+msgstr ""
+
+#: framework/shippingmethod.php:624
+msgid "View Orders"
+msgstr ""
+
+#: framework/shippingmethod.php:628
+msgid "Shipment Settings"
+msgstr ""
+
+#: framework/shippingmethod.php:630
+msgid "View my orders on"
+msgstr ""
+
+#: framework/shippingmethod.php:633
+#, php-format
+msgid ""
+"In order to create paid shipping labels through this plugin, you will need "
+"to add a method of payment (Credit Card) on your account with %s."
+msgstr ""
+
+#: framework/shippingmethod.php:635
+#, php-format
+msgid "Log-in and add a default payment credit card to your %s online profile."
+msgstr ""
+
+#: framework/shippingmethod.php:637
+msgid ""
+"To create a commercial shipping label you must be a commercial customer with "
+"a parcel agreement and have an account in good standing."
+msgstr ""
+
+#: framework/shippingmethod.php:638
+msgid ""
+"You may use “account” as an alternate method of payment. Please ensure that "
+"your account is in good standing."
+msgstr ""
+
+#: framework/shippingmethod.php:642
+msgid "Add a method of Payment: (Visa/MasterCard/AmericanExpress)"
+msgstr ""
+
+#: framework/shippingmethod.php:650
+msgid "Enable Shipment Logging"
+msgstr ""
+
+#: framework/shippingmethod.php:651
+msgid ""
+"Captures recent create shipment / label actions.  If there are any errors in "
+"creating shipments, they will be captured in this log."
+msgstr ""
+
+#: framework/shippingmethod.php:653
+msgid "Display log for recent shipments/labels"
+msgstr ""
+
+#: framework/shippingmethod.php:911
+msgid "Cart Shipping Rates Request"
+msgstr ""
+
+#: framework/shippingmethod.php:913
+msgid "Item"
+msgstr ""
+
+#: framework/shippingmethod.php:913
+msgid "Qty"
+msgstr ""
+
+#: framework/shippingmethod.php:913
+msgid "Cubic"
+msgstr ""
+
+#: framework/shippingmethod.php:922
+msgid "After box packing/Volumetric weight calculation and Box/Envelope Weight"
+msgstr ""
+
+#: framework/shippingmethod.php:924
+msgid "Origin Postal"
+msgstr ""
+
+#: framework/shippingmethod.php:924
+msgid "State"
+msgstr ""
+
+#: framework/shippingmethod.php:941
+msgid "Rates displayed in Cart"
+msgstr ""
+
+#: framework/shippingmethod.php:953
+msgid "No rates displayed"
+msgstr ""
+
+#: framework/shippingmethod.php:956
+msgid ""
+"No log information.. yet.  Go to your shopping cart page and click on "
+"\"Calculate Shipping\"."
+msgstr ""
+
+#: framework/shippingmethod.php:978
+msgid "Choose a Shipping Class..."
+msgstr ""
+
+#: framework/shippingmethod.php:986
+msgid "Can only use"
+msgstr ""
+
+#: framework/shippingmethod.php:987
+#, php-format
+msgid "Choose %s Services..."
+msgstr ""
+
+#: framework/shippingmethod.php:1002
+#, php-format
+msgid "No %s Shipping"
+msgstr ""
+
+#: framework/shippingmethod.php:1005
+msgid "Clear"
+msgstr ""
+
+#: framework/shippingmethod.php:1041 framework/shippingmethod.php:1045
+msgid ""
+"API username, API password, Customer ID and Sender Address (Origin Postal "
+"Code) are required."
+msgstr ""
+
+#: framework/tracking.php:102 framework/tracking.php:103
+msgid "Add Tracking Pin"
+msgstr ""
+
+#: framework/tracking.php:149
+msgid "Tracking Number"
+msgstr ""
+
+#: framework/tracking.php:149
+msgid "Event"
+msgstr ""
+
+#: framework/tracking.php:149
+msgid "Shipping Service"
+msgstr ""
+
+#: framework/tracking.php:149
+msgid "Delivery"
+msgstr ""
+
+#: framework/tracking.php:159
+msgid "Update"
+msgstr ""
+
+#: framework/tracking.php:175
+msgid "Shipped"
+msgstr ""
+
+#: framework/tracking.php:178
+msgid "Delivered"
+msgstr ""
+
+#: framework/tracking.php:180
+msgid "Expected Delivery"
+msgstr ""
+
+#: framework/tracking.php:183
+msgid "Reference"
+msgstr ""
+
+#: framework/tracking.php:187
+msgid "No Tracking Data Found"
+msgstr ""
+
+#: framework/tracking.php:293
+msgid "Duplicate Pin."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:26
+msgid "Purolator Ground"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:27
+msgid "Purolator Ground 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:28
+msgid "Purolator Ground 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:29
+msgid "Purolator Ground Evening"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:31
+msgid "Purolator Express"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:32
+msgid "Purolator Express 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:33
+msgid "Purolator Express 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:34
+msgid "Purolator Express Evening"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:35
+msgid "Purolator Express Envelope 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:36
+msgid "Purolator Envelope 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:37
+msgid "Purolator Express Envelope"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:38
+msgid "Purolator Envelope Evening"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:39
+msgid "Purolator Express Pack"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:40
+msgid "Purolator Express Pack 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:41
+msgid "Purolator Express Pack 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:42
+msgid "Purolator Express Pack Evening"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:43
+msgid "Purolator Express Box 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:44
+msgid "Purolator Express Box 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:45
+msgid "Purolator Express Box"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:46
+msgid "Purolator Express Box Evening"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:48
+msgid "Purolator Ground U.S."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:49
+msgid "Purolator Express U.S."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:50
+msgid "Purolator Express U.S. 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:51
+msgid "Purolator Express U.S. 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:52
+msgid "Purolator Express U.S. 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:53
+msgid "Purolator Express Envelope U.S."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:54
+msgid "Purolator Express U.S. Envelope 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:55
+msgid "Purolator U.S. Envelope 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:56
+msgid "Purolator U.S. Envelope 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:57
+msgid "Purolator Express Pack U.S."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:58
+msgid "Purolator Express U.S. Pack 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:59
+msgid "Purolator Express U.S. Pack 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:60
+msgid "Purolator Express U.S. Pack12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:61
+msgid "Purolator Express Box U.S."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:62
+msgid "Purolator Express U.S. Box 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:63
+msgid "Purolator Express U.S. Box 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:64
+msgid "Purolator Express U.S. Box 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:66
+msgid "Purolator Express International"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:67
+msgid "Purolator Express International 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:68
+msgid "Purolator Express International 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:69
+msgid "Purolator Express International 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:70
+msgid "Purolator Express Envelope International"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:71
+msgid "Purolator Express International Envelope 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:72
+msgid "Purolator Express International Envelope 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:73
+msgid "Purolator Express International Envelope 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:74
+msgid "Purolator Express Pack International"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:75
+msgid "Purolator Express International Pack 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:76
+msgid "Purolator Express International Pack 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:77
+msgid "Purolator Express International Pack 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:78
+msgid "Purolator Express Box International"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:79
+msgid "Purolator Express International Box 9AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:80
+msgid "Purolator Express International Box 10:30AM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:81
+msgid "Purolator Express International Box 12:00PM"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:85
+msgid "Customer Packaging (Default)"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:86
+msgid "Express Envelope"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:87
+msgid "Express Pack"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:88
+msgid "Express Box"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:110
+msgid "USA"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:114
+msgid "Canada"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:242
+#: models/woocommerce_purowebservice.php:245
+msgid "Zip or Postal Code is required to calculate shipping."
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:448
+msgid "Production/Live Server"
+msgstr ""
+
+#: models/woocommerce_purowebservice.php:448
+msgid "Development Server"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:14
+#: woocommerce-purolator-webservice.php:209
+msgid "Purolator"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:15
+msgid "Shipping method for Purolator. Provides rates and tracking."
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:21
+msgid "(ie. if Ground and Express are same cost, keep Express Service.)"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:22
+msgid "(ie. Ground Parcel will not display, only Express Parcel, etc)"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:24
+msgid ""
+"Purolator rates are in CAD.  In order to convert to USD, put the exchange "
+"rate \"from CAD\" in the Margin percentage."
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:25
+msgid "(Recommended by Purolator)"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:34
+msgid ""
+"Warning: Postal Code is invalid. Required to be a valid Canadian postal code."
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:37
+msgid "Credit Card (on file at your Purolator Account)"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:38
+msgid "Account (Your account must be in good standing at Purolator)"
+msgstr ""
+
+#: models/woocommerce_purowebservice_resources.php:39
+msgid "Email notifications (Sent by Purolator)"
+msgstr ""
+
+#: woocommerce-purolator-webservice.php:182
+msgid "Zip / Postal Code is required to calculate shipping"
+msgstr ""

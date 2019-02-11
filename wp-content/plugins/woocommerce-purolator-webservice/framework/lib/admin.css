@@ -1,0 +1,277 @@
+// Admin.css
+
+.purowebservice_settings-table-tr td {
+	border-bottom:1px solid #999;
+}
+
+#purowebservice_boxes p, #purowebservice_lettermail p, #purowebservice_address div.purowebservice_address_item {
+	padding:6px 0;
+	margin: 6px 0;
+	border-bottom:1px solid #999;
+}
+
+.purowebservice_hidden {
+	display:none;
+}
+
+#purowebservice_tabs a {
+	font-size:14px;
+	line-height:20px;
+}
+
+.purowebservice_panel h3 {
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 24px;
+	margin: 8px 0;
+	padding: 0;
+}
+
+.purowebservice_panel {
+	margin-top: -16px;
+	background-color: #f5f5f5;
+	border: 1px solid #ccc;
+	border-top: none;
+	padding: 16px;
+}
+
+.purowebservice_panel fieldset legend {
+	line-height: 1.5;
+	margin: .6em 0 .4em;
+}
+.purowebservice_address_item h4 {
+	margin-bottom:2px;
+	margin-top:0;
+}
+
+.purowebservice_order_actions .button-purolator-print {
+	color: #fff;
+	background: #000000;
+    border-color: #003148 #000000 #003148;
+    box-shadow: 0 1px 0 #003148;
+    text-shadow: 0 -1px 1px #003148,1px 0 1px #003148,0 1px 1px #003148,-1px 0 1px #003148;
+}
+
+.purowebservice_order_actions .button-purolator-print:hover {
+	color: #fff;
+	background: #003148;
+}
+.purowebservice_order_actions .button-purolator-print:active {
+	color: #fff;
+	background: #003148;
+}
+.purolator-validate-close, .purolator-shipment-log-close, .purolator-log-close {
+	float:right;
+	margin-right:10px !important;
+	padding: 4px !important;
+    display: block; 
+}
+#woocommerce_purowebservice_validate_dev, #woocommerce_purowebservice_validate {
+	background-color: #fffbcc;
+	padding:5px 0;
+	border-color: #e6db55;
+}
+#purowebservice_log_display, #purowebservice_shipment_log_display {
+	padding:5px;
+	margin:5px;
+	border:1px solid #ccc;
+	width:90%
+}
+.purolator-input-lg {
+	width:250px;
+}
+.purowebservice_log_col {
+	float:left;
+	width:30%;
+	margin-right:5px;
+}
+/*
+	Begin Styles from the Media Modal in WordPress
+*/
+.purowebservice_iframe_modal {
+	position: fixed;
+	top: 30px;
+	left: 30px;
+	right: 30px;
+	bottom: 30px;
+	z-index: 160000;
+	font-family: sans-serif;
+	font-size: 12px;
+}
+.purowebservice_iframe_modal .purowebservice_iframe_modal-close {
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	width: 30px;
+	height: 30px;
+	z-index: 1000;
+}
+.purowebservice_iframe_modal .purowebservice_iframe_modal-close span {
+	display: block;
+	margin: 8px auto 0;
+	width: 15px;
+	height: 15px;
+	background: transparent url(../../img/close.png) -22px 0 no-repeat;
+}
+.purowebservice_iframe_modal .purowebservice_iframe_modal-close:hover span {
+	background: transparent url(../../img/close.png) -2px 0 no-repeat;
+}
+.purowebservice_iframe_modal .purowebservice_iframe_modal-content {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	min-height: 300px;
+	background: #fff;
+}
+.purowebservice_iframe_modal-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	min-height: 360px;
+	background: #000;
+	opacity: .7;
+	z-index: 159900;
+}
+#purowebservice_iframe_modal-frame {
+	position: relative ;
+	padding: 0 ;
+	margin: 0 ;
+	width: 100%;
+	height: 100%;
+	overflow: hidden ;
+}
+.purowebservice_ir {
+	background-color: transparent;
+	border: 0;
+	overflow: hidden;
+	/* IE 6/7 fallback */
+	*text-indent: -9999px;
+}
+
+.purowebservice_ir:before {
+	content: "";
+	display: block;
+	width: 0;
+	height: 150%;
+}
+.button.purolator-btn-icon {
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    padding: 2px;
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    height: 26px;
+    width: 26px!important;
+    display: inline-block;
+	line-height:20px;
+}
+.button.purolator-btn-icon .dashicons {
+	font-size: 20px;
+	-webkit-font-smoothing: antialiased;
+}
+.purolator-tracking-col {
+	width:21%;
+	float:left;
+	padding:4px;
+}
+.purolator-tracking-col-sm {
+	width:8%;
+}
+.purolator-tracking-col.shipping-trackingno {
+	font-size:110%;
+	min-width: 154px;
+}
+.purolator-tracking-row, .purolator-tracking-header {
+	clear:left;
+	margin-bottom:4px;
+	border-bottom: 1px solid #f0f0f0;
+}
+.purolator-tracking-col-message {
+	width:54%;
+	float:left;
+	padding:10px;
+	text-align: center;
+}
+.purolator-tracking-link {
+	font-weight:300;
+	border-bottom: 1px solid #eee;
+    -webkit-box-shadow: 0 1px 0 #ccc;
+    box-shadow: 0 1px 0 #ccc;
+    vertical-align: top;
+	line-height: 26px;
+    height: 28px;
+    margin: 0;
+	display:inline-block;
+    padding: 0;
+	white-space: nowrap;
+}
+.button.purolator-service-label-edit, .button.purolator-service-label-remove {
+	color: #999;
+}
+.purolator-service-label-wrapper, .purolator-service-description {
+	display: block;
+	margin-left: 21px;
+}
+.purolator-spinner {
+  display: inline-block;
+  margin: 5px auto 0;
+  width: 60px;
+  text-align: center;
+}
+
+.purolator-spinner > div {
+  width: 16px;
+  height: 16px;
+  background-color: #999;
+
+  border-radius: 100%;
+  display: inline-block;
+  -webkit-animation: purolator-bouncedelay 1.4s infinite ease-in-out both;
+  animation: purolator-bouncedelay 1.4s infinite ease-in-out both;
+}
+
+.purolator-spinner .purolator-spinner-b1 {
+  -webkit-animation-delay: -0.32s;
+  animation-delay: -0.32s;
+}
+
+.purolator-spinner .purolator-spinner-b2 {
+  -webkit-animation-delay: -0.16s;
+  animation-delay: -0.16s;
+}
+
+@-webkit-keyframes purolator-bouncedelay {
+  0%, 80%, 100% { -webkit-transform: scale(0) }
+  40% { -webkit-transform: scale(1.0) }
+}
+
+@keyframes purolator-bouncedelay {
+  0%, 80%, 100% { 
+    -webkit-transform: scale(0);
+    transform: scale(0);
+  } 40% { 
+    -webkit-transform: scale(1.0);
+    transform: scale(1.0);
+  }
+}
+
+
+#purowebservice_update_notice {
+    background: #fff;
+    border-left: 4px solid #46b450;
+    margin: 5px 0 15px;
+    padding-left: 11px;
+	padding-right: 11px;
+    padding-top: 2px;
+    padding-bottom: 4px;
+}
+#purowebservice_update_notice .purolator-notice-close {
+	float:right;
+	padding: 4px;
+	margin-top:11px;
+}

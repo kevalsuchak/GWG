@@ -1,0 +1,12 @@
+/* =General.
+ -------------------------------------------------------------- */
+#details_div{float:left;width:1000px!important;}
+.form-table th{ padding-left:15px;}
+.form-table td{ padding-left:15px;}
+.form-table th input[type="submit"]{ height:33px; width:100px; margin:0 20px 10px 0; background: rgb(191, 30, 45); border:0px; border-radius:4px; color:#fff; font-weight:600; transition:all 0.4s ease-in-out 0s; cursor:pointer;}
+.form-table th input[type="submit"]:hover{ background:#1279BC;}
+#form_div select {width:40%!important;}
+#form_div input[type="text"] {width:40%!important;}
+#form_div input[type="submit"]{ height:33px; width:100px; margin:15px 20px 10px 0; background: #1279BC; border:0px; border-radius:4px; color:#fff; font-weight:600; transition:all 0.4s ease-in-out 0s; cursor:pointer;}
+#form_div input[type="submit"]:hover{ background:#000;}
+.form-table tr:first-child th{ font-weight:bold; color:#000; font-size:17px;}

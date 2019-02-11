@@ -1,0 +1,262 @@
+<!--Footer-->
+<?php
+if (isset($_POST['hiddenval']) == "go") {
+    $mailEmaill = $_POST['EMAIL'];
+    $apiKey = '2857ba5a7b0182f854e526975410e72a-us17-test';
+    $listId = 'a7876bd163-test';
+
+    $memberId = md5(strtolower($mailEmaill));
+    $dataCenter = substr($apiKey, strpos($apiKey, '-') + 1);
+    $url = 'https://' . $dataCenter . '.api.mailchimp.com/3.0/lists/' . $listId . '/members/' . $memberId;
+
+    $json = json_encode([
+        'email_address' => $mailEmaill,
+        'status' => 'pending'
+    ]);
+
+    $ch = curl_init($url);
+
+    curl_setopt($ch, CURLOPT_USERPWD, 'user:' . $apiKey);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $json);
+
+    $result = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    $success = "Thank you for subscribing to our 
+    newsletter. Please check your email to confirm your subscription.";
+}
+?>
+<footer>
+    <div class="container">
+        <div class="newsletter-wrap">
+            <div class="row">
+                <div class="col-md-7">
+                    <h3>Newsletter</h3>
+                    <p>Get the latest news on new arrivals, gifts, special offers and other discount information.</p>
+                </div>
+                <div class="col-md-5">
+                    <div class="newsletter-field">
+                        <form action="<?php global $wp;
+echo home_url(add_query_arg(array(), $wp->request)); ?>/#success" method="post" name="mc">                
+                            <input type="email" value="" name="EMAIL" class="required email" placeholder="Enter your email" id="mce-EMAIL" required>
+
+                            <div id="mce-responses" class="clear">
+                                <div class="response" id="mce-error-response" style="display:none"></div>
+                                <div class="response" id="mce-success-response">
+<?php echo (isset($success) ? $success : ''); ?></div>
+                            </div>    
+                            <input type="hidden" name="hiddenval" value="go">
+                            <input type="submit" value="Submit" name="subscribe" class="btn button" id="mc-embedded-subscribe">               
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <h3>Information</h3>
+<?php
+wp_nav_menu(array(
+    'theme_location' => 'information',
+    'items_wrap' => '<ul>%3$s</ul>'
+));
+?>
+            </div>
+            <div class="col-md-3">
+                <h3>Why buy from us</h3>
+<?php
+wp_nav_menu(array(
+    'theme_location' => 'why_buy',
+    'items_wrap' => '<ul>%3$s</ul>'
+));
+?>
+            </div>
+            <div class="col-md-3">
+                <h3>My account</h3>
+                <ul>
+<?php if (is_user_logged_in()) { ?>
+                        <li> <a href="<?php bloginfo('url') ?>/my-account" >My Account</a> </li>
+                    <?php } else { ?>
+                        <li> <a href="<?php bloginfo('url') ?>/my-account">Sign In</a> </li>
+                    <?php } ?>    
+                    <li><a href="<?php bloginfo('url') ?>/cart">View Cart</a></li>
+                    <li><a href="<?php bloginfo('url') ?>/my-wishlist">My Wishlist</a></li>
+                    <li><a href="<?php bloginfo('url') ?>/frequently-asked-questions/">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h3>Contact us</h3>
+                <address>
+                    <p><i class="fa fa-map-marker-alt"></i><?php echo get_option('address'); ?></p>
+                    <?php $phone = str_replace("-", "", get_option('phoneno'));
+                    $phone = str_replace(" ", "", $phone);
+                    $phone = str_replace("(", "", $phone);
+                    $phone = str_replace(")", "", $phone);
+                    ?>
+                    <p><i class="fa fa-phone"></i>Ph.: <a href="tel:<?php echo $phone; ?>">+1 <?php echo get_option('phoneno'); ?> </a></p>
+                    <?php $fax = str_replace("-", "", get_option('fax'));
+                    $fax = str_replace(" ", "", $fax);
+                    $fax = str_replace("(", "", $fax);
+                    $fax = str_replace(")", "", $fax);
+                    ?>
+                    <p><i class="fa fa-print"></i>Fax:<a href="tel:<?php echo $fax; ?>"> <?php echo get_option('fax'); ?></a></p>
+                    <p><i class="fa fa-envelope"></i>Email: <a href="mailto:<?php echo get_option('emailid'); ?>"><?php echo get_option('emailid'); ?></a></p>
+                </address>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © 2018 <span>Great West Graphics</span> . All Rights Reserved</p>
+            <p class="social-icon"><a href="<?php echo get_option('facebookid'); ?>" class="fab fa-facebook-f"></a> <a href="<?php echo get_option('twitterid'); ?>" class="fab fa-twitter"></a> <a href="<?php echo get_option('linkedinid'); ?>" class="fab fa-linkedin-in"></a> <a href="<?php echo get_option('gplusid'); ?>" class="fab fa-google-plus-g"></a> </p>
+        </div>
+    </div>
+</footer>
+<a href="#" title="scroll up" class="scrollup"></a> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/bootstrap.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/bootstrap-filestyle.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.flexslider.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.owl.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.magnific.popup.min.js"></script> 
+<?php if (!is_single()) { ?>
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.selectric.min.js"></script> 
+<?php }?>
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.combine.js"></script>
+<script src="<?php bloginfo('template_directory'); ?>/js/masonry.pkgd.min.js"></script>
+<?php if (is_single()) { ?>
+
+    <script type="text/javascript">
+        jQuery(".qty_input").keyup(function () {
+         
+                var mlt_dec = '';
+                var mlt_loc = '';
+                var mlt_wcl = '';
+                var mlt_clr = '';
+                var mlt_hcv = '';
+                var mlt_dlc = '';               
+               jQuery(".mltrow").each(function (i) {                   
+                    mlt_dec = jQuery("#print_type_"+i).val() + ',';                    
+                    jQuery('#print_type_multiple').val(mlt_dec);               
+                    
+                    
+                    mlt_loc = jQuery("#location_type_"+i).val() + ','; 
+                   
+                    if(mlt_loc!='undefined')
+                        jQuery('#location_type_multiple').val(mlt_loc);
+                    
+                    mlt_wcl = jQuery("#width_col_val_"+i).val() + ',';
+                   
+                    if(mlt_wcl!='undefined')
+                        jQuery('#location_type_multiple').val(mlt_wcl);
+                    
+                    mlt_clr = jQuery("#number_of_colour_"+i).val() + ',';  
+                    if(mlt_clr!='undefined')
+                        jQuery('#number_of_colour_multiple').val(mlt_clr);
+                    
+                    
+                    mlt_hcv = jQuery("#height_col_val_"+i).val() + ',';  
+                    if(mlt_hcv!='undefined')
+                        jQuery('#location_type_multiple').val(mlt_hcv);
+                    
+                   
+                    if(mlt_dec=='Print,')                    
+                        mlt_dlc= mlt_dec + mlt_loc + mlt_clr; 
+                    else
+                        mlt_dlc= mlt_dec + mlt_wcl + mlt_hcv; 
+                     
+                   jQuery('#add_col_val_'+i).val(mlt_dlc);
+                    
+                });
+                
+                var row_add_val = '';
+                var row_sigle_val = '';
+                jQuery(".mltrow").each(function (i) {                   
+                    row_sigle_val = jQuery('#add_col_val_'+i).val();
+                    row_add_val = row_add_val + row_sigle_val + "|";                    
+                });
+                 jQuery('#mlt_dlc_val').val(row_add_val);  
+                 
+                var markup_price = jQuery("#markup_price_fixed").val();
+                if(markup_price>0)
+                update_color_price(markup_price); 
+        });
+        
+        
+        function myDecoration(val) {
+           
+            if(val=='embroidery'){ 
+                
+            var rowCount = jQuery('#tblCustomers tbody tr').length;      
+            rowCount = rowCount-1;
+            //Get the reference of the Table's TBODY element.
+            var tBody = jQuery("#tblCustomers > TBODY")[0];
+ 
+            //Add Row.
+           // row = tBody.insertRow(-1);
+           var row = jQuery("#tblCustomers > TBODY tr")[rowCount];
+           
+           jQuery(row.deleteCell(1));
+           jQuery(row.deleteCell(1));
+            
+	
+			 //Add Color cell.
+            cell = jQuery(row.insertCell(1));
+            cell.html('<input type="hidden" name="add_col_val_'+rowCount+'"  id="add_col_val_'+rowCount+'"><input type="text"  name="height_col_val_'+rowCount+'"  id="height_col_val_'+rowCount+'">');
+            
+            
+            //Add Location cell.
+            cell = jQuery(row.insertCell(1));
+            cell.html('<input type="text" name="width_col_val_'+rowCount+'"   id="width_col_val_'+rowCount+'">');
+            
+                
+            
+            //jQuery('.row').closest("td").next().remove();
+            
+             }
+             
+             if(val=='Print'){  
+                 
+             
+             var rowCount = jQuery('#tblCustomers tbody tr').length;    
+             
+            
+             rowCount = rowCount-1;
+            //Get the reference of the Table's TBODY element.
+            var tBody = jQuery("#tblCustomers > TBODY")[0];
+ 
+            //Add Row.
+           // row = tBody.insertRow(-1);
+           var row = jQuery("#tblCustomers > TBODY tr")[rowCount];
+           
+           jQuery(row.deleteCell(1));
+           jQuery(row.deleteCell(1));
+           
+			
+			 //Add Color cell.
+            cell = jQuery(row.insertCell(1));
+            cell.html('<select name="number_of_colour" id="number_of_colour_'+rowCount+'" onchange="myFunction()"><option value="">Choose Colour</option><option value="1">1 Colour</option><option value="2">2 Colour</option><option value="3">3 Colour</option><option value="4">4 Colour</option>           <option value="5">5 Colour</option><option value="6">6 Colour</option><option value="7">7 Colour</option><option value="8">8 Colour</option></select>');
+            
+             //Add Location cell.
+            cell = jQuery(row.insertCell(1));
+            cell.html('<select name="location_type" id="location_type_'+rowCount+'" class="location_type_mlt"><option value="">Choose Location</option><option value="left_chest">Left chest</option><option value="right_chest">Right chest</option><option value="nape">Nape</option><option value="full_front">Full front</option> <option value="full_back">Full back</option><option value="sleeve">Sleeve</option></select>');
+            
+             }
+                
+        };
+        
+        jQuery("#location_type").selectric().on('change', function () {  
+                var multiple_loc = jQuery('#location_type').val();               
+                jQuery('#location_type_text').val(multiple_loc);
+       
+        });
+        
+    </script>  
+<?php } ?>
+<?php wp_footer(); ?>
+</body>
+</html>
