@@ -1123,7 +1123,7 @@ function fr_show_prodduct_price() {
                             <?php do_action('woocommerce_bv_before_add_to_cart_button'); ?>
                         <div class="price BG-P">Total Plain Garments Price: <span id="total_col_price_val"></span>
                             <input type="hidden" id="total_col_price_fixed_val" name="total_col_price_fixed_val"/>
-                            <input type="hidden" id="total_col_price_qty"/>
+                            <input type="hidden" id="total_col_price_qty" name="total_col_price_qty"/>
                         </div>
                         <div class="price BG-P">Total Printed Garments Price: <span id="total_col_printing_price_val"></span><input type="hidden" name="print_price_hidden_val" id="print_price_hidden_val"/></div>
                     </div>
@@ -1220,7 +1220,9 @@ function cfwc_save_custom_field($post_id) {
     if ($total_col_price_fixed_val > 0)
         $product->update_meta_data('total_col_price_fixed_val', $total_col_price_fixed_val);
 
-
+    $total_col_price_qty = isset($_POST['total_col_price_qty']) ? $_POST['total_col_price_qty'] : '';
+    if ($total_col_price_qty > 0)
+        $product->update_meta_data('total_col_price_qty', $total_col_price_qty);
 
 
     $product->save();
@@ -1265,6 +1267,8 @@ function cfwc_add_custom_field_item_data($cart_item_data, $product_id, $variatio
         $cart_item_data['print_price_hidden_val'] = $_POST['print_price_hidden_val'];
     if ($_POST['total_col_price_fixed_val'] > 0)
         $cart_item_data['total_col_price_fixed_val'] = $_POST['total_col_price_fixed_val'];
+    if ($_POST['total_col_price_qty'] > 0)
+        $cart_item_data['total_col_price_qty'] = $_POST['total_col_price_qty'];
 
 
     return $cart_item_data;
@@ -1431,11 +1435,13 @@ function add_custom_price($cart_object) {
 					$mlt_type_arr = explode(',', $mlt_type);					
 					if ($mlt_type_arr[0]=='Print') {
 						if(in_array($mlt_type_arr[1],$lrn_arr)){
-							$set_clr_pri = $set_clr_pri + 25 * $mlt_type_arr[2];
-							$setup_price = round($set_clr_pri / $value['quantity'], 5);
+                                                    $set_clr_pri = $set_clr_pri + 25; 
+                                                    //	$set_clr_pri = $set_clr_pri + 25 * $mlt_type_arr[2];
+                                                    //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
 						} else if(in_array($mlt_type_arr[1],$fblrs_arr)){
-							$set_clr_pri = $set_clr_pri + 30 * $mlt_type_arr[2];
-							$setup_price = round($set_clr_pri / $value['quantity'], 5);
+                                                    $set_clr_pri = $set_clr_pri + 30;
+                                                    //	$set_clr_pri = $set_clr_pri + 30 * $mlt_type_arr[2];
+                                                    //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
 						}			
 					} 
 				}
@@ -1444,7 +1450,9 @@ function add_custom_price($cart_object) {
 		}
 
         $variable_product1 = new WC_Product_Variation($value['variation_id']);
-        if ($colour_price) {          
+        if ($colour_price) { 
+            if($value['total_col_price_qty'])
+                $setup_price = $set_clr_pri/$value['total_col_price_qty'];
             $markup_prie = $mark_price * $variable_product1->regular_price + $colour_price + $setup_price;
             $custom_price = round($markup_prie, 4);
         } else if ($mark_price)

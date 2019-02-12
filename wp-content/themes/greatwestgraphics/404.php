@@ -31,7 +31,7 @@ get_header(); ?>
 <section class="content-sec blue-bg">
   <div class="container">
             <div class="page-content">
-                    <p><?php _e( 'It looks like nothing was found at this location. Maybe try a search?', 'twentyseventeen' ); ?></p>
+                    <p><?php _e( 'Sorry but the page you are looking for does not exit, have been removed or name changed. please go back <a href="http://www.greatwestgraphics.com/"><strong><u>Home</u></strong></a>', 'twentyseventeen' ); ?></p>
             </div><!-- .page-content -->
     </div>                            
 </section>			
