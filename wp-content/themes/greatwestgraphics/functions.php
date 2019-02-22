@@ -775,36 +775,12 @@ function csm_template_loop_product_price() {
     <div class="description" >
         <h3><a href="<?php echo get_permalink($product->ID); ?>">
                 <?php the_title(); ?>
-            </a></h3>
-        <!--  
-        <p class="price"><small>from</small>
-        <?php
-        if ($product->is_type('simple')) {
-
-            if ($product->get_display_price())
-                echo $product->get_price_html();
-            else
-                echo "Call for Pricing";
-        } elseif ($product->is_type('variable')) {
-
-            $var_prices = array($product->get_variation_price('min', true), $product->get_variation_price('max', true));
-
-            // Sale Price
-            $reg_prices = array($product->get_variation_regular_price('min', true), $product->get_variation_regular_price('max', true));
-            if (empty($var_prices[0]) || empty($var_prices[1]) || empty($reg_prices[0]) || empty($reg_prices[1]))
-                echo "Call for pricing";
-            else
-                echo $price_html = $product->get_price_html();
-        } echo ' ' . $symbol;
-        ?>
-        </p>
-        -->
+            </a></h3>       
         <div class="color-wrap">
             <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
                 <?php
                 $_product = wc_get_product(get_the_ID());
-                $av_temp = $_product->get_variation_attributes();
-
+                $av_temp = $_product->get_variation_attributes();               
                 foreach ($av_temp['pa_color'] as $row => $columns) :
 
                     $term = get_term_by('slug', $columns, 'pa_color');
@@ -812,7 +788,7 @@ function csm_template_loop_product_price() {
                     ?>
                     <span class="swatch swatch-color swatch-<?php echo $matrix_rows[$row_index]; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?>" data-value="<?php echo $matrix_rows[$row_index]; ?>"><?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?></span>
                     <?php
-                    $row_index ++;
+                    $row_index++;
                 endforeach;
                 ?>
             </div>
@@ -935,20 +911,21 @@ function fr_show_prodduct_price() {
                                 <tbody>
 
                                     <tr class="mltrow">                                       
-                                            <td data-title="Decoration type"><input type="hidden" name="add_col_val_0"  id="add_col_val_0">
+                                             <td data-title="Decoration type"><input type="hidden" name="add_col_val_0"  id="add_col_val_0">
                                                 <select name="print_type" id="print_type_0" class="print_type" onchange="myDecoration(this.value,0)">
                                                     <option value="">Choose Decoration</option>
                                                     <?php
                                                     $term_list = wp_get_post_terms($post->ID, 'product_cat', array('fields' => 'ids')); ?>
                                                     <?php if (in_array(165, $term_list) || in_array(78, $term_list)) { ?>   
                                                     <option value="Print">Print</option> 
-                                                    <option value="embroidery">Embroidery</option> 
+                                                    <option value="Embroidery">Embroidery</option> 
                                                     <?php } else if (in_array(167, $term_list)) { ?> 
-                                                     <option value="embroidery">Embroidery</option> 
+                                                     <option value="Embroidery">Embroidery</option> 
                                                     <?php } else {?>
                                                     <option value="Print">Print</option> 
-                                                    <option value="embroidery">Embroidery</option> 
-                                                    <option value="numbers">Name and Number</option> 
+                                                    <option value="Embroidery">Embroidery</option> 
+                                                    <option value="Name">Name</option> 
+                                                    <option value="Number">Number</option> 
                                                     <?php }?>
                                                      
                                                 </select></td>
@@ -1299,12 +1276,13 @@ function cfwc_cart_item_name($name, $cart_item, $cart_item_key) {
                     $loc_type_arr = explode('_', $mlt_type_arr[1]);
                     $loc_name = ucwords($loc_type_arr[0]) . ' ' . $loc_type_arr[1];
                     $location_type .= $loc_name . ',';
-                } else if($mlt_type_arr[0]=='Embroidery'){
+                } else if($mlt_type_arr[0]=='Embroidery' || $mlt_type_arr[0]=='Name' || $mlt_type_arr[0]=='Number'){
                     $loc_type_arr = explode('_', $mlt_type_arr[2]);
                     $loc_name = ucwords($loc_type_arr[0]) . ' ' . $loc_type_arr[1];
                     $location_type .= $loc_name . 'Inches square,';
                     
                 }
+
 
                 if ($mlt_type_arr[2] && $mlt_type_arr[0]=='Print') {
                     $colour_val = trim(preg_replace('/\s+/', ' ', $mlt_type_arr[2]));
@@ -1355,6 +1333,13 @@ function cfwc_cart_item_name($name, $cart_item, $cart_item_key) {
 
 add_filter('woocommerce_cart_item_name', 'cfwc_cart_item_name', 10, 3);
 
+
+add_filter( 'woocommerce_order_item_name', 'change_orders_items_names', 10, 1 );
+function change_orders_items_names( $item_name ) {
+    $item_name = 'mydesiredproductname';
+    return $item_name;
+}
+
 /**
  * Add custom field to order object
  */
@@ -1373,16 +1358,11 @@ function cfwc_add_custom_data_to_order($item, $cart_item_key, $values, $order) {
             $item->add_meta_data(__('No. Colour', 'cfwc'), $values['number_of_colour'], true);
         }
 
-//        if (isset($values['print_price_hidden_val'])) {
-//            $item->add_meta_data(__('print_price_hidden_val', 'cfwc'), $values['print_price_hidden_val'], true);
-//        }
-//        if (isset($values['total_col_printing_price_val'])) {
-//            $item->add_meta_data(__('total_col_printing_price_val', 'cfwc'), $values['total_col_printing_price_val'], true);
-//        }
+
     }
 }
 
-add_action('woocommerce_checkout_create_order_line_item', 'cfwc_add_custom_data_to_order', 10, 4);
+//add_action('woocommerce_checkout_create_order_line_item', 'cfwc_add_custom_data_to_order', 10, 4);
 
 /**
  * add custom fields for single product end
@@ -1420,9 +1400,14 @@ function add_custom_price($cart_object) {
 	
 	$lrn_arr = array('left_chest','right_chest', 'nape');
 	$fblrs_arr = array('full_front','full_back', 'lsleeve','rsleeve');
-   
-    foreach ($cart_object->cart_contents as $value) {
-		
+        $ttl_qty = 0;
+        
+        
+        foreach ($cart_object->cart_contents as $value) {
+		$ttl_qty = $ttl_qty + $value['quantity'];		
+        }
+        
+    foreach ($cart_object->cart_contents as $value) {		
 		$mark_price = $value['markup_price_fixed'];
 		$colour_price = $value['number_of_colour_price'];
 		$setup_price =0;		
@@ -1435,13 +1420,9 @@ function add_custom_price($cart_object) {
 					$mlt_type_arr = explode(',', $mlt_type);					
 					if ($mlt_type_arr[0]=='Print') {
 						if(in_array($mlt_type_arr[1],$lrn_arr)){
-                                                    $set_clr_pri = $set_clr_pri + 25; 
-                                                    //	$set_clr_pri = $set_clr_pri + 25 * $mlt_type_arr[2];
-                                                    //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
+                                                    $set_clr_pri = $set_clr_pri + 25;                                                    
 						} else if(in_array($mlt_type_arr[1],$fblrs_arr)){
-                                                    $set_clr_pri = $set_clr_pri + 30;
-                                                    //	$set_clr_pri = $set_clr_pri + 30 * $mlt_type_arr[2];
-                                                    //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
+                                                    $set_clr_pri = $set_clr_pri + 30;                                                   
 						}			
 					} 
 				}
@@ -1449,10 +1430,10 @@ function add_custom_price($cart_object) {
 			}
 		}
 
-        $variable_product1 = new WC_Product_Variation($value['variation_id']);
+        $variable_product1 = new WC_Product_Variation($value['variation_id']);      
         if ($colour_price) { 
-            if($value['total_col_price_qty'])
-                $setup_price = $set_clr_pri/$value['total_col_price_qty'];
+            if($ttl_qty)
+            $setup_price = $set_clr_pri/$ttl_qty;
             $markup_prie = $mark_price * $variable_product1->regular_price + $colour_price + $setup_price;
             $custom_price = round($markup_prie, 4);
         } else if ($mark_price)
@@ -1494,144 +1475,5 @@ function spyr_set_min_num_products() {
 
             return false;
         }
-    }
-}
-
-//add_action('woocommerce_cart_subtotal', 'calculate_subtotals', 10, 1);
-
-function calculate_subtotals($wc_price) {
-    $new_subtotal = 0;
-
-    foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-        // echo $cart_item['total_col_price_fixed_val'].' - '.$cart_item['print_price_hidden_val'].'<br/>';
-        if ($cart_item['print_price_hidden_val'])
-            $new_subtotal = $cart_item['print_price_hidden_val'];
-        else if ($cart_item['total_col_price_fixed_val'])
-            $new_subtotal = $cart_item['total_col_price_fixed_val'];
-    }
-
-    return wc_price($new_subtotal);
-}
-
-//add_action('woocommerce_cart_total', 'calculate_totals', 10, 1);
-
-function calculate_totals($wc_price) {
-    $new_total = 0;
-
-    foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-        // echo $cart_item['total_col_price_fixed_val'].' - '.$cart_item['print_price_hidden_val'].'<br/>';
-        if ($cart_item['print_price_hidden_val'])
-        //echo 'asd1';
-            $new_total = $cart_item['print_price_hidden_val'];
-        else if ($cart_item['total_col_price_fixed_val'])
-        //echo 'asd2';
-            $new_total = $cart_item['total_col_price_fixed_val'];
-    }
-
-    global $woocommerce;
-    // get shipping charge
-    if ($woocommerce->cart->get_cart_shipping_total()) {
-        $shipping_total = $woocommerce->cart->shipping_total;
-        $new_total = $new_total + $shipping_total;
-    }
-
-
-
-    // get tax charge
-    if ($woocommerce->cart->tax_total) {
-        $tax_rate = round(reset(WC_Tax::get_rates())['rate']);
-        $tax_total = round(($tax_rate * $new_total) / 100, 2);
-        $new_total = $new_total + $tax_total;
-    }
-
-
-    return wc_price($new_total);
-}
-
-//add_action('woocommerce_checkout_create_order', 'initial_coverstart_custom_field_save', 20, 1);
-
-function initial_coverstart_custom_field_save($order) {
-
-    $new_total = 0;
-
-    foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-        // echo $cart_item['total_col_price_fixed_val'].' - '.$cart_item['print_price_hidden_val'].'<br/>';
-        if ($cart_item['print_price_hidden_val'])
-        //echo 'asd1';
-            $new_total = $cart_item['print_price_hidden_val'];
-        else if ($cart_item['total_col_price_fixed_val'])
-        //echo 'asd2';
-            $new_total = $cart_item['total_col_price_fixed_val'];
-    }
-
-
-
-    global $woocommerce;
-    // get shipping charge
-    if ($woocommerce->cart->get_cart_shipping_total()) {
-        $shipping_total = $woocommerce->cart->shipping_total;
-        $new_total = $new_total + $shipping_total;
-    }
-
-    // get tax charge
-    if ($woocommerce->cart->tax_total) {
-        $tax_rate = round(reset(WC_Tax::get_rates())['rate']);
-        $tax_total = round(($tax_rate * $new_total) / 100, 2);
-        $new_total = $new_total + $tax_total;
-    }
-
-    $order->set_total($new_total);
-}
-
-//add_filter('woocommerce_cart_tax_totals', 'change_decimals_cart_tax_totals', 20, 2);
-
-function change_decimals_cart_tax_totals($tax_totals, $cart) {
-    global $woocommerce;
-
-
-    $new_total = 0;
-
-    foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-
-        if ($cart_item['print_price_hidden_val'])
-            $new_total = $cart_item['print_price_hidden_val'];
-        else if ($cart_item['total_col_price_fixed_val'])
-            $new_total = $cart_item['total_col_price_fixed_val'];
-    }
-
-
-
-    // get tax charge
-    if ($woocommerce->cart->tax_total) {
-        $tax_rate = round(reset(WC_Tax::get_rates())['rate']);
-        $tax_total = round(($tax_rate * $new_total) / 100, 2);
-
-
-        $decimals = array('decimals' => 2);
-        $taxes = $cart->get_taxes();
-        $tax_totals = array();
-        foreach ($taxes as $key => $tax) {
-
-            $code = WC_Tax::get_rate_code($key);
-
-            if ($code || $key === apply_filters('woocommerce_cart_remove_taxes_zero_rate_id', 'zero-rated')) {
-                if (!isset($tax_totals[$code])) {
-                    $tax_totals[$code] = new stdClass();
-                    $tax_totals[$code]->amount = 0;
-                }
-                $tax_totals[$code]->tax_rate_id = $key;
-                $tax_totals[$code]->is_compound = WC_Tax::is_compound($key);
-                $tax_totals[$code]->label = WC_Tax::get_rate_label($key);
-                $tax_totals[$code]->amount += wc_round_tax_total($tax_total);
-                $tax_totals[$code]->formatted_amount = wc_price(wc_round_tax_total($tax_totals[$code]->amount), $decimals);
-            }
-        }
-
-        if (apply_filters('woocommerce_cart_hide_zero_taxes', true)) {
-            $amounts = array_filter(wp_list_pluck($tax_totals, 'amount'));
-            $tax_totals = array_intersect_key($tax_totals, $amounts);
-        }
-
-        return $tax_totals;
     }
 }

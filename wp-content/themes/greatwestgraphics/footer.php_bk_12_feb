@@ -114,7 +114,7 @@ echo home_url(add_query_arg(array(), $wp->request));
             </div>
         </div>
         <div class="copyright">
-            <p>Copyright © 2018 <span>Great West Graphics</span> . All Rights Reserved</p>
+            <p>Copyright &copy; <?php echo date('Y');?> <span>Great West Graphics</span> . All Rights Reserved <br>Web Design by Nirvana Canada</p>
             <p class="social-icon"><a href="<?php echo get_option('facebookid'); ?>" class="fab fa-facebook-f"></a> <a href="<?php echo get_option('twitterid'); ?>" class="fab fa-twitter"></a> <a href="<?php echo get_option('linkedinid'); ?>" class="fab fa-linkedin-in"></a> <a href="<?php echo get_option('gplusid'); ?>" class="fab fa-google-plus-g"></a> </p>
         </div>
     </div>
@@ -133,7 +133,61 @@ echo home_url(add_query_arg(array(), $wp->request));
 <script src="<?php bloginfo('template_directory'); ?>/js/masonry.pkgd.min.js"></script>
 <?php if (is_single()) { ?>
 
-    <script type="text/javascript">
+    <script type="text/javascript">    
+
+
+        function myDecoration(val,rowCount) {
+                
+                if (val=='Print'){                                    
+                    jQuery('.loc_width_height_'+rowCount).hide(); 
+                    jQuery("#number_of_colour_"+rowCount).removeAttr('disabled');
+                    return false;
+                }else {
+                    jQuery('.loc_width_height_'+rowCount).show();   
+                    jQuery("#number_of_colour_"+rowCount).attr('disabled','disabled');
+                    return false;
+                }
+        }
+       
+       
+        function myFunction(){ 
+           
+         
+                var mlt_dec = '';
+                var mlt_loc = '';
+                var mlt_clr = '';
+                var mlt_dlc = '';               
+               jQuery(".mltrow").each(function (i) {                   
+                    mlt_dec = jQuery("#print_type_"+i).val() + ',';                    
+                    jQuery('#print_type_multiple').val(mlt_dec);
+                    
+                    mlt_loc = jQuery("#location_type_"+i).val() + ',';                    
+                    jQuery('#location_type_multiple').val(mlt_loc);
+                    
+                    mlt_clr = jQuery("#number_of_colour_"+i).val() + ',';                    
+                    jQuery('#number_of_colour_multiple').val(mlt_clr);
+                    
+                    mlt_dlc= mlt_dec + mlt_loc + mlt_clr; 
+                    
+                   jQuery('#add_col_val_'+i).val(mlt_dlc);
+                    
+                });
+                
+                var row_add_val = '';
+                var row_sigle_val = '';
+                jQuery(".mltrow").each(function (i) {                   
+                    row_sigle_val = jQuery('#add_col_val_'+i).val();
+                    row_add_val = row_add_val + row_sigle_val + "|";                    
+                });
+                 jQuery('#mlt_dlc_val').val(row_add_val);  
+                 
+                var markup_price = jQuery("#markup_price_fixed").val();
+                if(markup_price>0)
+                update_color_price(markup_price); 
+        };
+        
+        
+        
         jQuery(".qty_input").keyup(function () {
 
             var mlt_dec = '';
@@ -143,10 +197,11 @@ echo home_url(add_query_arg(array(), $wp->request));
             var mlt_hcv = '';
             var mlt_dlc = '';
             jQuery(".mltrow").each(function (i) {
-                mlt_dec = jQuery("#print_type_" + i).val() + ',';
+                
+                mlt_dec = jQuery("#print_type_" + i).val() + ',';               
                 jQuery('#print_type_multiple').val(mlt_dec);
 
-
+                
                 mlt_loc = jQuery("#location_type_" + i).val() + ',';
 
                 if (mlt_loc != 'undefined')
@@ -166,25 +221,25 @@ echo home_url(add_query_arg(array(), $wp->request));
                 if (mlt_hcv != 'undefined')
                     jQuery('#location_type_multiple').val(mlt_hcv);
 
+                if(jQuery("#location_type_" + i).val()){ 
+                    if (mlt_dec == 'Print,')
+                        mlt_dlc = mlt_dec + mlt_loc + mlt_clr;
+                    else {                  
 
-                if (mlt_dec == 'Print,')
-                    mlt_dlc = mlt_dec + mlt_loc + mlt_clr;
-                else
-                    mlt_dlc = mlt_dec + mlt_wcl + mlt_hcv;
-                
-                
-                    if(mlt_wcl && mlt_hcv){
+                        if(mlt_wcl && mlt_hcv){
                         var sqr_val = parseFloat(mlt_wcl) * parseFloat(mlt_hcv);
-                       
-                        var sqr_root = parseFloat(Math.sqrt(sqr_val),2);
-                        
+
                         if(sqr_val<6){
                              jQuery("#width_col_val_" + i).css({"background-color" : "red!important"});   
                              jQuery("#width_col_val_" + i).focus();                                                      
                               return false;
                         }
-                          
-                        } 
+                            mlt_dlc = mlt_dec + mlt_loc + sqr_val;
+                        }
+
+                    }
+                }
+             
                
                
 
@@ -206,52 +261,22 @@ echo home_url(add_query_arg(array(), $wp->request));
         });
 
 
-        function myDecoration(val) {
-
-            if (val == 'embroidery') {
-
-                var rowCount = jQuery('#tblCustomers tbody tr').length;
-                rowCount = rowCount - 1;
-                //Get the reference of the Table's TBODY element.
-                var tBody = jQuery("#tblCustomers > TBODY")[0];
-
-                //Add Row.
-                // row = tBody.insertRow(-1);
-                var row = jQuery("#tblCustomers > TBODY tr")[rowCount];
-
-                jQuery(row.deleteCell(1));
-                jQuery(row.deleteCell(1));
-
-
-                //Add Color cell.
-                cell = jQuery(row.insertCell(1));
-                cell.html('<input type="hidden" name="add_col_val_' + rowCount + '"  id="add_col_val_' + rowCount + '"><input type="number" placeholder="0.00"  pattern1="^\d+(?:\.\d{1,2})?$"  name="height_col_val_' + rowCount + '"  id="height_col_val_' + rowCount + '">');
-
-
-                //Add Location cell.
-                cell = jQuery(row.insertCell(1));
-                cell.html('<input type="number" placeholder="0.00"  pattern2="^\d+(?:\.\d{1,2})?$" name="width_col_val_' + rowCount + '"   id="width_col_val_' + rowCount + '">');
-
-
-
-
-                // validation for number and decimal only
-                jQuery(document).on('keypress', 'input[pattern1]', function (event) {
-                    return isNumber1(event, this)
+          // validation for number and decimal only
+                jQuery(document).on('keypress', 'input[pattern]', function (event) {
+                    return isNumber(event, this)
                 });
                 
 
-                function isNumber1(evt, element) {
-
+                function isNumber(evt, element) {
+                 
                     var charCode = (evt.which) ? evt.which : event.keyCode;
-
                    
                         if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode != 46)
                             return false;
                         else {  
-                            var len = jQuery('input[pattern1]').val().length;
-                            var index = jQuery('input[pattern1]').val().indexOf('.');
-                            if (index > 0 && charCode == 46) {
+                            var len = jQuery('input[pattern]').val().length;
+                            var index = jQuery('input[pattern]').val().indexOf('.');                            
+                            if (index > 0 && charCode == 46) {                             
                               return false;
                             }
                             if (index > 0) {
@@ -262,81 +287,82 @@ echo home_url(add_query_arg(array(), $wp->request));
                             }
                         }
 
-                    return true;
+                    var mlt_dec = '';
+                    var mlt_loc = '';
+                    var mlt_wcl = '';
+                    var mlt_clr = '';
+                    var mlt_hcv = '';
+                    var mlt_dlc = '';
+                    
+                    
+                    jQuery(".mltrow").each(function (i) {
+                      
+                        mlt_dec = jQuery("#print_type_" + i).val() + ',';
+                        jQuery('#print_type_multiple').val(mlt_dec);
+
+
+                        mlt_loc = jQuery("#location_type_" + i).val() + ',';
+
+                        if(mlt_loc != 'undefined')
+                            jQuery('#location_type_multiple').val(mlt_loc);
+                             
+                            
+                        if(jQuery("#width_col_val_" + i).val() && jQuery("#height_col_val_" + i).val()){
+                             var sqr_val = parseFloat(jQuery("#width_col_val_" + i).val()) * parseFloat(jQuery("#height_col_val_" + i).val());
+                           
+                             if(sqr_val<6){
+                                  jQuery('#tblCustomers').find('tr:last td:first').html('<p style="color:red">Minimum area should be 6 sq inches.</p>');                       
+                                  jQuery("#height_col_val_" + i).focus();                                                      
+                                   return false;
+                             } else
+                                   jQuery('#tblCustomers').find('tr:last td:first').html('');
+
+                         }
+
+                    
+
+                        mlt_wcl = jQuery("#width_col_val_" + i).val() + ',';                       
+                        if (mlt_wcl != 'undefined')
+                            jQuery('#location_type_multiple').val(mlt_wcl);
+
+                        mlt_clr = jQuery("#number_of_colour_" + i).val() + ',';
+                        if (mlt_clr)
+                            jQuery('#number_of_colour_multiple').val(mlt_clr);
+
+
+                        mlt_hcv = jQuery("#height_col_val_" + i).val() + ',';
+                        if (mlt_hcv)
+                            jQuery('#location_type_multiple').val(mlt_hcv);
+
+
+                       
+
+                        if (mlt_dec == 'Print,')
+                            mlt_dlc = mlt_dec + mlt_loc + mlt_clr;
+                        else                             
+                            mlt_dlc = mlt_dec + mlt_loc + sqr_val;
+                          
+
+                        jQuery('#add_col_val_' + i).val(mlt_dlc);
+
+                    });
+
+                    var row_add_val = '';
+                    var row_sigle_val = '';
+                    jQuery(".mltrow").each(function (i) {
+                        row_sigle_val = jQuery('#add_col_val_' + i).val();
+                        row_add_val = row_add_val + row_sigle_val + "|";
+                    });
+                    jQuery('#mlt_dlc_val').val(row_add_val);
+
+                    var markup_price = jQuery("#markup_price_fixed").val();
+                    if (markup_price > 0)
+                        update_color_price(markup_price);
+                    
+                    
                 }
 
-                jQuery(document).on('keypress', 'input[pattern2]', function (event) {
-                    return isNumber2(event, this)
-                });
-                
-
-                function isNumber2(evt, element) {
-
-                    var charCode = (evt.which) ? evt.which : event.keyCode;
-
-                   
-                        if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode != 46)
-                            return false;
-                        else {  
-                            var len = jQuery('input[pattern2]').val().length;
-                            var index = jQuery('input[pattern2]').val().indexOf('.');
-                            if (index > 0 && charCode == 46) {
-                              return false;
-                            }
-                            if (index > 0) {
-                                var charAfterdot = (len + 1) - index;
-                                if (charAfterdot > 3) {
-                                    return false;
-                                }
-                            }
-                        }
-
-                    return true;
-                }
-
-
-            }
-            if (val == 'Print') {
-
-
-                var rowCount = jQuery('#tblCustomers tbody tr').length;
-
-
-                rowCount = rowCount - 1;
-                //Get the reference of the Table's TBODY element.
-                var tBody = jQuery("#tblCustomers > TBODY")[0];
-
-                //Add Row.
-                // row = tBody.insertRow(-1);
-                var row = jQuery("#tblCustomers > TBODY tr")[rowCount];
-
-                jQuery(row.deleteCell(1));
-                jQuery(row.deleteCell(1));
-
-
-                //Add Color cell.
-                cell = jQuery(row.insertCell(1));
-                cell.html('<select name="number_of_colour" id="number_of_colour_' + rowCount + '" onchange="myFunction()"><option value="">Choose Colour</option><option value="1">1 Colour</option><option value="2">2 Colour</option><option value="3">3 Colour</option><option value="4">4 Colour</option>           <option value="5">5 Colour</option><option value="6">6 Colour</option><option value="7">7 Colour</option><option value="8">8 Colour</option></select>');
-
-                //Add Location cell.
-                cell = jQuery(row.insertCell(1));
-                cell.html('<select name="location_type" id="location_type_' + rowCount + '" class="location_type_mlt"><option value="">Choose Location</option><option value="left_chest">Left chest</option><option value="right_chest">Right chest</option><option value="nape">Nape</option><option value="full_front">Full front</option> <option value="full_back">Full back</option><option value="sleeve">Sleeve</option></select>');
-
-            }
-
-        }
-       
-
-        jQuery("#location_type").selectric().on('change', function () {
-            var multiple_loc = jQuery('#location_type').val();
-            jQuery('#location_type_text').val(multiple_loc);
-
-        });
-
-
-
-
-
+               
 
 
     </script>  

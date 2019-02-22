@@ -54,13 +54,16 @@ if ($tcpq) {
                                    $ttl_clt_pre = $ttl_clt_pre+ $number_of_colour_arr[0]['range_value'];     
                                 }
                             }
-                            else if($print_type=='embroidery'){
+                            else if($print_type=='Embroidery'){
                                 if($mlt_type_arr[2]!='undefined'){
                                     $sqr_root = sqrt($mlt_type_arr[2]);                                
                                     $add_price = (4/3)*($sqr_root)+(65/$tcpq);
                                     $ttl_clt_pre = $ttl_clt_pre+$add_price;
                                 }
-                            } else if($print_type=='numbers'){                                                               
+                            } else if($print_type=='Name'){                                                               
+                                $add_price = 6.5*1;
+                                $ttl_clt_pre = $ttl_clt_pre+$add_price;
+                            } else if($print_type=='Number'){                                                               
                                 $add_price = 6.5*1;
                                 $ttl_clt_pre = $ttl_clt_pre+$add_price;
                             }

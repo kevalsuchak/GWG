@@ -758,7 +758,7 @@ footer address p { position: relative; line-height: 1.6; padding-left: 30px; mar
 footer address p i.fa { position: absolute; left: 0; top: 2px; font-weight: 300; font-size: 20px; color: #e53842; }
 footer address p i.fa.fa-map-marker-alt { font-size: 24px; top: 5px; }
 footer .copyright { border-top: 1px solid #2c292a; padding: 22px 0 35px; overflow: hidden; clear: both; margin: 30px 0 0 }
-footer .copyright p { float: left; font-size: 14px; padding: 18px 0 0 }
+footer .copyright p { float: left; font-size: 14px; padding: 3px 0 0; line-height: 24px; }
 footer .copyright .social-icon { float: right; padding: 0 }
 footer .social-icon a { margin: 0 0 0 14px }
 footer .social-icon a:before { border-color: #fff }
