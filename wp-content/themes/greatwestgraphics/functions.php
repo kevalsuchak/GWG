@@ -969,7 +969,7 @@ function fr_show_prodduct_price() {
                                     <tr>
                                         <td class="td-hide">&nbsp;</td>
                                         <td class="td-hide">&nbsp;</td>
-                                        <td class="td-hide"> &nbsp;</td>
+                                        <td class="td-hide">&nbsp; </td>
                                         <td><input type="button" onclick="AddRow()" class="btn" value="Add" /></td>
                                     </tr>
                                 </tfoot>
@@ -1084,8 +1084,8 @@ function fr_show_prodduct_price() {
                                                     <input type="button" value="+" class="plus" rel="<?php echo $row_index; ?>">
                                                 </div></td>
                 <?php endif; ?>
-                                        <td><span class="price calc_prices" id="total_price_<?php echo $row_index; ?>"></span></td>
-                                        <td><span class="price calc_printing_prices" id="total_printing_price_<?php echo $row_index; ?>"></span></td>
+                                        <td data-title="Plain Garments Price"><span class="price calc_prices" id="total_price_<?php echo $row_index; ?>"></span></td>
+                                        <td data-title="Printed Garments Price"><span class="price calc_printing_prices" id="total_printing_price_<?php echo $row_index; ?>"></span></td>
                                     </tr>
                 <?php
                 $row_index ++;
