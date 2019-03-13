@@ -55,7 +55,7 @@ get_header(); ?>
             $recent_posts = wp_get_recent_posts($args);
             foreach ($recent_posts as $recent) { ?>
           
-            <li><a href="<?php echo get_permalink($recent["ID"]); ?>"><?php the_title();?></a></li>
+            <li><a href="<?php echo get_permalink($recent["ID"]); ?>"><?php echo $recent["post_title"]; ?></a></li>
           
             <?php }?> 
             </ul>
