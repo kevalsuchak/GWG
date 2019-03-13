@@ -1,6 +1,6 @@
 <?php
 /*
-  Template Name: Home
+  Template Name: Blog
  *  */
 ?>
 
@@ -61,7 +61,19 @@
         </div>       
       </div>
       <div class="col-md-3 right-aside">
-        <?php get_sidebar();?>
+          <div class="blog-aside">
+            <h3>Recent Posts</h3>
+            <ul>
+        <?php
+            $args = array('numberposts' => '6');
+            $recent_posts = wp_get_recent_posts($args);
+            foreach ($recent_posts as $recent) { ?>
+          
+            <li><a href="<?php echo get_permalink($recent["ID"]); ?>"><?php the_title();?></a></li>
+          
+            <?php }?> 
+            </ul>
+            </div>
       </div>
     </div>
   </div>
