@@ -43,6 +43,15 @@
 
 <?php }?>
 
+<script type="text/javascript">
+document.addEventListener( 'wpcf7mailsent', function( event ) {
+       location = '<?php echo get_bloginfo('url');?>/thank-you/';
+}, false );
+</script>
+
+<?php if(!is_page('home')){?>
+<script src='https://www.google.com/recaptcha/api.js'></script>
+<?php }?>
 
 </head>
 

@@ -1498,7 +1498,7 @@ function redirect_cf7() {
 ?>
 <script type="text/javascript">
 document.addEventListener( 'wpcf7mailsent', function( event ) {
-       location = 'https://www.greatwestgraphics.com/thank-you/';
+       location = '<?php echo get_bloginfo('url');?>/thank-you/';
 }, false );
 </script>
 <?php
