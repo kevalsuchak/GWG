@@ -752,6 +752,7 @@ function csm_template_loop_product_thumbnail() {
     ?>
     <a href="<?php echo get_permalink($post->ID); ?>">
         <div class="lazy-image">
+             <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
             <?php if (has_post_thumbnail()) { ?>
                 <?php the_post_thumbnail('gwg-category-listing', array('class' => 'lazyFade')); ?>
             <?php } else { ?>
@@ -775,24 +776,32 @@ function csm_template_loop_product_price() {
     <div class="description" >
         <h3><a href="<?php echo get_permalink($product->ID); ?>">
                 <?php the_title(); ?>
-            </a></h3>       
-        <div class="color-wrap">
+            </a></h3>
+       
+         <div class="color-wrap">
             <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
-                <?php
-                $_product = wc_get_product(get_the_ID());
-                $av_temp = $_product->get_variation_attributes();               
-                foreach ($av_temp['pa_color'] as $row => $columns) :
-
-                    $term = get_term_by('slug', $columns, 'pa_color');
-                    $color_code = get_term_meta($term->term_id, 'color', true);
-                    ?>
-                    <span class="swatch swatch-color swatch-<?php echo $matrix_rows[$row_index]; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?>" data-value="<?php echo $matrix_rows[$row_index]; ?>"><?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?></span>
-                    <?php
-                    $row_index++;
-                endforeach;
+                <?php                           
+                $matrix_data = woocommerce_bulk_variations_create_matrix(get_the_ID());
+                $matrix = $matrix_data['matrix'];               
+                $matrix_rows = $matrix_data['matrix_rows'];
+                $row_index = 0;
+                $info_boxes = array();
+                foreach ($matrix as $row => $columns) :
+                        $term = get_term_by('slug', $matrix_rows[$row_index], 'pa_color');
+                        $color_code = get_term_meta($term->term_id, 'color', true); 
+                         foreach ($columns as $key => $field_data):                                                                 
+                            $image = '';
+                            $image = wp_get_attachment_url(get_post_thumbnail_id($field_data['variation_id'], 'full'));                   
+                        endforeach; 
+                        ?>
+                          <span data-src="<?php echo $image;?>" product-id="<?php echo get_the_ID();?>" class="swatch swatch-color swatch-<?php echo $matrix_rows[$row_index]; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?>" data-value="<?php echo $matrix_rows[$row_index]; ?>"><?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?></span> 
+                 <?php                          
+                   $row_index ++;                       
+                endforeach;                
                 ?>
             </div>
         </div>
+        
     </div>
     <?php
 }
@@ -812,7 +821,8 @@ function gwg_show_product_images() {
     global $post, $product, $woocommerce;
     $attachment_ids = $product->get_gallery_attachment_ids();
     ?>
-
+  <div class="lazy-image">
+      <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
     <?php if (has_post_thumbnail()) { ?>
         <?php
         $large_image_url = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large');
@@ -820,13 +830,13 @@ function gwg_show_product_images() {
         $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-category-listing');
         ?>
 
-        <div class="lazy-image"> <img data-src="<?php echo $productDetails[0]; ?>" src="<?php bloginfo('template_directroy') ?>/images/loader.png" class="lazy"> </div>
+       <img data-src="<?php echo $productDetails[0]; ?>" src="<?php bloginfo('template_directroy') ?>/images/loader.png" class="lazy"> 
 
     <?php } else { ?>
-        <div class="lazy-image"> <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directroy') ?>/images/loader.png" class="lazy"> </div>
+      <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directroy') ?>/images/loader.png" class="lazy"> 
 
     <?php } ?>
-
+</div>
     <?php
 }
 
@@ -926,13 +936,18 @@ function fr_show_prodduct_price() {
                                                     <option value="Embroidery">Embroidery</option> 
                                                     <option value="Name">Name</option> 
                                                     <option value="Number">Number</option> 
-                                                    <?php }?>
-                                                     
+                                                    <?php }?>                                                     
                                                 </select></td>
                                                 <td data-title="Location"><table>
                                                     <tr>
                                                       <td><select name="location_type" id="location_type_0">
                                                             <option value="">Choose Location</option>
+                                                            <?php if(in_array(167, $term_list)){?> 
+                                                            <option value="left_chest">Left chest</option>
+                                                            <option value="right_chest">Right chest</option>                                                
+                                                            <option value="full_front">Full front</option>
+                                                            <option value="full_back">Full back</option>                                                   
+                                                            <?php } else {?>
                                                             <option value="left_chest">Left chest</option>
                                                             <option value="right_chest">Right chest</option>
                                                             <option value="nape">Nape</option>
@@ -940,6 +955,7 @@ function fr_show_prodduct_price() {
                                                             <option value="full_back">Full back</option>
                                                             <option value="lsleeve">Lsleeve</option>
                                                             <option value="rsleeve">RSleeve</option>
+                                                            <?php }?>                                                           
                                                         </select></td>                                                    
                                                     <td class="loc_width_height_0"  style="display:none"><input type="number" placeholder="width"  pattern="^\d+(?:\.\d{1,2})?$"  name="width_col_val_0"   id="width_col_val_0"/></td><td class="loc_width_height_0"  style="display:none"><input type="number" placeholder="height"  pattern="^\d+(?:\.\d{1,2})?$"   name="height_col_val_0"  id="height_col_val_0"/></td></tr></table>
 
@@ -1333,13 +1349,6 @@ function cfwc_cart_item_name($name, $cart_item, $cart_item_key) {
 
 add_filter('woocommerce_cart_item_name', 'cfwc_cart_item_name', 10, 3);
 
-
-add_filter( 'woocommerce_order_item_name', 'change_orders_items_names', 10, 1 );
-function change_orders_items_names( $item_name ) {
-    $item_name = 'mydesiredproductname';
-    return $item_name;
-}
-
 /**
  * Add custom field to order object
  */
@@ -1358,11 +1367,16 @@ function cfwc_add_custom_data_to_order($item, $cart_item_key, $values, $order) {
             $item->add_meta_data(__('No. Colour', 'cfwc'), $values['number_of_colour'], true);
         }
 
-
+//        if (isset($values['print_price_hidden_val'])) {
+//            $item->add_meta_data(__('print_price_hidden_val', 'cfwc'), $values['print_price_hidden_val'], true);
+//        }
+//        if (isset($values['total_col_printing_price_val'])) {
+//            $item->add_meta_data(__('total_col_printing_price_val', 'cfwc'), $values['total_col_printing_price_val'], true);
+//        }
     }
 }
 
-//add_action('woocommerce_checkout_create_order_line_item', 'cfwc_add_custom_data_to_order', 10, 4);
+add_action('woocommerce_checkout_create_order_line_item', 'cfwc_add_custom_data_to_order', 10, 4);
 
 /**
  * add custom fields for single product end
@@ -1400,14 +1414,9 @@ function add_custom_price($cart_object) {
 	
 	$lrn_arr = array('left_chest','right_chest', 'nape');
 	$fblrs_arr = array('full_front','full_back', 'lsleeve','rsleeve');
-        $ttl_qty = 0;
-        
-        
-        foreach ($cart_object->cart_contents as $value) {
-		$ttl_qty = $ttl_qty + $value['quantity'];		
-        }
-        
-    foreach ($cart_object->cart_contents as $value) {		
+   
+    foreach ($cart_object->cart_contents as $value) {
+		
 		$mark_price = $value['markup_price_fixed'];
 		$colour_price = $value['number_of_colour_price'];
 		$setup_price =0;		
@@ -1420,9 +1429,13 @@ function add_custom_price($cart_object) {
 					$mlt_type_arr = explode(',', $mlt_type);					
 					if ($mlt_type_arr[0]=='Print') {
 						if(in_array($mlt_type_arr[1],$lrn_arr)){
-                                                    $set_clr_pri = $set_clr_pri + 25;                                                    
+                                                    $set_clr_pri = $set_clr_pri + 25; 
+                                                    //	$set_clr_pri = $set_clr_pri + 25 * $mlt_type_arr[2];
+                                                    //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
 						} else if(in_array($mlt_type_arr[1],$fblrs_arr)){
-                                                    $set_clr_pri = $set_clr_pri + 30;                                                   
+                                                    $set_clr_pri = $set_clr_pri + 30;
+                                                    //	$set_clr_pri = $set_clr_pri + 30 * $mlt_type_arr[2];
+                                                    //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
 						}			
 					} 
 				}
@@ -1430,10 +1443,10 @@ function add_custom_price($cart_object) {
 			}
 		}
 
-        $variable_product1 = new WC_Product_Variation($value['variation_id']);      
+        $variable_product1 = new WC_Product_Variation($value['variation_id']);
         if ($colour_price) { 
-            if($ttl_qty)
-            $setup_price = $set_clr_pri/$ttl_qty;
+            if($value['total_col_price_qty'])
+                $setup_price = $set_clr_pri/$value['total_col_price_qty'];
             $markup_prie = $mark_price * $variable_product1->regular_price + $colour_price + $setup_price;
             $custom_price = round($markup_prie, 4);
         } else if ($mark_price)
@@ -1476,4 +1489,45 @@ function spyr_set_min_num_products() {
             return false;
         }
     }
+}
+
+
+add_action( 'wp_footer', 'redirect_cf7' );
+ 
+function redirect_cf7() {
+?>
+<script type="text/javascript">
+document.addEventListener( 'wpcf7mailsent', function( event ) {
+       location = 'https://www.greatwestgraphics.com/thank-you/';
+}, false );
+</script>
+<?php
+}
+
+add_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_page_ordering', 20 );
+
+// remove query string
+function _remove_script_version($src) {
+    $parts = explode('?ver', $src);
+    return $parts[0];
+}
+
+add_filter('script_loader_src', '_remove_script_version', 15, 1);
+add_filter('style_loader_src', '_remove_script_version', 15, 1);
+
+/** Disable Ajax Call from WooCommerce */
+add_action( 'wp_enqueue_scripts', 'dequeue_woocommerce_cart_fragments', 11); 
+function dequeue_woocommerce_cart_fragments() {
+    if(is_page('home'))
+    wp_dequeue_script('wc-cart-fragments'); 
+    
+}
+
+add_filter( 'loop_shop_per_page', 'new_loop_shop_per_page', 20 );
+
+function new_loop_shop_per_page( $cols ) {
+  // $cols contains the current number of products per page based on the value stored on Options -> Reading
+  // Return the number of products you wanna show per page.
+  $cols = 9;
+  return $cols;
 }

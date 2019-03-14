@@ -21,6 +21,29 @@
     var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
   })();
 </script>
+
+<!-- Global site tag (gtag.js) - Google Ads: 1036648786 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1036648786"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1036648786');
+</script>
+
+<?php if(is_page('thank-you')) {?>
+<!-- Event snippet for Sales conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-1036648786/M2ILCKD8mJUBENKCqO4D',
+      'transaction_id': ''
+  });
+</script>
+
+<?php }?>
+
+
 </head>
 
 <body <?php body_class(); ?>>
