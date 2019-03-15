@@ -118,7 +118,7 @@ if($children) { ?>
                                  if($shop_catalog_img[0]) {?>
                                                 <img data-src="<?php echo $shop_catalog_img[0];?>" src="<?php bloginfo('template_directory');?>/images/loaderr.png" width="1" height="1" alt="" class="lazy">
                                  <?php } else {?>
-                                                <img data-src="<?php bloginfo('template_directory');?>/images/no-image.jpg" src="<?php bloginfo('template_directory');?>/images/loader.png" width="1" height="1" alt="" class="lazy">
+                                                <img data-src="<?php bloginfo('template_directory');?>/images/no-image-found.jpg" src="<?php bloginfo('template_directory');?>/images/loader.png" width="1" height="1" alt="" class="lazy">
                                  <?php }?>	
                         </div> 
                         <div class="description">     
