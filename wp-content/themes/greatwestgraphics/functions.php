@@ -830,10 +830,10 @@ function gwg_show_product_images() {
         $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-category-listing');
         ?>
 
-       <img data-src="<?php echo $productDetails[0]; ?>" src="<?php bloginfo('template_directroy') ?>/images/loader.png" class="lazy"> 
+       <img data-src="<?php echo $productDetails[0]; ?>" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
 
     <?php } else { ?>
-      <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directroy') ?>/images/loader.png" class="lazy"> 
+      <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
 
     <?php } ?>
 </div>

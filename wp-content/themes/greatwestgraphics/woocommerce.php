@@ -116,9 +116,9 @@ if($children) { ?>
                                  $cat_thumb_id = get_woocommerce_term_meta( $category->term_id, 'thumbnail_id', true );
                                  $shop_catalog_img = wp_get_attachment_image_src( $cat_thumb_id, 'full' );
                                  if($shop_catalog_img[0]) {?>
-                                                <img data-src="<?php echo $shop_catalog_img[0];?>" src="<?php bloginfo('template_directory');?>/images/loading-placeholder.png" width="1" height="1" alt="" class="lazy">
+                                                <img data-src="<?php echo $shop_catalog_img[0];?>" src="<?php bloginfo('template_directory');?>/images/loaderr.png" width="1" height="1" alt="" class="lazy">
                                  <?php } else {?>
-                                                <img data-src="<?php bloginfo('template_directory');?>/images/no-image.jpg" src="<?php bloginfo('template_directory');?>/images/loading-placeholder.png" width="1" height="1" alt="" class="lazy">
+                                                <img data-src="<?php bloginfo('template_directory');?>/images/no-image.jpg" src="<?php bloginfo('template_directory');?>/images/loader.png" width="1" height="1" alt="" class="lazy">
                                  <?php }?>	
                         </div> 
                         <div class="description">     
