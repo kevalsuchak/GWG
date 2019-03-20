@@ -5,7 +5,7 @@
 
 .product-detail .image-box div.images { width: 100%!important }
 /********W slider end******/
-
+ 
 .product-detail { float: left; width: 100%; }
 .product-detail .image-box { float: left; width: 29%; position: relative }
 .product-detail .lazy-image { background-color: #fff; padding-top: 111.888888%; }
