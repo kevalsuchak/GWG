@@ -106,17 +106,25 @@ var currentTallest = 0,
 }
 var all_elemnt = $(".category-box .description, .reviews-box .equal-box, .offer-row .box , .service-row .box");
 
+all_elemnt2 = $(".related-styles.Featured .product-box .description");
+
+
 $(window).load(function() {
 equalheight(all_elemnt);
+equalheight(all_elemnt2);
 setTimeout(function() {
-equalheight(all_elemnt);      
+equalheight(all_elemnt);  
+equalheight(all_elemnt2);
+   
 },300 );
 
 });
 $(window).resize(function(){
 equalheight(all_elemnt);
+equalheight(all_elemnt2);
 setTimeout(function() {
-equalheight(all_elemnt);      
+equalheight(all_elemnt);   
+equalheight(all_elemnt2);   
 },300 );
 });
 // Lazy load

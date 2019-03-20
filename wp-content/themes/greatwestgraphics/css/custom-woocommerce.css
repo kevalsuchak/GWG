@@ -500,6 +500,10 @@ footer .col-md-3 { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; 
 .newsletter-wrap { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; margin: 0 0 20px; padding: 15px 15px 25px; height: auto!important }
 .newsletter-wrap .row { margin: 0 -15px }
 footer .copyright { border: none; padding: 0; margin: 0 }
+
+header .top-phn { margin: 6px 15px 0 0; }
+header .top-phn a{ font-size:0}
+.related-styles.Featured { padding:25px 0}
 }
  @media only screen and (max-width:768px) {
 .woocommerce .col2-set .col-1, .woocommerce .col2-set .col-2, .woocommerce-page .col2-set .col-1, .woocommerce-page .col2-set .col-2 { float: none; width: 100%!important; padding: 5px 0 }

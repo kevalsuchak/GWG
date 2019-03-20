@@ -750,7 +750,7 @@ function csm_template_loop_product_thumbnail() {
     global $post;
     echo do_shortcode('[yith_wcwl_add_to_wishlist]');
     ?>
-    <a href="<?php echo get_permalink($post->ID); ?>">
+    <a href="<?php echo get_permalink($post->ID); ?>"> <span class="view">View Product</span>
         <div class="lazy-image">
              <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
             <?php if (has_post_thumbnail()) { ?>
