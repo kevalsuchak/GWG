@@ -477,11 +477,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
     }
     
-
-    jQuery(".swatch-color").click(function () {
-        jQuery(".lazy-image .lazyFade").attr('data-src', jQuery(this).closest("tr").find(".qty_input").attr("data-src"));
-        jQuery(".lazy-image .lazyFade").attr('src', jQuery(this).closest("tr").find(".qty_input").attr("data-src"));
-    });
+    
 
 
 </script>

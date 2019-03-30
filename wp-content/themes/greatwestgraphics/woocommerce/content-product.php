@@ -24,7 +24,7 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 	return;
 }
 ?>
- <div class="product-box" id="product-<?php echo get_the_ID()?>"> 
+ <div class="product-box" id="product-<?php if(is_single()) echo 'single-'; echo get_the_ID(); ?>"> 
 	<?php
 	/**
 	 * Hook: woocommerce_before_shop_loop_item.

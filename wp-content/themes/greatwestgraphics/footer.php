@@ -370,31 +370,65 @@ echo home_url(add_query_arg(array(), $wp->request));
 
 if(is_product_category() || is_shop() || is_single()){?>
  <script type="text/javascript">
- jQuery(".swatch-color").click(function () { 
+ jQuery(".swatch-color").click(function () {
+        jQuery(".swatch-color").removeClass("active");
+        jQuery(this).addClass("active");
+		
+		jQuery(".trss").removeClass("active-tr");
+        jQuery(this).parent().parent().parent().addClass("active-tr");
+		
+		
+     
         <?php if(is_single()){?> 
-            var product_id= <?= get_the_ID()?>;            
+            var product_id= <?= get_the_ID()?>;  
+            jQuery(".product-detail .shop_page_loader").show();
         <?php } else {?>
             var product_id= jQuery(this).attr("product-id"); 
+            jQuery("#product-"+product_id+" .shop_page_loader").show();
            
         <?php } ?>
-         jQuery("#product-"+product_id+" .shop_page_loader").show();
+            
+            
+         
          
         var auto_refresh = setInterval(
         function ()
         {
             
             <?php if(is_single()){?>            
-                jQuery("#product-"+product_id+" .shop_page_loader").hide(); 
+                jQuery(".product-detail .shop_page_loader").hide(); 
             <?php } else {?>                
                 jQuery("#product-"+product_id+" .shop_page_loader").hide();
             <?php } ?>
        
         }, 2000);
         
-        jQuery("#product-"+product_id+" .lazy-image .lazyFade").attr('data-src', jQuery(this).attr("data-src"));
-        jQuery("#product-"+product_id+" .lazy-image .lazyFade").attr('src', jQuery(this).attr("data-src"));
+         <?php if(is_single()){?> 
+            jQuery(".product-detail .lazy-image .lazyFade").attr('data-src', jQuery(this).closest("tr").find(".qty_input").attr("data-src"));
+            jQuery(".product-detail .lazy-image .lazyFade").attr('src', jQuery(this).closest("tr").find(".qty_input").attr("data-src"));            
+         <?php } else {?>
+            jQuery("#product-"+product_id+" .lazy-image .lazyFade").attr('data-src', jQuery(this).attr("data-src"));
+            jQuery("#product-"+product_id+" .lazy-image .lazyFade").attr('src', jQuery(this).attr("data-src"));
+         <?php }?>    
       
     });
+    
+     <?php if(is_single()){?> 
+        jQuery(".related-styles .swatch-color").click(function () {
+            var product_id= jQuery(this).attr("product-id"); 
+            jQuery("#product-single-"+product_id+" .shop_page_loader").show();
+
+            var auto_refresh = setInterval(
+            function ()
+            {             
+              jQuery("#product-single-"+product_id+" .shop_page_loader").hide();
+            }, 2000);  
+              
+            jQuery("#product-single-"+product_id+" .lazy-image .lazyFade").attr('data-src', jQuery(this).attr("data-src"));
+            jQuery("#product-single-"+product_id+" .lazy-image .lazyFade").attr('src', jQuery(this).attr("data-src"));
+        });
+     <?php }?> 
+    
  </script>	
 	
 <?php 

@@ -58,8 +58,16 @@ document.addEventListener( 'wpcf7mailsent', function( event ) {
   <div class="top-head">
     <div class="container">
       <p class="free-delivery"><?php echo get_option('top_header_msg'); ?></p>
-      
+       
       <div class="top-right">
+                <span class="search-triger search-icon"><i class="fal fa-search"></i></span>  <!--Search-->
+          <div class="searchBox search-wrap">
+           <?php echo do_shortcode('[yith_woocommerce_ajax_search]');?>
+          </div>
+          <!--Search End--> 
+
+       
+       
         <div class="top-phn"><a href="tel:6043213285"><i class="fa fa-phone"></i> +1 (604) 321-3285 </a></div>
         <div class="myaccount"><a href="<?php bloginfo('url') ?>/my-account"><i class="fa fa-user-circle"></i><span class="text-label">My Account</span></a></div>
         <div class="cart-bag"><a href="<?php bloginfo('url') ?>/cart"><i class="fa fa-shopping-cart"></i><span class="text-label">Cart</span> <span class="count"></span></a> </div>

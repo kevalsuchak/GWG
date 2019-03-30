@@ -72,6 +72,8 @@
 .product-detail .group_products .overflowMain table.fixed { position: absolute; top: 0; left: 0; right: 0; z-index: 9; }
 .product-detail .group_products .overflowMain table.fixed thead tr th { font-size: 14px!important; line-height: 16px!important; text-align: center!important; vertical-align: middle!important; background-color: #C4C4C4; font-weight: bold; padding: 10px; text-shadow: none; border-right: 1px solid #efefef; border-top: none; border-left: none; }
 .product-detail .group_products .row-label { position: relative; left: -1px; border: 1px solid #C4C4C4; min-width: 80px; z-index: 5 }
+.product-detail .group_products .trss.active-tr{background-color:#e7f4f8 !important;}
+.product-detail .group_products .trss.active-tr .row-label{ background-color:transparent !important}
 /*******Group Products End******/
 
 .filestyle { display: none!important }
@@ -295,6 +297,9 @@ table.my_quotelist_table .totalsumtext:before, table.my_quotelist_table .totalsu
  @media only screen and (max-width:600px) {
 .admin-bar header { position: absolute!important; top: 46px!important; }
 }
+
+
+
 /****Woocommerce End****/
 
 .order-bg-white { background: #ffffff; padding: 100px 0px; }
@@ -311,6 +316,8 @@ table.my_quotelist_table .totalsumtext:before, table.my_quotelist_table .totalsu
 .order-step4 { padding: 100px 0 }
 .order-step4 p { padding: 20px 0px; font-size: 28px; }
 .order-step4 p a { font-weight: 600; }
+
+.tawcvs-swatches .swatch.active{background-color: #1f6300;-moz-box-shadow: 0 0 0 2px #e53842;-webkit-box-shadow: 0 0 0 2px #e53842;box-shadow: 0 0 0 2px #e53842;}
 /******Newsletter*******/
 
 .newsletter-wrap { position: relative; padding: 35px 0; border-bottom: 1px solid #2c292a; margin: 0 0 35px }
@@ -504,6 +511,9 @@ footer .copyright { border: none; padding: 0; margin: 0 }
 header .top-phn { margin: 6px 15px 0 0; }
 header .top-phn a{ font-size:0}
 .related-styles.Featured { padding:25px 0}
+.search-icon {
+       margin: 11px 16px 0 0;
+}
 }
  @media only screen and (max-width:768px) {
 .woocommerce .col2-set .col-1, .woocommerce .col2-set .col-2, .woocommerce-page .col2-set .col-1, .woocommerce-page .col2-set .col-2 { float: none; width: 100%!important; padding: 5px 0 }

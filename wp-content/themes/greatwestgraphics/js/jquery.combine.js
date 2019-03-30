@@ -36,6 +36,28 @@ $(document).click(function(fc)
 		$(".small-screen-icon").removeClass("active");
     }
 });
+
+
+$('.search-triger').click(function() {
+$(this).toggleClass("active");
+$(".search-wrap").fadeToggle();
+});
+
+
+$(document).click(function(fc) 
+{
+    var click_box = $(".search-triger , .search-wrap");
+    if (!click_box.is(fc.target) && click_box.has(fc.target).length === 0) 
+    {
+        $(".search-wrap").fadeOut();
+		$(".small-screen-icon").removeClass("active");
+    }
+});
+
+
+
+
+
 // Header Shrink
 $(function(){function b(){return window.pageYOffset||document.documentElement.scrollTop}$(window).scroll(function(){b()>=1?($("html").addClass("head-fix")):($("html").removeClass("head-fix"))})});
 // Header Shrink End

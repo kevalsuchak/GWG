@@ -5,7 +5,40 @@
 ?>
 <!--Main Banner-->
 <?php get_header(); ?>
-<section class="main-banner margin-top">
+<div class="related-styles Featured text-center  margin-top">
+    <div class="container">
+      <h2>Featured <strong>Products</strong></h2>
+
+      <div class="col-4-slider owl-carousel">
+
+        <?php
+        $args = array(
+           'post_type' => 'product',
+           'posts_per_page' => 6,
+           'tax_query' => array(
+              array(
+                'taxonomy' => 'product_visibility',
+                'field' => 'name',
+                'terms' => 'featured',
+                   ),
+           ),
+        );
+        $loop = new WP_Query( $args );
+        if ( $loop->have_posts() ) {
+           while ( $loop->have_posts() ) : $loop->the_post();
+              wc_get_template_part( 'content', 'product' );
+           endwhile;
+        } else {
+        echo __( 'No products found' );
+        }
+        wp_reset_postdata();
+
+        ?>
+
+      </div>
+    </div>
+  </div>
+<section class="main-banner">
     <ul class="slides">
         <?php
         $args = array('post_type' => 'slider', 'posts_per_page' => 10, 'order' => 'ASC');
@@ -139,39 +172,7 @@ if (count($fields)) {
 <?php } ?>
 
 
-<div class="related-styles Featured text-center">
-    <div class="container">
-      <h2>Featured <strong>Products</strong></h2>
 
-      <div class="col-4-slider owl-carousel">
-
-        <?php
-        $args = array(
-           'post_type' => 'product',
-           'posts_per_page' => 4,
-           'tax_query' => array(
-              array(
-                'taxonomy' => 'product_visibility',
-                'field' => 'name',
-                'terms' => 'featured',
-                   ),
-           ),
-        );
-        $loop = new WP_Query( $args );
-        if ( $loop->have_posts() ) {
-           while ( $loop->have_posts() ) : $loop->the_post();
-              wc_get_template_part( 'content', 'product' );
-           endwhile;
-        } else {
-        echo __( 'No products found' );
-        }
-        wp_reset_postdata();
-
-        ?>
-
-      </div>
-    </div>
-  </div>
 <!--Custom Printing -->
 <?php if(CFS()->get('custom_printing_title')) {?>
 <section class="custom-printing">
