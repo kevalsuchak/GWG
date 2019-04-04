@@ -368,13 +368,13 @@ echo home_url(add_query_arg(array(), $wp->request));
     </script>  
 <?php } 
 
-if(is_product_category() || is_shop() || is_single()){?>
+if(is_product_category() || is_shop() || is_single() || is_front_page()){?>
  <script type="text/javascript">
  jQuery(".swatch-color").click(function () {
         jQuery(".swatch-color").removeClass("active");
         jQuery(this).addClass("active");
 		
-		jQuery(".trss").removeClass("active-tr");
+	jQuery(".trss").removeClass("active-tr");
         jQuery(this).parent().parent().parent().addClass("active-tr");
 		
 		
@@ -405,7 +405,9 @@ if(is_product_category() || is_shop() || is_single()){?>
         
          <?php if(is_single()){?> 
             jQuery(".product-detail .lazy-image .lazyFade").attr('data-src', jQuery(this).closest("tr").find(".qty_input").attr("data-src"));
-            jQuery(".product-detail .lazy-image .lazyFade").attr('src', jQuery(this).closest("tr").find(".qty_input").attr("data-src"));            
+            jQuery(".product-detail .lazy-image .lazyFade").attr('src', jQuery(this).closest("tr").find(".qty_input").attr("data-src")); 
+            jQuery(".product-detail .lazy-image .lazyFade").attr('data-src', jQuery(this).attr("data-src"));
+            jQuery(".product-detail .lazy-image .lazyFade").attr('src', jQuery(this).attr("data-src")); 
          <?php } else {?>
             jQuery("#product-"+product_id+" .lazy-image .lazyFade").attr('data-src', jQuery(this).attr("data-src"));
             jQuery("#product-"+product_id+" .lazy-image .lazyFade").attr('src', jQuery(this).attr("data-src"));
