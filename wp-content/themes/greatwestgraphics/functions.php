@@ -777,7 +777,7 @@ function csm_template_loop_product_price() {
         <h3><a href="<?php echo get_permalink($product->ID); ?>">
                 <?php the_title(); ?>
             </a></h3>
-        <!--
+       
          <div class="color-wrap">
             <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
                 <?php                           
@@ -801,7 +801,7 @@ function csm_template_loop_product_price() {
                 ?>
             </div>
         </div>
-        -->
+       
     </div>
     <?php
 }
