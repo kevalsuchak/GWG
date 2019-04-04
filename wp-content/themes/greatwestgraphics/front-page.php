@@ -48,7 +48,24 @@
             $image = wp_get_attachment_image_src(get_post_thumbnail_id($post->ID), 'full');
             ?> 
         <li><a href="<?php bloginfo('url')?>/browse-your-category/"> <img src="<?php echo $image[0]; ?>" width="1349" height="534" alt=""> </a>
-               
+               <!-- 
+                <div class="vertical">
+                  <div class="vertical-in">
+                    <div class="vertical-text">
+                      <div class="container">
+                        <div class="description">
+                        
+                <?php if ($count == 1) { ?>
+                                                      <h1 class="heading"><?php the_title(); ?></h1>
+                <?php } else { ?>
+                                                      <div class="small-heading"><?php the_title(); ?></div>
+                <?php } ?>	
+                        
+                          <a href="#" class="btn">Get Started Now</a> </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>  -->
             </li>
             <?php $count++;
         endwhile;
