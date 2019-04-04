@@ -789,12 +789,12 @@ function csm_template_loop_product_price() {
                 foreach ($matrix as $row => $columns) :
                         $term = get_term_by('slug', $matrix_rows[$row_index], 'pa_color');
                         $color_code = get_term_meta($term->term_id, 'color', true); 
-                         foreach ($columns as $key => $field_data):                                                                 
-                            $image = '';
-                            $image = wp_get_attachment_url(get_post_thumbnail_id($field_data['variation_id'], 'full'));                   
-                        endforeach; 
+                        // foreach ($columns as $key => $field_data):                                                                 
+                        //    $image = '';
+                        //    $image = wp_get_attachment_url(get_post_thumbnail_id($field_data['variation_id'], 'full'));                   
+                        //endforeach; 
                         ?>
-                          <span data-src="<?php echo $image;?>" product-id="<?php echo get_the_ID();?>" class="swatch swatch-color swatch-<?php echo $matrix_rows[$row_index]; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?>" data-value="<?php echo $matrix_rows[$row_index]; ?>"><?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?></span> 
+                          <span product-id="<?php echo get_the_ID();?>" class="swatch swatch-color swatch-<?php echo $matrix_rows[$row_index]; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?>" data-value="<?php echo $matrix_rows[$row_index]; ?>"><?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?></span> 
                  <?php                          
                    $row_index ++;                       
                 endforeach;                
