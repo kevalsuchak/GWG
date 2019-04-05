@@ -82,6 +82,9 @@ if (!class_exists('WPPackage')) {
             add_submenu_page('opo-additional-menu', 'Price Range Type', __('Price Range Type', 'plan-price-range-type'), 'administrator', 'plan-price-range-type', array($this, 'additional_options_package_form_price_range_type'));
 
             add_submenu_page('opo-additional-menu', 'Markup Range Type', __('Markup Range Type', 'plan-category-form-terminal'), 'administrator', 'plan-category-form-terminal', array($this, 'additional_options_package_form_plan_category'));
+			
+			add_submenu_page('opo-additional-menu', 'Location Type', __('Location Type', 'plan-category-location-type'), 'administrator', 'plan-category-location-type', array($this, 'additional_options_package_form_plan_location_type'));
+			
         }
 
         function additional_options_package_form_terminal() {
@@ -95,6 +98,12 @@ if (!class_exists('WPPackage')) {
         function additional_options_package_form_plan_category() {
             include(self::$plugin_dir . '/includes/admin/form/plan_markup_range_type.php');
         }
+		
+		
+		function additional_options_package_form_plan_location_type() {
+            include(self::$plugin_dir . '/includes/admin/form/plan_location_type.php');
+        }
+		
 
         // Header for stylesheets and scripts
         function admin_header() {

@@ -1,10 +1,22 @@
 //Navigation
-!function(i){i.fn.menumaker=function(n){var e=i(this),s=i.extend({title:"Menu",format:"language-changer",sticky:!1},n);return this.each(function(){return e.find("li ul").parent().addClass("has-sub"),multiTg=function(){e.find(".has-sub").prepend('<span class="submenu-button"></span>'),e.find(".submenu-button").on("click",function(){i(this).toggleClass("submenu-opened"),i(this).siblings("ul").hasClass("open")?i(this).siblings("ul").removeClass("open").hide():i(this).siblings("ul").addClass("open").show()})},"multitoggle"===s.format?multiTg():e.addClass("language-changer"),s.sticky===!0&&e.css("position","fixed"),resizeFix=function(){i(window).width()>1024&&e.find("ul").show(),i(window).width()<=1024&&e.find("ul").hide().removeClass("open")},function(){jQuery(window).width()>1024?(resizeFix("resize"),i(window).on(resizeFix)):(resizeFix(),i(window).on(resizeFix))}})}}(jQuery),function(i){i(document).ready(function(){i("#push_sidebar").menumaker({title:"",format:"multitoggle"})})}(jQuery);
+!function(i){i.fn.menumaker=function(n){var e=i(this),s=i.extend({title:"Menu",format:"language-changer",sticky:!1},n);return this.each(function(){return e.find("li ul").parent().addClass("has-sub"),multiTg=function(){e.find(".has-sub").prepend('<span data-title="" class="submenu-button"></span>'),e.find(".submenu-button").on("click",function(){i(this).toggleClass("submenu-opened").parent().toggleClass("menu-opened"),i(this).siblings("ul").hasClass("open")?i(this).siblings("ul").removeClass("open").hide():i(this).siblings("ul").addClass("open").show()})},"multitoggle"===s.format?multiTg():e.addClass("language-changer"),s.sticky===!0&&e.css("position","fixed"),resizeFix=function(){i(window).width()>1024&&e.find("ul").show(),i(window).width()<=1024&&e.find("ul").hide().removeClass("open")},function(){jQuery(window).width()>1024?(resizeFix("resize"),i(window).on(resizeFix)):(resizeFix(),i(window).on(resizeFix))}})}}(jQuery),function(i){i(document).ready(function(){i("#push_sidebar").menumaker({title:"",format:"multitoggle"})})}(jQuery);
 // For small screen Nav
 $(document).mouseup(function(a){	
-var f=$(a.target).closest(".nav-trigger"),g=$(a.target).closest("#push_sidebar");f.length?(a.preventDefault(),$("html").toggleClass('sidebar_active'),$(".nav-trigger").toggleClass("closemenu")):g.length||($("html").removeClass('sidebar_active'),$(".nav-trigger").removeClass("closemenu"));});
+var f=$(a.target).closest(".nav-trigger"),g=$(a.target).closest("#push_sidebar");f.length?(a.preventDefault(),$("html").toggleClass('sidebar_active'),$(".nav-trigger").toggleClass("closemenu"),$(".submenu-button").removeClass("submenu-opened"),$(".has-sub").removeClass("menu-opened"),$(".sub-menu").removeClass("open").hide()):g.length||($("html").removeClass('sidebar_active'),$(".nav-trigger").removeClass("closemenu"), $(".submenu-button").removeClass("submenu-opened"),$(".has-sub").removeClass("menu-opened"),$(".sub-menu").removeClass("open").hide());});
+
+
+
+
+
 // For menu position
-function isTouchDevice(){return true == ("ontouchstart" in window || window.DocumentTouch && document instanceof DocumentTouch);}if(isTouchDevice()===true){}else{$(window).load(function(){jQuery("ul.nav > li.has-sub").hover(function(){var s=$("header").offset(),t=$("header").width(),e=s.left+t,i=$(this).find(".submenu-button").siblings("ul").offset(),n=$(this).find(".submenu-button").siblings("ul").width();e<i.left+n&&$(this).addClass("align-left-menu")},function(){$(this).removeClass("align-left-menu")}),jQuery("ul.nav ul li.has-sub").hover(function(){var s=$("header").offset(),t=$("header").width(),e=s.left,i=e+t,n=$(this).find(".submenu-button").siblings("ul").offset(),l=$(this).find(".submenu-button").siblings("ul").width(),u=n.left;i<u+l&&($(this).addClass("align-left-menu")),e>u&&$(this).addClass("align-right-menu")},function(){$(this).removeClass("align-left-menu"),$(this).removeClass("align-right-menu")}),$(".nav-wrap nav ul.nav ul .has-sub").each(function(iz) {$(this).css("z-index","1"+iz);});});}
+function isTouchDevice(){return true == ("ontouchstart" in window || window.DocumentTouch && document instanceof DocumentTouch);}if(isTouchDevice()===true){}else{$(window).load(function(){jQuery("ul.nav > li.has-sub").hover(function(){var s=$("header").offset(),t=$("header").width(),e=s.left+t,i=$(this).find(".submenu-button").siblings("ul").offset(),n=$(this).find(".submenu-button").siblings("ul").width();e<i.left+n&&$(this).addClass("align-left-menu")},function(){$(this).removeClass("align-left-menu")}),jQuery("ul.nav ul li.has-sub").hover(function(){var s=$("header").offset(),t=$("header").width(),e=s.left,i=e+t,n=$(this).find(".submenu-button").siblings("ul").offset(),l=$(this).find(".submenu-button").siblings("ul").width(),u=n.left;i<u+l&&($(this).addClass("align-left-menu")),e>u&&$(this).addClass("align-right-menu")},function(){$(this).removeClass("align-left-menu"),$(this).removeClass("align-right-menu")}),
+$(".nav-wrap nav ul.nav ul .has-sub").each(function(iz) {$(this).css("z-index","1"+iz);});});}
+
+
+
+/*$(window).load(function() {
+$(".nav-wrap nav .has-sub").each(function(ie) {$(this).css("z-index","111"+ie)});
+});*/
 //Navigation End
 
 // Click Dropdown
@@ -68,8 +80,16 @@ var offset=0,duration=500;jQuery(window).scroll(function(){jQuery(this).scrollTo
 // For smooth scroll click
 $(".bounce-out a[href*=#]").click(function(a){$("html, body").animate({scrollTop:$($.attr(this,"href")).offset().top},500),a.preventDefault()});
 // All combine script
-jQuery(document).ready(function(){
 
+jQuery(window).load(function(){
+$(".nav-wrap nav ul.nav ul .has-sub .submenu-button").each(function() {
+	var texts=$(this).next("a").text();
+    $(this).attr('',texts);
+	alert(texts)
+});
+});
+
+jQuery(document).ready(function(){
 
 $(".bg-wrap img").each(function(da){var db=$(this).attr("src");$(this).parent().css("background-image","url("+db+")")});
 

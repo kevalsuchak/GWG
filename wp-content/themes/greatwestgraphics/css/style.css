@@ -23,7 +23,7 @@ font-weight:normal;
 opacity:1.0;
 }
 ::-moz-placeholder {
-color:#292123; 
+color:#292123;
 font-size:14px;
 font-weight:normal;
 opacity:1.0;;
@@ -207,33 +207,18 @@ header .cart-bag a { background: #e53842; padding: 10px 0 10px 15px; }
 header .cart-bag i { font-size: 18px }
 .head-fix header { -moz-box-shadow: 0 0 5px rgba(0,0,0,0.5); -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.5); box-shadow: 0 0 5px rgba(0,0,0,0.5) }
 .head-fix header .logo { max-width: 100px; }
-
 .head-fix header .nav-wrap nav ul.nav > li > a { margin: 20px 0 }
-
-
-.search-icon{ display:inline-block; color:#fff;    float: left;margin: 11px 5px 0 0;}
-.search-icon i{ font-size:17px !important; cursor:pointer}
-.search-wrap{ display:none;    position: absolute;
-    top: 100%;
-    right: 0;
-    background:#e53842;
-    z-index: 999999;
-    width: 100%;
-    max-width: 405px;
-    padding:9px;}
-
-
-.search-wrap .screen-reader-text{ display:none !important}
-
-.search-wrap form > div{ position:relative;}
-
-.search-wrap form  input[type="search"]{ border-color:#fff;    padding-right: 40px;}
-
-.search-wrap form input[type="submit"] { background: url(../images/search-icon.png)0 0 no-repeat; position: absolute; right: 10px; top: 12px; font-size: 0; padding: 10px; transition:none;
-    -moz-transition::none;
-    -webkit-transition::none;
-    -ms-transition::none;
-    -o-transition::none; }
+.search-icon { display: inline-block; color: #fff; float: left; margin: 11px 5px 0 0; }
+.search-icon i { font-size: 17px !important; cursor: pointer }
+.search-wrap { display: none; position: absolute; top: 100%; right: 0; background: #e53842; z-index: 999999; width: 100%; max-width: 405px; padding: 9px; }
+.search-wrap .screen-reader-text { display: none !important }
+.search-wrap form > div { position: relative; }
+.search-wrap form input[type="search"] { border-color: #fff; padding-right: 40px; }
+.search-wrap form input[type="submit"] { background: url(../images/search-icon.png)0 0 no-repeat; position: absolute; right: 10px; top: 12px; font-size: 0; padding: 10px; transition: none; -moz-transition::none;
+ -webkit-transition::none;
+ -ms-transition::none;
+ -o-transition::none;
+}
 .search-wrap form input[type="submit"]:hover { background-position: 0 -25px }
 /****Nav Start****/
 .nav-trigger { display: none }
@@ -255,6 +240,7 @@ header .cart-bag i { font-size: 18px }
 .nav-wrap nav ul.nav > li:hover { z-index: 111 }
 .nav-wrap nav ul.nav > li > ul:after { display: block !important; content: ""; position: absolute; left: 0; right: 0; bottom: 100%; padding: 27px 0; }
 .head-fix .nav-wrap nav ul.nav > li > ul:after { padding: 13px 0 }
+.nav-wrap nav ul.nav li:hover > ul { display: block !important; }
 }
 .nav-wrap nav > ul.nav > li > ul:before { content: ""; position: absolute; left: 15px; bottom: 100%; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #0c3963; }
 .nav-wrap nav > ul.nav > li > ul { top: 100%; }
@@ -714,7 +700,8 @@ ul.post-pagination li a:hover, ul.post-pagination li.active a { color: #fff; bac
 .product-box .description .price small { color: #292123; font-size: 100%; margin: 0 2px; }
 .product-box p:last-child { padding-bottom: 0 }
 .product-box .color-wrap img { margin: 0 auto }
-.product-box span.view { position: absolute; left:10px; top:10px; color: #055194; padding: 5px 10px; z-index: 5; background-color: rgba(255,255,255,0.9); border-radius: 5px; }
+.product-box span.view { position: absolute; left: 10px; top: 10px; font-size: 0; color: #055194; padding: 5px; z-index: 5; background-color: rgba(255,255,255,0.9); border-radius: 5px; }
+.product-box span.view:before { content: "\f06e"; font-family: Font Awesome\ 5 Pro; display: inline-block; vertical-align: top; font-size: 18px; }
 .product-box:hover span.view { color: #e53842 }
 .related-styles.Featured { background: #f5f5f5 url(../images/brushshapedark.png)top center no-repeat; margin: 0; padding: 45px 0; }
 .related-styles.Featured h2 { font-size: 28px; color: #055194; padding: 0; text-align: center }

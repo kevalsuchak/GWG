@@ -1,5 +1,16 @@
 <!--Footer-->
 <?php
+
+ global $wpdb;
+ $sql = "CREATE TABLE `gwg_cat_location_type`(
+`id` INT( 11 ) NOT NULL  AUTO_INCREMENT ,
+`category_type` INT( 10 ) NOT NULL ,
+`location_type` VARCHAR( 100 ) NOT NULL ,                                 
+PRIMARY KEY (  `id` )
+);";
+
+$wpdb->query($sql);
+
 if (isset($_POST['hiddenval']) == "go") {
     $mailEmaill = $_POST['EMAIL'];
     $apiKey = '2857ba5a7b0182f854e526975410e72a-us17-test';

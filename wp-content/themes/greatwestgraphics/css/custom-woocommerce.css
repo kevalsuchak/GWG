@@ -72,8 +72,8 @@
 .product-detail .group_products .overflowMain table.fixed { position: absolute; top: 0; left: 0; right: 0; z-index: 9; }
 .product-detail .group_products .overflowMain table.fixed thead tr th { font-size: 14px!important; line-height: 16px!important; text-align: center!important; vertical-align: middle!important; background-color: #C4C4C4; font-weight: bold; padding: 10px; text-shadow: none; border-right: 1px solid #efefef; border-top: none; border-left: none; }
 .product-detail .group_products .row-label { position: relative; left: -1px; border: 1px solid #C4C4C4; min-width: 80px; z-index: 5 }
-.product-detail .group_products .trss.active-tr{background-color:#e7f4f8 !important;}
-.product-detail .group_products .trss.active-tr .row-label{ background-color:transparent !important}
+.product-detail .group_products .trss.active-tr { background-color: #e7f4f8 !important; }
+.product-detail .group_products .trss.active-tr .row-label { background-color: transparent !important }
 /*******Group Products End******/
 
 .filestyle { display: none!important }
@@ -297,9 +297,6 @@ table.my_quotelist_table .totalsumtext:before, table.my_quotelist_table .totalsu
  @media only screen and (max-width:600px) {
 .admin-bar header { position: absolute!important; top: 46px!important; }
 }
-
-
-
 /****Woocommerce End****/
 
 .order-bg-white { background: #ffffff; padding: 100px 0px; }
@@ -316,8 +313,7 @@ table.my_quotelist_table .totalsumtext:before, table.my_quotelist_table .totalsu
 .order-step4 { padding: 100px 0 }
 .order-step4 p { padding: 20px 0px; font-size: 28px; }
 .order-step4 p a { font-weight: 600; }
-
-.tawcvs-swatches .swatch.active{background-color: #1f6300;-moz-box-shadow: 0 0 0 2px #e53842;-webkit-box-shadow: 0 0 0 2px #e53842;box-shadow: 0 0 0 2px #e53842;}
+.tawcvs-swatches .swatch.active { background-color: #1f6300; -moz-box-shadow: 0 0 0 2px #e53842; -webkit-box-shadow: 0 0 0 2px #e53842; box-shadow: 0 0 0 2px #e53842; }
 /******Newsletter*******/
 
 .newsletter-wrap { position: relative; padding: 35px 0; border-bottom: 1px solid #2c292a; margin: 0 0 35px }
@@ -442,15 +438,67 @@ html, header { transition: all 0.2s linear 0s; -moz-transition: all 0.2s linear 
 .nav-wrap nav ul.nav li ul ul ul li a:before { left: 28px }
 .nav-wrap nav ul.nav li ul ul ul ul li a:before { left: 33px }
 .nav-wrap nav .submenu-button { position: absolute; right: 0; display: block; width: 46px; height: 46px; cursor: pointer; z-index: 111; }
-.nav-wrap nav ul ul .submenu-button { height: 50px }
-.nav-wrap nav .submenu-button:before { content: "\f103"; font-family: Font Awesome\ 5 Pro; position: absolute; color: rgba(255,255,255,0.5); left: 0; text-align: center; top: 50%; margin-top: -14px; font-size: 14px; line-height: 26px; width: 46px; font-weight: normal; border-radius: 0; }
-.nav-wrap nav .submenu-button.submenu-opened:before { content: '\f102'; }
+/*.nav-wrap nav ul ul .submenu-button { height: 50px }*/
+.nav-wrap nav .submenu-button:before { content: "\f067"; font-family: Font Awesome\ 5 Pro; position: absolute; color: rgba(255,255,255,0.5); left: 0; text-align: center; top: 50%; margin-top: -14px; font-size: 14px; line-height: 26px; width: 46px; font-weight: normal; border-radius: 0; }
+.nav-wrap nav .submenu-button.submenu-opened:before { content: '\f068'; }
 .nav-wrap nav ul.nav { visibility: visible!important; display: block!important; top: 0 }
 .nav-wrap nav ul.nav li:hover > a, .nav-wrap nav ul.nav li > a:hover, .nav-wrap nav ul.nav li.current-menu-item > a, .nav-wrap nav ul.nav li.current-menu-ancestor > a { background-color: rgba(0,0,0,0.3); color: #fff }
 .nav-wrap nav ul.nav ul li:hover > a, .nav-wrap nav ul.nav ul li > a:hover, .nav-wrap nav ul.nav ul li.current-menu-item > a, .nav-wrap nav ul.nav ul li.current-menu-ancestor > a { background-color: rgba(0,0,0,0.3); color: #fff }
 .nav-wrap nav > ul.nav > li > ul { margin-left: 0; }
 .nav-wrap nav ul.nav ul li.has-sub:after, .nav-wrap nav ul.nav ul ul { display: none!important }
 .nav-wrap nav ul.nav ul ul.open { display: block!important }
+
+
+.sidebar_active .nav-wrap .has-sub.menu-opened { z-index: 9999999 !important; }
+
+
+
+
+
+.sidebar_active .nav-wrap .has-sub.menu-opened>ul { z-index: 9999999!important; position: fixed !important; top: 45px !important; bottom: 0 !important; background: #e53842; overflow: auto; width: 280px !important; right: 0 !important; left: auto !important; }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened { z-index: 99999999 !important; }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened { z-index: 999999999!important;  }
+
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened>ul { z-index: 99999999 !important; }
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened>ul { z-index: 999999999 !important; }
+
+
+.sidebar_active .nav-wrap .has-sub.menu-opened > a { display:none; padding-left: 40px !important; padding-right: 10px!important; position: fixed; right: 0; top: 0; width: 280px; left: auto; z-index: 111; background-color: #0c3963 !important; white-space: nowrap; text-overflow: ellipsis; max-height: 45px; overflow: hidden; }
+
+
+
+
+
+.sidebar_active .nav-wrap .has-sub.menu-opened > a:before { display: none }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened { position: fixed; color: #fff; right: 0; left: auto; top: 0; background-color:#0c3963 !important; float: left; width: 280px; z-index: 122 }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened:after {    content: attr(data-title);
+    display: inline-block;
+    vertical-align: middle;
+    color: #fff;
+    position: absolute;
+    left: 40px;
+    top: 15px;
+    right: 15px;
+    white-space: nowrap;
+    height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;}
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened> a { z-index: 115 }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened> a { z-index: 118 }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened>.submenu-button.submenu-opened { z-index: 125 }
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened>.submenu-button.submenu-opened { z-index: 128 }
+
+
+.sidebar_active .nav-wrap .has-sub.menu-opened .submenu-button.submenu-opened:before { content: '\f104'; color: #fff; font-size: 22px; margin-top: -12px; }
 header .logo { margin: 10px 0 }
 .head-fix header .logo { margin: 4px 0; }
 .head-fix header .nav-trigger { margin: 17px 0; }
@@ -507,13 +555,10 @@ footer .col-md-3 { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; 
 .newsletter-wrap { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; margin: 0 0 20px; padding: 15px 15px 25px; height: auto!important }
 .newsletter-wrap .row { margin: 0 -15px }
 footer .copyright { border: none; padding: 0; margin: 0 }
-
 header .top-phn { margin: 6px 15px 0 0; }
-header .top-phn a{ font-size:0}
-.related-styles.Featured { padding:25px 0}
-.search-icon {
-       margin: 11px 16px 0 0;
-}
+header .top-phn a { font-size: 0 }
+.related-styles.Featured { padding: 25px 0 }
+.search-icon { margin: 11px 16px 0 0; }
 }
  @media only screen and (max-width:768px) {
 .woocommerce .col2-set .col-1, .woocommerce .col2-set .col-2, .woocommerce-page .col2-set .col-1, .woocommerce-page .col2-set .col-2 { float: none; width: 100%!important; padding: 5px 0 }
@@ -562,20 +607,18 @@ header .top-head .free-delivery .serving { font-size: 11px; margin-left: 0 }
 .woocommerce.page-id-8 form .form-row-first, .woocommerce.page-id-8 form .form-row-last, .custom-last { width: 100%!important }
 footer .copyright p { width: 100%; text-align: center; padding: 10px 0 15px; line-height: 1.5 }
 footer .social-icon a { margin: 2px 5px; }
-
-
-.product-detail .group_products .overflowMain table > thead { display: none !important}
-.product-detail .group_products .overflowMain table tbody,.product-detail .group_products .overflowMain table tfoot,.product-detail .group_products .overflowMain table , .product-detail .group_products .overflowMain table tr , .product-detail .group_products .overflowMain table tr td, .product-detail .group_products .overflowMain table tr th{ display:block}
-.product-detail .group_products .overflowMain table tr td, .product-detail .group_products .overflowMain table tr th{ padding:5px 0 !important}
-.product-detail .group_products .overflowMain table tr td[data-title]:before { content: attr(data-title) ": "; display:inline-block; width:100%; text-align:center;font-weight: 700; margin:0 0 5px ;font-size: 13px;}
-.product-detail .group_products .overflowMain table tfoot td:empty{ display:none !important}
-.product-detail .group_products .overflowMain table.fixed{ display:none !important}
-.product-detail .group_products .overflowMain table td{ float:left; width:33.333333%; padding:0 !important}
-.product-detail .group_products .overflowMain table tr td[data-title]{padding:10px !important;min-height: 76px;}
-.product-detail .group_products .overflowMain table td.row-label{ padding:10px 10px 5px !important;width: 100%;}
-.product-detail .group_products .overflowMain .tawcvs-swatches{ border:none !important}
-.product-detail .group_products .overflowMain .price{ border-top:none}
-.product-detail .group_products .overflowMain .table-responsive {max-height: 400px;}
+.product-detail .group_products .overflowMain table > thead { display: none !important }
+.product-detail .group_products .overflowMain table tbody, .product-detail .group_products .overflowMain table tfoot, .product-detail .group_products .overflowMain table, .product-detail .group_products .overflowMain table tr, .product-detail .group_products .overflowMain table tr td, .product-detail .group_products .overflowMain table tr th { display: block }
+.product-detail .group_products .overflowMain table tr td, .product-detail .group_products .overflowMain table tr th { padding: 5px 0 !important }
+.product-detail .group_products .overflowMain table tr td[data-title]:before { content: attr(data-title) ": "; display: inline-block; width: 100%; text-align: center; font-weight: 700; margin: 0 0 5px; font-size: 13px; }
+.product-detail .group_products .overflowMain table tfoot td:empty { display: none !important }
+.product-detail .group_products .overflowMain table.fixed { display: none !important }
+.product-detail .group_products .overflowMain table td { float: left; width: 33.333333%; padding: 0 !important }
+.product-detail .group_products .overflowMain table tr td[data-title] { padding: 10px !important; min-height: 76px; }
+.product-detail .group_products .overflowMain table td.row-label { padding: 10px 10px 5px !important; width: 100%; }
+.product-detail .group_products .overflowMain .tawcvs-swatches { border: none !important }
+.product-detail .group_products .overflowMain .price { border-top: none }
+.product-detail .group_products .overflowMain .table-responsive { max-height: 400px; }
 }
  @media only screen and (max-width:639px) {
 .alignleft, .alignright { max-width: 220px }
@@ -627,6 +670,7 @@ header .nav-trigger { margin: 17px 0; }
 #push_sidebar { width: 250px; right: -250px }
 .sidebar_active { margin-left: -250px; margin-right: 250px; }
 .sidebar_active header { left: -250px; right: 250px; }
+.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened:after, .sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened:after, .sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened, .sidebar_active .nav-wrap .has-sub.menu-opened>ul, .sidebar_active .nav-wrap .has-sub.menu-opened > a { width: 250px !important }
 .owl-carousel.client-slider .owl-nav { width: 76px }
 .owl-carousel.client-slider .owl-nav .owl-prev, .owl-carousel.client-slider .owl-nav .owl-next { width: 34px; height: 34px; margin-top: -17px; }
 .category-row .category-box { width: 50%; }
