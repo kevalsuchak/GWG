@@ -440,8 +440,18 @@ if(is_product_category() || is_shop() || is_single() || is_front_page()){?>
               jQuery("#product-single-"+product_id+" .shop_page_loader").hide();
             }, 2000);  
               
-            jQuery("#product-single-"+product_id+" .lazy-image .lazyFade").attr('data-src', jQuery(this).attr("data-src"));
-            jQuery("#product-single-"+product_id+" .lazy-image .lazyFade").attr('src', jQuery(this).attr("data-src"));
+             var color_value= jQuery(this).attr("data-value"); 
+            jQuery.ajax({
+                url: '<?php echo get_bloginfo("template_directory"); ?>/ajax/get_color_img.php?product_id='+product_id+'&color_type='+color_value,
+                method: 'GET',
+                timeout: 80000,
+                success: function (response) {					
+                    if (response) {
+                         jQuery("#product-single-"+product_id+" .lazy-image .lazyFade").attr('data-src', response);
+			 jQuery("#product-single-"+product_id+" .lazy-image .lazyFade").attr('src', response);
+                    }
+                }
+            });   
         });
      <?php }?> 
     
