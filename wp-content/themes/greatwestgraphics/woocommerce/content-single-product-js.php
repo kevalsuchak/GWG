@@ -30,7 +30,23 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
         cell = $(row.insertCell(-1));
 
-        cell.html('<table><tr><td><select name="location_type" id="location_type_' + rowCount + '" class="location_type_mlt"><option value="">Choose Location</option><option value="left_chest">Left chest</option><option value="right_chest">Right chest</option><option value="nape">Nape</option><option value="full_front">Full front</option> <option value="full_back">Full back</option><option value="lsleeve">Lsleeve</option><option value="rsleeve">Rsleeve</option></select></td><td class="loc_width_height_' + rowCount + '"  style="display:none"><input type="number" placeholder="width"  pattern="^\d+(?:\.\d{1,2})?$"  name="width_col_val_' + rowCount + '"   id="width_col_val_' + rowCount + '"><input type="hidden" name="add_col_val_' + rowCount + '"  id="add_col_val_' + rowCount + '"></td><td class="loc_width_height_' + rowCount + '" style="display:none"><input type="number" placeholder="height"  pattern="^\d+(?:\.\d{1,2})?$"   name="height_col_val_' + rowCount + '"  id="height_col_val_' + rowCount + '"></td></tr></table>');
+		
+		
+        cell.html('<table><tr><td><select name="location_type" id="location_type_' + rowCount + '" class="location_type_mlt"><option value="">Choose Location</option><?php                                 
+		global $wpdb,$post;                                         
+		$cat = get_the_terms($post->ID, 'product_cat' );
+		foreach ($cat as $categoria) {
+		if($categoria->parent == 0){
+		   $top_level_cat=$categoria->term_id;
+		}
+		}
+		
+		$sql = "SELECT `location_type` FROM `gwg_cat_location_type` where `category_type`='$top_level_cat'";
+		$number_of_row_arr = $wpdb->get_results($sql, ARRAY_A);
+		if(count($number_of_row_arr)){
+		foreach($number_of_row_arr as $val) { ?><option value="<?php echo $val['location_type']; ?>"><?php echo $val['location_type']; ?></option><?php }} else {?><option value="left_chest">Left chest</option><option value="right_chest">Right chest</option><option value="nape">Nape</option><option value="full_front">Full front</option> <option value="full_back">Full back</option><option value="lsleeve">Lsleeve</option><option value="rsleeve">Rsleeve</option><?php }?></select></td><td class="loc_width_height_' + rowCount + '"  style="display:none"><input type="number" placeholder="width"  pattern="^\d+(?:\.\d{1,2})?$"  name="width_col_val_' + rowCount + '"   id="width_col_val_' + rowCount + '"><input type="hidden" name="add_col_val_' + rowCount + '"  id="add_col_val_' + rowCount + '"></td><td class="loc_width_height_' + rowCount + '" style="display:none"><input type="number" placeholder="height"  pattern="^\d+(?:\.\d{1,2})?$"   name="height_col_val_' + rowCount + '"  id="height_col_val_' + rowCount + '"></td></tr></table>');
+		
+		
 
         //Add Color cell.
 

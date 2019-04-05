@@ -36,6 +36,14 @@ if ($tcpq) {
                                 if($mlt_type_arr[1]){
                                     if(($mlt_type_arr[1]=='lsleeve') || ($mlt_type_arr[1]=='rsleeve'))
                                         $location_type = 'sleeve';
+                                    else if(($mlt_type_arr[1]=='Left'))
+                                        $location_type = 'left_chest';
+                                    else if(($mlt_type_arr[1]=='Right'))
+                                        $location_type = 'right_chest';
+                                    else if(($mlt_type_arr[1]=='Front'))
+                                        $location_type = 'full_front';
+                                    else if(($mlt_type_arr[1]=='Back'))
+                                        $location_type = 'full_back';
                                     else
                                         $location_type = $mlt_type_arr[1];
                                 } else

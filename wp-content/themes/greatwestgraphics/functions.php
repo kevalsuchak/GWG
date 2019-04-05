@@ -956,9 +956,27 @@ function fr_show_prodduct_price() {
                                                 </select></td>
                                                 <td data-title="Location"><table>
                                                     <tr>
+                                                      
                                                       <td><select name="location_type" id="location_type_0">
                                                             <option value="">Choose Location</option>
-                                                            <?php if(in_array(167, $term_list)){?> 
+                                                             <?php
+                                                            
+															global $wpdb;                                         
+															$cat = get_the_terms($post->ID, 'product_cat' );
+															foreach ($cat as $categoria) {
+															if($categoria->parent == 0){
+															   $top_level_cat=$categoria->term_id;
+															}
+															}
+															
+                                                            $sql = "SELECT `location_type` FROM `gwg_cat_location_type` where `category_type`='$top_level_cat'";
+                                                            $number_of_row_arr = $wpdb->get_results($sql, ARRAY_A);
+                                                            if(count($number_of_row_arr)){
+															foreach($number_of_row_arr as $val) { ?>
+                                                                  <option value="<?php echo $val['location_type']; ?>"><?php echo $val['location_type']; ?></option>           
+                                                            <?php } ?> 
+															
+                                                            <?php } else if(in_array(167, $term_list)){?> 
                                                             <option value="left_chest">Left chest</option>
                                                             <option value="right_chest">Right chest</option>                                                
                                                             <option value="full_front">Full front</option>
@@ -1546,4 +1564,20 @@ function new_loop_shop_per_page( $cols ) {
   // Return the number of products you wanna show per page.
   $cols = 9;
   return $cols;
+}
+
+
+/**
+* Returns ID of top-level parent category, or current category if you are viewing a top-level
+*
+* @param    string      $catid      Category ID to be checked
+* @return   string      $catParent  ID of top-level parent category
+*/
+function gwg_category_top_parent_id($catid) {
+    while ($catid) {
+        $cat = get_category($catid); // get the object for the catid
+        $catid = $cat->category_parent; // assign parent ID (if exists) to $catid          
+        $catParent = $cat->cat_ID;
+    }
+    return $catParent;
 }
