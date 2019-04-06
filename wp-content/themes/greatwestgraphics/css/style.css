@@ -15,6 +15,8 @@ input[type="text"], input[type="email"], input[type="password"], input[type="sea
 input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="tel"]:focus, input[type="number"]:focus, input[type="date"]:focus, select:focus, textarea:focus, input[type="url"]:focus { border-color: rgba(0,0,0,0.3); -moz-box-shadow: none; -webkit-box-shadow: none; box-shadow: none; }
 textarea { height: 180px; resize: none; font-family: 'Montserrat', sans-serif; font-size: 17px }
 select option { font-size: 17px }
+select[disabled], input[disabled] { opacity: 0.5!important }
+select { -moz-appearance: menulist; -webkit-appearance: menulist; }
 input[type="checkbox"], input[type="radio"] { display: inline-block; margin-right: 5px; vertical-align: top; }
 ::-webkit-input-placeholder {
 color:#292123;
@@ -705,6 +707,7 @@ ul.post-pagination li a:hover, ul.post-pagination li.active a { color: #fff; bac
 .product-box:hover span.view { color: #e53842 }
 .related-styles.Featured { background: #f5f5f5 url(../images/brushshapedark.png)top center no-repeat; margin: 0; padding: 45px 0; }
 .related-styles.Featured h2 { font-size: 28px; color: #055194; padding: 0; text-align: center }
+.check_product_price { margin: 8px 0 0 !important; font-size: 18px !important; font-weight: 500 !important; color: #ffffff; background: #e53842; max-width: 300px; text-align: center; padding: 5px 10px !important; }
 /*****Owl Carousel****/
 .owl-carousel, .owl-carousel .owl-item { -webkit-tap-highlight-color: transparent; position: relative }
 .owl-carousel { display: none; width: 100%; z-index: 1 }

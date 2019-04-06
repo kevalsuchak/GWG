@@ -827,29 +827,18 @@ function gwg_show_product_images() {
     <?php } ?>
 </div>
   <div class="gallery_swatch">  
-  <div class="color-wrap">
-            <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
-                <?php                           
-                $matrix_data = woocommerce_bulk_variations_create_matrix(get_the_ID());
-                $matrix = $matrix_data['matrix'];               
-                $matrix_rows = $matrix_data['matrix_rows'];
-                $row_index = 0;
-                $info_boxes = array();
-                foreach ($matrix as $row => $columns) :
-                        $term = get_term_by('slug', $matrix_rows[$row_index], 'pa_color');
-                        $color_code = get_term_meta($term->term_id, 'color', true); 
-                         foreach ($columns as $key => $field_data):                                                                 
-                            $image = '';
-                            $image = wp_get_attachment_url(get_post_thumbnail_id($field_data['variation_id'], 'full'));                   
-                        endforeach; 
-                        ?>
-                          <span data-src="<?php echo $image;?>" product-id="<?php echo get_the_ID();?>" class="swatch swatch-color swatch-<?php echo $matrix_rows[$row_index]; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?>" data-value="<?php echo $matrix_rows[$row_index]; ?>"><?php echo woocommerce_bulk_variations_get_title($row_attribute, $matrix_rows[$row_index]); ?></span> 
-                 <?php                          
-                   $row_index ++;                       
-                endforeach;                
-                ?>
-            </div>
-        </div>
+      <div class="color-wrap">
+              <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
+                  <?php
+                  $values = wc_get_product_terms(get_the_ID(), 'pa_color', array('fields' => 'all'));
+                  foreach ($values as $val) {
+                      $term = get_term_by('slug', $val->slug, 'pa_color');
+                      $color_code = get_term_meta($term->term_id, 'color', true);
+                      ?>
+                      <span  product-id="<?php echo get_the_ID(); ?>" class="swatch swatch-color swatch-<?php echo $val->slug; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo $val->name; ?>" data-value="<?php echo $val->slug; ?>"><?php echo $val->name; ?></span> 
+                  <?php } ?>
+              </div>
+          </div>
     </div>
     
     
@@ -877,6 +866,8 @@ function gwg_show_prodduct_title_and_sku() {
                 <a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Download Spec</a>
             <?php } ?>
         </div>
+        
+         <p class="check_product_price">Check Product Price</p>
     </div>    
     <?php
 }
@@ -922,7 +913,9 @@ function fr_show_prodduct_price() {
 
         if (count($matrix_data['matrix'])) {
             ?>
+           
             <div class="group_products">
+                
                 <form id="wholesale_form" action="" class="bulk_variations_form cart matrix" method="post" enctype='multipart/form-data'>
                     <div class="box-row-wrap">
                         <div class="box-row">
@@ -1041,7 +1034,7 @@ function fr_show_prodduct_price() {
                     <div class="clearfix"></div>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
                     <div class="overflowMain">
-                        <p class="color_size_msg">Enter the quantity of each color/ size to calculate the price of plain and printed items</p>
+                        <p class="color_size_msg" id="check_product_price">Enter the quantity of each color/ size to calculate the price of plain and printed items</p>
                         <div class="table-head-wrap">
                         <div class="table-head-fix">
                         <table id="matrix_form_table">
