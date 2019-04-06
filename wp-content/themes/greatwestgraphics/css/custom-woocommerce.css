@@ -411,7 +411,7 @@ header .container { width: auto }
 html, header { transition: all 0.2s linear 0s; -moz-transition: all 0.2s linear 0s; -webkit-transition: all 0.2s linear 0s; -ms-transition: all 0.2s linear 0s; -o-transition: all 0.3s linear 0s; }
 .sidebar_active { overflow: hidden; margin-left: -280px; margin-right: 280px }
 .sidebar_active #push_sidebar { right: 0; z-index: 999999; }
-.sidebar_active .margin-top { margin-top: 131px!important; }
+/*.sidebar_active .margin-top { margin-top: 131px!important; }*/
 .sidebar_active header { position: fixed; left: -280px; right: 280px; top: 0!important; }
 .nav-wrap nav ul.nav > li.has-sub:hover > a:before { display: none }
 .nav-wrap nav ul, nav ul ul, .nav-wrap nav ul ul ul, .nav-wrap nav ul.nav, nav.align-center > ul, .nav-wrap nav ul.nav > li > ul, .nav-wrap nav ul.nav > li:hover > ul, .nav-wrap nav ul ul li:hover > ul, .nav-wrap nav ul ul ul li:hover > ul { position: relative; left: 0; right: auto; top: 100%; width: 100%; display: none; padding: 0; opacity: 1; text-align: left; }
