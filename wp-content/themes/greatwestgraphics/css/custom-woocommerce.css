@@ -1,6 +1,15 @@
 @import "fontawesome-all.min.css";
 /****Product Details*******/
+/****Xzoom****/
+.xzoom-source img, .xzoom-preview img, .xzoom-lens img { display: block; max-width: none; max-height: none; }
+.xzoom-source, .xzoom-hidden { display: block; position: static; float: none; clear: both; z-index: 888; }
+.xzoom-hidden { overflow: hidden; }
+.xzoom-preview { background-color: #fff; z-index: 888; }
 
+.xactive { opacity: 0.6 }
+.tags { width: 50px; background: #e53842; color: #fff; line-height: 50px; font-size: 12px; position: absolute; font-weight: bold; left: 12px; top: 12px; z-index: 9; text-align: center; text-transform: uppercase; border-radius: 50px; }
+.star-six { width: 0; height: 0; border-left: 50px solid transparent; border-right: 50px solid transparent; border-bottom: 100px solid red; position: relative; }
+.star-six:after { width: 0; height: 0; border-left: 50px solid transparent; border-right: 50px solid transparent; border-top: 100px solid red; position: absolute; content: ""; top: 30px; left: -50px; }
 /***W Slider*****/
 
 .product-detail .image-box div.images { width: 100%!important }
@@ -59,7 +68,7 @@
 .product-detail .overview .pdf-btn { position: absolute; right: 0; bottom: 5px }
 .product-detail .group_products .overflowMain { overflow: hidden; margin-top: 30px; clear: both; margin-bottom: 10px; margin-top: 30px }
 .product-detail .group_products .overflowMain .table-responsive { max-height: 300px }
-.product-detail .group_products .overflowMain .BG-P { background-color:#ececec; border: 1px solid #C4C4C4; text-align: right!important; padding-right: 10px; padding-left: 10px }
+.product-detail .group_products .overflowMain .BG-P { background-color: #ececec; border: 1px solid #C4C4C4; text-align: right!important; padding-right: 10px; padding-left: 10px }
 .product-detail .group_products .overflowMain .BG-P + .BG-P { border-top: 0!important }
 .product-detail .group_products .overflowMain .BG-P .total_col_price_val { color: #000; }
 .product-detail .group_products .box-row-wrap { float: left; width: 70%; padding: 20px 0 0 30px; }
@@ -70,7 +79,7 @@
 
 .product-detail .group_products .overflowMain .table-head-fix { position: relative; }
 .product-detail .group_products .overflowMain table.fixed { position: absolute; top: 0; left: 0; right: 0; z-index: 9; }
-.product-detail .group_products .overflowMain table.fixed thead tr th { font-size: 14px!important; line-height: 16px!important; text-align: center!important; vertical-align: middle!important; background-color:#0c3963; color:#fff; font-weight: bold; padding: 10px; text-shadow: none; border-right: 1px solid #efefef; border-top: none; border-left: none; }
+.product-detail .group_products .overflowMain table.fixed thead tr th { font-size: 14px!important; line-height: 16px!important; text-align: center!important; vertical-align: middle!important; background-color: #0c3963; color: #fff; font-weight: bold; padding: 10px; text-shadow: none; border-right: 1px solid #efefef; border-top: none; border-left: none; }
 .product-detail .group_products .row-label { position: relative; left: -1px; border: 1px solid #C4C4C4; min-width: 80px; z-index: 5 }
 .product-detail .group_products .trss.active-tr { background-color: #e7f4f8 !important; }
 .product-detail .group_products .trss.active-tr .row-label { background-color: transparent !important }
@@ -447,57 +456,20 @@ html, header { transition: all 0.2s linear 0s; -moz-transition: all 0.2s linear 
 .nav-wrap nav > ul.nav > li > ul { margin-left: 0; }
 .nav-wrap nav ul.nav ul li.has-sub:after, .nav-wrap nav ul.nav ul ul { display: none!important }
 .nav-wrap nav ul.nav ul ul.open { display: block!important }
-
-
 .sidebar_active .nav-wrap .has-sub.menu-opened { z-index: 9999999 !important; }
-
-
-
-
-
 .sidebar_active .nav-wrap .has-sub.menu-opened>ul { z-index: 9999999!important; position: fixed !important; top: 45px !important; bottom: 0 !important; background: #e53842; overflow: auto; width: 280px !important; right: 0 !important; left: auto !important; }
-
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened { z-index: 99999999 !important; }
-
-.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened { z-index: 999999999!important;  }
-
-
+.sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened { z-index: 999999999!important; }
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened>ul { z-index: 99999999 !important; }
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened>ul { z-index: 999999999 !important; }
-
-
-.sidebar_active .nav-wrap .has-sub.menu-opened > a { display:none; padding-left: 40px !important; padding-right: 10px!important; position: fixed; right: 0; top: 0; width: 280px; left: auto; z-index: 111; background-color: #0c3963 !important; white-space: nowrap; text-overflow: ellipsis; max-height: 45px; overflow: hidden; }
-
-
-
-
-
+.sidebar_active .nav-wrap .has-sub.menu-opened > a { display: none; padding-left: 40px !important; padding-right: 10px!important; position: fixed; right: 0; top: 0; width: 280px; left: auto; z-index: 111; background-color: #0c3963 !important; white-space: nowrap; text-overflow: ellipsis; max-height: 45px; overflow: hidden; }
 .sidebar_active .nav-wrap .has-sub.menu-opened > a:before { display: none }
-
-.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened { position: fixed; color: #fff; right: 0; left: auto; top: 0; background-color:#0c3963 !important; float: left; width: 280px; z-index: 122 }
-
-.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened:after {    content: attr(data-title);
-    display: inline-block;
-    vertical-align: middle;
-    color: #fff;
-    position: absolute;
-    left: 40px;
-    top: 15px;
-    right: 15px;
-    white-space: nowrap;
-    height: 20px;
-    overflow: hidden;
-    text-overflow: ellipsis;}
-
+.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened { position: fixed; color: #fff; right: 0; left: auto; top: 0; background-color: #0c3963 !important; float: left; width: 280px; z-index: 122 }
+.sidebar_active .nav-wrap .has-sub.menu-opened > .submenu-button.submenu-opened:after { content: attr(data-title); display: inline-block; vertical-align: middle; color: #fff; position: absolute; left: 40px; top: 15px; right: 15px; white-space: nowrap; height: 20px; overflow: hidden; text-overflow: ellipsis; }
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened> a { z-index: 115 }
-
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened> a { z-index: 118 }
-
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened>.submenu-button.submenu-opened { z-index: 125 }
-
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened>.submenu-button.submenu-opened { z-index: 128 }
-
-
 .sidebar_active .nav-wrap .has-sub.menu-opened .submenu-button.submenu-opened:before { content: '\f104'; color: #fff; font-size: 22px; margin-top: -12px; }
 header .logo { margin: 10px 0 }
 .head-fix header .logo { margin: 4px 0; }

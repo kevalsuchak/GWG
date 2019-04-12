@@ -747,10 +747,24 @@ remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_l
 add_action('woocommerce_before_shop_loop_item_title', 'csm_template_loop_product_thumbnail', 10);
 
 function csm_template_loop_product_thumbnail() {
-    global $post;
+    global $post,$product;
     echo do_shortcode('[yith_wcwl_add_to_wishlist]');
     ?>
-    <a href="<?php echo get_permalink($post->ID); ?>"> <span class="view">View Product</span>
+    <a href="<?php echo get_permalink($post->ID); ?>"> 
+    <?php
+		$product = wc_get_product($product->id);
+        // Get children product variation IDs in an array
+        $children_ids = $product->get_children();
+        // Get the first ID value
+        $children_id = reset($children_ids); 
+        $product = wc_get_product( $children_id );
+	
+	 if($product->get_sale_price()){ ?>
+        <span class="tags"> Sale </span>
+      <?php } else {?>  
+        
+        <span class="view">View Product</span>
+        <?php }?>
         <div class="lazy-image">
              <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
             <?php if (has_post_thumbnail()) { ?>
@@ -777,11 +791,37 @@ function csm_template_loop_product_price() {
         <h3><a href="<?php echo get_permalink($product->ID); ?>">
                 <?php the_title(); ?>
             </a></h3>
+        <?php
+        
+        global $wpdb;
+        $sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=1";   
+        $fst_range_arr = $wpdb->get_results($sql, ARRAY_A);       
+        $markup_price_12=$fst_range_arr[0]['range_value'];        
+        $sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=4";   
+        $fourth_range_arr = $wpdb->get_results($sql, ARRAY_A);
+        $markup_price_144=$fourth_range_arr[0]['range_value'];
+        
        
+        $product = wc_get_product($product->id);
+        // Get children product variation IDs in an array
+        $children_ids = $product->get_children();
+        // Get the first ID value
+        $children_id = reset($children_ids); 
+        $product = wc_get_product( $children_id );
+        if($product->get_sale_price())
+            $price = $product->get_sale_price();
+        else
+            $price = $product->get_regular_price();
+       
+        $srprice_12 = round(($price*12*$markup_price_12)/12,2);
+        $srprice_144 = round(($price*144*$markup_price_144)/144,2);
+        echo '<p class="price"><small>12 - '.$srprice_12.' CAD</small><small>144 - '.$srprice_144.' CAD</small></p>';
+        ?>
          <div class="color-wrap">
                 <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
                      <?php
                      $values = wc_get_product_terms($product->id, 'pa_color', array('fields' => 'all'));
+                   
                      foreach ($values as $val) {
                          $term = get_term_by('slug', $val->slug, 'pa_color');
                          $color_code = get_term_meta($term->term_id, 'color', true);
@@ -809,22 +849,33 @@ function gwg_show_product_images() {
     echo do_shortcode('[yith_wcwl_add_to_wishlist]');
     global $post, $product, $woocommerce;
     $attachment_ids = $product->get_gallery_attachment_ids();
-    ?>
+    
+		$product = wc_get_product($product->id);
+        // Get children product variation IDs in an array
+        $children_ids = $product->get_children();
+        // Get the first ID value
+        $children_id = reset($children_ids); 
+        $product = wc_get_product( $children_id );
+	
+	 if($product->get_sale_price()){ ?>
+        <span class="tags"> Sale </span>
+      <?php } ?>
   <div class="lazy-image">
       <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
     <?php if (has_post_thumbnail()) { ?>
         <?php
-        $large_image_url = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large');
+        $large_image_url = wp_get_attachment_image_src(get_post_thumbnail_id(), 'full');
 
-        $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-category-listing');
+        $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-product-details');
         ?>
-
-       <img data-src="<?php echo $productDetails[0]; ?>" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
-
+       
+ <img class="xzoom lazyFade" id="xzoom-magnific" src="<?php echo $productDetails[0]; ?>" xoriginal="<?php echo $large_image_url[0]; ?>" /> 
+   
     <?php } else { ?>
       <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
 
-    <?php } ?>
+   <?php } ?>
+    
 </div>
   <div class="gallery_swatch">  
       <div class="color-wrap">

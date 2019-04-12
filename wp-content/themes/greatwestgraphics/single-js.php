@@ -1,3 +1,4 @@
+<script src="<?php bloginfo('template_directory'); ?>/js/xzoom.min.js"></script>
 <script type="text/javascript">    
 
 
