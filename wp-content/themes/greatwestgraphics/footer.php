@@ -190,7 +190,7 @@ if (is_product_category() || is_shop() || is_single() || is_front_page()) {
                             timeout: 80000,
                             success: function (response) {
                                 if (response) {
-                                    jQuery(".product-detail .lazy-image .lazyFade").attr('data-src', response);
+                                    jQuery(".product-detail .lazy-image .lazyFade").attr('xoriginal', response);
                                     jQuery(".product-detail .lazy-image .lazyFade").attr('src', response);
                                 }
                             }
