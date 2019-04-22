@@ -11,7 +11,7 @@ if (is_shop()) { ?>
      </div>
   <div class="container">
     <div class="description">
-      <h1 class="heading"><?php the_title();?></h1>
+      <h1 class="heading">Product</h1>
     </div>
   </div>
 </section>
@@ -35,12 +35,7 @@ if (is_shop()) { ?>
 
 
 
-        <div class="col-md-8 aside-right">
-        <h1 class="h2"><?php the_title();?></h1>
-       
-
-                    
-
+        <div class="col-md-8 aside-right"> 
                         <?php if (have_posts()) : ?>
 
                             <div class="clearfix"></div>
@@ -179,7 +174,7 @@ if($children) { ?>
 
 
         <div class="col-md-8 aside-right">
-        <h1 class="h2"><?php the_title();?></h1>
+       
        
 
                     
