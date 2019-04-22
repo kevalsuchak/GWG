@@ -574,6 +574,8 @@ header .top-head .free-delivery .serving { font-size: 11px; margin-left: 0 }
 .mosaic-category-box.big-box { width: 100% }
 .mosaic-category-box .lazy-image img { width: 100%!important; max-height: inherit }
 .col-3-products .product-box { width: 50% }
+.col-3-products .product-box:nth-child(2n+1){ clear:left}
+.col-3-products .product-box:nth-child(3n+1){ clear:none}
 .related-styles { margin: 30px 0 -20px; padding: 20px 0 }
 .related-styles .owl-carousel { margin-top: 20px; }
 .woocommerce.page-id-8 form .form-row-first, .woocommerce.page-id-8 form .form-row-last, .custom-last { width: 100%!important }
@@ -636,6 +638,7 @@ header .nav-trigger { margin: 17px 0; }
 .contact-form .right-content { padding: 10px 20px 20px; }
 .contact-form .btn.input-btn, .aside-heading-row .btn.input-btn { margin-top: 10px; }
 .woocommerce .cart-row #coupon_code, .woocommerce .cart-row .coupon .button { width: 100% }
+.col-3-products .product-box {width: 100%;}
 }
  @media only screen and (max-width:479px) {
 .custom-printing img { float: none; display: block; max-width: 100%; margin: 10px 0; width: 100% }

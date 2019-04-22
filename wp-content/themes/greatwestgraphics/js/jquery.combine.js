@@ -155,6 +155,17 @@ equalheight(all_elemnt);
 equalheight(all_elemnt2);   
 },300 );
 });
+
+
+//$(document).ajaxComplete(function() {
+//equalheight(all_elemnt2);
+//setTimeout(function() {
+//equalheight(all_elemnt2);
+// },2000 );
+// alert("hi")
+//});
+
+
 // Lazy load
 jQuery(function(a){var b=function(){a("img.lazy").each(function(){var b=a(this).offset().top,c=a(window).scrollTop(),d=a(window).height(),e=b-c<d;e&&(a(this).attr("src",a(this).attr("data-src")).removeClass("lazy"),a(this).attr("src",a(this).attr("data-src")).addClass("lazyFade"),$(".bg-photo img").each(function(da){var db=$(this).attr("src");$(this).parent().css("background-image","url("+db+")")}))})};a(function(){b(),a(window).scroll(function(){b()}),a(window).load(function(){b()})})});
 

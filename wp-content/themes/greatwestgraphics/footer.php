@@ -1,14 +1,6 @@
 <!--Footer-->
 <?php
-global $wpdb;
-$sql = "CREATE TABLE `gwg_cat_location_type`(
-`id` INT( 11 ) NOT NULL  AUTO_INCREMENT ,
-`category_type` INT( 10 ) NOT NULL ,
-`location_type` VARCHAR( 100 ) NOT NULL ,                                 
-PRIMARY KEY (  `id` )
-);";
 
-$wpdb->query($sql);
 
 if (isset($_POST['hiddenval']) == "go") {
     $mailEmaill = $_POST['EMAIL'];
@@ -141,7 +133,7 @@ echo home_url(add_query_arg(array(), $wp->request));
     <script src="<?php bloginfo('template_directory'); ?>/js/jquery.selectric.min.js"></script> 
 <?php } ?>
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.combine.js"></script>
-<script src="<?php bloginfo('template_directory'); ?>/js/masonry.pkgd.min.js"></script>
+
 <?php
 if (is_single()) {
     require_once 'single-js.php';

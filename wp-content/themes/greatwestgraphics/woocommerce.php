@@ -45,21 +45,22 @@ if (is_shop()) { ?>
 
                             <div class="clearfix"></div>
 
-                            <?php
-                            wp_reset_query();
+                           <?php  $cnt= 0; if ( have_posts() ) : 
 
-                            woocommerce_content();
-                            ?>
+				echo do_shortcode('[ajax_load_more post_type="product" posts_per_page="6" transition="masonry" masonry_selector=".product-box"  masonry_animation="none"]');
 
+		   else : ?>
+			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
+			<?php endif; ?>
                         <?php else: ?>	
 
                             <p><?php _e('Sorry, no posts matched your criteria.'); ?></p>
 
                         <?php endif; ?>	
-                   <?php woocommerce_pagination(); ?>               
+                 
                    
-            </div>
-
+        </div>
+        <div style="display:none;"><?php wp_pagenavi(); ?> </div>      
         </div>
 
    
@@ -136,7 +137,12 @@ if($children) { ?>
    </div>
   </div>
 </section>
-<?php } else {    ?>
+<?php } else { 
+    
+ 
+	echo $term_slug = $term->slug; 
+            $tax = $term->taxonomy;
+    ?>
 
         
 <!--Main Banner-->
@@ -173,25 +179,31 @@ if($children) { ?>
 
 
         <div class="col-md-8 aside-right">
+        <h1 class="h2"><?php the_title();?></h1>
+       
+
+                    
 
                         <?php if (have_posts()) : ?>
 
                             <div class="clearfix"></div>
 
-                            <?php
-                            wp_reset_query();
+                           <?php  $cnt= 0; if ( have_posts() ) : 
 
-                            woocommerce_content();
-                            ?>
+				echo do_shortcode('[ajax_load_more post_type="product" posts_per_page="6" transition="masonry" masonry_selector=".product-box" taxonomy="'. $tax .'" taxonomy_terms="'.$term_slug.'"   masonry_animation="none"]');
 
+		   else : ?>
+			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
+			<?php endif; ?>
                         <?php else: ?>	
 
                             <p><?php _e('Sorry, no posts matched your criteria.'); ?></p>
 
                         <?php endif; ?>	
-
-                     <?php woocommerce_pagination(); ?>    
-            </div>
+                 
+                   
+        </div>
+        <div style="display:none;"><?php wp_pagenavi(); ?> </div> 
 
         </div>
 
