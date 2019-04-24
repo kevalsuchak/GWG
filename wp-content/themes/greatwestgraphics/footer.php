@@ -33,107 +33,112 @@ if (isset($_POST['hiddenval']) == "go") {
     newsletter. Please check your email to confirm your subscription.";
 }
 ?>
+
 <footer>
-    <div class="container">
-        <div class="newsletter-wrap">
-            <div class="row">
-                <div class="col-md-7">
-                    <h3>Newsletter</h3>
-                    <p>Get the latest news on new arrivals, gifts, special offers and other discount information.</p>
-                </div>
-                <div class="col-md-5">
-                    <div class="newsletter-field">
-                        <form action="<?php
+  <div class="container">
+    <div class="newsletter-wrap">
+      <div class="row">
+        <div class="col-md-7">
+          <h3>Newsletter</h3>
+          <p>Get the latest news on new arrivals, gifts, special offers and other discount information.</p>
+        </div>
+        <div class="col-md-5">
+          <div class="newsletter-field">
+            <form action="<?php
 global $wp;
 echo home_url(add_query_arg(array(), $wp->request));
-?>/#success" method="post" name="mc">                
-                            <input type="email" value="" name="EMAIL" class="required email" placeholder="Enter your email" id="mce-EMAIL" required>
-
-                            <div id="mce-responses" class="clear">
-                                <div class="response" id="mce-error-response" style="display:none"></div>
-                                <div class="response" id="mce-success-response">
-                                    <?php echo (isset($success) ? $success : ''); ?></div>
-                            </div>    
-                            <input type="hidden" name="hiddenval" value="go">
-                            <input type="submit" value="Submit" name="subscribe" class="btn button" id="mc-embedded-subscribe">               
-                        </form>
-
-                    </div>
-                </div>
-            </div>
+?>/#success" method="post" name="mc">
+              <input type="email" value="" name="EMAIL" class="required email" placeholder="Enter your email" id="mce-EMAIL" required>
+              <div id="mce-responses" class="clear">
+                <div class="response" id="mce-error-response" style="display:none"></div>
+                <div class="response" id="mce-success-response"> <?php echo (isset($success) ? $success : ''); ?></div>
+              </div>
+              <input type="hidden" name="hiddenval" value="go">
+              <input type="submit" value="Submit" name="subscribe" class="btn button" id="mc-embedded-subscribe">
+            </form>
+          </div>
         </div>
-        <div class="row">
-            <div class="col-md-3">
-                <h3>Information</h3>
-                <?php
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-3">
+        <h3>Information</h3>
+        <?php
                 wp_nav_menu(array(
                     'theme_location' => 'information',
                     'items_wrap' => '<ul>%3$s</ul>'
                 ));
                 ?>
-            </div>
-            <div class="col-md-3">
-                <h3>Why buy from us</h3>
-                <?php
+      </div>
+      <div class="col-md-3">
+        <h3>Why buy from us</h3>
+        <?php
                 wp_nav_menu(array(
                     'theme_location' => 'why_buy',
                     'items_wrap' => '<ul>%3$s</ul>'
                 ));
                 ?>
-            </div>
-            <div class="col-md-3">
-                <h3>My account</h3>
-                <ul>
-                    <?php if (is_user_logged_in()) { ?>
-                        <li><a href="<?php bloginfo('url') ?>/my-account" >My Account</a> </li>
-                    <?php } else { ?>
-                        <li> <a href="<?php bloginfo('url') ?>/my-account">Sign In</a> </li>
-                    <?php } ?>    
-                    <li><a href="<?php bloginfo('url') ?>/cart">View Cart</a></li>
-                    <li><a href="<?php bloginfo('url') ?>/my-wishlist">My Wishlist</a></li>
-                    <li><a href="<?php bloginfo('url') ?>/frequently-asked-questions/">FAQ</a></li>
-                </ul>
-            </div>
-            <div class="col-md-3">
-                <h3>Contact us</h3>
-                <address>
-                    <p><i class="fa fa-map-marker-alt"></i><?php echo get_option('address'); ?></p>
-                    <?php
+      </div>
+      <div class="col-md-3">
+        <h3>My account</h3>
+        <ul>
+          <?php if (is_user_logged_in()) { ?>
+          <li><a href="<?php bloginfo('url') ?>/my-account" >My Account</a> </li>
+          <?php } else { ?>
+          <li> <a href="<?php bloginfo('url') ?>/my-account">Sign In</a> </li>
+          <?php } ?>
+          <li><a href="<?php bloginfo('url') ?>/cart">View Cart</a></li>
+          <li><a href="<?php bloginfo('url') ?>/my-wishlist">My Wishlist</a></li>
+          <li><a href="<?php bloginfo('url') ?>/frequently-asked-questions/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h3>Contact us</h3>
+        <address>
+        <p><i class="fa fa-map-marker-alt"></i><?php echo get_option('address'); ?></p>
+        <?php
                     $phone = str_replace("-", "", get_option('phoneno'));
                     $phone = str_replace(" ", "", $phone);
                     $phone = str_replace("(", "", $phone);
                     $phone = str_replace(")", "", $phone);
                     ?>
-                    <p><i class="fa fa-phone"></i>Ph.: <a href="tel:<?php echo $phone; ?>">+1 <?php echo get_option('phoneno'); ?> </a></p>
-                    <?php
+        <p><i class="fa fa-phone"></i>Ph.: <a href="tel:<?php echo $phone; ?>">+1 <?php echo get_option('phoneno'); ?> </a></p>
+        <?php
                     $fax = str_replace("-", "", get_option('fax'));
                     $fax = str_replace(" ", "", $fax);
                     $fax = str_replace("(", "", $fax);
                     $fax = str_replace(")", "", $fax);
                     ?>
-                    <p><i class="fa fa-print"></i>Fax:<a href="tel:<?php echo $fax; ?>"> <?php echo get_option('fax'); ?></a></p>
-                    <p><i class="fa fa-envelope"></i>Email: <a href="mailto:<?php echo get_option('emailid'); ?>"><?php echo get_option('emailid'); ?></a></p>
-                </address>
-            </div>
-        </div>
-        <div class="copyright">
-            <p>Copyright &copy; <?php echo date('Y'); ?> <span>Great West Graphics</span> . All Rights Reserved <br>Web Design by Nirvana Canada</p>
-            <p class="social-icon"><a href="<?php echo get_option('facebookid'); ?>" class="fab fa-facebook-f"></a> <a href="<?php echo get_option('twitterid'); ?>" class="fab fa-twitter"></a> <a href="<?php echo get_option('linkedinid'); ?>" class="fab fa-linkedin-in"></a> <a href="<?php echo get_option('gplusid'); ?>" class="fab fa-google-plus-g"></a> </p>
-        </div>
+        <p><i class="fa fa-print"></i>Fax:<a href="tel:<?php echo $fax; ?>"> <?php echo get_option('fax'); ?></a></p>
+        <p><i class="fa fa-envelope"></i>Email: <a href="mailto:<?php echo get_option('emailid'); ?>"><?php echo get_option('emailid'); ?></a></p>
+        </address>
+      </div>
     </div>
+    <div class="copyright">
+      <p>Copyright &copy; <?php echo date('Y'); ?> <span>Great West Graphics</span> . All Rights Reserved <br>
+        Web Design by Nirvana Canada</p>
+      <p class="social-icon"><a href="<?php echo get_option('facebookid'); ?>" class="fab fa-facebook-f"></a> <a href="<?php echo get_option('twitterid'); ?>" class="fab fa-twitter"></a> <a href="<?php echo get_option('linkedinid'); ?>" class="fab fa-linkedin-in"></a> <a href="<?php echo get_option('gplusid'); ?>" class="fab fa-google-plus-g"></a> </p>
+    </div>
+  </div>
 </footer>
+<a href="javascript:void(0)" class="quick-contact"><i class="fa fa-envelope"></i> Contact us</a>
+<div class="quick-contact-wrap"> <span class="close-contact"></span>
+  <h3>Contact us!</h3>
+  <div class="row form-field">
+            <?php echo do_shortcode('[contact-form-7 id="25471" title="Contact query"]');?>
+  </div>
+</div>
 <a href="#" title="scroll up" class="scrollup"></a> 
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/bootstrap.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/bootstrap-filestyle.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.flexslider.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.owl.js"></script> 
-<script src="<?php bloginfo('template_directory'); ?>/js/jquery.magnific.popup.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.magnific.popup.min.js"></script>
 <?php if (!is_single()) { ?>
-    <script src="<?php bloginfo('template_directory'); ?>/js/jquery.selectric.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.selectric.min.js"></script>
 <?php } ?>
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.combine.js"></script>
-
 <?php
 if (is_single()) {
     require_once 'single-js.php';
@@ -141,7 +146,7 @@ if (is_single()) {
 
 if (is_product_category() || is_shop() || is_single() || is_front_page()) {
     ?>
-    <script type="text/javascript">
+<script type="text/javascript">
         jQuery(".swatch-color").click(function () {
             jQuery(".swatch-color").removeClass("active");
             jQuery(this).addClass("active");
@@ -234,11 +239,9 @@ if (is_product_category() || is_shop() || is_single() || is_front_page()) {
             });
     <?php } ?>
 
-    </script>	
-
-    <?php
+    </script>
+<?php
 }
 ?>
 <?php wp_footer(); ?>
-</body>
-</html>
+</body></html>

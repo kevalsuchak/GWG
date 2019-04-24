@@ -52,6 +52,15 @@ $(document).click(function(fc)
     }
 });
 
+$('.quick-contact').click(function() {
+$(this).fadeOut(100);
+$(".quick-contact-wrap").fadeIn(100);
+});
+
+$('.close-contact').click(function() {
+$(".quick-contact").fadeIn(100);
+$(".quick-contact-wrap").fadeOut(100);
+});
 
 
 
