@@ -121,7 +121,7 @@ echo home_url(add_query_arg(array(), $wp->request));
     </div>
   </div>
 </footer>
-<a href="javascript:void(0)" class="quick-contact"><i class="fa fa-envelope"></i> Contact us</a>
+<a href="javascript:void(0)" class="quick-contact" style="width: 194px;"><i class="fa fa-envelope"></i> Get a Call Back</a>
 <div class="quick-contact-wrap"> <span class="close-contact"></span>
   <h3>Contact us!</h3>
   <div class="row form-field">
