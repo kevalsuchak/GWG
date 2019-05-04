@@ -182,28 +182,7 @@ require_once "config.php";
                                     </div></div></div>
 
                         </form>
-                        <div class="test-data">
-                            <h3>Test Card Information</h3>
-                            <p>Use these test card numbers with valid expiration month
-                                / year and CVC code for testing with this demo.</p>
-                            <table class="tutorial-table" cellspacing="0" cellpadding="0" width="100%">
-                                <tr>
-                                    <th>CARD NUMBER</th>
-                                    <th>BRAND</th>
-                                </tr>
-                                <tr>
-                                    <td>4242424242424242</td>
-                                    <td>Visa</td>
-                                </tr>
-                                <tr>
-                                    <td>4000056655665556</td>
-                                    <td>Visa (debit)</td>
-                                </tr>
-
-
-
-                            </table>
-                        </div>
+                        
                     </div>
                 </div>
             </div>
