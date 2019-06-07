@@ -94,7 +94,7 @@
 				$located = woo_variation_gallery()->template_path( 'product-thumbnails.php' );
 			}
 			
-			return $located;
+			return apply_filters( 'wvg_gallery_template_override_location', $located, $template_name );
 		}
 	}
 	
@@ -114,7 +114,7 @@
 				$template = woo_variation_gallery()->template_path( 'product-thumbnails.php' );
 			}
 			
-			return $template;
+			return apply_filters( 'wvg_gallery_template_part_override_location', $template, $slug );
 		}
 	}
 	

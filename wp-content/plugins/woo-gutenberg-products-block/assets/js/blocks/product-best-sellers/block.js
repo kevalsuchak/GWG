@@ -4,22 +4,20 @@
 import { __ } from '@wordpress/i18n';
 import { addQueryArgs } from '@wordpress/url';
 import apiFetch from '@wordpress/api-fetch';
-import { InspectorControls } from '@wordpress/editor';
+import classnames from 'classnames';
 import { Component, Fragment } from '@wordpress/element';
 import { debounce } from 'lodash';
 import Gridicon from 'gridicons';
-import {
-	PanelBody,
-	Placeholder,
-	RangeControl,
-	Spinner,
-} from '@wordpress/components';
+import { InspectorControls } from '@wordpress/editor';
+import { PanelBody, Placeholder, Spinner } from '@wordpress/components';
 import PropTypes from 'prop-types';
 
 /**
  * Internal dependencies
  */
 import getQuery from '../../utils/get-query';
+import GridContentControl from '../../components/grid-content-control';
+import GridLayoutControl from '../../components/grid-layout-control';
 import ProductCategoryControl from '../../components/product-category-control';
 import ProductPreview from '../../components/product-preview';
 
@@ -56,7 +54,7 @@ class ProductBestSellersBlock extends Component {
 	getProducts() {
 		apiFetch( {
 			path: addQueryArgs(
-				'/wc-pb/v3/products',
+				'/wc-blocks/v1/products',
 				getQuery( this.props.attributes, this.props.name )
 			),
 		} )
@@ -70,7 +68,13 @@ class ProductBestSellersBlock extends Component {
 
 	getInspectorControls() {
 		const { attributes, setAttributes } = this.props;
-		const { categories, catOperator, columns, rows } = attributes;
+		const {
+			categories,
+			catOperator,
+			columns,
+			contentVisibility,
+			rows,
+		} = attributes;
 
 		return (
 			<InspectorControls key="inspector">
@@ -78,19 +82,19 @@ class ProductBestSellersBlock extends Component {
 					title={ __( 'Layout', 'woo-gutenberg-products-block' ) }
 					initialOpen
 				>
-					<RangeControl
-						label={ __( 'Columns', 'woo-gutenberg-products-block' ) }
-						value={ columns }
-						onChange={ ( value ) => setAttributes( { columns: value } ) }
-						min={ wc_product_block_data.min_columns }
-						max={ wc_product_block_data.max_columns }
+					<GridLayoutControl
+						columns={ columns }
+						rows={ rows }
+						setAttributes={ setAttributes }
 					/>
-					<RangeControl
-						label={ __( 'Rows', 'woo-gutenberg-products-block' ) }
-						value={ rows }
-						onChange={ ( value ) => setAttributes( { rows: value } ) }
-						min={ wc_product_block_data.min_rows }
-						max={ wc_product_block_data.max_rows }
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Content', 'woo-gutenberg-products-block' ) }
+					initialOpen
+				>
+					<GridContentControl
+						settings={ contentVisibility }
+						onChange={ ( value ) => setAttributes( { contentVisibility: value } ) }
 					/>
 				</PanelBody>
 				<PanelBody
@@ -117,27 +121,24 @@ class ProductBestSellersBlock extends Component {
 	}
 
 	render() {
-		const { columns } = this.props.attributes;
-		const { loaded, products } = this.state;
-		const classes = [
-			'wc-block-products-grid',
-			'wc-block-best-selling-products',
-		];
-		if ( columns ) {
-			classes.push( `cols-${ columns }` );
-		}
-		if ( products && ! products.length ) {
-			if ( ! loaded ) {
-				classes.push( 'is-loading' );
-			} else {
-				classes.push( 'is-not-found' );
-			}
-		}
+		const { columns, contentVisibility } = this.props.attributes;
+		const { loaded, products = [] } = this.state;
+		const classes = classnames( {
+			'wc-block-products-grid': true,
+			'wc-block-best-selling-products': true,
+			[ `cols-${ columns }` ]: columns,
+			'is-loading': ! loaded,
+			'is-not-found': loaded && ! products.length,
+			'is-hidden-title': ! contentVisibility.title,
+			'is-hidden-price': ! contentVisibility.price,
+			'is-hidden-rating': ! contentVisibility.rating,
+			'is-hidden-button': ! contentVisibility.button,
+		} );
 
 		return (
 			<Fragment>
 				{ this.getInspectorControls() }
-				<div className={ classes.join( ' ' ) }>
+				<div className={ classes }>
 					{ products.length ? (
 						products.map( ( product ) => (
 							<ProductPreview product={ product } key={ product.id } />

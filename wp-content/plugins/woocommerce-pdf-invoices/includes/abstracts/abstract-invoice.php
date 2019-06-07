@@ -67,8 +67,8 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 	 */
 	public function __construct( $order_id ) {
 		parent::__construct();
+		$this->date      = get_post_meta( $order_id, '_bewpi_invoice_date', true );
 		$this->number    = get_post_meta( $order_id, '_bewpi_invoice_number', true );
-		$this->date      = apply_filters( 'wpi_invoice_date', get_post_meta( $order_id, '_bewpi_invoice_date', true ), $this );
 		$this->year      = date_i18n( 'Y', strtotime( $this->date ) );
 		$this->full_path = self::exists( $order_id );
 		$this->filename  = basename( $this->full_path );
@@ -285,7 +285,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 
 		if ( empty( $this->number ) ) {
 			// Use WooCommerce order numbers as invoice numbers?
-			if ( 'woocommerce_order_number' === WPI()->get_option( 'invoice_number_type' ) ) {
+			if ( 'woocommerce_order_number' === WPI()->get_option( 'template', 'invoice_number_type' ) ) {
 				$this->number = $this->order->get_order_number();
 			} else {
 				$this->number = $this->get_next_invoice_number();
@@ -293,7 +293,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 		}
 
 		if ( empty( $this->date ) ) {
-			$this->date = current_time( 'mysql' );
+			$this->date = apply_filters( 'wpi_invoice_date', current_time( 'mysql' ), $this );
 		}
 
 		$pdf_path        = $this->get_rel_pdf_path() . '/' . $this->get_formatted_number() . '.pdf';
@@ -628,25 +628,6 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 		$this->add_order_item_totals_total_row( $total_rows, $tax_display );
 
 		return apply_filters( 'wpi_get_invoice_total_rows', $total_rows, $this );
-	}
-
-	/**
-	 * Get formatted store address.
-	 *
-	 * @return string
-	 */
-	public function get_formatted_base_address() {
-		$address = array(
-			'company'   => WPI()->get_option( 'template', 'company_name' ),
-			'address_1' => WC()->countries->get_base_address(),
-			'address_2' => WC()->countries->get_base_address_2(),
-			'city'      => WC()->countries->get_base_city(),
-			'state'     => WC()->countries->get_base_state(),
-			'postcode'  => WC()->countries->get_base_postcode(),
-			'country'   => WC()->countries->get_base_country(),
-		);
-
-		return WC()->countries->get_formatted_address( $address ) . '<br>';
 	}
 
 	/**

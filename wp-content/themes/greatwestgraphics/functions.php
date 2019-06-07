@@ -1456,6 +1456,216 @@ function cfwc_add_custom_data_to_order($item, $cart_item_key, $values, $order) {
 
 add_action('woocommerce_checkout_create_order_line_item', 'cfwc_add_custom_data_to_order', 10, 4);
 
+
+add_action( 'woocommerce_after_order_notes', 'my_custom_checkout_field' );
+
+function my_custom_checkout_field( $checkout ) {
+
+        global $woocommerce;
+
+       
+       
+        // Get the Cart's total number of products
+        $cart_item = WC()->cart;
+        $upload_your_network = $cart_item->cart_contents;
+       
+        $hidden_fields ='';
+        foreach( $upload_your_network as  $key=>$val):
+           
+             if ($val['upload_your_network']):          
+                $hidden_fields .= '<input type="hidden" name="upload_your_network" value="'.$val['upload_your_network'].'"/>';
+             endif;
+             if ($val['mlt_dlc_val']):          
+                $hidden_fields .= '<input type="hidden" name="mlt_dlc_val" value="'.$val['mlt_dlc_val'].'"/>';
+             endif;
+             
+        endforeach;    
+        echo $hidden_fields;
+       
+
+
+    }
+
+add_action('woocommerce_checkout_update_order_meta', 'gwg_checkout_field_update_order_meta');
+ 
+function gwg_checkout_field_update_order_meta( $order_id ) {
+    
+        if ($_POST['upload_your_network']) update_post_meta( $order_id, 'upload_your_network', esc_attr($_POST['upload_your_network']));                
+        if ($_POST['mlt_dlc_val']) update_post_meta( $order_id, 'mlt_dlc_val', esc_attr($_POST['mlt_dlc_val']));
+    
+}
+
+/**
+ * Display field value on the order edit page
+ */
+add_action( 'woocommerce_admin_order_data_after_billing_address', 'gwg_checkout_field_display_admin_order_meta', 10, 1 );
+
+function gwg_checkout_field_display_admin_order_meta($order){
+   if(get_post_meta( $order->get_id(), 'upload_your_network', true )){
+    $upload_your_network = get_post_meta( $order->get_id(), 'upload_your_network', true );
+    $upload_your_network_arr = explode(',', rtrim($upload_your_network, ","));
+        $inil = 1;
+        foreach ($upload_your_network_arr as $val)
+            $url_file .= '<a target="_blank" href="' . $val . '">Download ' . $inil++ . '</a>,';
+
+        $url_file = rtrim($url_file, ",");
+        $name .= sprintf(
+                '<p>Uploaded Your Artwork: %s</p>', $url_file);
+        echo   $name;   
+    }
+
+
+    if(get_post_meta( $order->get_id(), 'mlt_dlc_val', true )){
+        $name ='';
+        $mlt_dlc_val = get_post_meta( $order->get_id(), 'mlt_dlc_val', true );
+        $mlt_dlc_val_arr = explode('|', $mlt_dlc_val);
+        if (count($mlt_dlc_val_arr)) {
+
+            foreach ($mlt_dlc_val_arr as $mlt_type) {
+
+                $mlt_type = rtrim($mlt_type, ",");
+                $mlt_type_arr = explode(',', $mlt_type);
+                if ($mlt_type_arr[0]) {
+                    $print_type .= $mlt_type_arr[0] . ',';
+                }
+
+                if ($mlt_type_arr[0]=='Print') {
+                    $loc_type_arr = explode('_', $mlt_type_arr[1]);
+                    $loc_name = ucwords($loc_type_arr[0]) . ' ' . $loc_type_arr[1];
+                    $location_type .= $loc_name . ',';
+                } else if($mlt_type_arr[0]=='Embroidery' || $mlt_type_arr[0]=='Name' || $mlt_type_arr[0]=='Number'){
+                    $loc_type_arr = explode('_', $mlt_type_arr[2]);
+                    $loc_name = ucwords($loc_type_arr[0]) . ' ' . $loc_type_arr[1];
+                    $location_type .= $loc_name . 'Inches square,';
+                    
+                }
+
+
+                if ($mlt_type_arr[2] && $mlt_type_arr[0]=='Print') {
+                    $colour_val = trim(preg_replace('/\s+/', ' ', $mlt_type_arr[2]));
+                    $ttl_clt_val = $ttl_clt_val + $colour_val;
+                    $colour_type .= 'Colour ' . $colour_val . ',';
+                }
+            }
+
+
+
+            if ($print_type) {
+                $print_type = rtrim($print_type, ",");
+                $name .= sprintf(
+                        '<p>Print Type: %s</p>', esc_html($print_type)
+                );
+            }
+
+
+            if ($location_type) {
+                $location_type = rtrim($location_type, ",");
+                $name .= sprintf(
+                        '<p>Location Type: %s</p>', esc_html($location_type)
+                );
+            }
+
+            if ($colour_type) {
+                $colour_type = rtrim($colour_type, ",");
+                $name .= sprintf(
+                        '<p>Colour: %s</p>', esc_html($colour_type)
+                );
+            }
+        }
+        echo $name;
+    }
+
+    
+    
+}
+
+
+
+add_action( 'woocommerce_email_order_meta', 'gwg_add_email_order_meta', 10, 3 );
+
+function gwg_add_email_order_meta( $order_obj, $sent_to_admin, $plain_text ){
+    $order_id = $order_obj->get_order_number();
+    if(get_post_meta( $order_id, 'upload_your_network', true )){
+        $artwork ='';
+        $upload_your_network = get_post_meta($order_id, 'upload_your_network', true );
+        $upload_your_network_arr = explode(',', rtrim($upload_your_network, ","));
+            $inil = 1;
+            foreach ($upload_your_network_arr as $val)
+                $url_file .= '<a target="_blank" href="' . $val . '">Download ' . $inil++ . '</a>,';
+    
+            $url_file = rtrim($url_file, ",");
+            $artwork .= sprintf(
+                    '<p>Uploaded Your Artwork: %s</p>', $url_file);
+
+            echo   $artwork;       
+              
+        }
+    
+    
+        if(get_post_meta($order_id, 'mlt_dlc_val', true )){
+            $name ='';
+            $mlt_dlc_val = get_post_meta( $order_id, 'mlt_dlc_val', true );
+            $mlt_dlc_val_arr = explode('|', $mlt_dlc_val);
+            if (count($mlt_dlc_val_arr)) {
+    
+                foreach ($mlt_dlc_val_arr as $mlt_type) {
+    
+                    $mlt_type = rtrim($mlt_type, ",");
+                    $mlt_type_arr = explode(',', $mlt_type);
+                    if ($mlt_type_arr[0]) {
+                        $print_type .= $mlt_type_arr[0] . ',';
+                    }
+    
+                    if ($mlt_type_arr[0]=='Print') {
+                        $loc_type_arr = explode('_', $mlt_type_arr[1]);
+                        $loc_name = ucwords($loc_type_arr[0]) . ' ' . $loc_type_arr[1];
+                        $location_type .= $loc_name . ',';
+                    } else if($mlt_type_arr[0]=='Embroidery' || $mlt_type_arr[0]=='Name' || $mlt_type_arr[0]=='Number'){
+                        $loc_type_arr = explode('_', $mlt_type_arr[2]);
+                        $loc_name = ucwords($loc_type_arr[0]) . ' ' . $loc_type_arr[1];
+                        $location_type .= $loc_name . 'Inches square,';
+                        
+                    }
+    
+    
+                    if ($mlt_type_arr[2] && $mlt_type_arr[0]=='Print') {
+                        $colour_val = trim(preg_replace('/\s+/', ' ', $mlt_type_arr[2]));
+                        $ttl_clt_val = $ttl_clt_val + $colour_val;
+                        $colour_type .= 'Colour ' . $colour_val . ',';
+                    }
+                }
+    
+    
+    
+                if ($print_type) {
+                    $print_type = rtrim($print_type, ",");
+                    $name .= sprintf(
+                            '<p>Print Type: %s</p>', esc_html($print_type)
+                    );
+                }
+    
+    
+                if ($location_type) {
+                    $location_type = rtrim($location_type, ",");
+                    $name .= sprintf(
+                            '<p>Location Type: %s</p>', esc_html($location_type)
+                    );
+                }
+    
+                if ($colour_type) {
+                    $colour_type = rtrim($colour_type, ",");
+                    $name .= sprintf(
+                            '<p>Colour: %s</p>', esc_html($colour_type)
+                    );
+                }
+            }
+            echo $name;
+        }
+    
+
+}
+
+
 /**
  * add custom fields for single product end
  * */

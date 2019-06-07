@@ -14,7 +14,6 @@
  * @package WooCommerce_PDF_Invoices/Templates
  * @version 0.0.1
  */
-
 ?>
 
 <table>
@@ -30,25 +29,7 @@
 		</td>
 
 		<td>
-			<?php
-			if ( BEWPI_WC_Core_Compatibility::is_wc_version_gte_3_0() ) {
-				echo $invoice->get_formatted_base_address();
-			} else {
-				echo nl2br( WPI()->get_option( 'template', 'company_address' ) ) . '<br>';
-			}
-
-			if ( ! empty( $company_phone ) ) {
-				echo sprintf( __( 'Phone: %s', 'woocommerce-pdf-invoices' ), $company_phone ) . '<br>';
-			}
-
-			if ( ! empty( $company_email_address ) ) {
-				echo sprintf( __( 'Email: %s', 'woocommerce-pdf-invoices' ), $company_email_address ) . '<br>';
-			}
-
-			if ( ! empty( $company_vat_id ) ) {
-				printf( __( 'VAT ID: %s', 'woocommerce-pdf-invoices' ), $company_vat_id );
-			}
-			?>
+			<?php echo WPI()->get_formatted_company_address(); ?>
 		</td>
 	</tr>
 </table>

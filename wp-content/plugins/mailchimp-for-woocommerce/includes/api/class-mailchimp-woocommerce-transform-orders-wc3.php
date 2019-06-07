@@ -75,7 +75,11 @@ class MailChimp_WooCommerce_Transform_Orders
 
         // if we have a campaign id let's set it now.
         if (!empty($this->campaign_id)) {
-            $order->setCampaignId($this->campaign_id);
+            try {
+                $order->setCampaignId($this->campaign_id);
+            } catch (\Exception $e) {
+                mailchimp_log('transform_order_set_campaign_id.error', 'No campaign added to order, with provided ID: '. $this->campaign_id. ' :: '. $e->getMessage(). ' :: in '.$e->getFile().' :: on '.$e->getLine());
+            }
         }
 
         $order->setProcessedAt($woo->get_date_created()->setTimezone(new \DateTimeZone('UTC')));
@@ -111,7 +115,7 @@ class MailChimp_WooCommerce_Transform_Orders
         }
 
         // set the total
-        $order->setOrderTotal($woo->get_total());
+        $order->setOrderTotal($order_total = $woo->get_total());
 
         // set the order URL if it's valid.
         if (($view_order_url = $woo->get_view_order_url()) && wc_is_valid_url($view_order_url)) {
@@ -202,9 +206,10 @@ class MailChimp_WooCommerce_Transform_Orders
         $customer->setOrdersCount($stats->count);
         $customer->setTotalSpent($stats->total);
 
-        // we are saving the post meta for subscribers on each order... so if they have subscribed on checkout
-        $subscriber_meta = get_post_meta($order->get_id(), 'mailchimp_woocommerce_is_subscribed', true);
-        $subscribed_on_order = $subscriber_meta === '' ? false : (bool) $subscriber_meta;
+        // we now hold this data inside the customer object for usage in the order handler class
+        // we only update the subscriber status on a member IF they were subscribed.
+        $subscribed_on_order = $customer->wasSubscribedOnOrder($order->get_id());
+
         $customer->setOptInStatus($subscribed_on_order);
 
         $doi = mailchimp_list_has_double_optin();

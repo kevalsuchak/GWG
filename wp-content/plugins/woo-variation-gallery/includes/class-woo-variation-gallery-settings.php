@@ -202,4 +202,5 @@
 		}
 		
 		new Woo_Variation_Gallery_Settings();
+	
 	endif;
