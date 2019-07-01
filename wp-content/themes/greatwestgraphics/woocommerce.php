@@ -42,7 +42,7 @@ if (is_shop()) { ?>
 
                            <?php  $cnt= 0; if ( have_posts() ) : 
 
-				echo do_shortcode('[ajax_load_more post_type="product" posts_per_page="6" transition="masonry" masonry_selector=".product-box"  masonry_animation="none"]');
+				echo do_shortcode('[ajax_load_more post_type="product" posts_per_page="6"  masonry_selector=".product-box" ]');
 
 		   else : ?>
 			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
@@ -185,8 +185,7 @@ if($children) { ?>
 
                            <?php  $cnt= 0; if ( have_posts() ) : 
 
-				echo do_shortcode('[ajax_load_more post_type="product" posts_per_page="6" transition="masonry" masonry_selector=".product-box" taxonomy="'. $tax .'" taxonomy_terms="'.$term_slug.'"   masonry_animation="none"]');
-
+woocommerce_content();
 		   else : ?>
 			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
 			<?php endif; ?>
@@ -198,7 +197,7 @@ if($children) { ?>
                  
                    
         </div>
-        <div style="display:none;"><?php wp_pagenavi(); ?> </div> 
+        <?php woocommerce_pagination(); ?>  
 
         </div>
 
