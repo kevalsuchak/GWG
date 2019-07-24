@@ -37,7 +37,7 @@ get_header(); ?>
             <div class="image-box"> <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(),'full'); ?>" alt="<?php the_title(); ?>"/> </div>
 		   <?php }?>
             <h1><?php the_title();?></h1>            
-            <p class="post-date"><?php echo date('F j, Y',strtotime($post->post_modified));  ?></p>
+            <p class="post-date"><?php echo date('F j, Y',strtotime($post->post_date));  ?></p>
            <?php the_content();?>
             </article>        
             

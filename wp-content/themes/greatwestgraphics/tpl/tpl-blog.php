@@ -40,7 +40,7 @@
             <div class="image-box"> <img src="<?php echo $featured_img_url ?>" width="400" height="267" alt=""> </div>
             <h3><?php the_title(); ?></h3>
             <p> <?php echo wp_trim_words( get_the_content(), 25, '...'); ?></p>
-            <p class="post-date"><?php echo date('F j, Y',strtotime($post->post_modified));  ?></p>
+            <p class="post-date"><?php echo date('F j, Y',strtotime($post->post_date));  ?></p>
             <p class="read-story">Read More</p>
             </a> </article>
 		<?php 
