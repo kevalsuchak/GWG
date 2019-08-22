@@ -804,18 +804,15 @@ function csm_template_loop_product_price() {
        
         $product = wc_get_product($product->id);
         // Get children product variation IDs in an array
-        $children_ids = $product->get_children();
-        // Get the first ID value
-        $children_id = reset($children_ids); 
-        $product = wc_get_product( $children_id );
-        if($product->get_sale_price())
-            $price = $product->get_sale_price();
-        else
-            $price = $product->get_regular_price();
+        $price = $product->get_variation_regular_price('min');
+        //if($product->get_sale_price())
+         //   $price = $product->get_sale_price();
+        //else
+        //    $price = $product->get_regular_price();
        
         $srprice_12 = round(($price*12*$markup_price_12)/12,2);
         $srprice_144 = round(($price*144*$markup_price_144)/144,2);
-        echo '<p class="price"><small>12 - '.$srprice_12.' CAD</small><small>144 - '.$srprice_144.' CAD</small></p>';
+        echo '<p class="price asd"><small>12 - '.$srprice_12.' CAD</small><small>144 - '.$srprice_144.' CAD</small></p>';
         ?>
          <div class="color-wrap">
                 <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
