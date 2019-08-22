@@ -27,35 +27,24 @@ if (is_shop()) { ?>
                <?php dynamic_sidebar( 'sidebar-1' ); ?>
           </div>
         </div>
-      </div>   
-
-
-
+      </div>  
     <!--Main Content-->
-
-
-
         <div class="col-md-8 aside-right"> 
                         <?php if (have_posts()) : ?>
-
                             <div class="clearfix"></div>
-
                            <?php  $cnt= 0; if ( have_posts() ) : 
-
-				echo do_shortcode('[ajax_load_more post_type="product" posts_per_page="6"  masonry_selector=".product-box" ]');
-
-		   else : ?>
-			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
-			<?php endif; ?>
+                               woocommerce_content();
+                            else : ?>
+                            <p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
+                            <?php endif; ?>
                         <?php else: ?>	
 
                             <p><?php _e('Sorry, no posts matched your criteria.'); ?></p>
 
-                        <?php endif; ?>	
-                 
+                        <?php endif; ?>	                 
                    
         </div>
-        <div style="display:none;"><?php wp_pagenavi(); ?> </div>      
+        <?php woocommerce_pagination(); ?>       
         </div>
 
    
