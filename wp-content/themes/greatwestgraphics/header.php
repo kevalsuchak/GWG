@@ -91,7 +91,9 @@ document.addEventListener( 'wpcf7mailsent', function( event ) {
 }, false );
 </script>
 
-
+<?php if(is_front_page()) {?>
+<meta name="google-site-verification" content="RBCZJo_lUARxdHbTv9O9vd8Ri6fwrOJsrtRIBJnjwQc" />
+<?php }?>
 </head>
 
 <body <?php body_class(); ?>>
