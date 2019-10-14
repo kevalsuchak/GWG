@@ -213,6 +213,8 @@ header .cart-bag i { font-size: 18px }
 .search-icon { display: inline-block; color: #fff; float: left; margin: 11px 5px 0 0; }
 .search-icon i { font-size: 17px !important; cursor: pointer }
 .search-wrap { display: none; position: absolute; top: 100%; right: 0; background: #e53842; z-index: 999999; width: 100%; max-width: 405px; padding: 9px; }
+.search-wrap .selectric-wrapper{ margin:0 0 5px}
+header .search-wrap form input[type="submit"]{ top:auto; bottom:12px;}
 .search-wrap .screen-reader-text { display: none !important }
 .search-wrap form > div { position: relative; }
 .search-wrap form input[type="search"] { border-color: #fff; padding-right: 40px; }
@@ -488,7 +490,7 @@ header #yith-ajaxsearchform .search-navigation, .inner-banner.has-search #yith-a
 .inner-banner.has-search #yith-ajaxsearchform select, .inner-banner.has-search input[type="search"] { margin-bottom: 0}
 .inner-banner.has-search .heading { float: left; margin: 15px 0 0; }
 .inner-banner.has-search .description { overflow: hidden }
-.inner-banner.has-search .searchBox { display: block !important; height: auto !important; float: right; position: static; background-color: #0c3963 }
+.inner-banner.has-search .searchBox { display: block !important; height: auto !important; float: right; position: static; background-color: #0c3963;opacity: 1.0 !important; }
 .inner-banner.has-search .searchBox .selectric-wrapper { display: none !important }
 /*****offers*****/
 
