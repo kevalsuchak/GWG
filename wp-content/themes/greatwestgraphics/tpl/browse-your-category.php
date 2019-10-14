@@ -6,7 +6,7 @@ get_header();
 ?>
 
 <!--Main Banner-->
-<section class="inner-banner margin-top">
+<section class="inner-banner has-search margin-top">
     <div class="bg-wrap">
         <?php if (has_post_thumbnail())
             the_post_thumbnail('full');
@@ -18,6 +18,7 @@ get_header();
     <div class="container">
         <div class="description">
             <h1 class="heading"><?php the_title(); ?></h1>
+            <div class="searchBox search-wrap"><?php echo do_shortcode('[yith_woocommerce_ajax_search]');?></div>
         </div>
     </div>
 </section>

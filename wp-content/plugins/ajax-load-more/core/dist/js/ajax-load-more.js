@@ -100,7 +100,7 @@ var ajaxloadmore =
 Object.defineProperty(exports, "__esModule", {
    value: true
 });
-exports.getOffset = exports.almScroll = exports.start = exports.tracking = exports.filter = undefined;
+exports.render = exports.getOffset = exports.almScroll = exports.start = exports.tracking = exports.tab = exports.filter = undefined;
 
 var _axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 
@@ -136,13 +136,13 @@ var _almDomParser = __webpack_require__(/*! ./helpers/almDomParser */ "./core/sr
 
 var _almDomParser2 = _interopRequireDefault(_almDomParser);
 
+var _stripEmptyNodes = __webpack_require__(/*! ./helpers/stripEmptyNodes */ "./core/src/js/helpers/stripEmptyNodes.js");
+
+var _stripEmptyNodes2 = _interopRequireDefault(_stripEmptyNodes);
+
 var _queryParams = __webpack_require__(/*! ./helpers/queryParams */ "./core/src/js/helpers/queryParams.js");
 
 var queryParams = _interopRequireWildcard(_queryParams);
-
-var _restAPI = __webpack_require__(/*! ./helpers/restAPI */ "./core/src/js/helpers/restAPI.js");
-
-var restAPI_Opts = _interopRequireWildcard(_restAPI);
 
 var _resultsText = __webpack_require__(/*! ./modules/resultsText */ "./core/src/js/modules/resultsText.js");
 
@@ -175,6 +175,10 @@ var _fadeOut2 = _interopRequireDefault(_fadeOut);
 var _filtering = __webpack_require__(/*! ./modules/filtering */ "./core/src/js/modules/filtering.js");
 
 var _filtering2 = _interopRequireDefault(_filtering);
+
+var _noResults = __webpack_require__(/*! ./modules/noResults */ "./core/src/js/modules/noResults.js");
+
+var _noResults2 = _interopRequireDefault(_noResults);
 
 var _srcsetPolyfill = __webpack_require__(/*! ./helpers/srcsetPolyfill */ "./core/src/js/helpers/srcsetPolyfill.js");
 
@@ -292,6 +296,10 @@ var alm_is_filtering = false;
       alm.post_id = el.dataset.postId;
       alm.id = el.dataset.id ? el.dataset.id : '';
 
+      // No results template
+      var alm_no_results = el.querySelector('.alm-no-results');
+      alm.no_results = alm_no_results ? alm_no_results.innerHTML : '';
+
       // Shortcode Params 
       alm.repeater = alm.listing.dataset.repeater; // Repeaters
       alm.theme_repeater = alm.listing.dataset.themeRepeater;
@@ -316,7 +324,7 @@ var alm_is_filtering = false;
       alm.transition = alm.listing.dataset.transition; // Transition
       alm.transition_container = alm.listing.dataset.transitionContainer; // Transition Container
       alm.tcc = alm.listing.dataset.transitionContainerClasses; // Transition Container Classes
-      alm.speed = alm_localize.speed ? parseInt(alm_localize.speed) : 250;
+      alm.speed = alm_localize.speed ? parseInt(alm_localize.speed) : 200;
       alm.images_loaded = alm.listing.dataset.imagesLoaded ? alm.listing.dataset.imagesLoaded : false;
       alm.destroy_after = alm.listing.dataset.destroyAfter ? alm.listing.dataset.destroyAfter : '';
       alm.orginal_posts_per_page = parseInt(alm.listing.dataset.postsPerPage); // Used for paging add-on
@@ -349,6 +357,7 @@ var alm_is_filtering = false;
       alm.addons.single_post_init_id = alm.listing.dataset.singlePostId;
       alm.addons.single_post_taxonomy = alm.listing.dataset.singlePostTaxonomy;
       alm.addons.single_post_excluded_terms = alm.listing.dataset.singlePostExcludedTerms;
+      alm.addons.single_post_progress_bar = alm.listing.dataset.singlePostProgressBar;
 
       alm.addons.comments = alm.listing.dataset.comments; // Comments add-on      
       alm.addons.comments_post_id = alm.listing.dataset.comments_post_id; // current post id
@@ -358,6 +367,8 @@ var alm_is_filtering = false;
       alm.addons.comments_style = alm.listing.dataset.comments_style;
       alm.addons.comments_template = alm.listing.dataset.comments_template;
       alm.addons.comments_callback = alm.listing.dataset.comments_callback;
+
+      alm.addons.tabs = alm.listing.dataset.tabs;
 
       alm.addons.filters = alm.listing.dataset.filters;
 
@@ -397,11 +408,17 @@ var alm_is_filtering = false;
       /* Paging */
       if (alm.addons.paging === 'true') {
          alm.addons.paging = true;
-         alm.addons.paging_controls = alm.listing.dataset.pagingControls ? true : false;
+         alm.addons.paging_init = true;
+         alm.addons.paging_controls = alm.listing.dataset.pagingControls === 'true' ? true : false;
          alm.addons.paging_show_at_most = alm.listing.dataset.pagingShowAtMost;
          alm.addons.paging_classes = alm.listing.dataset.pagingClasses;
-         alm.addons.paging_init = true;
          alm.addons.paging_show_at_most = alm.addons.paging_show_at_most === undefined ? 7 : alm.addons.paging_show_at_most;
+
+         alm.addons.paging_first_label = alm.listing.dataset.pagingFirstLabel;
+         alm.addons.paging_previous_label = alm.listing.dataset.pagingPreviousLabel;
+         alm.addons.paging_next_label = alm.listing.dataset.pagingNextLabel;
+         alm.addons.paging_last_label = alm.listing.dataset.pagingLastLabel;
+
          // If preloaded, pause ALM	
          alm.pause = alm.addons.preloaded === 'true' ? true : alm.pause;
       } else {
@@ -413,6 +430,7 @@ var alm_is_filtering = false;
       if (alm.addons.filters === 'true') {
          alm.addons.filters = true;
 
+         alm.addons.filters_url = alm.listing.dataset.filtersUrl === 'true' ? true : false;
          alm.addons.filters_paging = alm.listing.dataset.filtersPaging === 'true' ? true : false;
          alm.addons.filters_scroll = alm.listing.dataset.filtersScroll === 'true' ? true : false;
          alm.addons.filters_scrolltop = alm.listing.dataset.filtersScrolltop ? alm.listing.dataset.filtersScrolltop : '30';
@@ -433,6 +451,25 @@ var alm_is_filtering = false;
          alm.addons.filters = false;
       }
       /* End Filters  */
+
+      /* TABS */
+      if (alm.addons.tabs === 'true') {
+         alm.addons.tabs = true;
+         alm.addons.tab_template = alm.listing.dataset.tabTemplate ? alm.listing.dataset.tabTemplate : '';
+
+         // Set current template		
+         setTimeout(function () {
+            //window.almTabsOnLoad(alm);
+         }, 500);
+         if (typeof almTabsOnLoad === 'function' && window.location.hash) {
+            //alm.addons.tab_template = window.almTabsOnLoad(alm);
+         }
+
+         alm.addons.tabs_resturl = alm.listing.dataset.tabsRestUrl ? alm.listing.dataset.tabsRestUrl : '';
+      } else {
+         alm.addons.tabs = false;
+      }
+      /* End TABS  */
 
       /* REST API */
       if (alm.extensions.restapi === 'true') {
@@ -534,6 +571,7 @@ var alm_is_filtering = false;
       alm.addons.single_post_order = alm.addons.single_post_order === undefined ? 'previous' : alm.addons.single_post_order;
       alm.addons.single_post_taxonomy = alm.addons.single_post_taxonomy === undefined ? '' : alm.addons.single_post_taxonomy;
       alm.addons.single_post_excluded_terms = alm.addons.single_post_excluded_terms === undefined ? '' : alm.addons.single_post_excluded_terms;
+      alm.addons.single_post_progress_bar = alm.addons.single_post_progress_bar === undefined ? '' : alm.addons.single_post_progress_bar;
       alm.addons.single_post_title_template = alm.listing.dataset.singlePostTitleTemplate;
       alm.addons.single_post_siteTitle = alm.listing.dataset.singlePostSiteTitle;
       alm.addons.single_post_siteTagline = alm.listing.dataset.singlePostSiteTagline;
@@ -641,6 +679,7 @@ var alm_is_filtering = false;
       alm.resultsText = document.querySelector('.alm-results-text');
       if (alm.resultsText) {
          alm.resultsText.setAttribute('aria-live', 'polite');
+         alm.resultsText.setAttribute('aria-atomic', 'true');
       } else {
          alm.resultsText = false;
       }
@@ -652,6 +691,11 @@ var alm_is_filtering = false;
        */
 
       alm.AjaxLoadMore.loadPosts = function () {
+
+         if (typeof almOnChange === 'function') {
+            window.almOnChange(alm);
+         }
+
          if (!alm.disable_ajax) {
             // Check for ajax blocker
             if (!alm.addons.paging) {
@@ -698,14 +742,14 @@ var alm_is_filtering = false;
       alm.AjaxLoadMore.ajax = function (queryType) {
 
          // Default ALM action
-         var action = 'get_posts';
+         var action = 'alm_get_posts';
 
          // ACF Params
          alm.acf_array = '';
          if (alm.extensions.acf) {
             // Custom query for the Repeater / Gallery / Flexible Content field types
             if (alm.extensions.acf_field_type !== 'relationship') {
-               action = 'acf';
+               action = 'alm_acf';
             }
             alm.acf_array = {
                'acf': 'true',
@@ -718,7 +762,7 @@ var alm_is_filtering = false;
          // Nextpage Params
          alm.nextpage_array = '';
          if (alm.addons.nextpage) {
-            action = 'nextpage';
+            action = 'alm_nextpage';
             alm.nextpage_array = {
                'nextpage': 'true',
                'urls': alm.addons.nextpage_urls,
@@ -742,7 +786,7 @@ var alm_is_filtering = false;
          // Comment Params
          alm.comments_array = '';
          if (alm.addons.comments === 'true') {
-            action = 'comments';
+            action = 'alm_comments';
             alm.posts_per_page = alm.addons.comments_per_page;
             alm.comments_array = {
                'comments': 'true',
@@ -758,7 +802,7 @@ var alm_is_filtering = false;
          // Users Params
          alm.users_array = '';
          if (alm.addons.users) {
-            action = 'users';
+            action = 'alm_users';
             alm.users_array = {
                'users': 'true',
                'role': alm.listing.dataset.usersRole,
@@ -784,6 +828,8 @@ var alm_is_filtering = false;
          // REST API
          if (alm.extensions.restapi) {
             alm.AjaxLoadMore.restapi(alm, action, queryType);
+         } else if (alm.addons.tabs) {
+            alm.AjaxLoadMore.tabs(alm);
          }
 
          // Standard ALM
@@ -819,14 +865,11 @@ var alm_is_filtering = false;
             return config;
          });
 
-         // Get REST API || admin-ajax URL        
-         var ajaxURL = restAPI_Opts.almGetAjaxUrl(action);
-
-         // Get the action value
-         var action_name = restAPI_Opts.almGetAjaxAction(action);
+         // Get admin-ajax.php URL        
+         var ajaxURL = alm_localize.ajaxurl;
 
          // Get data params
-         var params = queryParams.almGetAjaxParams(alm, action_name, queryType); // [./helpers/queryParams.js
+         var params = queryParams.almGetAjaxParams(alm, action, queryType); // [./helpers/queryParams.js
 
          // Send HTTP request via Axios
          _axios2.default.get(ajaxURL, { params: params }).then(function (response) {
@@ -849,13 +892,68 @@ var alm_is_filtering = false;
             }
          }).catch(function (error) {
             // Error            
-            alm.AjaxLoadMore.error(error);
+            alm.AjaxLoadMore.error(error, 'adminajax');
+         });
+      };
+
+      /**  
+      * tabs
+       * Send request to the WP REST API
+       *
+       * @param {*} alm | ALm object
+       * @since 5.2.0
+       */
+      alm.AjaxLoadMore.tabs = function (alm) {
+
+         var alm_rest_url = alm.addons.tabs_resturl + 'ajaxloadmore/tab';
+
+         var params = {
+            post_id: alm.post_id,
+            template: alm.addons.tab_template
+
+            // Axios Interceptor for nested data objects
+         };_axios2.default.interceptors.request.use(function (config) {
+            config.paramsSerializer = function (params) {
+               // Qs is already included in the Axios package
+               return qs.stringify(params, {
+                  arrayFormat: 'brackets',
+                  encode: false
+               });
+            };
+            return config;
+         });
+
+         // Send Ajax request
+         _axios2.default.get(alm_rest_url, { params: params }).then(function (response) {
+
+            // Success            
+            var results = response.data; // Get data from response
+            var html = results.html;
+
+            // Create object to pass to success()
+            var obj = {
+               'html': html,
+               'meta': {
+                  'postcount': 1,
+                  'totalposts': 1
+               }
+            };
+            alm.AjaxLoadMore.success(obj, false); // Send data
+
+
+            // Callback to Tabs add-on
+            if (typeof almTabLoaded === 'function') {
+               window.almTabLoaded(alm);
+            }
+         }).catch(function (error) {
+            // Error            
+            alm.AjaxLoadMore.error(error, 'restapi');
          });
       };
 
       /**  
       * restapi
-       * Send request to the WP RESP APT
+       * Send request to the WP REST API
        *
        * @param {*} alm | ALm object
        * @param {*} action | Ajax action
@@ -911,7 +1009,7 @@ var alm_is_filtering = false;
             alm.AjaxLoadMore.success(obj, false); // Send data
          }).catch(function (error) {
             // Error            
-            alm.AjaxLoadMore.error(error);
+            alm.AjaxLoadMore.error(error, 'restapi');
          });
       };
 
@@ -941,8 +1039,9 @@ var alm_is_filtering = false;
 
          var isPaged = false;
 
-         // Create `.alm-reveal` div                   
-         var reveal = document.createElement('div');
+         // Create `.alm-reveal` element                   
+         //let reveal = document.createElement('div');
+         var reveal = alm.container_type === 'table' ? document.createElement('tbody') : document.createElement('div');
          alm.el = reveal;
          reveal.style.opacity = 0;
          reveal.style.height = 0;
@@ -954,7 +1053,7 @@ var alm_is_filtering = false;
          var html, meta, total;
 
          if (is_cache) {
-            // If cached don't look for json data - we won't be querying the DB.
+            // If Cache, do not look for json data as we won't be querying the DB.
             html = data;
          } else {
             // Standard ALM query results
@@ -993,6 +1092,9 @@ var alm_is_filtering = false;
                if (typeof almEmpty === 'function') {
                   window.almEmpty(alm);
                }
+               if (alm.no_results) {
+                  (0, _noResults2.default)(alm.content, alm.no_results);
+               }
             }
 
             // isPaged
@@ -1014,7 +1116,6 @@ var alm_is_filtering = false;
          /*
           *  Set localized variables
           */
-
          (0, _setLocalizedVars2.default)(alm);
 
          /*
@@ -1035,7 +1136,6 @@ var alm_is_filtering = false;
                   reveal.dataset.page = alm.page;
                   reveal.dataset.id = alm.addons.single_post_id;
                   reveal.dataset.title = alm.addons.single_post_title;
-
                   reveal.innerHTML = alm.html;
                } else {
 
@@ -1070,10 +1170,10 @@ var alm_is_filtering = false;
                            total = pages + total; // Get new total w/ CTAs added
                         }
 
-                        // Parse HTML to split data into pages
-                        var _data = (0, _almDomParser2.default)(alm.html, 'text/html');
+                        // Parse returned HTML and strip empty nodes
+                        var _data = (0, _stripEmptyNodes2.default)((0, _almDomParser2.default)(alm.html, 'text/html'));
 
-                        // Slice data array into an array of individual pages
+                        // Slice data array into individual pages (array)
                         for (var i = 0; i < total; i += posts_per_page) {
                            return_data.push(_data.slice(i, posts_per_page + i));
                         }
@@ -1271,30 +1371,72 @@ var alm_is_filtering = false;
                            alm.AjaxLoadMore.transitionEnd();
                         }
                      }
+
+               // *****
+               // TABS - Trigger almTabsSetHeight callback in Tabs add-on
+               // *****
+               if (typeof almTabsSetHeight === 'function') {
+                  if (alm.images_loaded === 'true') {
+                     imagesLoaded(reveal, function () {
+                        setTimeout(function () {
+                           (0, _fadeIn2.default)(alm.listing, alm.speed);
+                           setTimeout(function () {
+                              window.almTabsSetHeight(alm);
+                           }, alm.speed);
+                        }, alm.speed + 1);
+                     });
+                  } else {
+                     setTimeout(function () {
+                        (0, _fadeIn2.default)(alm.listing, alm.speed);
+                        setTimeout(function () {
+                           window.almTabsSetHeight(alm);
+                        }, alm.speed);
+                     }, alm.speed + 1);
+                  }
+               }
             } else {
 
                // Paging               
                if (!alm.init) {
 
                   if (pagingContent) {
+
+                     (0, _fadeOut2.default)(pagingContent, alm.speed);
+
                      pagingContent.style.outline = 'none';
-                     pagingContent.innerHTML = alm.html;
-                     imagesLoaded(pagingContent, function () {
-                        // Paging addon
-                        if (typeof almOnPagingComplete === 'function') {
-                           window.almOnPagingComplete(alm);
-                        }
-                        // Delay for effect      
-                        setTimeout(function () {
-                           alm.main.classList.remove('alm-loading');
+                     alm.main.classList.remove('alm-loading');
+
+                     setTimeout(function () {
+
+                        pagingContent.style.opacity = 0;
+                        pagingContent.innerHTML = alm.html;
+
+                        imagesLoaded(pagingContent, function () {
+
+                           // Delay for effect                           
                            alm.AjaxLoadMore.triggerAddons(alm);
-                        }, alm.speed);
-                     });
+                           (0, _fadeIn2.default)(pagingContent, alm.speed);
+
+                           // Remove opacity on element to fix CSS transition
+                           setTimeout(function () {
+                              pagingContent.style.opacity = '';
+                           }, parseInt(alm.speed) + 25);
+
+                           // Paging addon
+                           if (typeof almOnPagingComplete === 'function') {
+                              window.almOnPagingComplete(alm);
+                           }
+                        });
+                     }, parseInt(alm.speed) + 25);
                   }
                } else {
 
-                  alm.main.classList.remove('alm-loading');
-                  alm.AjaxLoadMore.triggerAddons(alm);
+                  // almMasonry(alm, alm.init, alm_is_filtering);
+
+                  setTimeout(function () {
+                     alm.main.classList.remove('alm-loading');
+                     alm.AjaxLoadMore.triggerAddons(alm);
+                  }, alm.speed);
                }
                // End Paging
             }
@@ -1365,18 +1507,32 @@ var alm_is_filtering = false;
             }
          }
 
-         // Set focus
-         if (alm.transition_container) {
+         // Set Focus for A11y
+         if (alm.transition_container && total > 0) {
             if (alm.addons.paging) {
-               (0, _setFocus2.default)(alm.init, alm.addons.preloaded, pagingContent);
+               // Paging
+               (0, _setFocus2.default)(alm.init, alm.addons.preloaded, alm.listing, alm_is_filtering);
+            } else if (alm.addons.single_post || alm.addons.nextpage) {
+               // Single Posts OR Next Page, set `init` to false to trigger focus
+               (0, _setFocus2.default)(false, alm.addons.preloaded, reveal, alm_is_filtering);
             } else {
-               (0, _setFocus2.default)(alm.init, alm.addons.preloaded, reveal);
+               // Standard ALM
+               (0, _setFocus2.default)(alm.init, alm.addons.preloaded, reveal, alm_is_filtering);
             }
+         } else if (!alm.transition_container && alm.container_type === 'table') {
+
+            // Table Layout
+            (0, _setFocus2.default)(alm.init, alm.addons.preloaded, reveal[0], alm_is_filtering);
          }
 
          // Comment Reply Fix
          if (alm.addons.comments === 'true') {
             (0, _commentReplyFix2.default)(alm.listing);
+         }
+
+         // Remove filtering class
+         if (alm.main.classList.contains('alm-is-filtering')) {
+            alm.main.classList.remove('alm-is-filtering');
          }
 
          // Set flags
@@ -1404,6 +1560,9 @@ var alm_is_filtering = false;
             }
             if (typeof almEmpty === 'function') {
                window.almEmpty(alm);
+            }
+            if (alm.no_results) {
+               (0, _noResults2.default)(alm.content, alm.no_results);
             }
          }
       };
@@ -1518,7 +1677,7 @@ var alm_is_filtering = false;
 
       alm.AjaxLoadMore.getSinglePost = function () {
 
-         var action = 'get_single';
+         var action = 'alm_get_single';
 
          if (alm.fetchingPreviousPost) {
             return false;
@@ -1526,11 +1685,8 @@ var alm_is_filtering = false;
 
          alm.fetchingPreviousPost = true;
 
-         // Get REST API || admin-ajax URL        
-         var ajaxURL = restAPI_Opts.almGetAjaxUrl(action);
-
-         // Get the action value
-         var action_name = restAPI_Opts.almGetAjaxAction(action);
+         // Get admin-ajax.php URL        
+         var ajaxURL = alm_localize.ajaxurl;
 
          // Get data params       
          var params = {
@@ -1541,7 +1697,7 @@ var alm_is_filtering = false;
             excluded_terms: alm.addons.single_post_excluded_terms,
             post_type: alm.post_type,
             init: alm.addons.single_post_init,
-            action: action_name
+            action: action
          };
 
          // Send HTTP request via Axios
@@ -1569,7 +1725,7 @@ var alm_is_filtering = false;
          }).catch(function (error) {
             // Error
 
-            alm.AjaxLoadMore.error(error);
+            alm.AjaxLoadMore.error(error, 'getSinglePost');
             alm.fetchingPreviousPost = false;
          });
       };
@@ -1632,11 +1788,14 @@ var alm_is_filtering = false;
        * @since 2.6.0
        */
       alm.AjaxLoadMore.error = function (error) {
+         var location = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+
          alm.loading = false;
          if (!alm.addons.paging) {
             alm.button.classList.remove('loading');
             alm.AjaxLoadMore.resetBtnText();
          }
+
          if (error.response) {
             // The request was made and the server responded with a status code
             // that falls out of the range of 2xx
@@ -1654,7 +1813,13 @@ var alm_is_filtering = false;
             console.log('Error: ', error.message);
          }
 
-         console.log('ALM Error Debug: ', error.config);
+         if (location) {
+            console.log('ALM Error started in ' + location);
+         }
+
+         if (error.config) {
+            console.log('ALM Error Debug: ', error.config);
+         }
       };
 
       /** 
@@ -1690,18 +1855,27 @@ var alm_is_filtering = false;
 
       /**
       * Window Resize
-       * Add resize function for Paging add-on only.
+       * Add resize function for Paging & Tabs add-ons.
        * 
        * @since 2.1.2
-       * @updated 4.2
+       * @updated 5.2
        */
-      if (alm.addons.paging) {
-         var pagingResize = void 0;
+      if (alm.addons.paging || alm.addons.tabs) {
+         var resize = void 0;
          alm.window.onresize = function () {
-            clearTimeout(pagingResize);
-            pagingResize = setTimeout(function (e) {
-               if (typeof almOnWindowResize === 'function') {
-                  window.almOnWindowResize(alm);
+            clearTimeout(resize);
+            resize = setTimeout(function (e) {
+               if (alm.addons.tabs) {
+                  // Tabs
+                  if (typeof almOnTabsWindowResize === 'function') {
+                     window.almOnTabsWindowResize(alm);
+                  }
+               }
+               if (alm.addons.paging) {
+                  // Paging
+                  if (typeof almOnWindowResize === 'function') {
+                     window.almOnWindowResize(alm);
+                  }
                }
             }, alm.speed);
          };
@@ -1768,8 +1942,25 @@ var alm_is_filtering = false;
             // Scroll Container         
             alm.window = document.querySelector(alm.scroll_container) ? document.querySelector(alm.scroll_container) : alm.window;
          }
-         alm.window.addEventListener('scroll', alm.AjaxLoadMore.scroll);
-         alm.window.addEventListener('touchstart', alm.AjaxLoadMore.scroll);
+         alm.window.addEventListener('scroll', alm.AjaxLoadMore.scroll); // Scroll
+         alm.window.addEventListener('touchstart', alm.AjaxLoadMore.scroll); // Touch Devices
+         alm.window.addEventListener('wheel', function (e) {
+            // Mousewheel
+            var direction = Math.sign(e.deltaY);
+            if (direction > 0) {
+               alm.AjaxLoadMore.scroll();
+            }
+         });
+         alm.window.addEventListener('keyup', function (e) {
+            // End, Page Down
+            var code = e.keyCode ? e.keyCode : e.which;
+            switch (code) {
+               case 35:
+               case 34:
+                  alm.AjaxLoadMore.scroll();
+                  break;
+            }
+         });
       }
 
       /** 
@@ -1799,14 +1990,15 @@ var alm_is_filtering = false;
          setTimeout(function () {
             alm.AjaxLoadMore.resetBtnText();
             alm.main.classList.remove('alm-loading');
+            alm.button.classList.remove('loading'); // Loading button
             alm.AjaxLoadMore.triggerAddons(alm);
             if (!alm.addons.paging) {
                setTimeout(function () {
-                  alm.button.classList.remove('loading'); // Loading button
+
                   alm.loading = false; // Delay to prevent loading to fast
-               }, alm.speed);
+               }, alm.speed * 3);
             }
-         }, alm.speed);
+         }, 100);
       };
 
       /**  
@@ -1941,6 +2133,9 @@ var alm_is_filtering = false;
                   if (typeof almEmpty === 'function') {
                      window.almEmpty(alm);
                   }
+                  if (alm.no_results) {
+                     (0, _noResults2.default)(alm.content, alm.no_results);
+                  }
                }
             }, alm.speed);
          }
@@ -1981,6 +2176,9 @@ var alm_is_filtering = false;
             if (alm.is_masonry_preloaded) {
                (0, _masonry2.default)(alm, true, false);
                alm.masonry_init = false;
+            }
+            if (typeof almOnLoad === 'function') {
+               window.almOnLoad(alm);
             }
          });
       };
@@ -2113,16 +2311,41 @@ var alm_is_filtering = false;
  */
 var filter = function filter() {
    var transition = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'fade';
-   var speed = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '250';
+   var speed = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '200';
    var data = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
 
    if (!transition || !speed || !data) {
       return false;
    }
    alm_is_filtering = true;
-   (0, _filtering2.default)(transition, speed, data);
+   (0, _filtering2.default)(transition, speed, data, 'filter');
 };
 exports.filter = filter;
+
+/** 
+ * tab
+ * Tabbed content for Ajax Load More instance
+ * 
+ * @since 5.2
+ * @param {*} data
+ * @param {*} url
+ */
+
+var tab = function tab() {
+   var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+   var url = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+
+   var transition = 'fade';
+   var speed = alm_localize.speed ? parseInt(alm_localize.speed) : 200;
+
+   if (!data) {
+      return false;
+   }
+
+   alm_is_filtering = true;
+   (0, _filtering2.default)(transition, speed, data, 'tab');
+};
+exports.tab = tab;
 
 /** 
  * tracking
@@ -2138,14 +2361,23 @@ var tracking = function tracking(path) {
       gtag('event', 'page_view', {
          'page_path': path
       });
+      if (alm_localize.ga_debug) {
+         console.log('Pageview sent to Google Analytics (gtag)');
+      }
    }
    if (typeof ga === 'function') {
       // Deprecated GA Tracking
       ga('send', 'pageview', path);
+      if (alm_localize.ga_debug) {
+         console.log('Pageview sent to Google Analytics (ga)');
+      }
    }
    if (typeof __gaTracker === 'function') {
       // Monster Insights
       __gaTracker('send', 'pageview', path);
+      if (alm_localize.ga_debug) {
+         console.log('Pageview sent to Google Analytics (__gaTracker)');
+      }
    }
 
    // Dispatch global Analytics callback
@@ -2210,6 +2442,24 @@ var getOffset = function getOffset() {
    return { top: rect.top + scrollTop, left: rect.left + scrollLeft };
 };
 exports.getOffset = getOffset;
+
+/** 
+ *  almScroll
+ *  Scroll window to position (global function)
+ *
+ *  @since 5.0
+ *  @param {*} position
+ */
+
+var render = function render(el) {
+   var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+
+   if (!el) {
+      return false;
+   }
+   // console.log(el, options);
+};
+exports.render = render;
 
 /***/ }),
 
@@ -3149,67 +3399,6 @@ function almGetRestParams(alm) {
 
 /***/ }),
 
-/***/ "./core/src/js/helpers/restAPI.js":
-/*!****************************************!*\
-  !*** ./core/src/js/helpers/restAPI.js ***!
-  \****************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-   value: true
-});
-exports.almGetAjaxUrl = almGetAjaxUrl;
-exports.almGetAjaxAction = almGetAjaxAction;
-/**
- * almGetAjaxUrl
- * Build the Ajax URL request
- * 
- * @param action         string
- * @since 3.6
- */
-
-function almGetAjaxUrl() {
-   var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-
-   if (!action) {
-      return false;
-   }
-
-   var url = '';
-   if (alm_localize.restapi.active) {
-      // REST API Endpoint
-      url = '' + alm_localize.restapi.url + alm_localize.restapi.namespace + '/' + action;
-   } else {
-      // admin-ajax.php
-      url = alm_localize.ajaxurl;
-   }
-   return url;
-}
-
-/**
- * almGetAjaxAction
- * If not REST API, prepend 'alm_' to action  
- * 
- * @param action         string
- * @since 5.1
- */
-function almGetAjaxAction() {
-   var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-
-   if (!action) {
-      return false;
-   }
-
-   var action_name = alm_localize.restapi.active ? action : 'alm_' + action;
-   return action_name;
-}
-
-/***/ }),
-
 /***/ "./core/src/js/helpers/srcsetPolyfill.js":
 /*!***********************************************!*\
   !*** ./core/src/js/helpers/srcsetPolyfill.js ***!
@@ -3256,6 +3445,49 @@ var srcsetPolyfill = function srcsetPolyfill() {
 	}
 };
 exports.default = srcsetPolyfill;
+
+/***/ }),
+
+/***/ "./core/src/js/helpers/stripEmptyNodes.js":
+/*!************************************************!*\
+  !*** ./core/src/js/helpers/stripEmptyNodes.js ***!
+  \************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+/**
+ * Remove empty HTML nodes from array of nodes
+ * Remove all empty text nodes from SEO and Filters return
+ *
+ * @param {*} nodes | Array of HTML nodes
+ * @return array
+ * @since 5.1.3
+ */
+var stripEmptyNodes = function stripEmptyNodes() {
+  var nodes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+
+  if (!nodes) {
+    return false;
+  }
+
+  // Exclude these nodeNames from being rendered
+  var nodeNameArray = ['#text', '#comment'];
+
+  // Filter data by nodeName 
+  var results = nodes.filter(function (node) {
+    return nodeNameArray.indexOf(node.nodeName.toLowerCase()) === -1;
+  });
+
+  // Send the results
+  return results;
+};
+exports.default = stripEmptyNodes;
 
 /***/ }),
 
@@ -3319,10 +3551,8 @@ Object.defineProperty(exports, "__esModule", {
  */
 var almFadeOut = function almFadeOut(element, speed) {
 	speed = speed / 10;
+	element.style.opacity = 0.5;
 	var fadeEffect = setInterval(function () {
-		if (!element.style.opacity) {
-			element.style.opacity = 1;
-		}
 		if (element.style.opacity < 0.1) {
 			clearInterval(fadeEffect);
 		} else {
@@ -3345,33 +3575,33 @@ exports.default = almFadeOut;
 
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+	value: true
 });
 
 var _slicedToArray = function () {
-  function sliceIterator(arr, i) {
-    var _arr = [];var _n = true;var _d = false;var _e = undefined;try {
-      for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
-        _arr.push(_s.value);if (i && _arr.length === i) break;
-      }
-    } catch (err) {
-      _d = true;_e = err;
-    } finally {
-      try {
-        if (!_n && _i["return"]) _i["return"]();
-      } finally {
-        if (_d) throw _e;
-      }
-    }return _arr;
-  }return function (arr, i) {
-    if (Array.isArray(arr)) {
-      return arr;
-    } else if (Symbol.iterator in Object(arr)) {
-      return sliceIterator(arr, i);
-    } else {
-      throw new TypeError("Invalid attempt to destructure non-iterable instance");
-    }
-  };
+	function sliceIterator(arr, i) {
+		var _arr = [];var _n = true;var _d = false;var _e = undefined;try {
+			for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
+				_arr.push(_s.value);if (i && _arr.length === i) break;
+			}
+		} catch (err) {
+			_d = true;_e = err;
+		} finally {
+			try {
+				if (!_n && _i["return"]) _i["return"]();
+			} finally {
+				if (_d) throw _e;
+			}
+		}return _arr;
+	}return function (arr, i) {
+		if (Array.isArray(arr)) {
+			return arr;
+		} else if (Symbol.iterator in Object(arr)) {
+			return sliceIterator(arr, i);
+		} else {
+			throw new TypeError("Invalid attempt to destructure non-iterable instance");
+		}
+	};
 }();
 
 var _fadeIn = __webpack_require__(/*! ./fadeIn */ "./core/src/js/modules/fadeIn.js");
@@ -3383,43 +3613,46 @@ var _fadeOut = __webpack_require__(/*! ./fadeOut */ "./core/src/js/modules/fadeO
 var _fadeOut2 = _interopRequireDefault(_fadeOut);
 
 function _interopRequireDefault(obj) {
-  return obj && obj.__esModule ? obj : { default: obj };
+	return obj && obj.__esModule ? obj : { default: obj };
 }
 
 function _toConsumableArray(arr) {
-  if (Array.isArray(arr)) {
-    for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) {
-      arr2[i] = arr[i];
-    }return arr2;
-  } else {
-    return Array.from(arr);
-  }
+	if (Array.isArray(arr)) {
+		for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) {
+			arr2[i] = arr[i];
+		}return arr2;
+	} else {
+		return Array.from(arr);
+	}
 }
 
 /**
  * almFilter(type, speed, data)
  * Filter Ajax Load More
  *
- * @param transition string;
- * @param speed number;
- * @param data obj;
+ * @param {*} transition string;
+ * @param {*} speed number;
+ * @param {*} data obj;
+ * @param {*} type string;
  * @since 2.6.1
  */
 
 var almFilter = function almFilter(transition, speed, data) {
-  if (data.target) {
-    // if a target has been specified
-    var target = document.querySelectorAll('.ajax-load-more-wrap[data-id="' + data.target + '"]');
-    target.forEach(function (element) {
-      almFilterTransition(transition, speed, data, element);
-    });
-  } else {
-    // Target not specified
-    var alm = document.querySelectorAll('.ajax-load-more-wrap');
-    alm.forEach(function (element) {
-      almFilterTransition(transition, speed, data, element);
-    });
-  }
+	var type = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : "filter";
+
+	if (data.target) {
+		// if a target has been specified
+		var target = document.querySelectorAll('.ajax-load-more-wrap[data-id="' + data.target + '"]');
+		target.forEach(function (element) {
+			almFilterTransition(transition, speed, data, element, type);
+		});
+	} else {
+		// Target not specified
+		var alm = document.querySelectorAll('.ajax-load-more-wrap');
+		alm.forEach(function (element) {
+			almFilterTransition(transition, speed, data, element, type);
+		});
+	}
 };
 exports.default = almFilter;
 
@@ -3427,140 +3660,196 @@ exports.default = almFilter;
  * almFilterTransition(transition, speed, data, el)
  * Transition Ajax Load More
  *
- * @param transition string;
- * @param speed number;
- * @param data obj;
- * @param el element;
+ * @param {*} transition string;
+ * @param {*} speed number;
+ * @param {*} data obj;
+ * @param {*} el element;
+ * @param {*} type string;
  * @since 2.13.1
  */
 
-var almFilterTransition = function almFilterTransition(transition, speed, data, el) {
+var almFilterTransition = function almFilterTransition(transition, speed, data, el, type) {
 
-  if (transition === 'fade' || transition === 'masonry') {
-    // Fade, Masonry transition
-    (0, _fadeOut2.default)(el, speed);
-    setTimeout(function () {
-      almCompleteFilterTransition(speed, data, el);
-    }, speed);
-  } else {
-    // No transition
-    almCompleteFilterTransition(speed, data, el);
-  }
+	if (transition === 'fade' || transition === 'masonry') {
+		// Fade, Masonry transition
+
+		switch (type) {
+			case 'filter':
+				el.classList.add('alm-is-filtering');
+				(0, _fadeOut2.default)(el, speed);
+
+				break;
+
+			case 'tab':
+				el.classList.add('alm-loading');
+				var new_el = el.querySelector('.alm-listing');
+				el.style.height = new_el.offsetHeight + 'px';
+				(0, _fadeOut2.default)(new_el, speed);
+
+				break;
+		}
+
+		// Move to next function
+		setTimeout(function () {
+			almCompleteFilterTransition(speed, data, el, type);
+		}, speed);
+	} else {
+		// No transition
+		el.classList.add('alm-is-filtering');
+		almCompleteFilterTransition(speed, data, el, type);
+	}
 };
 
 /**  
  * almCompleteFilterTransition
  * Complete the filter transition
  * 
- * @param speed number;
- * @param data obj;
- * @param el element;
+ * @param {*} speed number;
+ * @param {*} data obj;
+ * @param {*} el element;
+ * @param {*} type string;
  * @since 3.3
  */
-var almCompleteFilterTransition = function almCompleteFilterTransition(speed, data, el) {
+var almCompleteFilterTransition = function almCompleteFilterTransition(speed, data, el, type) {
 
-  // Get `.alm-listing` element
-  var listing = el.querySelectorAll('.alm-listing');
+	// Get `.alm-btn-wrap` element
+	var btnWrap = el.querySelector('.alm-btn-wrap');
 
-  // Loop over all .alm-listing divs
-  [].concat(_toConsumableArray(listing)).forEach(function (e) {
-    e.innerHTML = ''; // Clear listings
-  });
+	// Get `.alm-listing` element
+	var listing = el.querySelectorAll('.alm-listing');
 
-  // Get Load More button
-  var button = el.querySelector('.alm-load-more-btn');
-  if (button) {
-    button.classList.remove('done'); // Reset Button 
-  }
+	// Loop over all .alm-listing divs
+	[].concat(_toConsumableArray(listing)).forEach(function (e) {
+		e.innerHTML = ''; // Clear listings
+	});
 
-  // Dispatch Filters
-  almSetFilters(speed, data, el);
+	// Get Load More button
+	var button = btnWrap.querySelector('.alm-load-more-btn');
+	if (button) {
+		button.classList.remove('done'); // Reset Button 
+	}
+
+	// Clear paging navigation
+	var paging = btnWrap.querySelector('.alm-paging');
+	if (paging) {
+		paging.style.opacity = 0;
+	}
+
+	// Dispatch Filters
+	almSetFilters(speed, data, el, type);
 };
 
 /**
  * almSetFilters
  * Set filter parameters on .alm-listing element
  *
- * @param speed number;
- * @param el element;
- * @param data string;
+ * @param {*} speed number;
+ * @param {*} el element;
+ * @param {*} data string;
+ * @param {*} type string;
  * @updated 3.3
  * @since 2.6.1
  */
 var almSetFilters = function almSetFilters() {
-  var speed = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 250;
-  var data = arguments[1];
-  var el = arguments[2];
+	var speed = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 250;
+	var data = arguments[1];
+	var el = arguments[2];
+	var type = arguments[3];
 
-  // Get `alm-listing` container
-  var listing = el.querySelector('.alm-listing') || el.querySelector('.alm-comments');
-  if (!listing) {
-    return false;
-  }
+	// Get `alm-listing` container
+	var listing = el.querySelector('.alm-listing') || el.querySelector('.alm-comments');
+	if (!listing) {
+		return false;
+	}
 
-  // Update data attributes
-  var _iteratorNormalCompletion = true;
-  var _didIteratorError = false;
-  var _iteratorError = undefined;
+	switch (type) {
+		case 'filter':
+			// Update data attributes
+			var _iteratorNormalCompletion = true;
+			var _didIteratorError = false;
+			var _iteratorError = undefined;
 
-  try {
-    for (var _iterator = Object.entries(data)[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
-      var _ref = _step.value;
+			try {
+				for (var _iterator = Object.entries(data)[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+					var _ref = _step.value;
 
-      var _ref2 = _slicedToArray(_ref, 2);
+					var _ref2 = _slicedToArray(_ref, 2);
 
-      var key = _ref2[0];
-      var value = _ref2[1];
+					var key = _ref2[0];
+					var value = _ref2[1];
 
-      // Convert camelCase data atts back to dashes (-).
-      key = key.replace(/\W+/g, '-').replace(/([a-z\d])([A-Z])/g, '$1-$2').toLowerCase();
-      listing.setAttribute('data-' + key, value);
-    }
+					// Convert camelCase data atts back to dashes (-).
+					key = key.replace(/\W+/g, '-').replace(/([a-z\d])([A-Z])/g, '$1-$2').toLowerCase();
+					listing.setAttribute('data-' + key, value);
+				}
+				// Fade ALM back (Filters only)
+			} catch (err) {
+				_didIteratorError = true;
+				_iteratorError = err;
+			} finally {
+				try {
+					if (!_iteratorNormalCompletion && _iterator.return) {
+						_iterator.return();
+					}
+				} finally {
+					if (_didIteratorError) {
+						throw _iteratorError;
+					}
+				}
+			}
 
-    // Fade ALM back in
-  } catch (err) {
-    _didIteratorError = true;
-    _iteratorError = err;
-  } finally {
-    try {
-      if (!_iteratorNormalCompletion && _iterator.return) {
-        _iterator.return();
-      }
-    } finally {
-      if (_didIteratorError) {
-        throw _iteratorError;
-      }
-    }
-  }
+			(0, _fadeIn2.default)(el, speed);
+			break;
 
-  (0, _fadeIn2.default)(el, speed);
+		case 'tab':
+			// Update `data-tab-template` attribute
+			listing.setAttribute('data-preloaded', 'false');
+			listing.setAttribute('data-pause', 'false');
+			listing.setAttribute('data-tab-template', data.tabTemplate);
 
-  // Re-initiate Ajax Load More
-  var target = '';
-  if (data.target) {
-    // Target has been specified
-    target = document.querySelector('.ajax-load-more-wrap[data-id="' + data.target + '"]');
-    if (target) {
-      window.almInit(target);
-    }
-  } else {
-    // Target not specified
-    target = document.querySelector('.ajax-load-more-wrap');
-    if (target) {
-      window.almInit(target);
-    }
-  }
+			break;
+	}
 
-  // Filters Complete            
-  if (typeof almFilterComplete === 'function') {
-    // Standard Filtering
-    almFilterComplete();
-  }
-  if (typeof almFiltersAddonComplete === "function") {
-    // Filters Add-on
-    almFiltersAddonComplete(el);
-  }
-  // End Filters Complete
+	// Re-initiate Ajax Load More
+	var target = '';
+	if (data.target) {
+		// Target has been specified
+		target = document.querySelector('.ajax-load-more-wrap[data-id="' + data.target + '"]');
+		if (target) {
+			window.almInit(target);
+		}
+	} else {
+		// Target not specified
+		target = document.querySelector('.ajax-load-more-wrap');
+		if (target) {
+			window.almInit(target);
+		}
+	}
+
+	switch (type) {
+
+		case 'filter':
+			// Filters Complete            
+			if (typeof almFilterComplete === 'function') {
+				// Standard Filtering
+				almFilterComplete();
+			}
+			// Filter Add-on Complete
+			if (typeof almFiltersAddonComplete === "function") {
+				// Filters Add-on
+				almFiltersAddonComplete(el);
+			}
+			break;
+
+		case 'tab':
+			// Tabs Complete            
+			if (typeof almTabsComplete === 'function') {
+				// Standard Filtering
+				almTabsComplete();
+			}
+			break;
+
+	}
 };
 
 /***/ }),
@@ -3819,6 +4108,44 @@ exports.default = almMasonry;
 
 /***/ }),
 
+/***/ "./core/src/js/modules/noResults.js":
+/*!******************************************!*\
+  !*** ./core/src/js/modules/noResults.js ***!
+  \******************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+	value: true
+});
+/**  
+ * Set the results text if required.
+ * 
+ * @param {*} target The target HTML element
+ * @param {*} html The HTML
+ * @since 5.1
+ */
+var almNoResults = function almNoResults(target) {
+	var html = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+
+	if (html === '') {
+		return false; // exit if empty	
+	}
+
+	// Remove empty <p/> tags
+	html = html.replace(/(<p><\/p>)+/g, '');
+
+	// Append to DOM
+	target.innerHTML = html;
+};
+
+exports.default = almNoResults;
+
+/***/ }),
+
 /***/ "./core/src/js/modules/resultsText.js":
 /*!********************************************!*\
   !*** ./core/src/js/modules/resultsText.js ***!
@@ -3978,15 +4305,19 @@ Object.defineProperty(exports, "__esModule", {
  * @param {Boolean} init
  * @param {String} preloaded
  * @param {HTMLElement} element
+ * @param {Boolean} alm_is_filtering
  * @since 5.1
  */
 var setFocus = function setFocus() {
 	var init = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
 	var preloaded = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'false';
 	var element = arguments[2];
+	var alm_is_filtering = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
 
-	if ((init || !element) && preloaded !== 'true') {
-		return false; // Exit if first run
+	if (!alm_is_filtering) {
+		if ((init || !element) && preloaded !== 'true') {
+			return false; // Exit if first run
+		}
 	}
 
 	// Check if element is an array.
@@ -3998,27 +4329,34 @@ var setFocus = function setFocus() {
 
 	// Set tabIndex on `.alm-reveal`
 	element.setAttribute('tabIndex', '-1');
+	element.style.outline = 'none';
 
-	var scrollHierarchy = [];
-	var parent = element.parentNode;
-	while (parent) {
-		scrollHierarchy.push([parent, parent.scrollLeft, parent.scrollTop]);
-		parent = parent.parentNode;
+	// Get Parent container
+	// If `.alm-listing` set parent to element
+	var parent = !element.classList.contains('alm-listing') ? element.parentNode : element;
+
+	// Scroll Container
+	var scrollContainer = parent.dataset.scrollContainer;
+
+	// If scroll container, move it, not the window.	
+	if (scrollContainer) {
+		var container = document.querySelector(scrollContainer);
+		if (container) {
+			var left = container.scrollLeft;
+			var top = container.scrollTop;
+			element.focus();
+			container.scrollLeft = left;
+			container.scrollTop = top;
+		}
 	}
 
-	element.focus();
-
-	scrollHierarchy.forEach(function (item) {
-		var element = item[0];
-
-		// Check first to avoid triggering unnecessary `scroll` events				
-		if (element.scrollLeft != item[1]) {
-			element.scrollLeft = item[1];
+	// Move window
+	else {
+			var x = window.scrollX;
+			var y = window.scrollY;
+			element.focus();
+			window.scrollTo(x, y);
 		}
-		if (element.scrollTop != item[2]) {
-			element.scrollTop = item[2];
-		}
-	});
 };
 exports.default = setFocus;
 

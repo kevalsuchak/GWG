@@ -5,13 +5,14 @@ if (is_shop()) { ?>
 
 
 <!--Main Banner-->
-<section class="inner-banner margin-top">
+<section class="inner-banner has-search margin-top">
   <div class="bg-wrap">    
         <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">     
      </div>
   <div class="container">
     <div class="description">
       <h1 class="heading">Product</h1>
+      <div class="searchBox search-wrap"><?php echo do_shortcode('[yith_woocommerce_ajax_search]');?></div>
     </div>
   </div>
 </section>
@@ -62,13 +63,14 @@ if (is_shop()) { ?>
     
 if($children) { ?>
 <!--Main Banner-->
-<section class="inner-banner margin-top">
-  <div class="bg-wrap">      
-        <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">
+<section class="inner-banner has-search margin-top">
+  <div class="bg-wrap">    
+        <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">     
      </div>
   <div class="container">
     <div class="description">
       <h1 class="heading">Product</h1>
+      <div class="searchBox search-wrap"><?php echo do_shortcode('[yith_woocommerce_ajax_search]');?></div>
     </div>
   </div>
 </section>
@@ -130,15 +132,14 @@ if($children) { ?>
 
         
 <!--Main Banner-->
-<section class="inner-banner margin-top">
-  <div class="bg-wrap">
-      
-        <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">
- 
+<section class="inner-banner has-search margin-top">
+  <div class="bg-wrap">    
+        <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">     
      </div>
   <div class="container">
     <div class="description">
       <h1 class="heading">Product</h1>
+      <div class="searchBox search-wrap"><?php echo do_shortcode('[yith_woocommerce_ajax_search]');?></div>
     </div>
   </div>
 </section>
@@ -203,16 +204,15 @@ woocommerce_content();
 
 
 <!--Main Banner-->
-<!--Main Banner-->
-<section class="inner-banner margin-top">
-  <div class="bg-wrap">
-     
-        <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">
-  
+
+<section class="inner-banner has-search margin-top">
+  <div class="bg-wrap">    
+        <img src="<?php bloginfo( 'template_directory' ); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">     
      </div>
   <div class="container">
     <div class="description">
-      <div class="heading"><?php the_title();?></div>
+      <h1 class="heading">Product</h1>
+      <div class="searchBox search-wrap"><?php echo do_shortcode('[yith_woocommerce_ajax_search]');?></div>
     </div>
   </div>
 </section>
