@@ -31,21 +31,14 @@ if (is_shop()) { ?>
       </div>  
     <!--Main Content-->
         <div class="col-md-8 aside-right"> 
-                        <?php if (have_posts()) : ?>
-                            <div class="clearfix"></div>
-                           <?php  $cnt= 0; if ( have_posts() ) : 
-                               woocommerce_content();
-                            else : ?>
-                            <p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
-                            <?php endif; ?>
-                        <?php else: ?>	
-
-                            <p><?php _e('Sorry, no posts matched your criteria.'); ?></p>
-
-                        <?php endif; ?>	                 
+        
+                        <?php 
+                        
+                        echo do_shortcode('[ajax_load_more post_type="product" transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
+                        ?>	                 
                    
         </div>
-        <?php woocommerce_pagination(); ?>       
+        <?php //woocommerce_pagination(); ?>       
         </div>
 
    
@@ -126,7 +119,7 @@ if($children) { ?>
 <?php } else { 
     
  
-	echo $term_slug = $term->slug; 
+	$term_slug = $term->slug; 
             $tax = $term->taxonomy;
     ?>
 
@@ -175,7 +168,10 @@ if($children) { ?>
 
                            <?php  $cnt= 0; if ( have_posts() ) : 
 
-woocommerce_content();
+                 
+                                            
+                    echo do_shortcode('[ajax_load_more post_type="product" repeater="default" taxonomy="product_cat" taxonomy_terms="long-sleeves"   transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"  scroll="true" taxonomy_operator="IN" button_label="Show More Results"]');
+                     
 		   else : ?>
 			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
 			<?php endif; ?>
@@ -187,7 +183,7 @@ woocommerce_content();
                  
                    
         </div>
-        <?php woocommerce_pagination(); ?>  
+        <?php //woocommerce_pagination(); ?>  
 
         </div>
 
