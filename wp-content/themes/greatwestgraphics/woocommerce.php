@@ -170,7 +170,7 @@ if($children) { ?>
 
                  
                                             
-                    echo do_shortcode('[ajax_load_more post_type="product" repeater="default" taxonomy="product_cat" taxonomy_terms="long-sleeves"   transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"  scroll="true" taxonomy_operator="IN" button_label="Show More Results"]');
+                    echo do_shortcode('[ajax_load_more post_type="product" repeater="default" taxonomy="product_cat" taxonomy_terms="'.$term_slug.'"   transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"  scroll="true" taxonomy_operator="IN" button_label="Show More Results"]');
                      
 		   else : ?>
 			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
