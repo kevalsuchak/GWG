@@ -33,9 +33,10 @@ if (is_shop()) { ?>
         <div class="col-md-8 aside-right"> 
         
         <?php                        
-          if($_REQUEST['s'])
-              woocommerce_content();
-          else 
+          if($_REQUEST['s']){
+            $term = $_REQUEST['s'];
+           echo do_shortcode('[ajax_load_more post_type="product" search="'. $term .'" transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
+          } else 
             echo do_shortcode('[ajax_load_more post_type="product" transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
         ?>	                 
                    
