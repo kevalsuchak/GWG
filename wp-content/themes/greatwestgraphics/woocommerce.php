@@ -32,10 +32,12 @@ if (is_shop()) { ?>
     <!--Main Content-->
         <div class="col-md-8 aside-right"> 
         
-                        <?php 
-                        
-                        echo do_shortcode('[ajax_load_more post_type="product" transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
-                        ?>	                 
+        <?php                        
+          if($_REQUEST['s'])
+              woocommerce_content();
+          else 
+            echo do_shortcode('[ajax_load_more post_type="product" transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
+        ?>	                 
                    
         </div>
         <?php //woocommerce_pagination(); ?>       
