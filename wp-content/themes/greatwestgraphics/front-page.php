@@ -16,7 +16,7 @@
         while ($banner->have_posts()) : $banner->the_post();
             $image = wp_get_attachment_image_src(get_post_thumbnail_id($post->ID), 'full');
             ?> 
-        <li><a href="<?php bloginfo('url')?>/browse-your-category/"> <img src="<?php echo $image[0]; ?>" width="1349" height="534" alt=""> </a>
+        <li><a href="<?php bloginfo('url')?>/browse-your-category/"> <img src="<?php echo $image[0]; ?>" width="1349" height="534" alt="<?php if(get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true)) echo get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true); else the_title(); ?>"> </a>
                <!-- 
                 <div class="vertical">
                   <div class="vertical-in">
