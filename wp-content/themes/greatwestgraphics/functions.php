@@ -792,7 +792,7 @@ function csm_template_loop_product_price() {
                 <?php the_title(); ?>
             </a></h3>
         <?php
-        
+        if (get_post_meta($product->id, '_bv_type', true)) {
         global $wpdb;
         $sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=1";   
         $fst_range_arr = $wpdb->get_results($sql, ARRAY_A);       
@@ -803,6 +803,7 @@ function csm_template_loop_product_price() {
         
        
         $product = wc_get_product($product->id);
+        
         // Get children product variation IDs in an array
         $price = $product->get_variation_regular_price('min');
         //if($product->get_sale_price())
@@ -827,7 +828,7 @@ function csm_template_loop_product_price() {
                      <?php } ?>
                 </div>
         </div>
-        
+        <?php }?>
     </div>
     <?php
 }
