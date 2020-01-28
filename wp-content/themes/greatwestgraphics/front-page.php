@@ -187,6 +187,10 @@ if (count($fields)) {
         <?php }?>
        <?php echo CFS()->get('custom_printing_description'); ?>
         <p><a href="<?php echo CFS()->get('custom_printing_url'); ?>" class="btn">Get A Quote</a></p>
+
+        <div class="clearfix">  </div>
+        <?php the_content();?>
+       
     </div>
 </section>
 <?php } ?>

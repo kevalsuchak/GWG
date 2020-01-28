@@ -29,7 +29,9 @@ if ( $related_products ) : ?>
 
 		<?php woocommerce_product_loop_start(); ?>
 
-			<?php foreach ( $related_products as $related_product ) : ?>
+			<?php if(count($related_products)){
+				
+				foreach ( $related_products as $related_product ) : ?>
 
 				<?php
 				 	$post_object = get_post( $related_product->get_id() );
@@ -38,7 +40,7 @@ if ( $related_products ) : ?>
 
 					wc_get_template_part( 'content', 'product' ); ?>
 
-			<?php endforeach; ?>
+			<?php endforeach; }?>
 
 		<?php woocommerce_product_loop_end(); ?>
             </div>    
