@@ -303,6 +303,7 @@ header .search-wrap form input[type="submit"]{ top:auto; bottom:12px;}
 .content-sec ol ol li { list-style: lower-alpha }
 .content-sec ol ol ol li { list-style: lower-roman }
 .content-sec p { margin: 0; padding: 7px 0 }
+
 .content-sec p.pn { padding: 0; margin: 0 }
 .text-center ul li { padding-left: 0 }
 .text-center ul li:before { position: static; margin-right: 10px; vertical-align: middle; }
@@ -506,6 +507,8 @@ header #yith-ajaxsearchform .search-navigation, .inner-banner.has-search #yith-a
 .offers-box a:hover h3 { color: #e53842; }
 .offers-box a:hover .lazy-image img { opacity: 0.7!important }
 .offers-box a:hover .lazy-image:before { display: none }
+
+.product-detail .description + form.cart{float: left;margin: 15px 0 0 30px;}
 /*****category *****/
 .category-wrap { background: #0c3963 url(../images/brushshape.png)top center no-repeat; text-align: center; padding: 35px 0 20px }
 .category-wrap * { color: #fff }
