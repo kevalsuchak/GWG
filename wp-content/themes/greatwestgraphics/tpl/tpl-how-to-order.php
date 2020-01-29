@@ -43,7 +43,7 @@ get_header(); ?>
       <div class="box-1">
         <h3>We're here to help. </h3>
         <p>Have one of our graphic experts assist in creating your design!</p>
-        <p><a href="#" class="btn" >Contact Us Now!</a></p>
+        <p><a href="<?php bloginfo('url')?>/contact-us/" class="btn" >Contact Us Now!</a></p>
       </div>
     </div>
   </div>
