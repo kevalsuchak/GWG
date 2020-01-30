@@ -48,7 +48,7 @@ get_header();
                             ?>   
                             <div class="gallery-box"> <a href="javascript:void(0)" data-links="<?php echo $image_path; ?>" class="multiple-gallery" >
                                     <div class="lazy-image-wrap">
-                                        <div class="lazy-image"> <img data-src="<?php echo $gallery_img; ?>" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="" class="lazy"> </div>
+                                        <div class="lazy-image"> <img data-src="<?php echo $gallery_img; ?>" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $field['title']; ?>" class="lazy"> </div>
                                     </div>
                                     <h3><?php echo $field['title']; ?></h3>
                                 </a> </div>
@@ -68,9 +68,9 @@ get_header();
                                 ?>                                           
                                 <div class="<?php if($count==1) echo 'monthly-offer'; else echo 'grad-wear';?> box"> <a href="<?php echo $field['url']; ?>">    
                                     <?php if($count==1) {?>
-                                        <img src="<?php echo $field['image']; ?>" width="235" height="208" alt="">
+                                        <img src="<?php echo $field['image']; ?>" width="235" height="208" alt="<?php echo $field['title']; ?>">
                                     <?php } else {?>    
-                                        <img src="<?php echo $field['image']; ?>" width="395" height="169" alt="">
+                                        <img src="<?php echo $field['image']; ?>" width="395" height="169" alt="<?php echo $field['title']; ?>">
                                     <?php }?>     
                                         <div class="description">
                                             <h3><?php echo $field['title']; ?></h3>
