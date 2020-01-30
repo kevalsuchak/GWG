@@ -15,9 +15,12 @@
         $count = 1;
         while ($banner->have_posts()) : $banner->the_post();
             $image = wp_get_attachment_image_src(get_post_thumbnail_id($post->ID), 'full');
-            ?> 
-        <li><a href="<?php bloginfo('url')?>/browse-your-category/"> <img src="<?php echo $image[0]; ?>" width="1349" height="534" alt="<?php if(get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true)) echo get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true); else the_title(); ?>"> </a>
-               <!-- 
+            ?>
+        <li><a href="<?php bloginfo('url')?>/browse-your-category/"> <img src="<?php echo $image[0]; ?>" width="1349"
+                    height="534"
+                    alt="<?php if(get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true)) echo get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true); else the_title(); ?>">
+            </a>
+            <!-- 
                 <div class="vertical">
                   <div class="vertical-in">
                     <div class="vertical-text">
@@ -35,10 +38,10 @@
                     </div>
                   </div>
                 </div>  -->
-            </li>
-            <?php $count++;
+        </li>
+        <?php $count++;
         endwhile;
-        wp_reset_query(); ?> 
+        wp_reset_query(); ?>
     </ul>
 </section>
 
@@ -48,39 +51,43 @@
 $fields = CFS()->get('promotion_banner');
 if (count($fields)) {
     ?>
-    <!--Offers-->
-    <section class="offers-wrap">
-        <div class="container">
-            <div class="offers-slider owl-carousel">
-                <?php
+<!--Offers-->
+<section class="offers-wrap">
+    <div class="container">
+        <div class="offers-slider owl-carousel">
+            <?php
                 $count = 0;
-                foreach ($fields as $field) {
+                foreach ($fields as $field) {                  
                     if ($field['title']) {
-                        ?>   
-                        <div class="offers-box"> <a href="<?php echo $field['url']; ?>">
-            <?php if ($count % 2 == 0) { ?>        
-                                    <div class="description">
-                                        <h3><?php echo $field['title']; ?></h3>
-                                        <p><?php echo $field['description']; ?></p>
-                                    </div>
-                                    <div class="lazy-image"> <img data-src="<?php echo $field['image']; ?>" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="" class="owl-lazy"> </div>
+                        ?>
+            <div class="offers-box"> <a href="<?php echo $field['url']; ?>">
+                    <?php if ($count % 2 == 0) { ?>
+                    <div class="description">
+                        <h3><?php echo $field['title']; ?></h3>
+                        <p><?php echo $field['description']; ?></p>
+                    </div>
+                    <div class="lazy-image"> <img data-src="<?php echo $field['image']; ?>"
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $field['title'];?>" class="owl-lazy"> </div>
 
-            <?php } else { ?>
-                                    <div class="lazy-image"> <img data-src="<?php echo $field['image']; ?>" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="" class="owl-lazy"> </div>
-                                    <div class="description">
-                                        <h3><?php echo $field['title']; ?></h3>
-                                        <p><?php echo $field['description']; ?></p>
-                                    </div>
+                    <?php } else { ?>
+                    <div class="lazy-image"> <img data-src="<?php echo $field['image']; ?>"
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $field['title'];?>" class="owl-lazy"> </div>
+                    <div class="description">
+                        <h3><?php echo $field['title']; ?></h3>
+                        <p><?php echo $field['description']; ?></p>
+                    </div>
 
-            <?php } ?>
-                            </a> </div> 
-        <?php } $count++;
-    } ?> 
+                    <?php } ?>
+                </a> </div>
+            <?php } $count++;
+    } ?>
 
-            </div>
         </div>
-    </section>
-    <!--Offers End--> 
+    </div>
+</section>
+<!--Offers End-->
 <?php } ?>
 <!--Category-->
 <section class="category-wrap">
@@ -93,24 +100,38 @@ if (count($fields)) {
         $tax_terms = get_terms($taxonomy, array( 'parent' => 0 ) );
         
     foreach ($tax_terms as $tax_term) { ?>
-            <div class="category-box"> <a href="<?php echo esc_url( get_term_link( $tax_term, $tax_term->taxonomy ) );?>">
-                    <div class="lazy-image"> 
-                         <?php              
+            <div class="category-box"> <a
+                    href="<?php echo esc_url( get_term_link( $tax_term, $tax_term->taxonomy ) );?>">
+                    <div class="lazy-image">
+                        <?php              
                         $image_id = get_term_meta( $tax_term->term_id, 'thumbnail_id', true );
                         $image_data = wp_get_attachment_image_src( $image_id, 'full' );
+
+                        $thumbnail_id = get_woocommerce_term_meta($tax_term->term_id, 'thumbnail_id', true); 
+
+                        if(get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE))
+                            $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE);
+                        else
+                            $alt = $tax_term->name;
+
+
                         if($image_data[0]){
                         ?>
-                        <img data-src="<?php echo $image_data[0]; ?>" src="<?php bloginfo('template_directory')?>/images/loader.png" width="1" height="1" alt="" class="owl-lazy">
+                        <img data-src="<?php echo $image_data[0]; ?>"
+                            src="<?php bloginfo('template_directory')?>/images/loader.png" width="1" height="1" alt="<?php echo $alt;?>"
+                            class="owl-lazy">
                         <?php } else {?>
-                       <img data-src="<?php bloginfo('template_directory'); ?>/images/T-Shirts.jpg" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="" class="owl-lazy">
+                        <img data-src="<?php bloginfo('template_directory'); ?>/images/T-Shirts.jpg"
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $alt;?>"
+                            class="owl-lazy">
                         <?php }?>
-                        
-                         </div>
+
+                    </div>
                     <div class="description">
                         <h3><?php echo $tax_term->name; ?></h3>
                     </div>
                 </a> </div>
-         <?php } ?>  
+            <?php } ?>
         </div>
     </div>
 </section>
@@ -122,34 +143,34 @@ $fields = CFS()->get('services');
 if (count($fields)) {
     ?>
 
-    <section class="addition-info">
-        <div class="container">
-            <div class="allbox">
-                <?php
+<section class="addition-info">
+    <div class="container">
+        <div class="allbox">
+            <?php
                 $count = 0;
                 foreach ($fields as $field) {
                 if ($field['title']) {
                     ?>
-                    <div class="box">
-                    <?php if ($field['image']) { ?> 
-                            <p class="icon"><img src="<?php echo $field['image']; ?>" width="60" height="58" alt=""></p>  <?php } ?>
-                        <h3><?php echo $field['title']; ?></h3>
-                        <p><?php echo $field['description']; ?></p>
-                    </div>
-                <?php }
-                } ?>
+            <div class="box">
+                <?php if ($field['image']) { ?>
+                <p class="icon"><img src="<?php echo $field['image']; ?>" width="60" height="58" alt="<?php echo $field['title']; ?>"></p> <?php } ?>
+                <h3><?php echo $field['title']; ?></h3>
+                <p><?php echo $field['description']; ?></p>
             </div>
+            <?php }
+                } ?>
         </div>
-    </section>
+    </div>
+</section>
 <?php } ?>
 
 <div class="related-styles Featured text-center">
     <div class="container">
-      <h2>Featured <strong>Products</strong></h2>
+        <h2>Featured <strong>Products</strong></h2>
 
-      <div class="col-4-slider owl-carousel">
+        <div class="col-4-slider owl-carousel">
 
-        <?php
+            <?php
         $args = array(
            'post_type' => 'product',
            'posts_per_page' => 6,
@@ -173,9 +194,9 @@ if (count($fields)) {
 
         ?>
 
-      </div>
+        </div>
     </div>
-  </div>
+</div>
 
 <!--Custom Printing -->
 <?php if(CFS()->get('custom_printing_title')) {?>
@@ -183,14 +204,14 @@ if (count($fields)) {
     <div class="container">
         <h3> <?php echo CFS()->get('custom_printing_title'); ?></h3>
         <?php if(CFS()->get('custom_printing_image')) {?>
-            <img src="<?php echo CFS()->get('custom_printing_image'); ?>" width="356" height="234" alt=""/>
+        <img src="<?php echo CFS()->get('custom_printing_image'); ?>" width="356" height="234" alt="<?php echo CFS()->get('custom_printing_title'); ?>" />
         <?php }?>
-       <?php echo CFS()->get('custom_printing_description'); ?>
+        <?php echo CFS()->get('custom_printing_description'); ?>
         <p><a href="<?php echo CFS()->get('custom_printing_url'); ?>" class="btn">Get A Quote</a></p>
 
-        <div class="clearfix">  </div>
+        <div class="clearfix"> </div>
         <?php the_content();?>
-       
+
     </div>
 </section>
 <?php } ?>
@@ -201,23 +222,24 @@ if (count($fields)) {
         <h3>Our Customers <strong>Love Us</strong></h3>
         <div class="reviews-slider owl-carousel">
             <div class="reviews-box">
-                <div class="equal-box">                   
-                    
+                <div class="equal-box">
+
                     <p>Good fast turnover and good quality product</p>
                 </div>
                 <p class="name">Nabil Khan, 2 years ago</p>
             </div>
             <div class="reviews-box">
                 <div class="equal-box">
-                    
-                  
-                    <p>Good quality of work, better services and main thing is that they done work in given time period</p>
+
+
+                    <p>Good quality of work, better services and main thing is that they done work in given time period
+                    </p>
                 </div>
                 <p class="name">Singh saini, a year ago</p>
             </div>
             <div class="reviews-box">
-                <div class="equal-box">                    
-                  
+                <div class="equal-box">
+
                     <p>Great customer service, ordered custom merchandise with no hassle, and received quickly.</p>
                 </div>
                 <p class="name">Ahuja, 3 months ago</p>
@@ -236,15 +258,17 @@ if (count($fields)) {
         <div class="client-wrap">
             <h3>Our clients.</h3>
             <div class="client-slider owl-carousel">
-               <?php
+                <?php
                 $count = 0;
                 foreach ($fields as $field) {
                 if ($field['image']) {
-                    ?> 
-                
-                        <div class="client-box">
-                            <div class="lazy-image"> <img data-src="<?php echo $field['image'];?>" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="" class="owl-lazy"> </div>
-                        </div>
+                    ?>
+
+                <div class="client-box">
+                    <div class="lazy-image"> <img data-src="<?php echo $field['image'];?>"
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $field['title'];?>"
+                            class="owl-lazy"> </div>
+                </div>
                 <?php }} ?>
             </div>
         </div>

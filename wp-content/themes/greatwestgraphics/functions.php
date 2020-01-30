@@ -758,7 +758,14 @@ function csm_template_loop_product_thumbnail() {
         // Get the first ID value
         $children_id = reset($children_ids); 
         $product = wc_get_product( $children_id );
-	
+    
+        
+        $thumbnail_id = get_woocommerce_term_meta($product->id, 'thumbnail_id', true);
+        if(get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE))
+            $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE);
+        else
+            $alt = get_the_title();
+
 	 if($product->get_sale_price()){ ?>
         <span class="tags"> Sale </span>
       <?php } else {?>  
@@ -768,9 +775,9 @@ function csm_template_loop_product_thumbnail() {
         <div class="lazy-image">
              <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
             <?php if (has_post_thumbnail()) { ?>
-                <?php the_post_thumbnail('gwg-category-listing', array('class' => 'lazyFade')); ?>
+                <?php the_post_thumbnail('gwg-category-listing', array('class' => 'lazyFade', 'alt' =>$alt )); ?>
             <?php } else { ?>
-                <img height="1" width="1" alt="" class="lazyFade" src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" data-src="<?php bloginfo('template_directory'); ?>/images/loader.png">
+                <img height="1" width="1" alt="<?php echo $alt;?>" class="lazyFade" src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" data-src="<?php bloginfo('template_directory'); ?>/images/loader.png">
             <?php } ?>
         </div>
     </a>

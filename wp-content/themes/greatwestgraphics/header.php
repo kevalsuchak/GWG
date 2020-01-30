@@ -121,7 +121,7 @@ document.addEventListener( 'wpcf7mailsent', function( event ) {
   <div class="nav-wrap">
     <div class="container"> 
       <!--Logo-->
-      <div class="logo"><a href="<?php bloginfo('url');?>"><img src="<?php bloginfo('template_directory');?>/images/logo.png" width="174" height="101" alt="" ></a></div>
+      <div class="logo"><a href="<?php bloginfo('url');?>"><img src="<?php bloginfo('template_directory');?>/images/logo.png" width="174" height="101" alt="Custom Screen Printing North Vancouver" ></a></div>
       <!--Logo End--> 
       <!--Nav Trigger--><span class="nav-trigger"><span></span></span><!--Nav Trigger End--> 
       <!--Nav Start-->
