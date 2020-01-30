@@ -12,7 +12,7 @@ get_header();
             the_post_thumbnail('full');
         else {
             ?>
-            <img src="<?php bloginfo('template_directory'); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="">
+            <img src="<?php bloginfo('template_directory'); ?>/images/inner-banner.jpg"  width="1349" height="174" alt="<?php the_title(); ?>">
 <?php } ?>   
     </div>
     <div class="container">
@@ -47,11 +47,19 @@ get_header();
                                         <?php
                                         $image_id = get_term_meta($tax_term->term_id, 'thumbnail_id', true);
                                         $image_data = wp_get_attachment_image_src($image_id, 'full');
+
+                                        $thumbnail_id = get_woocommerce_term_meta($tax_term->term_id, 'thumbnail_id', true);                                      
+
+                                        if(get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE))
+                                            $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE);
+                                        else
+                                            $alt = $tax_term->name;
+
                                         if ($image_data[0]) {
                                             ?>
-                                            <img data-src="<?php echo $image_data[0]; ?>" src="<?php echo $image_data[0]; ?>" width="1" height="1" alt="" class="lazyFade">
+                                            <img data-src="<?php echo $image_data[0]; ?>" src="<?php echo $image_data[0]; ?>" width="1" height="1" alt="<?php echo $alt;?>" class="lazyFade">
                                         <?php } else { ?>
-                                            <img data-src="<?php bloginfo('template_directory'); ?>/images/Caps-thumb.jpg" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="" class="lazyFade">
+                                            <img data-src="<?php bloginfo('template_directory'); ?>/images/Caps-thumb.jpg" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $alt;?>" class="lazyFade">
                 <?php } ?>
 
 
