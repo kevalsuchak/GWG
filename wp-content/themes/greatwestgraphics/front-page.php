@@ -300,9 +300,7 @@ if (count($fields)) {
                     $imgurl = wp_get_attachment_image_src($img_id,'full');                   
                     if(get_post_meta($img_id, '_wp_attachment_image_alt', TRUE))
                         $alt = get_post_meta($img_id, '_wp_attachment_image_alt', TRUE);
-                    else
-                        $alt = $field['title'];
-
+                    
 
                     ?>
 
