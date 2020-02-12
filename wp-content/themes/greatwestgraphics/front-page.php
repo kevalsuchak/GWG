@@ -57,23 +57,37 @@ if (count($fields)) {
         <div class="offers-slider owl-carousel">
             <?php
                 $count = 0;
-                foreach ($fields as $field) {                  
+                foreach ($fields as $field) {  
+                                 
                     if ($field['title']) {
                         ?>
             <div class="offers-box"> <a href="<?php echo $field['url']; ?>">
+            <?php 
+                    
+                    $img_id = $field['image'];
+                    $imgurl = wp_get_attachment_image_src($img_id,'full');                   
+                    if(get_post_meta($img_id, '_wp_attachment_image_alt', TRUE))
+                        $alt = get_post_meta($img_id, '_wp_attachment_image_alt', TRUE);
+                    else
+                        $alt = $field['title'];
+
+                    ?>
                     <?php if ($count % 2 == 0) { ?>
                     <div class="description">
                         <h3><?php echo $field['title']; ?></h3>
                         <p><?php echo $field['description']; ?></p>
                     </div>
-                    <div class="lazy-image"> <img data-src="<?php echo $field['image']; ?>"
+                    
+                    <div class="lazy-image"> <img data-src="<?php echo $imgurl[0]; ?>"
                             src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
-                            alt="<?php echo $field['title'];?>" class="owl-lazy"> </div>
+                            alt="<?php echo $alt;?>" class="owl-lazy"> </div>
 
-                    <?php } else { ?>
-                    <div class="lazy-image"> <img data-src="<?php echo $field['image']; ?>"
+                    <?php 
+                
+                    } else { ?>
+                    <div class="lazy-image"> <img data-src="<?php echo $imgurl[0]; ?>"
                             src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
-                            alt="<?php echo $field['title'];?>" class="owl-lazy"> </div>
+                            alt="<?php echo $alt;?>" class="owl-lazy"> </div>
                     <div class="description">
                         <h3><?php echo $field['title']; ?></h3>
                         <p><?php echo $field['description']; ?></p>
@@ -118,12 +132,12 @@ if (count($fields)) {
                         if($image_data[0]){
                         ?>
                         <img data-src="<?php echo $image_data[0]; ?>"
-                            src="<?php bloginfo('template_directory')?>/images/loader.png" width="1" height="1" alt="<?php echo $alt;?>"
-                            class="owl-lazy">
+                            src="<?php bloginfo('template_directory')?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $alt;?>" class="owl-lazy">
                         <?php } else {?>
                         <img data-src="<?php bloginfo('template_directory'); ?>/images/T-Shirts.jpg"
-                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $alt;?>"
-                            class="owl-lazy">
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $alt;?>" class="owl-lazy">
                         <?php }?>
 
                     </div>
@@ -152,8 +166,18 @@ if (count($fields)) {
                 if ($field['title']) {
                     ?>
             <div class="box">
-                <?php if ($field['image']) { ?>
-                <p class="icon"><img src="<?php echo $field['image']; ?>" width="60" height="58" alt="<?php echo $field['title']; ?>"></p> <?php } ?>
+                <?php if ($field['image']) { 
+                     $img_id = $field['image'];
+                     $imgurl = wp_get_attachment_image_src($img_id,'full');                   
+                         if(get_post_meta($img_id, '_wp_attachment_image_alt', TRUE))
+                             $alt = get_post_meta($img_id, '_wp_attachment_image_alt', TRUE);
+                         else
+                             $alt = $field['title'];
+                    
+                    
+                    ?>
+                <p class="icon"><img src="<?php echo $imgurl[0]; ?>" width="60" height="58"
+                        alt="<?php echo $alt; ?>"></p> <?php } ?>
                 <h3><?php echo $field['title']; ?></h3>
                 <p><?php echo $field['description']; ?></p>
             </div>
@@ -203,8 +227,17 @@ if (count($fields)) {
 <section class="custom-printing">
     <div class="container">
         <h3> <?php echo CFS()->get('custom_printing_title'); ?></h3>
-        <?php if(CFS()->get('custom_printing_image')) {?>
-        <img src="<?php echo CFS()->get('custom_printing_image'); ?>" width="356" height="234" alt="<?php echo CFS()->get('custom_printing_title'); ?>" />
+        <?php if(CFS()->get('custom_printing_image')) {
+             $img_id = CFS()->get('custom_printing_image');
+             $imgurl = wp_get_attachment_image_src($img_id,'full');                   
+                 if(get_post_meta($img_id, '_wp_attachment_image_alt', TRUE))
+                     $alt = get_post_meta($img_id, '_wp_attachment_image_alt', TRUE);
+                 else
+                     $alt = CFS()->get('custom_printing_title');
+            
+            ?>
+        <img src="<?php echo $imgurl[0]; ?>" width="356" height="234"
+            alt="<?php echo $alt; ?>" />
         <?php }?>
         <?php echo CFS()->get('custom_printing_description'); ?>
         <p><a href="<?php echo CFS()->get('custom_printing_url'); ?>" class="btn">Get A Quote</a></p>
@@ -262,12 +295,21 @@ if (count($fields)) {
                 $count = 0;
                 foreach ($fields as $field) {
                 if ($field['image']) {
+
+                    $img_id = $field['image'];
+                    $imgurl = wp_get_attachment_image_src($img_id,'full');                   
+                    if(get_post_meta($img_id, '_wp_attachment_image_alt', TRUE))
+                        $alt = get_post_meta($img_id, '_wp_attachment_image_alt', TRUE);
+                    else
+                        $alt = $field['title'];
+
+
                     ?>
 
                 <div class="client-box">
-                    <div class="lazy-image"> <img data-src="<?php echo $field['image'];?>"
-                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $field['title'];?>"
-                            class="owl-lazy"> </div>
+                    <div class="lazy-image"> <img data-src="<?php echo $imgurl[0];?>"
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $alt;?>" class="owl-lazy"> </div>
                 </div>
                 <?php }} ?>
             </div>
