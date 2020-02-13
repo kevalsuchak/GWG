@@ -920,10 +920,17 @@ function gwg_show_prodduct_title_and_sku() {
         <div class="overview"> <?php echo get_the_content(); ?>
             
         </div>
-        <?php if (CFS()->get('pdf_media_file')) { ?>           
-                <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Product Specification</a></p>
-            <?php } ?>
-        <!-- <p class="check_product_price">Check Product Price</p> -->
+        <?php 
+
+        $array1 = array(78,167,1045,1051,1053,1063,1064);
+        $term_list = wp_get_post_terms(get_the_ID(), 'product_cat', array('fields' => 'ids'));
+       
+        if (!in_array(78, $term_list) || !in_array(167, $term_list) || !in_array(1051, $term_list) || !in_array(1053, $term_list) || !in_array(1064, $term_list)) {
+
+         if (CFS()->get('pdf_media_file')) { ?>           
+                <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>
+            <?php } } ?>
+       <p class="check_product_price">Notes: Select Decoration, location and sizes to get a price</p>
     </div>    
     <?php
 }
@@ -1103,8 +1110,8 @@ function fr_show_prodduct_price() {
                                     <?php if ($wc_bulk_variations->get_setting('use_quantity_selectors', false)) : ?>
                                         <th></th>
                                     <?php endif; ?>
-                                    <th>Plain Products Price</th>
-                                    <th>Printed Products Price</th>
+                                    <th>Plain Product Price</th>
+                                    <th>Printed Product Price</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1183,8 +1190,8 @@ function fr_show_prodduct_price() {
                                                     <input type="button" value="+" class="plus" rel="<?php echo $row_index; ?>">
                                                 </div></td>
                 <?php endif; ?>
-                                        <td data-title="Plain Garments Price"><span class="price calc_prices" id="total_price_<?php echo $row_index; ?>"></span></td>
-                                        <td data-title="Printed Garments Price"><span class="price calc_printing_prices" id="total_printing_price_<?php echo $row_index; ?>"></span></td>
+                                        <td data-title="Plain Product Price"><span class="price calc_prices" id="total_price_<?php echo $row_index; ?>"></span></td>
+                                        <td data-title="Printed Product Price"><span class="price calc_printing_prices" id="total_printing_price_<?php echo $row_index; ?>"></span></td>
                                     </tr>
                 <?php
                 $row_index ++;
@@ -1197,11 +1204,11 @@ function fr_show_prodduct_price() {
                         </div>
                         </div>
                             <?php do_action('woocommerce_bv_before_add_to_cart_button'); ?>
-                        <div class="price BG-P">Total Plain Products Price: <span id="total_col_price_val"></span>
+                        <div class="price BG-P">Total Plain Product Price: <span id="total_col_price_val"></span>
                             <input type="hidden" id="total_col_price_fixed_val" name="total_col_price_fixed_val"/>
                             <input type="hidden" id="total_col_price_qty" name="total_col_price_qty"/>
                         </div>
-                        <div class="price BG-P">Total Printed Products Price: <span id="total_col_printing_price_val"></span><input type="hidden" name="print_price_hidden_val" id="print_price_hidden_val"/></div>
+                        <div class="price BG-P">Total Printed Product Price: <span id="total_col_printing_price_val"></span><input type="hidden" name="print_price_hidden_val" id="print_price_hidden_val"/></div>
                     </div>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
                     <div class="matrix-add-to-cart-wrap" style="display:none;">

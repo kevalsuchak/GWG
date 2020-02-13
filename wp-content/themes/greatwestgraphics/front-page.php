@@ -37,7 +37,7 @@
                                                       <div class="small-heading"><?php the_title(); ?></div>
                 <?php } ?>	
                         
-                          <a href="#" class="btn">See our Product</a> </div>
+                          <a href="#" class="btn">See our Products</a> </div>
                       </div>
                     </div>
                   </div>
