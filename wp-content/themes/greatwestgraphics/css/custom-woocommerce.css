@@ -521,6 +521,7 @@ header .logo { margin: 10px 0 }
 .aside-heading-row .selectric { max-width: 100%; }
 .contact-form .aside { width: 100% }
 .contact-form .right-content { width: 100%; padding: 10px 30px 30px 30px; }
+p.specification_pdf{ float:none}
 footer { padding: 35px 0 }
 footer .row { margin: 0 }
 footer .col-md-3 { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; margin-bottom: 20px; padding-top: 15px; padding-bottom: 8px; height: auto!important }

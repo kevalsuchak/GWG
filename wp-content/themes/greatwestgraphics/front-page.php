@@ -15,8 +15,12 @@
         $count = 1;
         while ($banner->have_posts()) : $banner->the_post();
             $image = wp_get_attachment_image_src(get_post_thumbnail_id($post->ID), 'full');
+            if(get_the_excerpt())
+                $url = get_the_excerpt();
+            else
+                $url = get_bloginfo('url').'/browse-your-category/';    
             ?>
-        <li><a href="<?php bloginfo('url')?>/browse-your-category/"> <img src="<?php echo $image[0]; ?>" width="1349"
+        <li><a href="<?php echo $url?>"> <img src="<?php echo $image[0]; ?>" width="1349"
                     height="534"
                     alt="<?php if(get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true)) echo get_post_meta(get_post_thumbnail_id($post->ID), '_wp_attachment_image_alt', true); else the_title(); ?>">
             </a>
@@ -33,7 +37,7 @@
                                                       <div class="small-heading"><?php the_title(); ?></div>
                 <?php } ?>	
                         
-                          <a href="#" class="btn">Get Started Now</a> </div>
+                          <a href="#" class="btn">See our Product</a> </div>
                       </div>
                     </div>
                   </div>
@@ -45,7 +49,51 @@
     </ul>
 </section>
 
+<section class="category-wrap">
+    <div class="container">
+        <h2>Top Category <br>
+            for <strong>Custom Printing</strong></h2>
+        <div class="col-5-slider owl-carousel">
+            <?php
+        $taxonomy = 'product_cat';
+        $tax_terms = get_terms($taxonomy, array( 'parent' => 0 ) );
+        
+    foreach ($tax_terms as $tax_term) { ?>
+            <div class="category-box"> <a
+                    href="<?php echo esc_url( get_term_link( $tax_term, $tax_term->taxonomy ) );?>">
+                    <div class="lazy-image">
+                        <?php              
+                        $image_id = get_term_meta( $tax_term->term_id, 'thumbnail_id', true );
+                        $image_data = wp_get_attachment_image_src( $image_id, 'full' );
 
+                        $thumbnail_id = get_woocommerce_term_meta($tax_term->term_id, 'thumbnail_id', true); 
+
+                        if(get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE))
+                            $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE);
+                        else
+                            $alt = $tax_term->name;
+
+
+                        if($image_data[0]){
+                        ?>
+                        <img data-src="<?php echo $image_data[0]; ?>"
+                            src="<?php bloginfo('template_directory')?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $alt;?>" class="owl-lazy">
+                        <?php } else {?>
+                        <img data-src="<?php bloginfo('template_directory'); ?>/images/T-Shirts.jpg"
+                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
+                            alt="<?php echo $alt;?>" class="owl-lazy">
+                        <?php }?>
+
+                    </div>
+                    <div class="description">
+                        <h3><?php echo $tax_term->name; ?></h3>
+                    </div>
+                </a> </div>
+            <?php } ?>
+        </div>
+    </div>
+</section>
 
 <?php
 $fields = CFS()->get('promotion_banner');
@@ -104,51 +152,7 @@ if (count($fields)) {
 <!--Offers End-->
 <?php } ?>
 <!--Category-->
-<section class="category-wrap">
-    <div class="container">
-        <h2>Top Category <br>
-            for <strong>Custom Printing</strong></h2>
-        <div class="col-5-slider owl-carousel">
-            <?php
-        $taxonomy = 'product_cat';
-        $tax_terms = get_terms($taxonomy, array( 'parent' => 0 ) );
-        
-    foreach ($tax_terms as $tax_term) { ?>
-            <div class="category-box"> <a
-                    href="<?php echo esc_url( get_term_link( $tax_term, $tax_term->taxonomy ) );?>">
-                    <div class="lazy-image">
-                        <?php              
-                        $image_id = get_term_meta( $tax_term->term_id, 'thumbnail_id', true );
-                        $image_data = wp_get_attachment_image_src( $image_id, 'full' );
 
-                        $thumbnail_id = get_woocommerce_term_meta($tax_term->term_id, 'thumbnail_id', true); 
-
-                        if(get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE))
-                            $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE);
-                        else
-                            $alt = $tax_term->name;
-
-
-                        if($image_data[0]){
-                        ?>
-                        <img data-src="<?php echo $image_data[0]; ?>"
-                            src="<?php bloginfo('template_directory')?>/images/loader.png" width="1" height="1"
-                            alt="<?php echo $alt;?>" class="owl-lazy">
-                        <?php } else {?>
-                        <img data-src="<?php bloginfo('template_directory'); ?>/images/T-Shirts.jpg"
-                            src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1"
-                            alt="<?php echo $alt;?>" class="owl-lazy">
-                        <?php }?>
-
-                    </div>
-                    <div class="description">
-                        <h3><?php echo $tax_term->name; ?></h3>
-                    </div>
-                </a> </div>
-            <?php } ?>
-        </div>
-    </div>
-</section>
 
 <!--Addition info-->
 

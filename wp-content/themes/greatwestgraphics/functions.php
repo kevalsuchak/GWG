@@ -918,12 +918,12 @@ function gwg_show_prodduct_title_and_sku() {
             <?php } ?>
         </h1>
         <div class="overview"> <?php echo get_the_content(); ?>
-            <?php if (CFS()->get('pdf_media_file')) { ?>
-                <a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Download Spec</a>
-            <?php } ?>
+            
         </div>
-        
-         <p class="check_product_price">Check Product Price</p>
+        <?php if (CFS()->get('pdf_media_file')) { ?>           
+                <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Product Specification</a></p>
+            <?php } ?>
+        <!-- <p class="check_product_price">Check Product Price</p> -->
     </div>    
     <?php
 }
@@ -1103,8 +1103,8 @@ function fr_show_prodduct_price() {
                                     <?php if ($wc_bulk_variations->get_setting('use_quantity_selectors', false)) : ?>
                                         <th></th>
                                     <?php endif; ?>
-                                    <th>Plain Garments Price</th>
-                                    <th>Printed Garments Price</th>
+                                    <th>Plain Products Price</th>
+                                    <th>Printed Products Price</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1197,11 +1197,11 @@ function fr_show_prodduct_price() {
                         </div>
                         </div>
                             <?php do_action('woocommerce_bv_before_add_to_cart_button'); ?>
-                        <div class="price BG-P">Total Plain Garments Price: <span id="total_col_price_val"></span>
+                        <div class="price BG-P">Total Plain Products Price: <span id="total_col_price_val"></span>
                             <input type="hidden" id="total_col_price_fixed_val" name="total_col_price_fixed_val"/>
                             <input type="hidden" id="total_col_price_qty" name="total_col_price_qty"/>
                         </div>
-                        <div class="price BG-P">Total Printed Garments Price: <span id="total_col_printing_price_val"></span><input type="hidden" name="print_price_hidden_val" id="print_price_hidden_val"/></div>
+                        <div class="price BG-P">Total Printed Products Price: <span id="total_col_printing_price_val"></span><input type="hidden" name="print_price_hidden_val" id="print_price_hidden_val"/></div>
                     </div>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
                     <div class="matrix-add-to-cart-wrap" style="display:none;">
@@ -1708,8 +1708,7 @@ function add_custom_price($cart_object) {
 	$lrn_arr = array('left_chest','right_chest', 'nape');
 	$fblrs_arr = array('full_front','full_back', 'lsleeve','rsleeve');
    
-    foreach ($cart_object->cart_contents as $value) {
-		
+    foreach ($cart_object->cart_contents as $value) {     
 		$mark_price = $value['markup_price_fixed'];
 		$colour_price = $value['number_of_colour_price'];
 		$setup_price =0;		
@@ -1719,7 +1718,7 @@ function add_custom_price($cart_object) {
 			if (count($mlt_dlc_val_arr)) {
 				foreach ($mlt_dlc_val_arr as $mlt_type) {
 					$mlt_type = rtrim($mlt_type, ",");
-					$mlt_type_arr = explode(',', $mlt_type);					
+                    $mlt_type_arr = explode(',', $mlt_type);                  			
 					if ($mlt_type_arr[0]=='Print') {
 						if(in_array($mlt_type_arr[1],$lrn_arr)){
                                                     $set_clr_pri = $set_clr_pri + 25; 
@@ -1737,15 +1736,16 @@ function add_custom_price($cart_object) {
 		}
 
         $variable_product1 = new WC_Product_Variation($value['variation_id']);
+        $prod_price = $variable_product1->sale_price ? $variable_product1->sale_price: $variable_product1->regular_price;
         if ($colour_price) { 
             if($value['total_col_price_qty'])
                 $setup_price = $set_clr_pri/$value['total_col_price_qty'];
-            $markup_prie = $mark_price * $variable_product1->regular_price + $colour_price + $setup_price;
+            $markup_prie = $mark_price * $prod_price + $colour_price + $setup_price;
             $custom_price = round($markup_prie, 4);
         } else if ($mark_price)
-            $custom_price = round($mark_price * $variable_product1->regular_price, 4);
+            $custom_price = round($mark_price * $prod_price, 4);
         else
-            $custom_price = round(($variable_product1->regular_price), 4);
+            $custom_price = round(($prod_price), 4);
 		
 		
         $value['data']->set_price($custom_price);
@@ -1761,11 +1761,11 @@ add_action('woocommerce_check_cart_items', 'spyr_set_min_num_products');
 
 function spyr_set_min_num_products() {
     // Only run in the Cart or Checkout pages
-    if (is_cart() || is_single() || is_checkout()) {
+    if (is_cart() || is_checkout()) {
         global $woocommerce;
 
         // Set the minimum number of products before checking out
-        $minimum_num_products = 11;
+        $minimum_num_products = 12;
         // Get the Cart's total number of products
         $cart_num_products = WC()->cart->cart_contents_count;
 

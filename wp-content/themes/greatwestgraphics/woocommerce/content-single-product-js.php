@@ -1,5 +1,5 @@
 <script type="text/javascript">
-
+    var minimum_qty = 1;
     function AddRow() {
         var rowCount = $('#tblCustomers tbody tr.mltrow').length;
 
@@ -119,7 +119,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
             grand_total = (parseFloat(grand_total) + parseFloat(row_total)).toFixed(2);
 
-            if (grand_qty < 12) {
+            if (grand_qty < 1) {
                 jQuery(".matrix-add-to-cart-wrap").hide();
                 jQuery("#total_col_price_val").text('');
                 jQuery("#total_col_printing_price_val").text('');
@@ -141,11 +141,11 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
         });
 
         jQuery("#total_col_price_qty").val(total_quantity);
-        if (grand_qty > 11) {
+        if (grand_qty >= minimum_qty) {
             var range_type = 1;
-<?php if (in_array(84, $term_list)) { ?>
-                var range_type = 2;
-<?php } ?>
+        <?php if (in_array(84, $term_list)) { ?>
+                        var range_type = 2;
+        <?php } ?>
 
             jQuery.ajax({
                 url: '<?php echo get_bloginfo("template_directory"); ?>/ajax/get_markup_price.php?print_type=Print&garment_type=coloured&tcpq=' + total_quantity + '&range_type=' + range_type,
@@ -207,7 +207,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
                                 }
                             });
 
-                            if (tcpq > 11 && row_quantity > 0) {
+                            if (tcpq >= minimum_qty && row_quantity > 0) {
                                 var noc = jQuery('#number_of_colour').val();
                                 var lt = jQuery('#location_type').val();
                                 var mdlc = jQuery('#mlt_dlc_val').val();
@@ -339,7 +339,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
 
 
-            if (grand_qty > 11 && row_quantity > 0)
+            if (grand_qty >= minimum_qty && row_quantity > 0)
                 jQuery('#total_price_' + row_index).text(gp.toFixed(2));
 
             else {
@@ -357,7 +357,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
         var n_val = 0;
         jQuery(".calc_prices").each(function () {
             var c_val = jQuery(this).text();
-            if (grand_qty > 11) {
+            if (grand_qty >= minimum_qty) {
                 if (c_val != "") {
                     var s_val = n_val.toFixed(2);
                     n_val = parseFloat(n_val) + parseFloat(c_val);
@@ -378,7 +378,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
             var n_val = 0;
             jQuery(".calc_printing_prices").each(function () {
                 var c_val = jQuery(this).text();
-                if (grand_qty > 11) {
+                if (grand_qty >= minimum_qty) {
                     if (c_val != "") {
                         var s_val = n_val.toFixed(2);
                         n_val = parseFloat(n_val) + parseFloat(c_val);
@@ -404,7 +404,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
 
     function priceChange(total_quantity) {
-
+      
         var noc = 0;
 
         var mdlc = jQuery('#mlt_dlc_val').val();
@@ -423,7 +423,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
             var c_val = jQuery(this).text();
 
-            if (total_quantity > 11) {
+            if (total_quantity >= minimum_qty) {
 
                 if (c_val != "") {
 
@@ -458,7 +458,7 @@ if (in_array(165, $term_list) || in_array(78, $term_list)) {
 
 
 
-                if (total_quantity > 11) {
+                if (total_quantity >= minimum_qty) {
 
                     if (c_val != "") {
 
