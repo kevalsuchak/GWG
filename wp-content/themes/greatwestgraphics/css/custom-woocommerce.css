@@ -5,7 +5,6 @@
 .xzoom-source, .xzoom-hidden { display: block; position: static; float: none; clear: both; z-index: 888; }
 .xzoom-hidden { overflow: hidden; }
 .xzoom-preview { background-color: #fff; z-index: 888; }
-
 .xactive { opacity: 0.6 }
 .tags { width: 50px; background: #e53842; color: #fff; line-height: 50px; font-size: 12px; position: absolute; font-weight: bold; left: 12px; top: 12px; z-index: 9; text-align: center; text-transform: uppercase; border-radius: 50px; }
 .star-six { width: 0; height: 0; border-left: 50px solid transparent; border-right: 50px solid transparent; border-bottom: 100px solid red; position: relative; }
@@ -83,6 +82,10 @@
 .product-detail .group_products .row-label { position: relative; left: -1px; border: 1px solid #C4C4C4; min-width: 80px; z-index: 5 }
 .product-detail .group_products .trss.active-tr { background-color: #e7f4f8 !important; }
 .product-detail .group_products .trss.active-tr .row-label { background-color: transparent !important }
+
+
+.product-detail .group_products .table-responsive .simple-table th, .product-detail .group_products .table-responsive .simple-table td, .product-detail .group_products .table-responsive .simple-table td p, .product-detail .group_products .table-responsive .simple-table td p span{ text-align:left !important}
+
 /*******Group Products End******/
 
 .filestyle { display: none!important }
@@ -374,13 +377,10 @@ table.my_quotelist_table .totalsumtext:before, table.my_quotelist_table .totalsu
 .scrollup:hover { opacity: 1.0 }
 .scrollup:hover:before { color: #fff; }
  @media only screen and (max-width:1229px) {
-.nav-wrap nav ul.nav > li { margin: 0 14px 0 0; }
+.nav-wrap nav ul.nav > li > a { padding: 10px 13px; }
 }
  @media only screen and (max-width:1199px) {
-header .logo { position: relative; left: auto; top: auto; -moz-transform: none; -webkit-transform: none; transform: none; max-width: 125px; margin: 10px 0 0 }
-.nav-wrap nav { float: right }
-.head-fix header .logo { margin-top: 4px; }
-.margin-top { margin-top: 130px!important; }
+.margin-top { margin-top: 172px!important; }
 .our-clients h3 { top: 1px }
 .mosaic-category-box .description { width: 71% }
 .product-detail .color-wrap, .product-detail .sizes-wrap, .product-detail .printWrap, .product-detail .printWrap { padding: 20px 0 }
@@ -402,13 +402,12 @@ header .logo { position: relative; left: auto; top: auto; -moz-transform: none; 
 }
  @media only screen and (min-width:1025px) and (max-width:1199px) {
 header .container { width: auto }
-.nav-wrap nav ul.nav > li { margin: 0 10px 0 0!important; }
-.nav-wrap nav ul.nav > li > a { margin: 33px 0; font-size: 13px; }
+.nav-wrap nav ul.nav > li > a { font-size: 13px; padding: 10px 8px; }
 .monthly-offer img { margin-right: 0 }
 }
  @media only screen and (max-width:1024px) {
 .blak-overlay { position: fixed; z-index: 150; background: rgba(0,0,0,0.5); top: 0; left: 0; right: 0; bottom: 0 }
-.nav-trigger { position: relative; display: block; float: right; clear: right; width: 34px; height: 33px; border: none; min-height: 33px; cursor: pointer; border-radius: 0; margin: 30px 0; transition: all 0.3s linear 0s; -moz-transition: all 0.3s linear 0s; -webkit-transition: all 0.3s linear 0s; -ms-transition: all 0.3s linear 0s; -o-transition: all 0.3s linear 0s; }
+.nav-trigger { position: relative; display: block; float: right; clear: right; width: 34px; height: 33px; border: none; min-height: 33px; cursor: pointer; border-radius: 0; margin: 21px 0 21px 5px; transition: all 0.3s linear 0s; -moz-transition: all 0.3s linear 0s; -webkit-transition: all 0.3s linear 0s; -ms-transition: all 0.3s linear 0s; -o-transition: all 0.3s linear 0s; }
 .nav-trigger span { position: absolute; top: 50%; right: 0; display: block; width: 20px; height: 2px; margin-top: -1px; background-color: #e53842; font-size: 0; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-transition: none; transition: none; border-radius: 0; }
 .nav-trigger.closemenu span { background-color: transparent!important; }
 .nav-trigger span:before, .nav-trigger span:after { position: absolute; left: 0; width: 100%; height: 2px; background: #e53842; content: ''; border-radius: 0; -webkit-transition: none; transition: none; }
@@ -471,10 +470,9 @@ html, header { transition: all 0.2s linear 0s; -moz-transition: all 0.2s linear 
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened>.submenu-button.submenu-opened { z-index: 125 }
 .sidebar_active .nav-wrap .has-sub.menu-opened .has-sub.menu-opened .has-sub.menu-opened>.submenu-button.submenu-opened { z-index: 128 }
 .sidebar_active .nav-wrap .has-sub.menu-opened .submenu-button.submenu-opened:before { content: '\f104'; color: #fff; font-size: 22px; margin-top: -12px; }
-header .logo { margin: 10px 0 }
-.head-fix header .logo { margin: 4px 0; }
-.head-fix header .nav-trigger { margin: 17px 0; }
 .offers-wrap { padding: 35px 0; }
+.search-middle .search-wrap { width: 240px; }
+.margin-top { margin-top: 126px!important; }
 }
  @media only screen and (max-width:991px) {
 .alignleft, .alignright { max-width: 300px }
@@ -521,17 +519,27 @@ header .logo { margin: 10px 0 }
 .aside-heading-row .selectric { max-width: 100%; }
 .contact-form .aside { width: 100% }
 .contact-form .right-content { width: 100%; padding: 10px 30px 30px 30px; }
-p.specification_pdf{ float:none}
+p.specification_pdf { float: none }
 footer { padding: 35px 0 }
 footer .row { margin: 0 }
 footer .col-md-3 { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; margin-bottom: 20px; padding-top: 15px; padding-bottom: 8px; height: auto!important }
 .newsletter-wrap { border: 1px solid #3c3a3a; background: #2c292a; width: 100%; margin: 0 0 20px; padding: 15px 15px 25px; height: auto!important }
 .newsletter-wrap .row { margin: 0 -15px }
 footer .copyright { border: none; padding: 0; margin: 0 }
-header .top-phn { margin: 6px 15px 0 0; }
-header .top-phn a { font-size: 0 }
 .related-styles.Featured { padding: 25px 0 }
-.search-icon { margin: 11px 16px 0 0; }
+header .cart-account a { font-size: 0; border: none; margin: 0 5px; padding: 0; display: inline-block; vertical-align: middle; }
+header .cart-account a i { margin-left: 0 }
+header .cart-account .cart-bag i { font-size: 22px; }
+header .count { position: static; margin: 0 0 0 -10px; }
+header .cart-account { display: inline-block; }
+header .search-middle { display: inline-block; vertical-align: middle; margin: 0 8px 0 0; }
+.search-icon i { font-size: 22px !important; }
+header .logo { max-width: 100px }
+.nav-trigger { margin: 9px 0 0 5px; }
+.margin-top { margin-top: 103px!important; }
+header .cart-account { margin: 15px 0 0 }
+header .search-wrap form input[type="search"] { margin-bottom: 0 }
+.search-middle .search-wrap { margin: 8px 0 0; width: 100%; max-width: 100%; }
 }
  @media only screen and (max-width:768px) {
 .woocommerce .col2-set .col-1, .woocommerce .col2-set .col-2, .woocommerce-page .col2-set .col-1, .woocommerce-page .col2-set .col-2 { float: none; width: 100%!important; padding: 5px 0 }
@@ -575,8 +583,8 @@ header .top-head .free-delivery .serving { font-size: 11px; margin-left: 0 }
 .mosaic-category-box.big-box { width: 100% }
 .mosaic-category-box .lazy-image img { width: 100%!important; max-height: inherit }
 .col-3-products .product-box { width: 50% }
-.col-3-products .product-box:nth-child(2n+1){ clear:left}
-.col-3-products .product-box:nth-child(3n+1){ clear:none}
+.col-3-products .product-box:nth-child(2n+1) { clear: left }
+.col-3-products .product-box:nth-child(3n+1) { clear: none }
 .related-styles { margin: 30px 0 -20px; padding: 20px 0 }
 .related-styles .owl-carousel { margin-top: 20px; }
 .woocommerce.page-id-8 form .form-row-first, .woocommerce.page-id-8 form .form-row-last, .custom-last { width: 100%!important }
@@ -624,9 +632,6 @@ table.has-data-title tfoot td:empty, .product-detail .group_products .box-row tf
 }
  @media only screen and (max-width:520px) {
 div.alignleft, div.alignright, .alignleft, .alignright { float: none; display: block; max-width: 100%; margin: 10px 0 }
-.head-fix header .logo, header .logo { margin: 4px 0; max-width: 100px; }
-header .nav-trigger { margin: 17px 0; }
-.margin-top { margin-top: 105px!important; }
 .newsletter-field input[type="text"], .newsletter-field input[type="email"] { padding: 12px 90px 12px 10px; }
 .newsletter-field input[type="submit"] { width: 85px; padding: 14px 5px !important; }
 .monthly-offer .description, .grad-wear .description { background: rgba(255,255,255,0.5); border-radius: 4px; max-width: 250px; padding: 10px }
@@ -639,7 +644,7 @@ header .nav-trigger { margin: 17px 0; }
 .contact-form .right-content { padding: 10px 20px 20px; }
 .contact-form .btn.input-btn, .aside-heading-row .btn.input-btn { margin-top: 10px; }
 .woocommerce .cart-row #coupon_code, .woocommerce .cart-row .coupon .button { width: 100% }
-.col-3-products .product-box {width: 100%;}
+.col-3-products .product-box { width: 100%; }
 }
  @media only screen and (max-width:479px) {
 .custom-printing img { float: none; display: block; max-width: 100%; margin: 10px 0; width: 100% }

@@ -922,15 +922,16 @@ function gwg_show_prodduct_title_and_sku() {
         </div>
         <?php 
 
-        $array1 = array(78,167,1045,1051,1053,1063,1064);
         $term_list = wp_get_post_terms(get_the_ID(), 'product_cat', array('fields' => 'ids'));
        
-        if (!in_array(78, $term_list) || !in_array(167, $term_list) || !in_array(1051, $term_list) || !in_array(1053, $term_list) || !in_array(1064, $term_list)) {
-
+        if (!in_array(78, $term_list) || !in_array(167, $term_list) || !in_array(1051, $term_list) || !in_array(1053, $term_list) || !in_array(1063, $term_list) || !in_array(1064, $term_list)) {
          if (CFS()->get('pdf_media_file')) { ?>           
-                <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>
-            <?php } } ?>
-       <p class="check_product_price">Notes: Select Decoration, location and sizes to get a price</p>
+                <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>                
+            <?php } }
+			
+			 if (!in_array(1045, $term_list) || !in_array(1051, $term_list) || !in_array(1053, $term_list) || !in_array(1063, $term_list) || !in_array(1064, $term_list)) { ?>
+       			<p class="check_product_price">Notes: Select Decoration, location and sizes to get a price</p>
+            <?php } ?>
     </div>    
     <?php
 }
@@ -980,8 +981,52 @@ function fr_show_prodduct_price() {
             <div class="group_products">
                 
                 <form id="wholesale_form" action="" class="bulk_variations_form cart matrix" method="post" enctype='multipart/form-data'>
+                    
+                      
+                    
                     <div class="box-row-wrap">
                         <div class="box-row">
+                          <?php
+					
+							$term_list = wp_get_post_terms(get_the_ID(), 'product_cat', array('fields' => 'ids'));       
+        					if (in_array(1045, $term_list) || in_array(1051, $term_list) || in_array(1053, $term_list) || in_array(1063, $term_list) || in_array(1064, $term_list)) {
+                    	 	global $wpdb;
+							$sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=1";   
+							$fst_range_arr = $wpdb->get_results($sql, ARRAY_A);       
+							$markup_price_12=$fst_range_arr[0]['range_value'];        
+							$sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=4";   
+							$fourth_range_arr = $wpdb->get_results($sql, ARRAY_A);
+							$markup_price_144=$fourth_range_arr[0]['range_value'];
+							
+						   
+							$product = wc_get_product($product->id);
+							
+							// Get children product variation IDs in an array
+							$price = $product->get_variation_regular_price('min');
+							//if($product->get_sale_price())
+							 //   $price = $product->get_sale_price();
+							//else
+							//    $price = $product->get_regular_price();
+						   
+							$srprice_12 = round(($price*12*$markup_price_12)/12,2);
+							$srprice_144 = round(($price*144*$markup_price_144)/144,2); ?>							
+                            <table class="has-data-title simple-table" id="tblCustomers" cellpadding="0" cellspacing="0" border="1">
+                                <thead class="has-data-hide">
+                                    <tr>
+                                        <th>Quantity</th>
+                                        <th>12</th>
+                                        <th>144</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="mltrow"> 
+                                        <td data-title="Quantity">Your Price (each):</td>
+                                        <td data-title="12"><?php echo $srprice_12;?></td>
+                                        <td data-title="144"><?php echo $srprice_144;?></td>
+                                     </tr>  
+                                 </tbody>
+                            </table> 
+                    <?php } else { ?>         
                             <table class="has-data-title" id="tblCustomers" cellpadding="0" cellspacing="0" border="1">
                                 <thead class="has-data-hide">
                                     <tr>
@@ -1080,6 +1125,10 @@ function fr_show_prodduct_price() {
                                     </tr>
                                 </tfoot>
                             </table>
+                             <div class="box upload-artwork">
+                                <input type="file" name="upload_your_network[]" class="filestyle" multiple>
+                            </div>
+                            <?php }?>
                             <input type="hidden" name="print_type_multiple" id="print_type_multiple" value="0" />
                             <input type="hidden" name="location_type_multiple" id="location_type_multiple" value="0" />
                             <input type="hidden" name="number_of_colour_multiple" id="number_of_colour_multiple" value="0" />
@@ -1087,12 +1136,11 @@ function fr_show_prodduct_price() {
 
                             <input type="hidden" name="number_of_colour_price" id="number_of_colour_price" value="0" />
                             <input type="hidden" name="markup_price_fixed" id="markup_price_fixed" value="0" />
-                            <div class="box upload-artwork">
-                                <input type="file" name="upload_your_network[]" class="filestyle" multiple>
-                            </div>
+                           
                             <p><strong>Note:</strong> for multiple artwork upload please send email to <a href="mailto:info@greatwestgraphics.com">info@greatwestgraphics.com</a></p>
                         </div>
                     </div>
+					
 
                     <div class="clearfix"></div>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
