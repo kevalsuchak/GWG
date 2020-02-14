@@ -82,10 +82,9 @@
 .product-detail .group_products .row-label { position: relative; left: -1px; border: 1px solid #C4C4C4; min-width: 80px; z-index: 5 }
 .product-detail .group_products .trss.active-tr { background-color: #e7f4f8 !important; }
 .product-detail .group_products .trss.active-tr .row-label { background-color: transparent !important }
-
-
-.product-detail .group_products .table-responsive .simple-table th, .product-detail .group_products .table-responsive .simple-table td, .product-detail .group_products .table-responsive .simple-table td p, .product-detail .group_products .table-responsive .simple-table td p span{ text-align:left !important}
-
+.product-detail .group_products .table-responsive .simple-table th { background: rgba(0,0,0,0.1); padding: 5px 10px!important; border: 1px solid rgba(0,0,0,0.1) }
+.product-detail .group_products .table-responsive .simple-table td { padding: 5px 10px!important; border: 1px solid rgba(0,0,0,0.1) }
+.product-detail .group_products .table-responsive .simple-table th, .product-detail .group_products .table-responsive .simple-table td, .product-detail .group_products .table-responsive .simple-table td p, .product-detail .group_products .table-responsive .simple-table td p span { text-align: left !important; }
 /*******Group Products End******/
 
 .filestyle { display: none!important }
@@ -617,6 +616,7 @@ table.has-data-title tr td[data-title]:before { content: attr(data-title) ": "; 
 table.has-data-title tfoot td:empty, .product-detail .group_products .box-row tfoot .td-hide { display: none !important }
 .product-detail .group_products .box-row .table-responsive td { padding: 5px 0 !important }
 .product-detail .box-row .mltrow td input[type=number], .product-detail .group_products .box-row tfoot .btn { width: 100%; }
+.product-detail .group_products .table-responsive .simple-table th, .product-detail .group_products .table-responsive .simple-table td { border-top: none; border-left: none; border-right: none; }
 }
  @media only screen and (max-width:580px) {
 .gallery-box { width: 50%; }

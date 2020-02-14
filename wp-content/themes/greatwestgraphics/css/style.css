@@ -216,11 +216,7 @@ header .cart-account .cart-bag i { color: #e53842; font-size: 24px; }
 .search-wrap .screen-reader-text { display: none !important }
 .search-wrap form > div { position: relative; }
 .search-wrap form input[type="search"] { border-color: #fff; padding-right: 40px; }
-.search-wrap form input[type="submit"] { background: url(../images/search-icon.png)0 0 no-repeat; position: absolute; right: 10px; top: 14px; font-size: 0; padding: 10px; transition: none; -moz-transition::none;
- -webkit-transition::none;
- -ms-transition::none;
- -o-transition::none;
-}
+.search-wrap form input[type="submit"] { background: url(../images/search-icon.png)0 0 no-repeat; position: absolute; right: 10px; top: 14px; font-size: 0; padding: 10px; transition: none; -moz-transition: none; -webkit-transition: none; -ms-transition: none; -o-transition: none; }
 header .middle-head { position: relative; padding: 8px 0; }
 .search-wrap form input[type="submit"]:hover { background-position: 0 -25px }
  @media (min-width:992px) {
