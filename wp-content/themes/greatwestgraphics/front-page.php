@@ -56,9 +56,8 @@
         <div class="col-5-slider owl-carousel">
             <?php
         $taxonomy = 'product_cat';
-        $tax_terms = get_terms($taxonomy, array( 'parent' => 0 ) );
-        
-    foreach ($tax_terms as $tax_term) { ?>
+        $tax_terms = get_terms($taxonomy, array( 'parent' => 0, 'include' => array(77,84, 167,1051, 1053,1063,1064), 'orderby'=>'ID', 'order'=>'ASC' ) );        
+            foreach ($tax_terms as $tax_term) { ?>
             <div class="category-box"> <a
                     href="<?php echo esc_url( get_term_link( $tax_term, $tax_term->taxonomy ) );?>">
                     <div class="lazy-image">

@@ -315,7 +315,7 @@ function twentyseventeen_resource_hints($urls, $relation_type) {
     return $urls;
 }
 
-add_filter('wp_resource_hints', 'twentyseventeen_resource_hints', 10, 2);
+//add_filter('wp_resource_hints', 'twentyseventeen_resource_hints', 10, 2);
 
 /**
  * Register widget area.
@@ -376,7 +376,7 @@ function twentyseventeen_excerpt_more($link) {
     return ' &hellip; ' . $link;
 }
 
-add_filter('excerpt_more', 'twentyseventeen_excerpt_more');
+//add_filter('excerpt_more', 'twentyseventeen_excerpt_more');
 
 /**
  * Handles JavaScript detection.
@@ -389,7 +389,7 @@ function twentyseventeen_javascript_detection() {
     echo "<script>(function(html){html.className = html.className.replace(/\bno-js\b/,'js')})(document.documentElement);</script>\n";
 }
 
-add_action('wp_head', 'twentyseventeen_javascript_detection', 0);
+//add_action('wp_head', 'twentyseventeen_javascript_detection', 0);
 
 /**
  * Add a pingback url auto-discovery header for singularly identifiable articles.
@@ -400,7 +400,7 @@ function twentyseventeen_pingback_header() {
     }
 }
 
-add_action('wp_head', 'twentyseventeen_pingback_header');
+//add_action('wp_head', 'twentyseventeen_pingback_header');
 
 /**
  * Display custom color CSS.
@@ -424,7 +424,7 @@ function twentyseventeen_colors_css_wrap() {
     <?php
 }
 
-add_action('wp_head', 'twentyseventeen_colors_css_wrap');
+//add_action('wp_head', 'twentyseventeen_colors_css_wrap');
 
 /**
  * Enqueue scripts and styles.
@@ -750,6 +750,7 @@ function csm_template_loop_product_thumbnail() {
     global $post,$product;
     echo do_shortcode('[yith_wcwl_add_to_wishlist]');
     ?>
+    <a href="#" class="yith-wcqv-button" data-product_id="<?php echo get_the_ID();?>"><span class="view"></span></a>
     <a href="<?php echo get_permalink($post->ID); ?>"> 
     <?php
 		$product = wc_get_product($product->id);
@@ -768,10 +769,7 @@ function csm_template_loop_product_thumbnail() {
 
 	 if($product->get_sale_price()){ ?>
         <span class="tags"> Sale </span>
-      <?php } else {?>  
-        
-        <span class="view">View Product</span>
-        <?php }?>
+      <?php }?>
         <div class="lazy-image">
              <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
             <?php if (has_post_thumbnail()) { ?>
@@ -865,7 +863,7 @@ function gwg_show_product_images() {
 	 if($product->get_sale_price()){ ?>
         <span class="tags"> Sale </span>
       <?php } ?>
-  <div class="lazy-image">
+  <div class="lazy-image zoom-gallery">
       <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
     <?php if (has_post_thumbnail()) { ?>
         <?php
@@ -873,9 +871,9 @@ function gwg_show_product_images() {
 
         $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-product-details');
         ?>
-       
+   <a href="<?php echo $large_image_url[0]; ?>">     
  <img class="xzoom lazyFade" id="xzoom-magnific" src="<?php echo $productDetails[0]; ?>" xoriginal="<?php echo $large_image_url[0]; ?>" /> 
-   
+   </a>
     <?php } else { ?>
       <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
 

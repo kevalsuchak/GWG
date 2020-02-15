@@ -909,3 +909,8 @@ img.mfp-img { width: auto; max-width: 100%; height: auto;/*max-height:inherit!im
 .inner-banner.has-search .heading { margin: 15px 0; width: 100%; }
 .inner-banner.has-search .searchBox { width: 100%; max-width: 100% }
 }
+.yith-wcqv-button{position:absolute; left:10px; top:1px; border:none !important; background:none !important; padding:0!important} 
+.product-box span.view{top:10px;} 
+#ajax-load-more .product-box span.view{top:10px;}
+#ajax-load-more .yith-wcwl-add-to-wishlist{right:20px;}
+#yith-quick-view-modal{z-index :99999 !important;}

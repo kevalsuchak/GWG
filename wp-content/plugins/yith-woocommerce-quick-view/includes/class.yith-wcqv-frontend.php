@@ -173,7 +173,7 @@ if( ! class_exists( 'YITH_WCQV_Frontend' ) ) {
 				return $button;
 			}
 
-			echo $button;
+			//echo $button;
 		}
 
 		/**

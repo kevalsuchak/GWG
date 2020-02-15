@@ -96,19 +96,19 @@ echo home_url(add_query_arg(array(), $wp->request));
         <h3>Contact us</h3>
         <address>
         <p><i class="fa fa-map-marker-alt"></i><?php echo get_option('address'); ?></p>
-        <?php
-                    $phone = str_replace("-", "", get_option('phoneno'));
-                    $phone = str_replace(" ", "", $phone);
-                    $phone = str_replace("(", "", $phone);
-                    $phone = str_replace(")", "", $phone);
-                    ?>
+          <?php
+              $phone = str_replace("-", "", get_option('phoneno'));
+              $phone = str_replace(" ", "", $phone);
+              $phone = str_replace("(", "", $phone);
+              $phone = str_replace(")", "", $phone);
+          ?>
         <p><i class="fa fa-phone"></i>Ph.: <a href="tel:<?php echo $phone; ?>">+1 <?php echo get_option('phoneno'); ?> </a></p>
-        <?php
-                    $fax = str_replace("-", "", get_option('fax'));
-                    $fax = str_replace(" ", "", $fax);
-                    $fax = str_replace("(", "", $fax);
-                    $fax = str_replace(")", "", $fax);
-                    ?>
+          <?php
+            $fax = str_replace("-", "", get_option('fax'));
+            $fax = str_replace(" ", "", $fax);
+            $fax = str_replace("(", "", $fax);
+            $fax = str_replace(")", "", $fax);
+          ?>
         <p><i class="fa fa-print"></i>Fax:<a href="tel:<?php echo $fax; ?>"> <?php echo get_option('fax'); ?></a></p>
         <p><i class="fa fa-envelope"></i>Email: <a href="mailto:<?php echo get_option('emailid'); ?>"><?php echo get_option('emailid'); ?></a></p>
         </address>
@@ -189,6 +189,7 @@ if (is_product_category() || is_shop() || is_single() || is_front_page()) {
                                 if (response) {
                                     jQuery(".product-detail .lazy-image .lazyFade").attr('xoriginal', response);
                                     jQuery(".product-detail .lazy-image .lazyFade").attr('src', response);
+                                    jQuery(".product-detail .lazy-image a").attr('href', response);
                                 }
                             }
                         });
