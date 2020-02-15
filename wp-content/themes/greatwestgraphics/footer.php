@@ -205,6 +205,7 @@ if (is_product_category() || is_shop() || is_single() || is_front_page()) {
                         if (response) {
                             jQuery("#product-" + product_id + " .lazy-image .lazyFade").attr('data-src', response);
                             jQuery("#product-" + product_id + " .lazy-image .lazyFade").attr('src', response);
+                            jQuery("#product-" + product_id + " .lazy-image a").attr('href', response);
                         }
                     }
                 });
@@ -234,6 +235,7 @@ if (is_product_category() || is_shop() || is_single() || is_front_page()) {
                         if (response) {
                             jQuery("#product-single-" + product_id + " .lazy-image .lazyFade").attr('data-src', response);
                             jQuery("#product-single-" + product_id + " .lazy-image .lazyFade").attr('src', response);
+                            jQuery("#product-single-" + product_id + " .lazy-image a").attr('href', response);
                         }
                     }
                 });
