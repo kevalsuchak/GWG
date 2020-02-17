@@ -927,7 +927,7 @@ function gwg_show_prodduct_title_and_sku() {
                 <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file'); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>                
             <?php } }
 			
-			 if (!in_array(1045, $term_list) || !in_array(1051, $term_list) || !in_array(1053, $term_list) || !in_array(1063, $term_list) || !in_array(1064, $term_list)) { ?>
+			 if (!(in_array(1045, $term_list) || in_array(1051, $term_list) || in_array(1053, $term_list) || in_array(1063, $term_list) || in_array(1064, $term_list))) { ?>
        			<p class="check_product_price">Notes: Select Decoration, location and sizes to get a price</p>
             <?php } ?>
     </div>    
