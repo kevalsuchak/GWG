@@ -914,3 +914,12 @@ img.mfp-img { width: auto; max-width: 100%; height: auto;/*max-height:inherit!im
 #ajax-load-more .product-box span.view{top:10px;}
 #ajax-load-more .yith-wcwl-add-to-wishlist{right:20px;}
 #yith-quick-view-modal{z-index :99999 !important;}
+
+header .top-head .free-delivery span{ float:left}
+header .top-head .free-delivery{width:68%; text-align: right;}
+
+@media all and (max-width:991px) {
+header .top-head{font-size:13px}
+header .top-head .free-delivery{width:78%;}
+
+}
