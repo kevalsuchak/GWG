@@ -176,7 +176,7 @@
     <header>
         <div class="top-head">
             <div class="container">
-                <p class="free-delivery"><span><?php echo get_option('top_header_msg'); ?></span> Flat 30% Off. Use Code: <strong>GWG30</strong></p>
+                <p class="free-delivery"><span><?php echo get_option('top_header_msg'); ?></span></p>
                 <div class="top-right">
                     <div class="top-phn"><a href="tel:6043213285"><i class="fal fa-phone-volume"></i> +1 (604) 321-3285
                         </a></div>
