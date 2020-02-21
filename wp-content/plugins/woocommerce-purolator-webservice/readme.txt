@@ -1,4 +1,4 @@
-Purolator Woocommerce Shipping Plugin
-
-Read documentation found at:
+Purolator Woocommerce Shipping Plugin
+
+Read documentation found at:
 http://truemedia.ca/plugins/purowebservice/docs/
