@@ -928,7 +928,7 @@ function gwg_show_prodduct_title_and_sku() {
             <?php } }
 			
 			 if (!(in_array(1045, $term_list) || in_array(1051, $term_list) || in_array(1053, $term_list) || in_array(1063, $term_list) || in_array(1064, $term_list))) { ?>
-       			<p class="check_product_price">Notes: Select Decoration, location and sizes to get a price</p>
+       			<p class="check_product_price">Notes: Select Decoration, location and sizes to get a price.<br>We need minimum 12 Nos. of any product  for a single logo printing.</p>				
             <?php } ?>
     </div>    
     <?php
@@ -1892,4 +1892,28 @@ function gwg_category_top_parent_id($catid) {
         $catParent = $cat->cat_ID;
     }
     return $catParent;
+}
+
+
+
+//add_filter( 'woocommerce_checkout_fields' , 'gwg_remove_billing_postcode_checkout' );
+ 
+function gwg_remove_billing_postcode_checkout( $fields ) {
+	unset($fields['billing']['billing_company']);	
+    unset($fields['billing']['billing_country']);
+	unset($fields['billing']['billing_address_1']);
+	unset($fields['billing']['billing_address_2']);
+	unset($fields['billing']['billing_city']);
+	unset($fields['billing']['billing_state']);
+	unset($fields['billing']['billing_postcode']);
+	
+  return $fields;
+}
+
+//add_filter( 'woocommerce_checkout_fields' , 'bbloomer_alternative_override_postcode_validation' );
+ 
+function bbloomer_alternative_override_postcode_validation( $fields ) {
+$fields['billing']['billing_phone']['required'] = false;
+
+return $fields;
 }

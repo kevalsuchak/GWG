@@ -353,7 +353,7 @@ font-size:11px
 .sprite-instagram:hover:before { background-position: -63px 0; }
 **/
 /******Content End*********/
-.margin-top { margin-top: 158px!important }
+.margin-top { margin-top: 172px!important }
 .main-banner { position: relative; margin: 0; padding: 0; background: #f5f5f5; min-height: 350px; overflow: hidden }
 .main-banner:before { margin: -20px 0 0 -20px; width: 40px; height: 40px; border-width: 0.2rem; }
 .main-banner .slides { margin: 0; float: left; width: 100% }
@@ -488,7 +488,7 @@ to { transform: none; }
 .inner-banner .bg-wrap { position: absolute; top: 0; left: 0; bottom: 0; right: 0; background-position: right center; background-repeat: no-repeat; -moz-background-size: cover; -webkit-background-size: cover; background-size: cover }
 .inner-banner img { width: 100% }
 .inner-banner .bg-wrap img { display: none; width: 100% }
-.inner-banner .description { position: relative; padding: 5% 0; z-index: 5; text-align: left }
+.inner-banner .description { position: relative; padding:3% 0; z-index: 5; text-align: left }
 .inner-banner .heading { font-size: 30px; font-weight: 900; color: #fff; padding: 0; line-height: 1.2; text-transform: uppercase }
 .inner-banner p { font-size: 15px; color: #fff; line-height: 24px; margin: 0; padding: 10px 0 0 }
 header #yith-ajaxsearchform .search-navigation, .inner-banner.has-search #yith-ajaxsearchform .search-navigation { display: block }
