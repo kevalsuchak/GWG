@@ -11,7 +11,7 @@ if (is_shop()) { ?>
      </div>
   <div class="container">
     <div class="description">
-      <h1 class="heading">Product</h1>
+      <h1 class="heading">Products</h1>
    <!--   <div class="searchBox search-wrap"><?php echo do_shortcode('[yith_woocommerce_ajax_search]');?></div> -->
     </div>
   </div>
@@ -65,7 +65,7 @@ if($children) { ?>
      </div>
   <div class="container">
     <div class="description">
-      <h1 class="heading">Product</h1>
+      <h1 class="heading">Products</h1>
     
     </div>
   </div>
@@ -140,7 +140,7 @@ if($children) { ?>
      </div>
   <div class="container">
     <div class="description">
-      <h1 class="heading">Product</h1>
+      <h1 class="heading">Products</h1>
     
     </div>
   </div>

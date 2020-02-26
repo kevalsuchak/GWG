@@ -628,7 +628,9 @@ table.has-data-title tfoot td:empty, .product-detail .group_products .box-row tf
 .aside-heading-row .heading-wrap h3 { padding: 15px }
 .product-detail .image-box { width: 100% }
 .product-detail .description { width: 100%; padding: 25px 0 0 }
-.product-detail .lazy-image { padding-top: 50%; }
+.product-detail .lazy-image { padding-top: 100% !important; }
+
+
 }
  @media only screen and (max-width:520px) {
 div.alignleft, div.alignright, .alignleft, .alignright { float: none; display: block; max-width: 100%; margin: 10px 0 }

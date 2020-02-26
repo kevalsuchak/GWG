@@ -1899,20 +1899,20 @@ function gwg_category_top_parent_id($catid) {
 //add_filter( 'woocommerce_checkout_fields' , 'gwg_remove_billing_postcode_checkout' );
  
 function gwg_remove_billing_postcode_checkout( $fields ) {
-	unset($fields['billing']['billing_company']);	
-    unset($fields['billing']['billing_country']);
+	unset($fields['billing']['billing_company']);	   
 	unset($fields['billing']['billing_address_1']);
 	unset($fields['billing']['billing_address_2']);
 	unset($fields['billing']['billing_city']);
 	unset($fields['billing']['billing_state']);
 	unset($fields['billing']['billing_postcode']);
+	unset($fields['billing']['billing_country']);
 	
   return $fields;
 }
 
-//add_filter( 'woocommerce_checkout_fields' , 'bbloomer_alternative_override_postcode_validation' );
+//add_filter( 'woocommerce_checkout_fields' , 'gwg_alternative_override_postcode_validation' );
  
-function bbloomer_alternative_override_postcode_validation( $fields ) {
+function gwg_alternative_override_postcode_validation( $fields ) {
 $fields['billing']['billing_phone']['required'] = false;
 
 return $fields;
