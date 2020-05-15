@@ -3,8 +3,8 @@ Contributors: dcooney, connekthq
 Donate link: https://connekthq.com/donate/
 Tags: infinite scroll, infinite scrolling, scroll, infinite, lazy load, lazy loading, endless scroll, pagination, ajax pagination, ajax, ajax posts, woocommerce, ajax load more, masonry
 Requires at least: 4.0
-Tested up to: 5.2.3
-Stable tag: 5.1.5
+Tested up to: 5.3.2
+Stable tag: 5.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,7 +126,8 @@ Ajax Load More accepts a number of parameters that are passed to the WordPress q
 *   **css_classes** - Add custom CSS classes to the Ajax Load More container. Default = null
 *   **id** - A unique ID for the Ajax Load More instance.
 *   **nested** - Is this a nested Ajax Load More instance. Default = false
-*   **no_results_text** - Display text/html when zero results are returned in an Ajax Load More query.
+*   **no_results_text** - Display text/html when zero results are returned in an Ajax Load More query. Default = null
+*   **placeholder** - Display a placeholder image while Ajax content is being loaded. Default = false
 
 &rarr; [See All Parameters](https://connekthq.com/plugins/ajax-load-more/docs/shortcode-parameters/)
 
@@ -195,7 +196,7 @@ The following [extensions](https://connekthq.com/plugins/ajax-load-more/extensio
 * **[Relevanssi](https://connekthq.com/plugins/ajax-load-more/extensions/relevanssi/)**: Display Relevanssi search results with Ajax Load More.
 * **[REST API](https://connekthq.com/plugins/ajax-load-more/extensions/rest-api/)**: Enable compatibility with the WordPress REST API.
 * **[SearchWP](https://connekthq.com/plugins/ajax-load-more/extensions/searchwp/)**: Display SearchWP query results with Ajax Load More.
-
+* **[Term Query](https://wordpress.org/plugins/ajax-load-more-for-terms/)**: Infinite scroll WordPress Terms.
 
 
 
@@ -380,6 +381,78 @@ How to install Ajax Load More.
 
 
 == Changelog ==
+
+= 5.2.0 - March 13, 2020 =
+* NEW - Added new [Table of Contents](https://connekthq.com/plugins/ajax-load-more/examples/table-of-contents/) functionality. Table of Contents creates a pagination anchor links with every page loaded via Ajax Load More.
+* NEW - Added support for new [Term Query](https://wordpress.org/plugins/ajax-load-more-for-terms/) extension.
+* UPDATE - Added support for Post Type archives in the [Archives](https://connekthq.com/plugins/ajax-load-more/docs/archives/) integration.
+* UPDATE - Updated `.alm-listing` CSS styles to better integrate with WooCommerce.
+* UPDATE - Added new Single Post [implementation](https://connekthq.com/plugins/ajax-load-more/add-ons/single-posts/#implementation) technique.
+
+
+= 5.1.8 =- March 2, 2020 =
+
+UPGRADE NOTICE
+This release updates the default text for users who implemented [Results Text](https://connekthq.com/plugins/ajax-load-more/examples/results-text/).
+[New variables](https://connekthq.com/plugins/ajax-load-more/docs/results-text/) have been added to this feature and the default text has changes from `Displaying {num} of {total}.` to `Viewing {post_count} of {total_posts} results.`.
+If you wish to revert this update, you can with the `alm_display_results` [filter](https://connekthq.com/plugins/ajax-load-more/docs/results-text/#filter-hooks).
+
+* NEW - Added rtl (right to left) support for the default ALM Repeater Template. Add `.rtl` to the container to align items right to left. Use `css_classes="rtl"` in a shortcode or globally via ALM settings.
+* NEW - Added `archive="true"` parameter that will automatically pull content on archive pages - taxonomy, category, tag, date (year, month, day) and authors are currently supported. [View Docs](https://connekthq.com/plugins/ajax-load-more/docs/archives/)
+* NEW - Added `woocommerce="true"` parameter that will automatically pull product content on woocommerce pages - [docs](https://connekthq.com/plugins/ajax-load-more/docs/woocommerce/) coming soon on this new integration.
+* UPDATE - Updated [Results Text](https://connekthq.com/plugins/ajax-load-more/docs/results-text/) to include post_count and total_posts.
+* UPDATE - Updated time of filter transitions. In some cases users were reporting issues of double clicks causing no results to be returned.
+* FIX - Fixed almComplete callback not firing when zero results are returned in Ajax.
+* FIX - Fixed issue with JavaScript not triggering in Repeater Templates used with Paging add-on.
+
+
+= 5.1.7.2 - January 25, 2020 =
+* NEW - Added support for percentage values in `scroll_distance`. Users can now trigger Ajax requests based on the percentage height of their browsers. e.g. `scroll_distance="-50%"`
+* NEW - Added `alm_query_after_{id}` filter to allow for modification of the returned query.
+* NEW - Added new `alm_id` parameter for the `WP_Query` that allows for easier access of query args using `pre_get_post` using the Ajax Load More ID.
+```
+add_action( 'pre_get_posts', 'my_custom_category' );
+function my_custom_category( $query ) {
+	if ( isset($query->query['alm_id']) && $query->query['alm_id'] === 'preloaded' ) {
+		$query->set( 'category_name', 'design' );
+	}
+}
+```
+* FIX - Added fix for Masonry functionality triggering callbacks to early.
+* FIX - Fixed issue with placeholder value in Shortcode Builder.
+* UPDATE - Updated the look and feel of the Shortcode Builder.
+
+
+= 5.1.7.1 - December 9, 2019 =
+* FIX - Hotfix to remove JavaSscript error/warning message for Single Posts and Next Page add-on users.
+
+
+= 5.1.7 - December 6, 2019 =
+* NEW - Added support for multiple instances on ALM Masonry on the same page.
+* NEW - Added `CTRL+S` and `CMD+S` support for saving Repeater Templates in the Ajax Load More admin :)
+* NEW - Added built-in support for Elementor using the `elementor="true"` shortcode parameter. [View Blog Post](https://connekthq.com/elementor-infinite-scrolling/)
+* FIX - Fixed issue where loading `placeholder` would remain on screen if no results were found.
+* FIX - Added fix for Safari desktop moving browser window when an instance of ALM is filtered.
+* FIX - Fixed error in PHP 7.2.2 in the `plugin_action_links_` filter related to a string array.
+* UPDATE - Added functionality to get the current post ID is not specified in the shortcode for Single Posts and Next page add-ons.
+* UPDATE - Updated Code Mirror code editor for Repeater Templates.
+* UPDATE - Improved admin UI and UX.
+
+
+= 5.1.6.1 - November 19, 2019 =
+* NEW - Added new `placeholder` parameter that allows users to display a placeholder image while Ajax content is being loaded. [View Example](https://connekthq.com/plugins/ajax-load-more/examples/placeholder/).
+* FIX - Fixed issue with deep linking URLs in the filters add-on not sending user to correct location on the page.
+* FIX - Fixed issue with HTML elements in `no_results_text` being rendered as plain text.
+* UPDATE - Updated admin CSS to match WordPress 5.3.
+* UPDATE - Improved license expiration notices and renewal links.
+* UPDATE - Updated `alm_canonical_url` filter. This filter now requires the ALM ID to be added into the filter. `alm_canonical_url_{id}` like the other filter hooks.
+
+
+= 5.1.6 - October 22, 2019 =
+* NEW - Added support for ACF Sub Fields in the [ACF extension](https://connekthq.com/plugins/ajax-load-more/extensions/advanced-custom-fields/).
+* FIX - Fixed issue with ALM not starting if the global settings were not saved previously 😔.
+* UPDATE - Improved the functionality of the [alm_debug](https://connekthq.com/plugins/ajax-load-more/docs/filter-hooks/#alm_debug) filter hook. Query args are now displayed in the browser console under it's own entry.
+
 
 = 5.1.5 - October 1, 2019 =
 * NEW - Added new `loading_style` parameter that allows users to override the global button style at the shortcode level.

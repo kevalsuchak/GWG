@@ -7,14 +7,14 @@ Text Domain: ajax-load-more
 Author: Darren Cooney
 Twitter: @KaptonKaos
 Author URI: https://connekthq.com
-Version: 5.1.5
+Version: 5.2.0
 License: GPL
 Copyright: Darren Cooney & Connekt Media
 */
 
 
-define('ALM_VERSION', '5.1.5');
-define('ALM_RELEASE', 'October 1, 2019');
+define('ALM_VERSION', '5.2.0');
+define('ALM_RELEASE', 'March 13, 2020');
 define('ALM_STORE_URL', 'https://connekthq.com');
 
 
@@ -261,20 +261,20 @@ if( !class_exists('AjaxLoadMore') ):
    	 *
    	 * @since 2.0.0
    	 */
-
    	public function alm_includes(){
 
       	include_once( ALM_PATH . 'core/functions.php'); // Load Core Functions
       	include_once( ALM_PATH . 'core/classes/class.alm-shortcode.php'); // Load Shortcode Class
+      	include_once( ALM_PATH . 'core/classes/class.alm-woocommerce.php'); // Load Woocommerce Class
       	include_once( ALM_PATH . 'core/classes/class.alm-enqueue.php'); // Load Enqueue Class
       	include_once( ALM_PATH . 'core/classes/class.alm-queryargs.php'); // Load Query Args Class
       	include_once( ALM_PATH . 'core/classes/class.alm-localize.php'); // Load Localize Class
 
    		if( is_admin() ){
-   			include_once('admin/editor/editor.php');
-   			include_once('admin/admin.php');
-   			include_once('admin/admin-functions.php');
-            include_once('vendor/connekt-plugin-installer/class-connekt-plugin-installer.php');
+   			require_once('admin/editor/editor.php');
+   			require_once('admin/admin.php');
+   			require_once('admin/admin-functions.php');
+            require_once('vendor/connekt-plugin-installer/class-connekt-plugin-installer.php');
             if( !class_exists( 'EDD_SL_Plugin_Updater' ) ) {
                include( dirname( __FILE__ ) . '/vendor/EDD_SL_Plugin_Updater.php' );
             }
@@ -305,7 +305,8 @@ if( !class_exists('AjaxLoadMore') ):
    	 */
 
       public function alm_action_links( $links ) {
-         $links[] = '<a href="'. get_admin_url(null, 'admin.php?page=ajax-load-more') .'">'.__('Settings', 'ajax-load-more').'</a>';
+	      $settings = '<a href="'. get_admin_url(null, 'admin.php?page=ajax-load-more') .'">'.__('Settings', 'ajax-load-more').'</a>';
+			array_unshift( $links, $settings );
          return $links;
       }
 
@@ -359,7 +360,7 @@ if( !class_exists('AjaxLoadMore') ):
 
    		// Core ALM JS
          $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min'; // Use minified libraries if SCRIPT_DEBUG is turned off
-   		wp_register_script( 'ajax-load-more', plugins_url( '/core/dist/js/ajax-load-more'.$suffix.'.js', __FILE__ ), '',  ALM_VERSION, true );
+   		wp_register_script( 'ajax-load-more', plugins_url( '/core/dist/js/ajax-load-more'. $suffix .'.js', __FILE__ ), '',  ALM_VERSION, true );
 
    		// Progress Bar JS
    		wp_register_script( 'ajax-load-more-progress', plugins_url( '/vendor/js/pace/pace.min.js', __FILE__ ), 'ajax-load-more',  ALM_VERSION, true );
@@ -392,11 +393,11 @@ if( !class_exists('AjaxLoadMore') ):
    				'scrolltop' => $scrolltop,
    				'speed' => apply_filters('alm_speed', 200),
    				'ga_debug' => apply_filters('alm_ga_debug', 'false'),
-   				'results_text' => apply_filters('alm_display_results', __('Displaying page {num} of {total}.', 'ajax-load-more')),
-   				'no_results_text' => apply_filters('alm_no_results_text', __('No results found.', 'ajax-load-more'))
+   				'results_text' => apply_filters('alm_display_results', __('Viewing {post_count} of {total_posts} results.', 'ajax-load-more')),
+   				'no_results_text' => apply_filters('alm_no_results_text', __('No results found.', 'ajax-load-more')),
+   				'alm_debug' => apply_filters('alm_debug', false)
    			)
    		);
-
    	}
 
 
@@ -445,35 +446,28 @@ if( !class_exists('AjaxLoadMore') ):
 			$slug = (isset($_GET['slug'])) ? $_GET['slug'] : '';
 			$canonical_url = (isset($_GET['canonical_url'])) ? esc_url($_GET['canonical_url']) : esc_url($_SERVER['HTTP_REFERER']);
 
-
 			// Ajax Query Type
 			$queryType = (isset($_GET['query_type'])) ? $_GET['query_type'] : 'standard';	// 'standard' or 'totalposts'; totalposts returns $alm_found_posts
-
 
 			// Cache
 			$cache_id = (isset($_GET['cache_id'])) ? $_GET['cache_id'] : '';
 			$cache_logged_in = (isset($_GET['cache_logged_in'])) ? $_GET['cache_logged_in'] : false;
 			$do_create_cache = ($cache_logged_in === 'true' && is_user_logged_in()) ? false : true;
 
-
 			// Offset
 			$offset = (isset($_GET['offset'])) ? $_GET['offset'] : 0;
-
 
 			// Repeater Templates
 			$repeater = (isset($_GET['repeater'])) ? $_GET['repeater'] : 'default';
 			$type = alm_get_repeater_type($repeater);
 			$theme_repeater = (isset($_GET['theme_repeater'])) ? $_GET['theme_repeater'] : 'null';
 
-
 			// Post Type
 			$postType = (isset($_GET['post_type'])) ? $_GET['post_type'] : 'post';
-
 
 			// Page Parameters
 			$posts_per_page = (isset($_GET['posts_per_page'])) ? $_GET['posts_per_page'] : 5;
 			$page = (isset($_GET['page'])) ? $_GET['page'] : 0;
-
 
 			// Advanced Custom Fields
 			$acfData = (isset($_GET['acf'])) ? $_GET['acf'] : false;
@@ -484,10 +478,8 @@ if( !class_exists('AjaxLoadMore') ):
 		      $acf_field_name = (isset($acfData['field_name'])) ? $acfData['field_name'] : ''; // ACF Field Type
 		   }
 
-
 			// Paging Add-on
 			$paging = (isset($_GET['paging'])) ? $_GET['paging'] : 'false';
-
 
 			// Preload Add-on
 			$preloaded = (isset($_GET['preloaded'])) ? $_GET['preloaded'] : 'false';
@@ -497,7 +489,6 @@ if( !class_exists('AjaxLoadMore') ):
 			   $old_offset = $preloaded_amount;
 			   $offset = $offset + $preloaded_amount;
 		   }
-
 
 			// CTA Add-on
 		   $cta = false;
@@ -513,7 +504,6 @@ if( !class_exists('AjaxLoadMore') ):
 			   $cta_theme_repeater = (isset($ctaData['cta_theme_repeater'])) ? $ctaData['cta_theme_repeater'] : 'null';
 		   }
 
-
 		   // Single Post Add-on
 		   $single_post = false;
 			$single_post_data = (isset($_GET['single_post'])) ? $_GET['single_post'] : false;
@@ -523,10 +513,8 @@ if( !class_exists('AjaxLoadMore') ):
 				$single_post_slug = (isset($single_post_data['slug'])) ? $single_post_data['slug'] : '';
 		   }
 
-
 		   // SEO Add-on
 			$seo_start_page = (isset($_GET['seo_start_page'])) ? $_GET['seo_start_page'] : 1;
-
 
 		   // Set up initial WP_Query $args
 		   $args = ALM_QUERY_ARGS::alm_build_queryargs($_GET, true);
@@ -569,12 +557,12 @@ if( !class_exists('AjaxLoadMore') ):
 			 *
 			 * @return $args;
 			 */
-		   $args = apply_filters('alm_query_args_'.$id, $args, $post_id); // ALM Core Filter Hook
+		   $args = apply_filters('alm_query_args_'. $id, $args, $post_id); // ALM Core Filter Hook
 
 
 
 			/*
-		    * Set custom `alm_action` parameter in the WP_Query
+		    * Custom `alm_query` parameter in the WP_Query
 			 * Value is accessed elsewhere for filters & hooks etc.
 			 */
 		   $args['alm_query'] = ($single_post) ? 'single_posts' : 'alm';
@@ -582,11 +570,22 @@ if( !class_exists('AjaxLoadMore') ):
 
 
 			/*
-			 *	WP_Query || ALM Query
+			 *	WP_Query
 			 *
 			 * @return $alm_query;
 			 */
 			$alm_query = new WP_Query( $args );
+
+
+
+			/*
+			 *	alm_query_after_{id}
+			 *
+			 * ALM Core Filter Hook to modify the returned query
+			 *
+			 * @return $alm_query;
+			 */
+		   $alm_query = apply_filters('alm_query_after_'. $id, $alm_query, $post_id); // ALM Core Filter Hook
 
 
 			// If preloaded, update our loop count and total posts
@@ -618,6 +617,15 @@ if( !class_exists('AjaxLoadMore') ):
 
 		   if($queryType === 'standard'){
 
+			   /*
+		   	 *	alm_debug
+		   	 *
+		   	 * ALM Core Filter Hook
+		   	 *
+		   	 * @return $alm_query/false;
+		   	 */
+	         $debug = (apply_filters('alm_debug', false)) ? $args : false;
+
 				// Run the loop
 
 				if ($alm_query->have_posts()) {
@@ -647,6 +655,7 @@ if( !class_exists('AjaxLoadMore') ):
 			   	   	do_action('alm_cta_inc', $cta_repeater, $cta_theme_repeater, $alm_found_posts, $alm_page, $alm_item, $alm_current, false);
 			   	   	$alm_has_cta = true;
 					   }
+					   // End Call to Action [Before]
 
 					   // Repeater Template
 						if($theme_repeater != 'null' && has_action('alm_get_theme_repeater')){  // Theme Repeater
@@ -661,6 +670,7 @@ if( !class_exists('AjaxLoadMore') ):
 			   	   	do_action('alm_cta_inc', $cta_repeater, $cta_theme_repeater, $alm_found_posts, $alm_page, $alm_item, $alm_current, false);
 			   	   	$alm_has_cta = true;
 					   }
+					   // End Call to Action [After]
 
 		         endwhile; wp_reset_query();
 		         // End ALM Loop
@@ -690,19 +700,7 @@ if( !class_exists('AjaxLoadMore') ):
 		            }
 		         }
 
-
-
-		         /*
-			   	 *	alm_debug
-			   	 *
-			   	 * ALM Core Filter Hook
-			   	 *
-			   	 * @return $alm_query/false;
-			   	 */
-		         $debug = (apply_filters('alm_debug', false)) ? $alm_query : false;
-
-
-		         $return = array(
+					$return = array(
 		            'html' => $data,
 		            'meta' => array(
 		               'postcount'  => $alm_post_count,
@@ -719,7 +717,7 @@ if( !class_exists('AjaxLoadMore') ):
 		            'meta' => array(
 		               'postcount'  => 0,
 		               'totalposts' => 0,
-		               'debug'		 => null
+		               'debug'		 => $debug
 		            )
 		         );
 

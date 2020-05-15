@@ -196,18 +196,23 @@
 			$width = 50;
 		}
 		
+		// BASEL Theme
+		if ( class_exists( 'BASEL_Theme' ) ) {
+			$width = 100;
+		}
+		
 		// Suave Theme
 		if ( function_exists( 'cg_setup' ) ) {
 			$width = 100;
 		}
 		
+		// Oxygen Theme
 		if ( function_exists( 'oxygen_woocommerce_use_custom_product_image_gallery_layout' ) ) {
 			$width = 50;
 		}
 		
 		return $width;
 	}, 8 );
-	
 	
 	function wvg_oxygen_theme_support() {
 		// Remove Oxygen Theme Gallery
@@ -217,5 +222,4 @@
 	}
 	
 	add_action( 'woocommerce_init', 'wvg_oxygen_theme_support', 9 );
-
 	

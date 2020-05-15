@@ -25,12 +25,13 @@ import './helpers/helpers';
 import commentReplyFix from './helpers/commentReplyFix';
 import getParameterByName from './helpers/getParameterByName';
 import almAppendChildren from './helpers/almAppendChildren';
-import almTableWrap from './helpers/almTableWrap';
-import almGetCacheUrl from './helpers/almGetCacheUrl';
+import tableWrap from './helpers/tableWrap';
+import getCacheUrl from './helpers/getCacheUrl';
 import almDomParser from './helpers/almDomParser';
 import stripEmptyNodes from './helpers/stripEmptyNodes'; 
 import * as queryParams from './helpers/queryParams';
 import * as resultsText from './modules/resultsText';
+import { tableOfContents } from './modules/tableofcontents';
 import setLocalizedVars from './modules/setLocalizedVars';
 import insertScript from './modules/insertScript';
 import setFocus from './modules/setFocus';
@@ -39,7 +40,10 @@ import almFadeIn from './modules/fadeIn';
 import almFadeOut from './modules/fadeOut';
 import almFilter from './modules/filtering';
 import almNoResults from './modules/noResults';
+import almDebug from './modules/almDebug';
+import getScrollPercentage from './modules/getScrollPercentage';
 import srcsetPolyfill from './helpers/srcsetPolyfill';
+import { showPlaceholder, hidePlaceholder } from './modules/placeholder';
 
 
 // Global filtering var
@@ -71,6 +75,7 @@ let alm_is_filtering = false;
       alm.AjaxLoadMore = {};
       alm.addons = {};
       alm.extensions = {};
+      alm.integration = {};
       alm.window = window;
       alm.page = 0;
       alm.posts = 0;
@@ -81,7 +86,11 @@ let alm_is_filtering = false;
       alm.loading = true;
       alm.finished = false;
       alm.timer = null;
-      alm.ua = (window.navigator.userAgent) ? window.navigator.userAgent : ''; // User agent
+      
+      alm.ua = (window.navigator.userAgent) ? window.navigator.userAgent : ''; // Browser User Agent
+      alm.vendor = (window.navigator.vendor) ? window.navigator.vendor : ''; // Browser Vendor
+      alm.isSafari = ((/Safari/i.test(alm.ua) && /Apple Computer/.test(alm.vendor) && !/Mobi|Android/i.test(alm.ua)));
+      
       alm.main = el;
       alm.master_id = (el.dataset.id) ? `ajax-load-more-${el.dataset.id}` : el.id; // The defined or generated ID of the ALM instance 
       el.classList.add('alm-' + e); // Add unique classname
@@ -114,7 +123,6 @@ let alm_is_filtering = false;
       let alm_no_results = el.querySelector('.alm-no-results');
       alm.no_results = (alm_no_results) ? alm_no_results.innerHTML : '';
 
-
       // Shortcode Params 
       alm.repeater = alm.listing.dataset.repeater; // Repeaters
       alm.theme_repeater = alm.listing.dataset.themeRepeater;
@@ -129,13 +137,14 @@ let alm_is_filtering = false;
 
       alm.button_label = alm.listing.dataset.buttonLabel;
       alm.button_loading_label = alm.listing.dataset.buttonLoadingLabel;
+      alm.placeholder = alm.main.querySelector('.alm-placeholder');
 
       alm.scroll_distance = alm.listing.dataset.scrollDistance;
-      alm.scroll_distance = (alm.scroll_distance) ? parseInt(alm.scroll_distance) : 100;
+      alm.scroll_distance = (alm.scroll_distance) ? alm.scroll_distance : 100;
       alm.scroll_container = alm.listing.dataset.scrollContainer;
       alm.max_pages = (alm.listing.dataset.maxPages) ? parseInt(alm.listing.dataset.maxPages) : 0;
       alm.pause_override = alm.listing.dataset.pauseOverride; // true | false
-      alm.pause = alm.listing.dataset.pause; // true | false
+      alm.pause = (alm.listing.dataset.pause) ? alm.listing.dataset.pause : false; // true | false
       alm.transition = alm.listing.dataset.transition; // Transition
       alm.transition_container = alm.listing.dataset.transitionContainer; // Transition Container
       alm.tcc = alm.listing.dataset.transitionContainerClasses; // Transition Container Classes
@@ -145,6 +154,8 @@ let alm_is_filtering = false;
       alm.orginal_posts_per_page = parseInt(alm.listing.dataset.postsPerPage); // Used for paging add-on
       alm.posts_per_page = alm.listing.dataset.postsPerPage;
       alm.offset = (alm.listing.dataset.offset) ? parseInt(alm.listing.dataset.offset) : 0;
+      alm.integration.woocommerce = (alm.listing.dataset.woocommerce) ? alm.listing.dataset.woocommerce : false;
+      alm.integration.woocommerce = (alm.integration.woocommerce === 'true') ? true : false;
 
 
       // Addon Shortcode Params
@@ -174,6 +185,7 @@ let alm_is_filtering = false;
       alm.addons.single_post_taxonomy = alm.listing.dataset.singlePostTaxonomy;
       alm.addons.single_post_excluded_terms = alm.listing.dataset.singlePostExcludedTerms;
       alm.addons.single_post_progress_bar = alm.listing.dataset.singlePostProgressBar;
+      alm.addons.single_post_target = alm.listing.dataset.singlePostTarget;
 
       alm.addons.comments = alm.listing.dataset.comments; // Comments add-on      
       alm.addons.comments_post_id = alm.listing.dataset.comments_post_id; // current post id
@@ -213,6 +225,7 @@ let alm_is_filtering = false;
       alm.extensions.acf = alm.listing.dataset.acf; // ACF
       alm.extensions.acf_field_type = alm.listing.dataset.acfFieldType;
       alm.extensions.acf_field_name = alm.listing.dataset.acfFieldName;
+      alm.extensions.acf_parent_field_name = alm.listing.dataset.acfParentFieldName;
       alm.extensions.acf_post_id = alm.listing.dataset.acfPostId;
       alm.extensions.acf = (alm.extensions.acf === 'true') ? true : false;
       // if field type, name or post ID is empty
@@ -220,7 +233,12 @@ let alm_is_filtering = false;
          alm.extensions.acf = false;
       }
       
-
+      alm.extensions.term_query = alm.listing.dataset.termQuery; // TERM QUERY
+      alm.extensions.term_query_taxonomy = alm.listing.dataset.termQueryTaxonomy;
+      alm.extensions.term_query_hide_empty = alm.listing.dataset.termQueryHideEmpty;
+      alm.extensions.term_query_number = alm.listing.dataset.termQueryNumber;
+      alm.extensions.term_query = (alm.extensions.term_query === 'true') ? true : false;
+      
       /* Paging */
       if (alm.addons.paging === 'true') {
          alm.addons.paging = true;
@@ -274,17 +292,23 @@ let alm_is_filtering = false;
       /* TABS */
       if (alm.addons.tabs === 'true') { 
          alm.addons.tabs = true;         
-         alm.addons.tab_template = (alm.listing.dataset.tabTemplate) ? alm.listing.dataset.tabTemplate : '';
-			
-			// Set current template		
-			setTimeout(function(){
-				//window.almTabsOnLoad(alm);
-			}, 500);
-         if (typeof almTabsOnLoad === 'function' && window.location.hash) {
-			   //alm.addons.tab_template = window.almTabsOnLoad(alm);
-			} 
-         
+         alm.addons.tab_template = (alm.listing.dataset.tabTemplate) ? alm.listing.dataset.tabTemplate : '';         
+         alm.addons.tab_onload = (alm.listing.dataset.tabOnload) ? alm.listing.dataset.tabOnload : '';
          alm.addons.tabs_resturl = (alm.listing.dataset.tabsRestUrl) ? alm.listing.dataset.tabsRestUrl : '';
+         
+         // Locate active template (deeplinks)
+         if(alm.addons.tab_onload !== ''){
+	         let tabNav = document.querySelector(`.alm-tab-nav li [data-tab-url=${alm.addons.tab_onload}]`);
+	         alm.addons.tab_template = (tabNav) ? tabNav.dataset.tabTemplate : alm.addons.tab_template;
+	         alm.listing.dataset.tabOnload = ''; // Clear tabOnload param
+	         // Set selected tab
+	         if(tabNav){
+		         let activeTab = document.querySelector(`.alm-tab-nav li .active`);
+		         if(activeTab){
+			         activeTab.classList.remove('active');
+		         }
+	         }
+         }         
       } else {
          alm.addons.tabs = false;
       }
@@ -395,6 +419,7 @@ let alm_is_filtering = false;
       alm.addons.single_post_taxonomy = (alm.addons.single_post_taxonomy === undefined) ? '' : alm.addons.single_post_taxonomy;
       alm.addons.single_post_excluded_terms = (alm.addons.single_post_excluded_terms === undefined) ? '' : alm.addons.single_post_excluded_terms;
       alm.addons.single_post_progress_bar = (alm.addons.single_post_progress_bar === undefined) ? '' : alm.addons.single_post_progress_bar;
+      alm.addons.single_post_target = (alm.addons.single_post_target === undefined) ? '' : alm.addons.single_post_target;
       alm.addons.single_post_title_template = alm.listing.dataset.singlePostTitleTemplate;
       alm.addons.single_post_siteTitle = alm.listing.dataset.singlePostSiteTitle;
       alm.addons.single_post_siteTagline = alm.listing.dataset.singlePostSiteTagline;
@@ -424,11 +449,23 @@ let alm_is_filtering = false;
       alm.repeater = (alm.repeater === undefined) ? 'default' : alm.repeater;
       alm.theme_repeater = (alm.theme_repeater === undefined) ? false : alm.theme_repeater;
 
-      /* Max Pages (while scrolling) */
-      alm.max_pages = (alm.max_pages === undefined || alm.max_pages === 0) ? 10000 : alm.max_pages;
 
+      /* Max Pages (while scrolling) */
+      alm.max_pages = (alm.max_pages === undefined || alm.max_pages === 0) ? 10000 : alm.max_pages;		
+		
+		
       /* Scroll Distance */
-      alm.scroll_distance = (alm.scroll_distance === undefined) ? 150 : alm.scroll_distance;
+      alm.scroll_distance = (alm.scroll_distance === undefined) ? 100 : alm.scroll_distance;
+      alm.scroll_distance_perc = false;
+      if(alm.scroll_distance.toString().indexOf("%") == -1){
+	       // Standard scroll_distance
+	      alm.scroll_distance = parseInt(alm.scroll_distance);
+      } else {
+	      // Percentage scroll_distance
+	      alm.scroll_distance_perc = true;
+	      alm.scroll_distance_orig = parseInt(alm.scroll_distance);
+	      alm.scroll_distance = getScrollPercentage(alm);  	         
+      }
 
       /* Scroll Container */
       alm.scroll_container = (alm.scroll_container === undefined) ? '' : alm.scroll_container;
@@ -443,6 +480,11 @@ let alm_is_filtering = false;
       alm.is_masonry_preloaded = false;
       if (alm.transition === 'masonry') {
          alm.masonry_init = true;
+         if(alm.msnry){
+	         alm.msnry.destroy(); // destroy masonry if currently exists
+         } else {
+	         alm.msnry = '';
+         }         
          alm.masonry_selector = alm.listing.dataset.masonrySelector;
          alm.masonry_columnwidth = alm.listing.dataset.masonryColumnwidth;
          alm.masonry_animation = alm.listing.dataset.masonryAnimation;
@@ -498,14 +540,34 @@ let alm_is_filtering = false;
 
       // Results Text
       // Render "Showing x of y results" text.
-      alm.resultsText = document.querySelector('.alm-results-text');
+      // If woocommerce, get the default woocommerce results block
+      if(alm.integration.woocommerce){
+      	alm.resultsText = document.querySelectorAll('.woocommerce-result-count');
+      	if(alm.resultsText.length < 1){
+	      	alm.resultsText = document.querySelectorAll('.alm-results-text');
+      	}
+      } else {
+      	alm.resultsText = document.querySelectorAll('.alm-results-text');
+      }
       if (alm.resultsText) {
-	      alm.resultsText.setAttribute('aria-live', 'polite');
-	      alm.resultsText.setAttribute('aria-atomic', 'true');
+	      alm.resultsText.forEach(function(results) {
+				results.setAttribute('aria-live', 'polite');
+				results.setAttribute('aria-atomic', 'true');
+         });
       } else {
          alm.resultsText = false;
       }
 
+
+      // Table of Contents
+      // Render 1, 2, 3 etc. when pages are loaded
+      alm.tableofcontents = document.querySelector('.alm-toc');
+      if (alm.tableofcontents) {
+	      alm.tableofcontents.setAttribute('aria-live', 'polite');
+	      alm.tableofcontents.setAttribute('aria-atomic', 'true');
+      } else {
+         alm.tableofcontents = false;
+      }
 
 
       /**  
@@ -519,6 +581,8 @@ let alm_is_filtering = false;
 			if (typeof almOnChange === 'function') {
 			   window.almOnChange(alm);
 			}
+			
+			showPlaceholder(alm);
 	      
          if (!alm.disable_ajax) { // Check for ajax blocker
             if (!alm.addons.paging) {
@@ -532,7 +596,7 @@ let alm_is_filtering = false;
             
             if (alm.addons.cache === 'true' && !alm.addons.cache_logged_in) {
                // Cache               
-               let cache_page = almGetCacheUrl(alm);               
+               let cache_page = getCacheUrl(alm);               
                if(cache_page){ 
                                 
                   // Load `.html` page
@@ -544,8 +608,7 @@ let alm_is_filtering = false;
                   )
                   .catch(function (error) { 
                      // Error || Page does not yet exist
-      					alm.AjaxLoadMore.ajax('standard');
-      					//console.warn(error.message);      					
+      					alm.AjaxLoadMore.ajax('standard');					
       				});
       				
    				} else {
@@ -585,7 +648,20 @@ let alm_is_filtering = false;
                'acf': 'true',
                'post_id': alm.extensions.acf_post_id,
                'field_type': alm.extensions.acf_field_type,
-               'field_name': alm.extensions.acf_field_name
+               'field_name': alm.extensions.acf_field_name,
+               'parent_field_name': alm.extensions.acf_parent_field_name
+            };
+         }
+         
+         // Term Query Params
+         alm.term_query_array = '';
+         if (alm.extensions.term_query) {
+	         action = 'alm_get_terms';
+            alm.term_query_array = {
+               'term_query': 'true',
+               'taxonomy': alm.extensions.term_query_taxonomy,
+               'hide_empty': alm.extensions.term_query_hide_empty,
+               'number': alm.extensions.term_query_number,
             };
          }
 
@@ -660,10 +736,10 @@ let alm_is_filtering = false;
          if (alm.extensions.restapi) {
             alm.AjaxLoadMore.restapi(alm, action, queryType);
          }
+         // Tabs
          else if(alm.addons.tabs){
 	         alm.AjaxLoadMore.tabs(alm);
          }
-
          // Standard ALM
          else {	         
 	         alm.AjaxLoadMore.adminajax(alm, action, queryType);                       
@@ -700,17 +776,31 @@ let alm_is_filtering = false;
 				return config; 
 			});			         
          
-         // Get admin-ajax.php URL        
+         // Get Ajax URL        
          let ajaxURL = alm_localize.ajaxurl;       
 
 			// Get data params
-         let params = queryParams.almGetAjaxParams(alm, action, queryType); // [./helpers/queryParams.js
-                 
-         // Send HTTP request via Axios
+         let params = queryParams.almGetAjaxParams(alm, action, queryType); // [./helpers/queryParams.js         
+         
+         // If Single Post Target
+         // If has `single_post_target`, adjust the Ajax URL to the post URL.
+         if(alm.addons.single_post && alm.addons.single_post_target){
+	         ajaxURL = alm.addons.single_post_permalink;
+	         params = '';
+         }	                        
+
+         // Send HTTP request via axios         
          axios.get(ajaxURL, {params})
          .then(function(response){
+	         
             // Success            
-            let data = response.data; // Get data from response
+            let data = '';
+            if(alm.addons.single_post && alm.addons.single_post_target){
+	            data = alm.AjaxLoadMore.createSinglePostHTML(response, alm.addons.single_post_target);
+            } else {
+	            // Get data from response
+	            data = response.data; 
+	         }
             
             // Standard Query
             if (queryType === 'standard') {
@@ -731,10 +821,43 @@ let alm_is_filtering = false;
             
          })
          .catch(function (error) { 
+	         
             // Error            
             alm.AjaxLoadMore.error(error, 'adminajax');    
              					
 			}); 
+			
+      };
+      
+      
+      
+      
+      /**  
+	    * createSinglePostHTML
+       * Create the HTML for loading Single Posts
+       *
+       * @param {Object} response Query response
+       * @param {HTMLElement} target The target div
+       * @since 5.1.8.1
+       */
+      alm.AjaxLoadMore.createSinglePostHTML = function(response, target = null){	      	      
+	      let data = {
+				html: '',
+				meta: {
+					postcount: 1,
+					totalposts: 1,
+					debug: 'Single Posts Query',
+				}
+			}			
+	      if(response.status === 200 && response.data && target){
+				let div = document.createElement("div");
+				div.innerHTML = response.data;			
+				let htmlTarget = div.querySelector(target);
+				if(htmlTarget){				
+					data.html = htmlTarget.innerHTML;
+				}
+			}			
+			return data;
       };
       
       
@@ -924,7 +1047,8 @@ let alm_is_filtering = false;
             total = meta.postcount;
             alm.totalposts = meta.totalposts;
             alm.totalposts = (alm.addons.preloaded === 'true') ? alm.totalposts - alm.addons.preloaded_amount : alm.totalposts;
-         }
+            alm.debug = (meta.debug) ? meta.debug : '';
+         }         
 
 			// Set alm.html as plain text return
          alm.html = html; 
@@ -954,7 +1078,10 @@ let alm_is_filtering = false;
                   window.almEmpty(alm);
                }
                if(alm.no_results){
-	               almNoResults(alm.content, alm.no_results);
+	               setTimeout(function() {
+		               almNoResults(alm.content, alm.no_results);
+		            }, alm.speed + 10);
+	               
                }
             }
 
@@ -972,15 +1099,21 @@ let alm_is_filtering = false;
                   }
                }               
             }
-         }                
-
+         }       
+			
+			
+			/*
+          *  Display alm_debug results
+          */ 
+         almDebug(alm);
 
 
          /*
-          *  Set localized variables
+          *  Set localized variables and Results Text
           */          
-         setLocalizedVars(alm);
-         
+         (async () => {
+         	await setLocalizedVars(alm);        	
+         })();         
          
          
          /*
@@ -1008,7 +1141,7 @@ let alm_is_filtering = false;
                   if (!alm.transition_container) { // No transition container
 	                 
 	                 	alm.el = alm.html;                     
-                     reveal = (alm.container_type === 'table') ? almTableWrap(alm.html) : almDomParser(alm.html, 'text/html');
+                     reveal = (alm.container_type === 'table') ? tableWrap(alm.html) : almDomParser(alm.html, 'text/html');
 
                   } else { // Standard container
 
@@ -1190,7 +1323,7 @@ let alm_is_filtering = false;
                   }
                   
                }
-
+               
 
                // Append `reveal` div to ALM Listing container
                // Do not append when transtion == masonry OR init and !preloaded
@@ -1202,17 +1335,19 @@ let alm_is_filtering = false;
       	               if (alm.images_loaded === 'true') {	                  
       	                  imagesLoaded( reveal, function() {
       		                  almAppendChildren(alm.listing, reveal);
+      		                  
       		                  // Run srcSet polyfill
 										srcsetPolyfill(alm.listing, alm.ua);
-      		               });      		               
+      		               });      		                
                         } else {
                            almAppendChildren(alm.listing, reveal);
+                           
                            // Run srcSet polyfill
 									srcsetPolyfill(alm.listing, alm.ua);
                         }      	               
       	               
    	               } else { 
-	   	               // Standard container
+	   	               // Standard container	
       	               alm.listing.appendChild(reveal);
       	               
    	               }	    	                             	
@@ -1228,9 +1363,18 @@ let alm_is_filtering = false;
                // Masonry
                if (alm.transition === 'masonry') {
                   alm.el = alm.listing;
-                  almMasonry(alm, alm.init, alm_is_filtering);
-                  alm.masonry_init = false;
-                  alm.AjaxLoadMore.transitionEnd();
+                                    
+                  // Wrap almMasonry in anonymous async/await function
+						(async function() {
+							await almMasonry(alm, alm.init, alm_is_filtering);
+							alm.masonry_init = false;
+							alm.AjaxLoadMore.transitionEnd();
+							if (typeof almComplete === 'function') {
+	                  	window.almComplete(alm);
+	                  }
+						})().catch((e) => {
+   						console.log('There was an error with ALM Masonry');
+						});                  
 
                }
                
@@ -1248,7 +1392,7 @@ let alm_is_filtering = false;
                   }
                }
                
-               // Fade transition (default)
+               // Default (Fade)
                else {
                   if (alm.images_loaded === 'true') {	                  
 	                  imagesLoaded( reveal, function() {
@@ -1265,51 +1409,33 @@ let alm_is_filtering = false;
                      alm.AjaxLoadMore.transitionEnd();
                   }
                }
+                
                
-               
-               // *****
                // TABS - Trigger almTabsSetHeight callback in Tabs add-on
-               // *****
-					if (typeof almTabsSetHeight === 'function') {
-						if (alm.images_loaded === 'true') {
-   						imagesLoaded( reveal, function() {
-      						setTimeout(function(){	   
-                           almFadeIn(alm.listing, alm.speed);
-                           setTimeout(function(){                              
-						            window.almTabsSetHeight(alm);
-                           }, alm.speed);
-						      }, alm.speed + 1);
-						   });
-						} else {
-							setTimeout(function(){
-                        almFadeIn(alm.listing, alm.speed);
-                        setTimeout(function(){                              
-					            window.almTabsSetHeight(alm);
-                        }, alm.speed);
-							}, alm.speed + 1);
-						}
-					}
-					
+					if (alm.addons.tabs && typeof almTabsSetHeight === 'function') {
+						imagesLoaded( reveal, function() {  
+                     almFadeIn(alm.listing, alm.speed);
+                     setTimeout(function(){                              
+				            window.almTabsSetHeight(alm);
+                     }, alm.speed);
+					   });
+					}	
+									
 
             } else {
 
                // Paging               
-               if (!alm.init) {
-	               
-	               if(pagingContent){ 
-		               
-		               almFadeOut(pagingContent, alm.speed);
-   			               
+               if (!alm.init) {	               
+	               if(pagingContent){ 		               
+		               almFadeOut(pagingContent, alm.speed);   			               
    			         pagingContent.style.outline = 'none';  
    		            alm.main.classList.remove('alm-loading');		                   
 
-		               setTimeout(function(){		
-   		               		
+		               setTimeout(function(){   		               		
 								pagingContent.style.opacity = 0;
                         pagingContent.innerHTML = alm.html;
    								
-			               imagesLoaded( pagingContent, function() {   								
-   								
+			               imagesLoaded( pagingContent, function() {  								   								
 		                     // Delay for effect                           
 	                        alm.AjaxLoadMore.triggerAddons(alm);
 	                        almFadeIn(pagingContent, alm.speed);
@@ -1317,22 +1443,21 @@ let alm_is_filtering = false;
 	                        // Remove opacity on element to fix CSS transition
 	                        setTimeout(function(){	 	             	
 		                     	pagingContent.style.opacity = '';
-		                     }, parseInt(alm.speed) + 25);                      
+		                     	
+		                     	// Insert Script		
+                              insertScript.init(pagingContent); 
+                              
+		                     }, parseInt(alm.speed) + 10);                 
    								
 				               // Paging addon
 		                     if (typeof almOnPagingComplete === 'function') {
 		                        window.almOnPagingComplete(alm);
-		                     }  	                             
-   	                      
-								});
-								
+		                     }                                 	                      
+								});								
 		               }, parseInt(alm.speed) + 25); 
 	               }
 
-               } else {
-	               
-	               // almMasonry(alm, alm.init, alm_is_filtering);
-               
+               } else {	               
                   setTimeout(function(){
                      alm.main.classList.remove('alm-loading');
                      alm.AjaxLoadMore.triggerAddons(alm);
@@ -1342,49 +1467,65 @@ let alm_is_filtering = false;
                // End Paging
 
             }
-            
-            
-				// almFiltersOnload [Filters Add-on hook]
-				if(typeof almFiltersOnload === 'function' && alm.init){
-					window.almFiltersOnload(alm);
-				}						
+					
 				
             
-            // ALM Complete / Nested
-            if (alm.images_loaded === 'true') {
-               imagesLoaded( reveal, function() {
-                  alm.AjaxLoadMore.nested(reveal); // Nested						
-						insertScript.init(alm.el); // Run script inserter
-                  if (typeof almComplete === 'function') {
-                  	window.almComplete(alm);
-                  }
-               });
+            // ALM Loaded, run complete callbacks       
+            imagesLoaded( reveal, function() {               
                
-            } else {
-               alm.AjaxLoadMore.nested(reveal); // Nested
-					insertScript.init(alm.el); // Run script inserter
-               if (typeof almComplete === 'function') {
+               // Nested
+               alm.AjaxLoadMore.nested(reveal);   
+                            
+               // Insert Script						
+					insertScript.init(alm.el); 
+										
+					// almComplete
+               if (typeof almComplete === 'function' && alm.transition !== 'masonry') {
                	window.almComplete(alm);
-               }
+               }  
                
-            }
-            // End ALM Complete / Nested
-            
-
-            // ALM Done
-            if (!alm.addons.cache) {
-	            // Not Cache & Previous Post
-               if (alm.posts >= alm.totalposts && !alm.addons.single_post) {
-                  alm.AjaxLoadMore.triggerDone();
+               // Filters Complete
+               if(alm_is_filtering && alm.addons.filters){                  
+                  // Filters Complete            
+                  if (typeof almFilterComplete === 'function') { // Standard Filtering
+                     window.almFilterComplete(); 
+                  }
+                  
+                  // Filter Add-on Complete
+                  if (typeof almFiltersAddonComplete === "function") { // Filters Add-on
+                     window.almFiltersAddonComplete(el);
+                  }
+                  alm_is_filtering = false;
+               }          
+               
+               // Tabs Complete
+               if(alm.addons.tabs){
+                  // Tabs Complete            
+                  if (typeof almTabsComplete === 'function') { // Standard Filtering
+                     window.almTabsComplete();
+                  }	
                }
-            } else { // Cache 
-               if (total < alm.posts_per_page) {
-                  alm.AjaxLoadMore.triggerDone();
+                              
+               // Filters onLoad
+               if(typeof almFiltersOnload === 'function' && alm.init){
+                  window.almFiltersOnload(alm);
+   				}	
+   				   
+   				// ALM Done
+               if (!alm.addons.cache) { // Not Cache & Previous Post
+                  if (alm.posts >= alm.totalposts && !alm.addons.single_post) {
+                     alm.AjaxLoadMore.triggerDone();
+                  }
+               } else { // Cache 
+                  if (total < alm.posts_per_page) {
+                     alm.AjaxLoadMore.triggerDone();
+                  }
                }
-            }
-            // End ALM Done
-
-
+               // End ALM Done               
+                                      
+            });
+            // End ALM Loaded
+                       
          } 
          
          
@@ -1401,6 +1542,33 @@ let alm_is_filtering = false;
                }, alm.speed);
                alm.AjaxLoadMore.resetBtnText();
             }
+            
+            // almComplete
+            if (typeof almComplete === 'function' && alm.transition !== 'masonry') {
+            	window.almComplete(alm);
+            }
+            
+            // Filters Complete
+            if(alm_is_filtering && alm.addons.filters){                  
+               // Filters Complete            
+               if (typeof almFilterComplete === 'function') { // Standard Filtering
+                  almFilterComplete();
+               }
+               
+               // Filter Add-on Complete
+               if (typeof almFiltersAddonComplete === "function") { // Filters Add-on
+                  almFiltersAddonComplete(el);
+               }
+               alm_is_filtering = false;
+            }          
+            
+            // Tabs Complete
+            if(alm.addons.tabs){
+               // Tabs Complete            
+               if (typeof almTabsComplete === 'function') { // Standard Filtering
+                  almTabsComplete();
+               }	
+            }
 
             alm.AjaxLoadMore.triggerDone(); // ALM Done
 
@@ -1414,34 +1582,21 @@ let alm_is_filtering = false;
             if (currentPage == alm.destroy_after) { // Disable ALM if page = alm.destroy_after val
                alm.AjaxLoadMore.destroyed();
             }
-         }
+         }  
          
+         
+         /*
+          *  Display tableOfContents
+          */ 
+         tableOfContents(alm, alm.init);                 
+			
 			
 			// Set Focus for A11y
-			if(alm.transition_container && total > 0){
-				if(alm.addons.paging){
-   				// Paging
-			   	setFocus(alm.init, alm.addons.preloaded, alm.listing, alm_is_filtering);
-			   	
-			   } else if(alm.addons.single_post || alm.addons.nextpage){
-   			   // Single Posts OR Next Page, set `init` to false to trigger focus
-		   	   setFocus(false, alm.addons.preloaded, reveal, alm_is_filtering);
-		   	   
-            } else {
-               // Standard ALM
-		   	   setFocus(alm.init, alm.addons.preloaded, reveal, alm_is_filtering);                  
-            }
-			} else if(!alm.transition_container && alm.container_type === 'table'){
-   			
-   			// Table Layout
-		   	setFocus(alm.init, alm.addons.preloaded, reveal[0], alm_is_filtering);
-			}
+			setFocus(alm, reveal, total, alm_is_filtering); 
          
                 
          // Comment Reply Fix
-         if(alm.addons.comments === 'true'){            
-            commentReplyFix(alm.listing);
-         }      
+         commentReplyFix(alm.addons.comments, alm.listing);   
          
          
          // Remove filtering class
@@ -1450,8 +1605,8 @@ let alm_is_filtering = false;
          } 
          
          
-         // Set flags
-         alm_is_filtering = alm.init = false;
+         // Set init flag
+         alm.init = false;
 
       };
 
@@ -1688,7 +1843,7 @@ let alm_is_filtering = false;
        * Fires the almDone() function (if available).
        * @since 2.11.3
        */
-      alm.AjaxLoadMore.triggerDone = function() {
+      alm.AjaxLoadMore.triggerDone = function() { 
          alm.loading = false;
          alm.finished = true;
          if (!alm.addons.paging) {
@@ -1699,6 +1854,7 @@ let alm_is_filtering = false;
             // Delay done until animations complete
             setTimeout(function() {
                window.almDone(alm);
+               hidePlaceholder(alm);
             }, alm.speed + 10);
          }
       };
@@ -1732,13 +1888,14 @@ let alm_is_filtering = false;
             alm.AjaxLoadMore.resetBtnText();
          }
          
+         console.log('Error: ', error);
          if (error.response) {
             // The request was made and the server responded with a status code
             // that falls out of the range of 2xx
             //console.log(error.response.data);
             //console.log(error.response.status);
             //console.log(error.response.headers);
-            console.log('Error: ', error.message);
+            console.log('Error Msg: ', error.message);
         } else if (error.request) {
             // The request was made but no response was received
             // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
@@ -1746,9 +1903,8 @@ let alm_is_filtering = false;
             console.log(error.request);
         } else {
             // Something happened in setting up the request that triggered an Error
-            console.log('Error: ', error.message);
-        }
-        
+            console.log('Error Msg: ', error.message);
+        }        
          
          if(location){
             console.log('ALM Error started in '+ location);
@@ -1799,12 +1955,12 @@ let alm_is_filtering = false;
 
       /**
 	    * Window Resize
-       * Add resize function for Paging & Tabs add-ons.
+       * Add resize function for Paging, Scroll Distance Percentage & Tabs.
        * 
        * @since 2.1.2
        * @updated 5.2
        */
-      if (alm.addons.paging || alm.addons.tabs) {
+      if (alm.addons.paging || alm.addons.tabs || alm.scroll_distance_perc) {
          let resize;
          alm.window.onresize = function() {
             clearTimeout(resize);
@@ -1819,11 +1975,14 @@ let alm_is_filtering = false;
 	                  window.almOnWindowResize(alm);
 	               }
                }
+               if(alm.scroll_distance_perc){
+	               alm.scroll_distance = getScrollPercentage(alm);
+               }
             }, alm.speed);
          };
       }
-
-
+		
+		
 
       /**
 	    * isVisible
@@ -1882,6 +2041,7 @@ let alm_is_filtering = false;
             
          }, 25);
       };
+		
       
 
       // Add scroll eventlisteners, only when needed
@@ -1937,19 +2097,19 @@ let alm_is_filtering = false;
        *
        * @since 3.5 
        */
-      alm.AjaxLoadMore.transitionEnd = function() {
+      alm.AjaxLoadMore.transitionEnd = function() {         
          setTimeout(function() {
 	         alm.AjaxLoadMore.resetBtnText();
             alm.main.classList.remove('alm-loading');
             alm.button.classList.remove('loading'); // Loading button
             alm.AjaxLoadMore.triggerAddons(alm);
             if (!alm.addons.paging) {
-               setTimeout(function() {
-                  
+               setTimeout(function() {                  
                   alm.loading = false; // Delay to prevent loading to fast
                }, alm.speed * 3 );               
             }
          }, 100);
+         hidePlaceholder(alm);
       };
 
 
@@ -2063,6 +2223,11 @@ let alm_is_filtering = false;
          if (alm.addons.single_post) {
             alm.AjaxLoadMore.getSinglePost(); // Set next post on load
             alm.loading = false;
+            
+            /*
+	          *  Display tableOfContents
+	          */ 
+	         tableOfContents(alm, true, true);
          }
 
 
@@ -2104,6 +2269,11 @@ let alm_is_filtering = false;
             if (alm.resultsText) {
 	            resultsText.almInitResultsText(alm, 'preloaded');
             }
+            
+            /*
+	          *  Display tableOfContents
+	          */ 
+	         tableOfContents(alm, alm.init, true);
          }
 
 
@@ -2130,14 +2300,26 @@ let alm_is_filtering = false;
                resultsText.almInitResultsText(alm, 'nextpage');
             }
             
+            /*
+	          *  Display tableOfContents
+	          */ 
+	         tableOfContents(alm, alm.init, true);
+            
          }
 
 
          // Window Load (Masonry + Preloaded)
          alm.window.addEventListener('load', function() {
             if (alm.is_masonry_preloaded) {
-               almMasonry(alm, true, false);
-               alm.masonry_init = false;
+	            
+	            // Wrap almMasonry in anonymous async/await function
+	            (async function() {
+						await almMasonry(alm, true, false);
+						alm.masonry_init = false;
+					})().catch((e) => {
+						console.log('There was an error with ALM Masonry');
+					}); 
+					
             }
 				if (typeof almOnLoad === 'function') {
 					window.almOnLoad(alm);
@@ -2200,6 +2382,7 @@ let alm_is_filtering = false;
             alm.AjaxLoadMore.loadPosts();
 
          }
+         
       };
 
 
@@ -2423,8 +2606,7 @@ export { getOffset };
 
 
 /** 
- *  almScroll
- *  Scroll window to position (global function)
+ *  render
  *
  *  @since 5.0
  *  @param {*} position

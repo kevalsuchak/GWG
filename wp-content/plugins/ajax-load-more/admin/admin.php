@@ -1,5 +1,6 @@
 <?php
 add_action( 'init', 'alm_core_update' ); // Core Update
+add_action( 'admin_init', 'alm_admin_hooks' );
 add_action( 'wp_ajax_alm_save_repeater', 'alm_save_repeater' ); // Ajax Save Repeater
 add_action( 'wp_ajax_alm_update_repeater', 'alm_update_repeater' ); // Ajax Update Repeater
 add_action( 'wp_ajax_alm_get_tax_terms', 'alm_get_tax_terms' ); // Ajax Get Taxonomy Terms
@@ -11,15 +12,26 @@ add_action( 'wp_ajax_alm_get_layout', 'alm_get_layout' ); // Get layout
 add_action( 'wp_ajax_alm_dismiss_sharing', 'alm_dismiss_sharing' ); // Dismiss sharing
 add_action( 'wp_ajax_alm_set_transient', 'alm_set_transient' ); // Set transient
 add_filter( 'admin_footer_text', 'alm_filter_admin_footer_text'); // Admin menu text
+add_action( 'after_plugin_row', 'alm_plugin_row' );
 
 
 
-/*
-*  almCreatePluginUpdateNotifications
-*  Create custom update notifications
-*
-*  @since 5.2
-*/
+/**
+ * Setup the admin hooks
+ *
+ * @return void
+ */
+function alm_admin_hooks() {
+	require_once( plugin_dir_path( __FILE__ ) . '/classes/class-nag.php' );
+}
+
+
+/**
+ *  almCreatePluginUpdateNotifications
+ *  Create custom update notifications
+ *
+ *  @since 5.2
+ */
 function alm_plugin_update_messages(){
 	$addons = alm_get_addons();
 	foreach($addons as $addon){
@@ -80,7 +92,41 @@ function alm_prefix_plugin_update_message( $data, $response ) {
 					__( 'Please activate the <a href="admin.php?page=ajax-load-more-licenses" target="_blank">license</a> to update.', 'ajax-load-more' )
 				);
 			}
-			//alm_pretty_print($response);
+			
+		}
+	}
+}
+
+
+
+/*
+*  alm_plugin_row
+*  Create a notification in the plugin row
+*
+*  @since 5.2
+*/
+function alm_plugin_row( $plugin_name ) {
+
+	$addons = alm_get_addons();
+	$pro_addons = alm_get_pro_addon();
+
+	$addons = array_merge(alm_get_addons(), alm_get_pro_addon());
+	foreach($addons as $addon){
+		if ( $plugin_name == $addon['path'].'/'.$addon['path'].'.php' ) {		
+			
+			$status = get_option($addon['status']);			
+			$style = 'margin: 5px 20px 6px 40px;';
+			
+			// !valid
+			if($status !== 'valid'){
+				$name = ($addon['name'] === 'Ajax Load More Pro') ? '<strong>'. $addon['name'] .'</strong>' : '<strong>'. 'Ajax Load More: '. $addon['name'] .'</strong>';
+				
+				$row = '</tr><tr class="plugin-update-tr"><td colspan="3" class="plugin-update"><div class="update-message" style="'. $style .'">';
+				$row .= sprintf(__('%sRegister%s your copy of %s to receive access to automatic upgrades and support. Need a license key? %sPurchase one now%s.'), '<a href="admin.php?page=ajax-load-more-licenses">', '</a>', $name, '<a href="'. $addon['url'] .'" target="blank">', '</a>');
+				$row .= '</div></td>';
+				echo $row;
+			}			
+			
 		}
 	}
 }
@@ -181,56 +227,6 @@ add_action( 'admin_init', 'alm_repeaters_export');
 
 
 /*
-*  alm_admin_notice_errors
-*  Invalid license notifications
-*
-*  @since 3.3.0
-*/
-function alm_admin_notice_errors() {
-
-   $screen = get_current_screen();
-   $alm_is_admin_screen = alm_is_admin_screen();
-   // Exit if screen is not dashboard, plugins or ALM admin.
-	if(!$alm_is_admin_screen && $screen->id !== 'dashboard' && $screen->id !== 'plugins'){
-		return;
-	}
-   $class = 'notice error alm-err-notice';
-   $message = '';
-   $count = 0;
-
-   if(has_action('alm_pro_installed')){ // Pro
-	   $addons = alm_get_pro_addon();
-	   $message = __( 'You have an invalid or expired <a href="admin.php?page=ajax-load-more"><b>Ajax Load More Pro</b></a> license key - please visit the <a href="admin.php?page=ajax-load-more-licenses">License</a> section to input your key or <a href="https://connekthq.com/plugins/ajax-load-more/pro/" target="_blank">purchase</a> one now.', 'ajax-load-more' );
-
-   } else {
-	   $addons = alm_get_addons();
-	   $message = __( 'You have invalid <a href="admin.php?page=ajax-load-more"><b>Ajax Load More</b></a> license keys - please visit the <a href="admin.php?page=ajax-load-more-licenses">Licenses</a> section and input your keys.', 'ajax-load-more' );
-	}
-
-	 // Loop each addon
-   foreach($addons as $addon){
-      $action = $addon['action']; // Get action
-      if (has_action($action)){
-         $key = $addon['key']; // Option key
-         $status = $addon['status']; // license status
-         $addon_status = get_option( $status );
-         if( !isset($addon_status) || empty($addon_status) || $addon_status !== 'valid' ) {
-            $count++;
-         }
-      }
-   }
-
-	// Print result
-	if( $count > 0 ) {
-		printf( '<div class="%1$s"><p>%2$s</p></div>', $class, $message );
-	}
-
-}
-add_action( 'admin_notices', 'alm_admin_notice_errors' );
-
-
-
-/*
 *  alm_license_activation
 *  Activate Add-on licenses
 *
@@ -321,9 +317,67 @@ function alm_license_activation(){
 
 
 /*
+*  alm_admin_notice_errors
+*  Invalid license notifications
+*
+*  @since 3.3.0
+*/
+function alm_admin_notice_errors() {
+
+   $screen = get_current_screen();
+   $alm_is_admin_screen = alm_is_admin_screen();
+   
+   // Exit if screen is not dashboard, plugins, settings or ALM admin.
+	if(!$alm_is_admin_screen && $screen->id !== 'dashboard' && $screen->id !== 'plugins' && $screen->id !== 'options-general' && $screen->id !== 'options'){
+		return;
+	}
+	
+   $class = 'notice error alm-err-notice';
+   $message = '';
+   $count = 0;
+
+   if(has_action('alm_pro_installed')){ // Pro
+	   $addons = alm_get_pro_addon();
+	   $message = __( 'You have an invalid or expired <a href="admin.php?page=ajax-load-more"><b>Ajax Load More Pro</b></a> license key - please visit the <a href="admin.php?page=ajax-load-more-licenses">License</a> section to input your key or <a href="https://connekthq.com/plugins/ajax-load-more/pro/" target="_blank">purchase</a> one now.', 'ajax-load-more' );
+
+   } else { // Other Addons
+	   $addons = alm_get_addons();
+	   $message = __( 'You have invalid or expired <a href="admin.php?page=ajax-load-more"><b>Ajax Load More</b></a> license keys - please visit the <a href="admin.php?page=ajax-load-more-licenses">Licenses</a> section and input your keys.', 'ajax-load-more' );
+	}
+
+	 // Loop each addon
+   foreach($addons as $addon){
+	   
+      if (has_action($addon['action'])){	      
+         $key = $addon['key']; // Option key
+         $status = get_option($addon['status']); // license status
+         
+         // Check license
+         $license_status = alm_license_check($addon['item_id'], get_option($key), $status);
+         
+         if( !isset($status) || empty($status) || $license_status !== 'valid' ) {
+            $count++;
+         }
+      }
+   }
+
+	// Print result
+	if( $count > 0 ) {
+		printf( '<div class="%1$s"><p>%2$s</p></div>', $class, $message );
+	}
+}
+add_action( 'admin_notices', 'alm_admin_notice_errors' );
+
+
+
+/*
 *  alm_license_check
 *  Check the status of a license
 *
+*  @param {String} $item_id The ID of the product
+*  @param {String} $license The actual license key
+*  @param {String} $option_status The status of the license
+*  @updated 5.1.7
 *  @since 2.8.3
 */
 function alm_license_check($item_id = null, $license = null, $option_status = null){
@@ -332,28 +386,38 @@ function alm_license_check($item_id = null, $license = null, $option_status = nu
 		return false;
 	}
 	
-	$api_params = array(
-		'edd_action' => 'check_license',
-		'license' => $license,
-		'item_id' => $item_id,
-		'url' => home_url()
-	);
-	$response = wp_remote_post( ALM_STORE_URL, array( 'body' => $api_params, 'timeout' => 15, 'sslverify' => false ) );
-	if ( is_wp_error( $response ) ) {
-		return false;
+	// Get plugin transient for license status
+	if(get_transient( "alm_{$item_id}_{$license}")){
+		
+		// Transient exists
+		return get_transient( "alm_{$item_id}_{$license}");
+		
+	} else {
+	
+		$api_params = array(
+			'edd_action' => 'check_license',
+			'license' => $license,
+			'item_id' => $item_id,
+			'url' => home_url()
+		);
+		$response = wp_remote_post( ALM_STORE_URL, array( 'body' => $api_params, 'timeout' => 15, 'sslverify' => false ) );
+		if ( is_wp_error( $response ) ) {
+			return false;
+		}
+		
+		// Get Data
+		$license_data = json_decode( wp_remote_retrieve_body( $response ) );
+		
+		// Update the options table
+		update_option( $option_status, $license_data->license);
+		
+		// Set transient value to store license status
+		set_transient( "alm_{$item_id}_{$license}", $license_data->license, 168 * HOUR_IN_SECONDS ); // 7 days
+		
+		// Return the status
+		return $license_data->license;
+		
 	}
-	
-	// Get Data
-	$license_data = json_decode( wp_remote_retrieve_body( $response ) );
-	
-	// Update the options table
-	update_option( $option_status, $license_data->license);
-	
-	// Set transient value to store license status
-	set_transient( "alm_{$item_id}_{$license}", $license_data->license, 168 * HOUR_IN_SECONDS ); // 7 days
-	
-	// Return the status
-	return $license_data->license;
 	
 }
 
@@ -462,7 +526,8 @@ function alm_admin_vars() { ?>
         'activate_btn' => __('Activate', 'ajax-load-more'),
         'settings_saving' => '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> ' . __('Saving Settings', 'ajax-load-more'),
         'settings_saved' => '<i class="fa fa-check" aria-hidden="true"></i> ' . __('Settings Saved Successfully', 'ajax-load-more'),
-        'settings_error' => '<i class="fa fa-exclamation-circle" aria-hidden="true"></i> ' . __('Error Saving Settings', 'ajax-load-more')
+        'settings_error' => '<i class="fa fa-exclamation-circle" aria-hidden="true"></i> ' . __('Error Saving Settings', 'ajax-load-more'),
+        'shortcode_max' => __('There is a maximum of 3 tax_query objects while using the shortcode builder', 'ajax-load-more'),
     )); ?>
     /* ]]> */
     </script>
@@ -1795,13 +1860,11 @@ function alm_btn_class_callback(){
     	jQuery('input#alm_disable_css_input').change(function() {
     		var el = jQuery(this);
 	      if(el.is(":checked")) {
-	      	el.parent().parent('tr').next('tr').hide(); // Hide button
-	      	el.parent().parent('tr').next('tr').next('tr').hide(); // Hide button color
-	      	el.parent().parent('tr').next('tr').next('tr').next('tr').hide(); // Hide inline css
+	      	el.parent().parent('tr').next('tr').hide(); // Hide button color
+	      	el.parent().parent('tr').next('tr').next('tr').hide(); // Hide inline css
 	      }else{
-	      	el.parent().parent('tr').next('tr').show(); // show button
-	      	el.parent().parent('tr').next('tr').next('tr').show(); // show button color
-	      	el.parent().parent('tr').next('tr').next('tr').next('tr').show(); // show inline css
+	      	el.parent().parent('tr').next('tr').show(); // show button color
+	      	el.parent().parent('tr').next('tr').next('tr').show(); // show inline css
 	      }
 	   });
 
@@ -1899,7 +1962,7 @@ function _alm_uninstall_callback(){
 	$html =  '<input type="hidden" name="alm_settings[_alm_uninstall]" value="0" />';
 	$html .= '<input type="checkbox" name="alm_settings[_alm_uninstall]" id="_alm_uninstall" value="1"'. (($options['_alm_uninstall']) ? ' checked="checked"' : '') .' />';
 	$html .= '<label for="_alm_uninstall">'.__('Check this box if Ajax Load More should remove all of its data* when the plugin is deleted.', 'ajax-load-more');
-	$html .= '<span style="display:block">'. __('* Database Tables, Options and Repeater Templates', 'ajax-load-more') .'</span>';
+	$html .= '<span style="display:block"><em>'. __('* Database Tables, Options and Repeater Templates', 'ajax-load-more') .'</em></span>';
 	$html .= '</label>';
 
 	echo $html;

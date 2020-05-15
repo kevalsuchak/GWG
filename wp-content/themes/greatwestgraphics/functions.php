@@ -1896,7 +1896,7 @@ function gwg_category_top_parent_id($catid) {
 
 
 
-//add_filter( 'woocommerce_checkout_fields' , 'gwg_remove_billing_postcode_checkout' );
+add_filter( 'woocommerce_checkout_fields' , 'gwg_remove_billing_postcode_checkout' );
  
 function gwg_remove_billing_postcode_checkout( $fields ) {
 	unset($fields['billing']['billing_company']);	   
@@ -1910,7 +1910,7 @@ function gwg_remove_billing_postcode_checkout( $fields ) {
   return $fields;
 }
 
-//add_filter( 'woocommerce_checkout_fields' , 'gwg_alternative_override_postcode_validation' );
+add_filter( 'woocommerce_checkout_fields' , 'gwg_alternative_override_postcode_validation' );
  
 function gwg_alternative_override_postcode_validation( $fields ) {
 $fields['billing']['billing_phone']['required'] = false;

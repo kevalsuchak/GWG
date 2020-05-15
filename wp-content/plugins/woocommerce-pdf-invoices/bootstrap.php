@@ -3,7 +3,7 @@
  * Plugin Name:             WooCommerce PDF Invoices
  * Plugin URI:              https://wordpress.org/plugins/woocommerce-pdf-invoices
  * Description:             Automatically generate and attach customizable PDF Invoices to WooCommerce emails and connect with Dropbox, Google Drive, OneDrive or Egnyte.
- * Version:                 3.0.5
+ * Version:                 3.0.11
  * Author:                  Bas Elbers
  * Author URI:              http://wcpdfinvoices.com
  * License:                 GPL-2.0+
@@ -11,12 +11,12 @@
  * Text Domain:             woocommerce-pdf-invoices
  * Domain Path:             /lang
  * WC requires at least:    3.0.0
- * WC tested up to:         3.6.4
+ * WC tested up to:         3.7.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPI_VERSION', '3.0.5' );
+define( 'WPI_VERSION', '3.0.11' );
 
 /**
  * Load WooCommerce PDF Invoices plugin.
@@ -41,8 +41,8 @@ function _bewpi_load_plugin() {
 	/**
 	 * Main instance of BE_WooCommerce_PDF_Invoices.
 	 *
-	 * @since  2.9.1
 	 * @return BE_WooCommerce_PDF_Invoices
+	 * @since  2.9.1
 	 */
 	function WPI() {
 		return BE_WooCommerce_PDF_Invoices::instance();
@@ -63,6 +63,14 @@ add_action( 'plugins_loaded', '_bewpi_load_plugin', 10 );
  * @since 2.5.0
  */
 function _bewpi_on_plugin_update() {
+	// As per 3.0.9 we need to change the company logo to the attachment id.
+	$company_logo_url = WPI()->get_option( 'template', 'company_logo' );
+	if ( version_compare( WPI_VERSION, '3.0.9' ) >= 0 && ! empty( $company_logo_url ) && filter_var( $company_logo_url, FILTER_VALIDATE_URL ) ) {
+		$template_settings                       = get_option( 'bewpi_template_settings' );
+		$template_settings['bewpi_company_logo'] = (string) attachment_url_to_postid( $company_logo_url );
+		update_option( 'bewpi_template_settings', $template_settings );
+	}
+
 	if ( WPI_VERSION !== get_site_option( 'bewpi_version' ) ) {
 		WPI()->setup_directories();
 		WPI()->setup_options();

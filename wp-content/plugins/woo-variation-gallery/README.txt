@@ -1,12 +1,12 @@
-=== Additional Variation Images for WooCommerce ===
-Contributors: EmranAhmed, wpeshaan, getwooplugins
+=== Additional Variation Images Gallery for WooCommerce ===
+Contributors: EmranAhmed, getwooplugins
 Tags: woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery, additional image, additianal variation image, WooCommerce variation product thumbnail gallery
 Requires at least: 4.8
-Tested up to: 5.2
+Tested up to: 5.3
 Requires PHP: 5.6
 Stable tag: trunk
 WC requires at least: 3.2
-WC tested up to: 3.6
+WC tested up to: 4.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,9 +18,9 @@ Allows to insert multiple images for per variation to let your store customer to
 
 [youtube https://www.youtube.com/watch?v=AuEbw3X0Irs]
 
-When it comes to displaying multiple images for WooCommerce product attribute variation to drive sales and conversion, Additional Variation Images Gallery for WooCommerce is incredible to option to pick.
+When it comes to displaying multiple images for WooCommerce product attribute variation to drive sales and conversion, Additional Variation Images Gallery for WooCommerce is an incredible option to pick.
 
-WooCommerce comes with a basic option to insert a single image for a product variation. It means, there is no option to insert more than a single variation image when it highly essential to sell your product.
+WooCommerce comes with a basic option to insert a single image for a product variation. It means, there is no option to insert more than a single variation image when it highly essential to show extra product images to boost sales.
 
 To boost the power and flexibility to use WooCommerce, WooCommerce Additional Variation Images Gallery plugin is here. <strong>It allows you to upload multiple images for each product variation</strong>. It means with the help of this feature you can show a different set of images to your visitors when the switch product variations like <strong>Color, Style, Size</strong> at the same time.
 
@@ -32,22 +32,22 @@ If you are looking for a plugin to insert multiple images per variation for WooC
 * Unlimited  WooCommerce Themes Support
 * Custom Sorting Variation Image Option
 * Variation Image Removing Option
-* Unlimited WooCommerce Plugins support Including <a href="http://bit.ly/wvg-org-item-page"> WooCommerce Variation Swatches</a> 
+* Unlimited WooCommerce Plugins support Including <a href="http://bit.ly/wvg-org-item-page">Variation Swatches for WooCommerce</a>
 
 = Sites Built With Additional Variation Images for WooCommerce Plugin =
 <blockquote>
 <ul>
-<li><a target="_blank" href="http://bit.ly/gallery-demo-flatsome-01">himeswear.com</a> | Built With: Flatsome Theme | Niche: Clothing Store. </li>
+<li><a target="_blank" href="http://j.mp/variation-gallery-demo"> Built With: Flatsome Theme | Niche: Clothing Store.</a> </li>
 
-<li><a target="_blank" href="http://bit.ly/showcase-gallery-wp-org-demo-03">denardo.online</a> | Built With: Divi Theme | Niche: Automobile Wheels Store. </li>
+<li><a target="_blank" href="http://j.mp/variation-gallery-demo"> Built With: Divi Theme | Niche: Automobile Wheels Store.</a> </li>
 
-<li><a target="_blank" href="http://bit.ly/gallery-plugin-demo-01">bell-motorcycle-helmets.co.uk</a> | Built With: Avada Theme | Niche: Motorcycle Helmet Store. </li>
+<li><a target="_blank" href="http://j.mp/variation-gallery-demo"> Built With: Avada Theme | Niche: Motorcycle Helmet Store. </a></li>
 
-<li><a target="_blank" href="http://bit.ly/showcase-gallery-wp-org-02">saintlombard.com</a> | Built With: Avada WooCommerce Theme | Niche: Ladies Purse Bag Store. </li>
+<li><a target="_blank" href="http://j.mp/variation-gallery-demo"> Built With: Avada WooCommerce Theme | Niche: Ladies Purse Bag Store.</a> </li>
 
-<li><a target="_blank" href="http://bit.ly/showcase-gallery-wordpress-org-01">lemalindine.com</a> | Built With: Shopkeeper WooCommerce Theme | Niche: Sandal Store. </li>
+<li><a target="_blank" href="http://j.mp/variation-gallery-demo"> Built With: Shopkeeper WooCommerce Theme | Niche: Sandal Store. </a></li>
 
-<li><a target="_blank" href="http://bit.ly/showcase-gallery-wporg-demo-04">wallycase.com</a> | Built With: Aurum WooCommerce Theme | Niche: Mobile Case Store. </li>
+<li><a target="_blank" href="http://j.mp/variation-gallery-demo"> Built With: Aurum WooCommerce Theme | Niche: Mobile Case Store. </a></li>
 
 </ul>
 </blockquote>
@@ -76,7 +76,7 @@ If you are looking for a plugin to insert multiple images per variation for WooC
 
 1. Login to your the admin panel
 2. Navigate to Plugins -> Add New
-3. Search **Additional Variation Images for WooCommerce**
+3. Search **Additional Variation Images Gallery for WooCommerce**
 4. Click install and activate respectively.
 
 ### Manual Install From WordPress Dashboard
@@ -117,6 +117,64 @@ Yes, it is.
 4. Adding Images on gallery
 
 == Changelog ==
+
+= 1.1.40 =
+
+* Improve: Performance
+
+= 1.1.39 =
+
+* Improve: Gallery image attributes
+
+= 1.1.38 =
+
+* Fix: Gallery saving issue for WooCommerce 4.0 bug
+
+= 1.1.37 =
+
+* Add: Filter to modify featured image of gallery.
+* Fix: affiliate-wp backend conflict issue.
+
+= 1.1.36 =
+
+* Fix: Divi theme load issue.
+
+= 1.1.35 =
+
+* Update: Gallery
+
+= 1.1.34 =
+
+* Update: Change settings load priority to fix WooCommerce Anti Fraud plugin issue.
+
+= 1.1.33 =
+
+* Fix: Known Issues
+
+= 1.1.32 =
+
+* Add: Basel Theme Support
+* Add: Gallery data on WC REST API Response
+
+= 1.1.31 =
+
+* Update: WooCommerce template update
+
+= 1.1.30 =
+
+* Fix: WooCommerce REST Api issue
+
+= 1.1.29 =
+
+* Fix: Security update
+
+= 1.1.28 =
+
+* Fix: Source Map removed.
+
+= 1.1.27 =
+
+* Fix: Known Issue
 
 = 1.1.26 =
 

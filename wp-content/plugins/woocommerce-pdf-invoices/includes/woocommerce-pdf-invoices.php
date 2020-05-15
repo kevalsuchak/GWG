@@ -367,9 +367,16 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 					$invoice->update();
 					break;
 				case 'debug':
-					$invoice   = new BEWPI_Invoice( $order_id );
-					$full_path = $invoice->update();
-					BEWPI_Invoice::view( $full_path );
+					$full_path = BEWPI_Abstract_Invoice::exists( $order_id );
+					if ( false === $full_path ) {
+						$invoice   = new BEWPI_Invoice( $order_id );
+						$full_path = $invoice->generate();
+						BEWPI_Invoice::view( $full_path );
+					} else {
+						$invoice   = new BEWPI_Invoice( $order_id );
+						$full_path = $invoice->update();
+						BEWPI_Invoice::view( $full_path );
+					}
 					break;
 			}
 
@@ -468,6 +475,10 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 				wp_enqueue_script( 'bewpi_settings_js' );
 				wp_enqueue_script( 'wc-enhanced-select' );
 				wp_enqueue_script( 'jquery-ui-sortable' );
+			}
+
+			if ( isset( $_GET['page'] ) && 'woocommerce-pdf-invoices' === $_GET['page'] ) {
+				wp_enqueue_media();
 			}
 		}
 
@@ -694,7 +705,6 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 			$invoice = new BEWPI_Invoice( $post->ID );
 
 			if ( ! $invoice->get_full_path() ) {
-
 				$this->show_invoice_button( __( 'Create', 'woocommerce-pdf-invoices' ), $post->ID, 'create', array( 'class="button grant_access order-page invoice wpi"' ) );
 
 			} else {
@@ -738,7 +748,7 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 
 					// Create confirm message when deleting PDF invoice.
 					$message = __( 'Are you sure to delete the PDF invoice?', 'woocommerce-pdf-invoices' );
-					if ( 'sequential_number' === BEWPI_Invoice::get_number_type() && $invoice->get_number() !== BEWPI_Abstract_Invoice::get_max_invoice_number() ) {
+					if ( 'sequential_number' === BEWPI_Invoice::get_number_type() && $invoice->get_number() !== BEWPI_Abstract_Invoice::get_max_invoice_number( $invoice->get_year() ) ) {
 
 						/* translators: $d: invoice number */
 						$message .= ' ' . sprintf( __( 'You will be missing a PDF invoice with invoice number %d and thus creating an accounting gap!', 'woocommerce-pdf-invoices' ), $invoice->get_number() );
@@ -755,16 +765,16 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 					) );
 				}
 
-				// display button to view invoice in debug mode.
-				if ( (bool) WPI()->get_option( 'debug', 'mpdf_debug' ) ) {
-					$this->show_invoice_button( __( 'Debug', 'woocommerce-pdf-invoices' ), $post->ID, 'debug', array(
-						'class="button grant_access order-page invoice wpi"',
-						'target="_blank"',
-					) );
-				}
-
 				echo '</p>';
 
+			}
+
+			// display button to view invoice in debug mode.
+			if ( (bool) WPI()->get_option( 'debug', 'mpdf_debug' ) ) {
+				$this->show_invoice_button( __( 'Debug', 'woocommerce-pdf-invoices' ), $post->ID, 'debug', array(
+					'class="button grant_access order-page invoice wpi"',
+					'target="_blank"',
+				) );
 			}
 
 			do_action( 'bewpi_order_page_after_meta_box_details_end', $post->ID );
@@ -874,7 +884,7 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 		 *
 		 * @param int $order_id order ID.
 		 *
-		 * @return BEWPI_Abstract_Invoice
+		 * @return BEWPI_Invoice
 		 */
 		public function get_invoice( $order_id ) {
 
@@ -884,9 +894,10 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 		/**
 		 * Set order for templater directly after creation to fetch order data.
 		 *
+		 * @param int $order_id WC_Order ID.
+		 *
 		 * @since 2.9.3 Do not use second and third parameters since several plugins do not use them. This prevents a fatal error.
 		 *
-		 * @param int $order_id WC_Order ID.
 		 */
 		public static function set_order( $order_id ) {
 			$order = wc_get_order( $order_id );
@@ -1069,9 +1080,10 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 		 * @return string
 		 */
 		public function get_formatted_company_address() {
-			$company_phone         = self::get_option( 'template', 'company_phone' );
-			$company_email_address = self::get_option( 'template', 'company_email_address' );
-			$company_vat_id        = self::get_option( 'template', 'company_vat_id' );
+			$company_phone               = self::get_option( 'template', 'company_phone' );
+			$company_email_address       = self::get_option( 'template', 'company_email_address' );
+			$company_registration_number = self::get_option( 'template', 'company_registration_number' );
+			$company_vat_id              = self::get_option( 'template', 'company_vat_id' );
 
 			if ( BEWPI_WC_Core_Compatibility::is_wc_version_gte_3_0() ) {
 				$formatted_company_address = self::get_formatted_base_address();
@@ -1085,6 +1097,10 @@ if ( ! class_exists( 'BE_WooCommerce_PDF_Invoices' ) ) {
 
 			if ( ! empty( $company_email_address ) ) {
 				$formatted_company_address .= sprintf( __( 'Email: %s', 'woocommerce-pdf-invoices' ), $company_email_address ) . '<br>';
+			}
+
+			if ( ! empty( $company_registration_number ) ) {
+				$formatted_company_address .= sprintf( __( 'CRN: %s', 'woocommerce-pdf-invoices' ), $company_registration_number ) . '<br>';
 			}
 
 			if ( ! empty( $company_vat_id ) ) {

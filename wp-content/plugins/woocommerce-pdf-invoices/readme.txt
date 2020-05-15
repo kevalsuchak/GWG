@@ -4,7 +4,7 @@ Donate link:
 Tags: woocommerce pdf invoices, invoice, packing slips, delivery note, packing list, shipping list, generate, pdf, woocommerce, attachment, email, customer invoice, processing, vat, tax, sequential, number, dropbox, google drive, onedrive, egnyte, cloud, storage
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 3.0.5
+Stable tag: 3.0.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -343,6 +343,30 @@ Since version 2.9.4 the plugin removed the ability to update the PDF invoice whe
 3. Refresh page and Update button will appear.
 
 == Changelog ==
+
+= 3.0.11 - November 8, 2019 =
+
+- Added: Company registration number.
+
+= 3.0.10 - October 28, 2019 =
+
+- Fixed: Fatal errors when using micro template.
+
+= 3.0.9 - October 26, 2019 =
+
+- Improved: Custom logo upload setting by using the native media library.
+
+= 3.0.8 - August 30, 2019 =
+
+- Fixed: Reset invoice counter not deleting invoices.
+
+= 3.0.7 - June 11, 2019 =
+
+- Fixed: Packing slip not displaying custom meta and user meta fields.
+
+= 3.0.6 - June 7, 2019 =
+
+- Improved: Sequential invoice numbering by refactoring code.
 
 = 3.0.5 - May 31, 2019 =
 

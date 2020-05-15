@@ -75,6 +75,15 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 	}
 
 	/**
+	 * Get invoice yeat.
+	 *
+	 * @return int
+	 */
+	public function get_year() {
+		return (int) $this->year;
+	}
+
+	/**
 	 * Invoice number.
 	 *
 	 * @return int
@@ -153,7 +162,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 					WHERE (pm1.meta_key = '_bewpi_invoice_date' AND YEAR(pm1.meta_value) = %d)
       						AND (pm2.meta_key = '_bewpi_invoice_number' AND pm2.meta_value >= %d)
       						AND (pm3.meta_key = '_bewpi_invoice_pdf_path')",
-				(int) date_i18n( 'Y', current_time( 'timestamp' ) ),
+				(int) $this->year,
 				$from_number
 			) ); // db call ok; no-cache ok.
 		} else {
@@ -193,7 +202,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
       						AND (pm2.meta_key = %s AND pm2.meta_value >= %d)
       						AND (pm3.meta_key = %s)",
 				'_bewpi_invoice_date',
-				(int) date_i18n( 'Y', current_time( 'timestamp' ) ),
+				(int) $this->year,
 				'_bewpi_invoice_number',
 				$from_number,
 				'_bewpi_invoice_pdf_path'
@@ -232,7 +241,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 			return $next_number;
 		}
 
-		$max_invoice_number = self::get_max_invoice_number();
+		$max_invoice_number = self::get_max_invoice_number( $this->year );
 		$next_number        = $max_invoice_number + 1;
 
 		return $next_number;
@@ -241,9 +250,11 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 	/**
 	 * Return highest invoice number.
 	 *
+	 * @param int $year invoice year.
+	 *
 	 * @return int
 	 */
-	public static function get_max_invoice_number() {
+	public static function get_max_invoice_number( $year ) {
 		global $wpdb;
 
 		if ( false === (bool) WPI()->get_option( 'reset_counter_yearly' ) ) {
@@ -254,7 +265,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 						INNER JOIN $wpdb->postmeta pm2 ON pm1.post_id = pm2.post_id
 					WHERE pm1.meta_key = %s AND YEAR(pm1.meta_value) = %d AND pm2.meta_key = %s",
 				'_bewpi_invoice_date',
-				(int) date_i18n( 'Y', current_time( 'timestamp' ) ),
+				(int) $year,
 				'_bewpi_invoice_number'
 			);
 		} else {
@@ -283,17 +294,14 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 			parent::delete( $this->full_path );
 		}
 
-		if ( empty( $this->number ) ) {
-			// Use WooCommerce order numbers as invoice numbers?
-			if ( 'woocommerce_order_number' === WPI()->get_option( 'template', 'invoice_number_type' ) ) {
-				$this->number = $this->order->get_order_number();
-			} else {
-				$this->number = $this->get_next_invoice_number();
-			}
-		}
+		$this->date = apply_filters( 'wpi_invoice_date', current_time( 'mysql' ), $this );
+		$this->year = date_i18n( 'Y', strtotime( $this->date ) );
 
-		if ( empty( $this->date ) ) {
-			$this->date = apply_filters( 'wpi_invoice_date', current_time( 'mysql' ), $this );
+		// Use WooCommerce order numbers as invoice numbers?
+		if ( 'woocommerce_order_number' === WPI()->get_option( 'template', 'invoice_number_type' ) ) {
+			$this->number = $this->order->get_order_number();
+		} else {
+			$this->number = $this->get_next_invoice_number();
 		}
 
 		$pdf_path        = $this->get_rel_pdf_path() . '/' . $this->get_formatted_number() . '.pdf';
@@ -301,7 +309,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 		$this->filename  = basename( $this->full_path );
 
 		// update invoice data in db.
-		$order_id = BEWPI_WC_Order_Compatibility::get_id( $this->order );
+		$order_id = $this->order->get_id();
 		update_post_meta( $order_id, '_bewpi_invoice_date', $this->date );
 		update_post_meta( $order_id, '_bewpi_invoice_number', $this->number );
 		update_post_meta( $order_id, '_bewpi_invoice_pdf_path', $pdf_path );
@@ -559,10 +567,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 
 				$total_rows[ 'fee_' . $id ] = array(
 					'label' => $fee['name'] . ':',
-					'value' => wc_price( 'excl' === $tax_display ? $fee['line_total'] : (double) $fee['line_total'] + (double) $fee['line_tax'], array(
-							'currency' => WPI()->get_currency( $this->order ),
-						)
-					),
+					'value' => wc_price( 'excl' === $tax_display ? $fee['line_total'] : (float) $fee['line_total'] + (float) $fee['line_tax'], array( 'currency' => WPI()->get_currency( $this->order ) ) ),
 				);
 			}
 		}
@@ -587,10 +592,7 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 			} else {
 				$total_rows['tax'] = array(
 					'label' => WC()->countries->tax_or_vat() . ':',
-					'value' => wc_price( $this->order->get_total_tax(), array(
-							'currency' => WPI()->get_currency( $this->order ),
-						)
-					),
+					'value' => wc_price( $this->order->get_total_tax(), array( 'currency' => WPI()->get_currency( $this->order ) ) ),
 				);
 			}
 		}
@@ -628,6 +630,111 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 		$this->add_order_item_totals_total_row( $total_rows, $tax_display );
 
 		return apply_filters( 'wpi_get_invoice_total_rows', $total_rows, $this );
+	}
+
+	/**
+	 * Check if invoice needs zero rated vat.
+	 *
+	 * @return bool
+	 */
+	public function is_vat_exempt() {
+		// @todo 'yes' === $this->get_meta( 'is_vat_exempt' ) or get_is_vat_exempt.
+		$is_vat_exempt = count( $this->order->get_taxes() ) === 0 && 'true' === WPI()->get_meta( $this->order, '_vat_number_is_valid' );
+		if ( apply_filters( 'wpi_is_vat_exempt', $is_vat_exempt, $this ) ) {
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Get invoice date.
+	 *
+	 * @return DateTime
+	 */
+	public function get_date() {
+		return new DateTime( $this->date );
+	}
+
+	/**
+	 * Set order item totals colspan.
+	 *
+	 * @param int $colspan Order item totals table colspan.
+	 */
+	public function set_colspan( $colspan ) {
+		$this->colspan = $colspan;
+	}
+
+	/**
+	 * Checks if invoice needs to have a zero rated VAT.
+	 *
+	 * @deprecated See minimal template.
+	 * @return bool
+	 */
+	public function display_zero_rated_vat() {
+		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8' );
+		// WC backwards compatibility.
+		$order_id = BEWPI_WC_Order_Compatibility::get_id( $this->order );
+
+		$is_vat_valid = get_post_meta( $order_id, '_vat_number_is_valid', true );
+		if ( ! $is_vat_valid ) {
+			return false;
+		}
+
+		$is_tax_removed = count( $this->order->get_tax_totals() ) === 0;
+		if ( ! $is_tax_removed ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * @param $str
+	 *
+	 * @deprecated moved to BEWPI_Template Class.
+	 *
+	 * @return mixed
+	 */
+	private function replace_placeholders( $str ) {
+		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8' );
+		// WC backwards compatibility.
+		$order_id = BEWPI_WC_Order_Compatibility::get_id( $this->order );
+
+		$placeholders = apply_filters( 'bewpi_placeholders', array(
+			'[payment_method]'  => BEWPI_WC_Order_Compatibility::get_prop( $this->order, 'payment_method_title' ),
+			'[shipping_method]' => $this->order->get_shipping_method(),
+		), $order_id );
+
+		foreach ( $placeholders as $placeholder => $value ) {
+			$str = str_replace( $placeholder, $value, $str );
+		}
+
+		return $str;
+	}
+
+	/**
+	 * @deprecated instead use 'WPI()->templater()->get_option()'.
+	 */
+	public function left_footer_column_html() {
+		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8', 'WPI()->templater()->get_option( \'bewpi_left_footer_column\' )' );
+		$left_footer_column_text = $this->template_options['bewpi_left_footer_column'];
+		if ( ! empty( $left_footer_column_text ) ) {
+			echo '<p>' . nl2br( $this->replace_placeholders( $left_footer_column_text ) ) . '</p>';
+		}
+	}
+
+	/**
+	 * @deprecated instead use 'WPI()->templater()->get_option()'.
+	 */
+	public function right_footer_column_html() {
+		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8' );
+		$right_footer_column_text = $this->template_options['bewpi_right_footer_column'];
+		if ( ! empty( $right_footer_column_text ) ) {
+			echo '<p>' . nl2br( $this->replace_placeholders( $right_footer_column_text ) ) . '</p>';
+		} else {
+			echo '<p>' . sprintf( __( '%s of %s', 'woocommerce-pdf-invoices' ), '{PAGENO}', '{nbpg}' ) . '</p>';
+		}
 	}
 
 	/**
@@ -801,110 +908,5 @@ abstract class BEWPI_Abstract_Invoice extends BEWPI_Abstract_Document {
 		}
 
 		return true;
-	}
-
-	/**
-	 * Check if invoice needs zero rated vat.
-	 *
-	 * @return bool
-	 */
-	public function is_vat_exempt() {
-		// @todo 'yes' === $this->get_meta( 'is_vat_exempt' ) or get_is_vat_exempt.
-		$is_vat_exempt = count( $this->order->get_taxes() ) === 0 && 'true' === WPI()->get_meta( $this->order, '_vat_number_is_valid' );
-		if ( apply_filters( 'wpi_is_vat_exempt', $is_vat_exempt, $this ) ) {
-			return true;
-		}
-
-		return false;
-	}
-
-	/**
-	 * Get invoice date.
-	 *
-	 * @return DateTime
-	 */
-	public function get_date() {
-		return new DateTime( $this->date );
-	}
-
-	/**
-	 * Checks if invoice needs to have a zero rated VAT.
-	 *
-	 * @deprecated See minimal template.
-	 * @return bool
-	 */
-	public function display_zero_rated_vat() {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8' );
-		// WC backwards compatibility.
-		$order_id = BEWPI_WC_Order_Compatibility::get_id( $this->order );
-
-		$is_vat_valid = get_post_meta( $order_id, '_vat_number_is_valid', true );
-		if ( ! $is_vat_valid ) {
-			return false;
-		}
-
-		$is_tax_removed = count( $this->order->get_tax_totals() ) === 0;
-		if ( ! $is_tax_removed ) {
-			return false;
-		}
-
-		return true;
-	}
-
-	/**
-	 * @param $str
-	 *
-	 * @deprecated moved to BEWPI_Template Class.
-	 *
-	 * @return mixed
-	 */
-	private function replace_placeholders( $str ) {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8' );
-		// WC backwards compatibility.
-		$order_id = BEWPI_WC_Order_Compatibility::get_id( $this->order );
-
-		$placeholders = apply_filters( 'bewpi_placeholders', array(
-			'[payment_method]'  => BEWPI_WC_Order_Compatibility::get_prop( $this->order, 'payment_method_title' ),
-			'[shipping_method]' => $this->order->get_shipping_method(),
-		), $order_id );
-
-		foreach ( $placeholders as $placeholder => $value ) {
-			$str = str_replace( $placeholder, $value, $str );
-		}
-
-		return $str;
-	}
-
-	/**
-	 * @deprecated instead use 'WPI()->templater()->get_option()'.
-	 */
-	public function left_footer_column_html() {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8', 'WPI()->templater()->get_option( \'bewpi_left_footer_column\' )' );
-		$left_footer_column_text = $this->template_options['bewpi_left_footer_column'];
-		if ( ! empty( $left_footer_column_text ) ) {
-			echo '<p>' . nl2br( $this->replace_placeholders( $left_footer_column_text ) ) . '</p>';
-		}
-	}
-
-	/**
-	 * @deprecated instead use 'WPI()->templater()->get_option()'.
-	 */
-	public function right_footer_column_html() {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices v2.8' );
-		$right_footer_column_text = $this->template_options['bewpi_right_footer_column'];
-		if ( ! empty( $right_footer_column_text ) ) {
-			echo '<p>' . nl2br( $this->replace_placeholders( $right_footer_column_text ) ) . '</p>';
-		} else {
-			echo '<p>' . sprintf( __( '%s of %s', 'woocommerce-pdf-invoices' ), '{PAGENO}', '{nbpg}' ) . '</p>';
-		}
-	}
-
-	/**
-	 * Set order item totals colspan.
-	 *
-	 * @param int $colspan Order item totals table colspan.
-	 */
-	public function set_colspan( $colspan ) {
-		$this->colspan = $colspan;
 	}
 }

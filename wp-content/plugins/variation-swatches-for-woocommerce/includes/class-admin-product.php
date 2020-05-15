@@ -54,11 +54,11 @@ class TA_WC_Variation_Swatches_Admin_Product {
 	 */
 	public function add_new_attribute_ajax() {
 		$nonce  = isset( $_POST['nonce'] ) ? $_POST['nonce'] : '';
-		$tax    = isset( $_POST['taxonomy'] ) ? $_POST['taxonomy'] : '';
-		$type   = isset( $_POST['type'] ) ? $_POST['type'] : '';
-		$name   = isset( $_POST['name'] ) ? $_POST['name'] : '';
-		$slug   = isset( $_POST['slug'] ) ? $_POST['slug'] : '';
-		$swatch = isset( $_POST['swatch'] ) ? $_POST['swatch'] : '';
+		$tax    = isset( $_POST['taxonomy'] ) ? sanitize_text_field( $_POST['taxonomy'] ) : '';
+		$type   = isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '';
+		$name   = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
+		$slug   = isset( $_POST['slug'] ) ? sanitize_text_field( $_POST['slug'] ) : '';
+		$swatch = isset( $_POST['swatch'] ) ? sanitize_text_field( $_POST['swatch'] ) : '';
 
 		if ( ! wp_verify_nonce( $nonce, '_tawcvs_create_attribute' ) ) {
 			wp_send_json_error( esc_html__( 'Wrong request', 'wcvs' ) );

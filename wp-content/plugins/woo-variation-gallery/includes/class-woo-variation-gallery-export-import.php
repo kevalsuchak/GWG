@@ -65,7 +65,7 @@
 				return $columns;
 			}
 			
-			public function process_wc_import( &$product, $data ) {
+			public function process_wc_import( $product, $data ) {
 				
 				$product_id = $product->get_id();
 				

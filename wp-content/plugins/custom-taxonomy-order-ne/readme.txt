@@ -2,8 +2,8 @@
 Contributors: mpol
 Tags: term order, category order, taxonomy order, order
 Requires at least: 3.7
-Tested up to: 5.1
-Stable tag: 2.10.0
+Tested up to: 5.4
+Stable tag: 3.1.0
 License: GPLv2 or later
 
 
@@ -39,9 +39,18 @@ This plugin is compatible with [ClassicPress](https://www.classicpress.net).
 5. Optionally set `'orderby' => 'term_order', 'order' => 'ASC'` to manually sort queries by this order.
 6. Enjoy!
 
-== Upgrade Notice ==
+= Upgrade Notice =
 
 If you update from the original Custom Taxonomy Order please deactivate that first, then activate this plugin.
+
+= Removal of database changes =
+
+First you can disable the plugin. Then in wp_options you can delete the field:
+* customtaxorder_settings
+* customtaxorder_taxonomies
+
+In wp_terms you can remove the column
+* term_order
 
 == Frequently Asked Questions ==
 
@@ -151,6 +160,25 @@ The WordPress menu completely left lists the different taxonomies.
 The left metabox lists the toplevel terms. Right (or below) are the sub-terms.
 
 == Changelog ==
+
+= 3.1.0 =
+* 2020-03-23
+* Add term_order field to edit screen of terms (thanks @li-an).
+* Add order button for slug (thanks @eric3d).
+* Only load admin functions at dashboard.
+* Remove included es_ES po file, it is maintained in GlotPress.
+
+= 3.0.1 =
+* 2020-01-07
+* Add taxonomy parameter to get_term call for compatibility with WP 4.3.
+
+= 3.0.0 =
+* 2019-12-21
+* Always overwrite orderby according to our settings.
+* Add option to sort by slug.
+* Support new wp_initialize_site action for multisite.
+* Simplify checking for Link Manager plugin.
+* Small fixes found by the phan tool.
 
 = 2.10.0 =
 * 2018-10-17

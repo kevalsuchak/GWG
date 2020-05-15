@@ -53,7 +53,7 @@ woo-variation-gallery.php`;
 
 if (Mix.inProduction()) {
     mix.generatePot({
-        package   : 'WooCommerce Additional Variation Images',
+        package   : 'Additional Variation Images Gallery for WooCommerce',
         bugReport : 'https://github.com/EmranAhmed/woo-variation-gallery/issues',
         src       : '**/*.php',
         domain    : 'woo-variation-gallery',
@@ -62,7 +62,7 @@ if (Mix.inProduction()) {
 }
 
 mix.banner({
-    banner : "WooCommerce Additional Variation Images v1.1.26 \n\nAuthor: Emran Ahmed ( emran.bd.08@gmail.com ) \nDate: " + new Date().toLocaleString() + "\nReleased under the GPLv3 license."
+    banner : "Additional Variation Images Gallery for WooCommerce v1.1.40 \n\nAuthor: Emran Ahmed ( emran.bd.08@gmail.com ) \nDate: " + new Date().toLocaleString() + "\nReleased under the GPLv3 license."
 });
 
 mix.notification({
@@ -70,9 +70,9 @@ mix.notification({
     // contentImage : Mix.paths.root('images/logo.png')
 });
 
-if (!Mix.inProduction()) {
+/*if (!Mix.inProduction()) {
     mix.sourceMaps();
-}
+}*/
 
 mix.babel(`node_modules/slick-carousel/slick/slick${min}.js`, `assets/js/slick${min}.js`);
 
@@ -86,6 +86,8 @@ mix.sass(`src/scss/frontend.scss`, `assets/css/frontend${min}.css`);
 mix.sass(`src/scss/theme-support.scss`, `assets/css/theme-support${min}.css`);
 
 mix.js(`src/js/backend.js`, `assets/js/admin${min}.js`);
+mix.babel(`src/js/gwp-backbone-modal.js`, `assets/js/gwp-backbone-modal${min}.js`);
+// mix.babel(`src/js/meta-boxes-product-variation.js`, `assets/js/meta-boxes-product-variation${min}.js`);
 mix.js(`src/js/gwp-admin.js`, `assets/js/gwp-admin${min}.js`);
 mix.sass(`src/scss/backend.scss`, `assets/css/admin${min}.css`);
 mix.sass(`src/scss/gwp-admin.scss`, `assets/css/gwp-admin${min}.css`);

@@ -1,15 +1,15 @@
 <?php
 	/**
-	 * Plugin Name: WooCommerce Additional Variation Images
+	 * Plugin Name: Additional Variation Images Gallery for WooCommerce
 	 * Plugin URI: https://wordpress.org/plugins/woo-variation-gallery/
 	 * Description: Allows to insert multiple images for per variation to let visitors to see a different images when WooCommerce product variations are switched. Requires WooCommerce 3.2+
 	 * Author: Emran Ahmed
-	 * Version: 1.1.26
+	 * Version: 1.1.40
 	 * Domain Path: /languages
 	 * Requires at least: 4.8
-	 * Tested up to: 5.2
+	 * Tested up to: 5.4
 	 * WC requires at least: 3.2
-	 * WC tested up to: 3.6
+	 * WC tested up to: 4.0
 	 * Text Domain: woo-variation-gallery
 	 * Author URI: https://getwooplugins.com/
 	 */
@@ -20,7 +20,7 @@
 		
 		final class Woo_Variation_Gallery {
 			
-			protected        $_version  = '1.1.26';
+			protected        $_version  = '1.1.40';
 			protected static $_instance = null;
 			
 			public static function instance() {
@@ -59,12 +59,13 @@
 			}
 			
 			public function includes() {
+				
 				if ( $this->is_required_php_version() ) {
-					// require_once $this->include_path( 'class-woo-variation-gallery-settings.php' );
-					require_once $this->include_path( 'class-woo-variation-gallery-settings2.php' );
+					require_once $this->include_path( 'settings.php' );
 					require_once $this->include_path( 'functions.php' );
 					require_once $this->include_path( 'hooks.php' );
 					require_once $this->include_path( 'theme-supports.php' );
+					require_once $this->include_path( 'rest-api-response.php' );
 					if ( is_admin() ) {
 						require_once $this->include_path( 'class-woo-variation-gallery-export-import.php' );
 					}
@@ -159,8 +160,8 @@
 				$plugin         = sanitize_title( $_POST[ 'plugin' ] );
 				$reason_id      = sanitize_title( $_POST[ 'reason_type' ] );
 				$reason_title   = $deactivate_reasons[ $reason_id ][ 'title' ];
-				$reason_text    = esc_html( $_POST[ 'reason_text' ] );
-				$plugin_version = esc_html( $_POST[ 'version' ] );
+				$reason_text    = sanitize_text_field( $_POST[ 'reason_text' ] );
+				$plugin_version = sanitize_text_field( $_POST[ 'version' ] );
 				
 				if ( 'temporary_deactivation' === $reason_id ) {
 					wp_send_json_success( true );
@@ -321,11 +322,20 @@
 				ob_start();
 				include_once $this->include_path( 'stylesheet.php' );
 				$css = ob_get_clean();
-				$css = str_ireplace( array( '<style type="text/css">', '</style>' ), '', $css );
+				$css = $this->clean_css( $css );
 				
 				$css = apply_filters( 'woo_variation_gallery_inline_style', $css );
 				
 				wp_add_inline_style( 'woo-variation-gallery', $css );
+			}
+			
+			public function clean_css( $inline_css ) {
+				
+				$inline_css = str_ireplace( array( '<style type="text/css">', '</style>', "\r\n", "\r", "\n", "\t" ), '', $inline_css );
+				// Normalize whitespace
+				$inline_css = preg_replace( "/\s+/", ' ', $inline_css );
+				
+				return trim( $inline_css );
 			}
 			
 			public function admin_enqueue_scripts() {
@@ -336,12 +346,21 @@
 					wp_enqueue_style( 'gwp-feed', esc_url( $this->feed_css_uri() ), array( 'dashicons' ) );
 				}
 				
+				
+				/*
+				$screen    = get_current_screen();
+				$screen_id = $screen ? $screen->id : '';
+				
+				if ( in_array( $screen_id, array( 'product', 'edit-product' ) ) ) {
+					wp_deregister_script( 'wc-admin-variation-meta-boxes' );
+					wp_register_script( 'wc-admin-variation-meta-boxes', $this->assets_uri( '/js/meta-boxes-product-variation' . $suffix . '.js' ), array( 'wc-admin-meta-boxes', 'serializejson', 'media-models' ), $this->version() );
+				}*/
+				
 				// GWP Admin Helper
-				wp_enqueue_script( 'gwp-admin', $this->assets_uri( "/js/gwp-admin{$suffix}.js" ), array( 'jquery', 'jquery-ui-dialog', 'serializejson' ), $this->version(), true );
-				wp_localize_script( 'gwp-admin', 'GWPAdmin', array(
-					'feedback_title' => esc_html__( 'Quick Feedback', 'woo-variation-gallery' )
-				) );
-				wp_enqueue_style( 'gwp-admin', $this->assets_uri( "/css/gwp-admin{$suffix}.css" ), array( 'wp-jquery-ui-dialog' ), $this->version() );
+				wp_enqueue_script( 'gwp-backbone-modal', $this->assets_uri( "/js/gwp-backbone-modal{$suffix}.js" ), array( 'jquery', 'underscore', 'backbone', 'wp-util' ), $this->version(), true );
+				wp_enqueue_script( 'gwp-admin', $this->assets_uri( "/js/gwp-admin{$suffix}.js" ), array( 'gwp-backbone-modal' ), $this->version(), true );
+				
+				wp_enqueue_style( 'gwp-admin', $this->assets_uri( "/css/gwp-admin{$suffix}.css" ), array( 'dashicons' ), $this->version() );
 				
 				wp_enqueue_style( 'woo-variation-gallery-admin', esc_url( $this->assets_uri( "/css/admin{$suffix}.css" ) ), array(), $this->version() );
 				
@@ -395,7 +414,7 @@
 					add_action( 'wp_footer', array( $this, 'thumbnail_template_js' ) );
 					add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 25 );
 					add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
-					add_action( 'admin_notices', array( $this, 'feed' ) );
+					// add_action( 'admin_notices', array( $this, 'feed' ) );
 					add_action( 'wp_ajax_gwp_live_feed_close', array( $this, 'feed_close' ) );
 					add_filter( 'wp_ajax_gwp_deactivate_feedback', array( $this, 'deactivate_feedback' ) );
 					
@@ -613,9 +632,8 @@
 				
 				if ( false === ( $body = get_transient( $feed_transient_id ) ) ) {
 					$response = wp_remote_get( $api_url, $args = array(
-						'sslverify' => false,
-						'timeout'   => 60,
-						'body'      => array(
+						'timeout' => 60,
+						'body'    => array(
 							'item' => 'woo-variation-gallery',
 						)
 					) );
@@ -702,7 +720,7 @@
 					
 					$message = str_ireplace( $search, $replace, $body[ 'message' ] );
 					
-					echo $message;
+					echo wp_kses_post( $message );
 				}
 			}
 			
