@@ -1895,7 +1895,6 @@ function gwg_category_top_parent_id($catid) {
 }
 
 
-
 //add_filter( 'woocommerce_checkout_fields' , 'gwg_remove_billing_postcode_checkout' );
  
 function gwg_remove_billing_postcode_checkout( $fields ) {
