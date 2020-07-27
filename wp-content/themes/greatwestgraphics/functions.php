@@ -1135,8 +1135,7 @@ function fr_show_prodduct_price() {
                             <input type="hidden" name="number_of_colour_price" id="number_of_colour_price" value="0" />
                             <input type="hidden" name="markup_price_fixed" id="markup_price_fixed" value="0" />
                            
-							<p>(Required file type png, jpg, pdf, doc, docx and maximum size 50MB)<br/>
-                            <strong>Note:</strong> for multiple artwork upload please send email to <a href="mailto:info@greatwestgraphics.com">info@greatwestgraphics.com</a></p>
+                            <p><strong>Note:</strong> for multiple artwork upload please send email to <a href="mailto:info@greatwestgraphics.com">info@greatwestgraphics.com</a></p>
                         </div>
                     </div>
 					
@@ -1372,9 +1371,9 @@ function cfwc_add_custom_field_item_data($cart_item_data, $product_id, $variatio
             $path = $a['basedir'] . "/artwork/";
             if (basename($_FILES["upload_your_network"]['name'][$key])) {
                 $filen = $_FILES["upload_your_network"]['name'][$key]; //file name
-                $path = $path . $variation_id . '_' . $filen; //generate the destination path
+                $path = $path . $product_id . '_' . $filen; //generate the destination path
                 move_uploaded_file($_FILES["upload_your_network"]['tmp_name'][$key], $path);
-                $url = get_bloginfo('url') . "/wp-content/uploads/artwork/" . $variation_id . '_' . basename($_FILES['upload_your_network']['name'][$key]);
+                $url = get_bloginfo('url') . "/wp-content/uploads/artwork/" . $product_id . '_' . basename($_FILES['upload_your_network']['name'][$key]);
 
                 chmod("{$path}", 0755);
 
