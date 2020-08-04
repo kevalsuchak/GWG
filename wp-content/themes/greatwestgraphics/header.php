@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <?php if((is_product() || is_cart())) {?>
-<html <?php language_attributes(); ?> oncontextmenu="return false" class="no-js no-svg">
+<html <?php language_attributes(); ?>  oncontextmenu="return false" class="no-js no-svg">
 <?php } else {?>
 <html <?php language_attributes(); ?> class="no-js no-svg">
 <?php } ?>
@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,600,700,700i,900" rel="stylesheet">
     <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/style.css" />
 
-    <?php if((is_product() || is_cart())) {?>
+   <?php if((is_product() || is_cart())) {?>
     <script language="JavaScript">
     window.onload = function() {
         document.addEventListener("contextmenu", function(e) {
