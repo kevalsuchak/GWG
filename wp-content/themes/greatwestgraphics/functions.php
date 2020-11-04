@@ -1781,8 +1781,8 @@ function add_custom_price($cart_object) {
 					
 					if ($mlt_type_arr[0]=='Print') {
 						if(in_array($mlt_type_arr[1],$lrn_arr)){
-                                                    $set_clr_pri = $set_clr_pri + 25; 
-                                                    //	$set_clr_pri = $set_clr_pri + 25 * $mlt_type_arr[2];
+                                                    // $set_clr_pri = $set_clr_pri + 25; 
+                                                    	$set_clr_pri = $set_clr_pri + 25 * $mlt_type_arr[2];
                                                     //	$setup_price = round($set_clr_pri / $value['quantity'], 5);
 						} else if(in_array($mlt_type_arr[1],$fblrs_arr)){
                                                     $set_clr_pri = $set_clr_pri + 30;
