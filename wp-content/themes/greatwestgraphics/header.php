@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
 <?php if((is_product() || is_cart())) {?>
-<html <?php language_attributes(); ?>  oncontextmenu="return false" class="no-js no-svg">
+<html <?php language_attributes(); ?>   >
 <?php } else {?>
-<html <?php language_attributes(); ?> class="no-js no-svg">
+<html <?php language_attributes(); ?> >
 <?php } ?>
 
 
@@ -16,51 +16,7 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,600,700,700i,900" rel="stylesheet">
     <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/style.css" />
 
-   <?php if((is_product() || is_cart())) {?>
-    <script language="JavaScript">
-    window.onload = function() {
-        document.addEventListener("contextmenu", function(e) {
-            e.preventDefault();
-        }, false);
-        document.addEventListener("keydown", function(e) {
-            //document.onkeydown = function(e) {
-            // "I" key
-            if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
-                disabledEvent(e);
-            }
-            // "J" key
-            if (e.ctrlKey && e.shiftKey && e.keyCode == 74) {
-                disabledEvent(e);
-            }
-            // "S" key + macOS
-            if (e.keyCode == 83 && (navigator.platform.match("Mac") ? e.metaKey : e.ctrlKey)) {
-                disabledEvent(e);
-            }
-            // "U" key
-            if (e.ctrlKey && e.keyCode == 85) {
-                disabledEvent(e);
-            }
-            // "F12" key
-            if (event.keyCode == 123) {
-                disabledEvent(e);
-            }
-        }, false);
-
-        function disabledEvent(e) {
-            if (e.stopPropagation) {
-                e.stopPropagation();
-            } else if (window.event) {
-                window.event.cancelBubble = true;
-            }
-            e.preventDefault();
-            return false;
-        }
-    }
-    //edit: removed ";" from last "}" because of javascript error
-    </script>
-    <?php } ?>
-
-
+  
 
     <?php wp_head(); ?>
     <!--Css-->

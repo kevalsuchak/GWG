@@ -1760,18 +1760,25 @@ function add_custom_price($cart_object) {
 	
 	$lrn_arr = array('left_chest','right_chest', 'nape');
 	$fblrs_arr = array('full_front','full_back', 'lsleeve','rsleeve');
-   
+  
     foreach ($cart_object->cart_contents as $value) {     
 		$mark_price = $value['markup_price_fixed'];
 		$colour_price = $value['number_of_colour_price'];
 		$setup_price =0;		
 		$set_clr_pri =0;
+		
+		
 		if (isset($value['mlt_dlc_val'])) {
 			$mlt_dlc_val_arr = explode('|', $value['mlt_dlc_val']);
+		
 			if (count($mlt_dlc_val_arr)) {
 				foreach ($mlt_dlc_val_arr as $mlt_type) {
 					$mlt_type = rtrim($mlt_type, ",");
-                    $mlt_type_arr = explode(',', $mlt_type);                  			
+                    $mlt_type_arr = explode(',', $mlt_type); 
+
+					if($mlt_type_arr[2])						
+						$GLOBALS['noc'] = $mlt_type_arr[2];	
+					
 					if ($mlt_type_arr[0]=='Print') {
 						if(in_array($mlt_type_arr[1],$lrn_arr)){
                                                     $set_clr_pri = $set_clr_pri + 25; 
@@ -1791,9 +1798,13 @@ function add_custom_price($cart_object) {
         $variable_product1 = new WC_Product_Variation($value['variation_id']);
         $prod_price = $variable_product1->sale_price ? $variable_product1->sale_price: $variable_product1->regular_price;
         if ($colour_price) { 
-            if($value['total_col_price_qty'])
-                $setup_price = $set_clr_pri/$value['total_col_price_qty'];
-            $markup_prie = $mark_price * $prod_price + $colour_price + $setup_price;
+            if($value['total_col_price_qty']){
+				
+				if($GLOBALS['noc']>1)
+					$setup_price = ($set_clr_pri/$value['total_col_price_qty'])*$GLOBALS['noc'];
+				else
+					$setup_price = $set_clr_pri/$value['total_col_price_qty'];
+            } $markup_prie = $mark_price * $prod_price + $colour_price + $setup_price;
             $custom_price = round($markup_prie, 4);
         } else if ($mark_price)
             $custom_price = round($mark_price * $prod_price, 4);
