@@ -1764,6 +1764,8 @@ function add_custom_price($cart_object) {
     foreach ($cart_object->cart_contents as $value) {     
 		$mark_price = $value['markup_price_fixed'];
 		$colour_price = $value['number_of_colour_price'];
+		var_dump($value['print_price_hidden_val']);
+		die();
 		$setup_price =0;		
 		$set_clr_pri =0;
 		
