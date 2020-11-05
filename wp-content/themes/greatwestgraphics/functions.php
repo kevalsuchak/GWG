@@ -1812,10 +1812,13 @@ function add_custom_price($cart_object) {
             $custom_price = round($mark_price * $prod_price, 4);
         else
             $custom_price = round(($prod_price), 4);
+		
+		var_dump($custom_price);
 		if($value['print_price_hidden_val']!="")
 		{
 			$custom_price=round($value['print_price_hidden_val'],4);
 		}
+		var_dump($custom_price);
 		
         $value['data']->set_price($custom_price);
     }
