@@ -8,6 +8,7 @@ Version: 1.9.5
 Author URI: http://king-theme.com/
 */
 
+
 if(!defined('DS')) {
 	if(DIRECTORY_SEPARATOR == "\\"){
 		// window type
@@ -20,6 +21,7 @@ if(!defined('DS')) {
 if(!defined('LUMISE_WOO')) {
 	define('LUMISE_WOO', '1.9.2' );
 }
+
 if ( ! defined( 'LUMISE_FILE' ) ) {
 	define('LUMISE_FILE', __FILE__ );
 	define('LUMISE_PLUGIN_BASENAME', plugin_basename(LUMISE_FILE));
