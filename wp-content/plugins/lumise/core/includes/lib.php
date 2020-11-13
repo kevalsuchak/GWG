@@ -40,11 +40,11 @@ class lumise_lib{
 		
 		global $lumise;
 		
-		if (function_exists('mysqli_real_escape_string'))
+		/*if (function_exists('mysqli_real_escape_string'))
 			return mysqli_real_escape_string($lumise->db->mysqli(), $str);
 		else if (function_exists('mysql_real_escape_string'))
 			return mysql_real_escape_string($str);
-		else return $str;
+		else*/ return $str;
 		
 	}
 
