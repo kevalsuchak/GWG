@@ -101,7 +101,7 @@ class lumise {
         if ( isset( $this->{$name} ) ) {
             return $this->{$name};
         } else {
-            throw new Exception( "Call to nonexistent '$name' property of MyClass class" );
+        //    throw new Exception( "Call to nonexistent '$name' property of MyClass class" );
             return false;
         }
     }
