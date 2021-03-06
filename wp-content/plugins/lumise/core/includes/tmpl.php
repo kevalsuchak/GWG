@@ -229,7 +229,7 @@ class lumise_tmpl_register {
 		$arg = $this->color_options();
 		
 		$color_options = $this->build_form( $arg );
-		
+
 		$arg['extend']['content'] = '<input type="checkbox" data-op-name="is_multiple" \'+(data.multiple ? "checked" : "")+\' id="multiple-\'+random_id+\'" /> \
 			<label for="multiple-\'+random_id+\'">'.$lumise->lang('Allow select multiple colors').'</label>';
 		$arg['extend']['return'] = 'values.multiple = wrp.find(\'input[data-op-name="is_multiple"]\').prop(\'checked\');';
@@ -409,7 +409,7 @@ EOF
 		return <<<EOF
 			
 			var data = {}, random_id = new Date().getTime().toString(36);	
-				
+			
 			try {	
 				if (typeof values === 'string')
 					data = JSON.parse(values);
@@ -590,11 +590,13 @@ EOF;
 		
 		return <<<EOF
 				
-			var el = '<select name="'+data.id+'" class="lumise-cart-param" '+(data.required ? 'required' : '')+'>';
+			var el = '<select name="'+(data.id)+'" class="lumise-cart-param" '+(data.required ? 'required' : '')+'>';
 			
 			if (typeof data.values == 'object' && typeof data.values.options == 'object') {
 				data.values.options.map(function (op){
-					el += '<option value="'+op.value.replace(/\"/g, '&quot;')+'"'+(data.value == op.value ? ' selected' : '')+'>'+op.title+(op.price !== '' ? ' ('+lumise.fn.price(op.price)+')' : '')+'</option>';
+					var new_title = op.title.replace(/-/g, " ");
+					//new_title = new_title.replace(/[^a-zA-Z0-9 ]+/g, "");
+					el += '<option value="'+op.value.replace(/\"/g, '&quot;')+'"'+(data.value == op.value ? ' selected' : '')+'>'+new_title+(op.price !== '' ? ' ('+lumise.fn.price(op.price)+')' : '')+'</option>';
 				});
 			};
 			
