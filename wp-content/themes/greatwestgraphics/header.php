@@ -277,7 +277,7 @@ echo $cart_contents_count;
                             ?>
 					<ul class="nav">
 					<li><a href="#"><img src="https://www.greatwestgraphics.com/wp-content/uploads/2021/03/images1-19x19.jpg" class="menu-image menu-image-title-after" alt="" width="21" height="19"><span class="menu-image-title-after menu-image-title">My account</span></a>
-<?php if(is_user_logged_in()) { echo '<ul class="woocommerce-MyAccount-navigation">'?>
+<?php if(is_user_logged_in()) { echo '<ul class="">'?>
                                <?php foreach ( wc_get_account_menu_items() as $endpoint => $label ) : ?>
                                             <li class="<?php echo wc_get_account_menu_item_classes( $endpoint ); ?>">
                                                 <a
