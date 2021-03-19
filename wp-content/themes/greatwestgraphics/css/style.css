@@ -923,3 +923,10 @@ header .top-head{font-size:13px}
 header .top-head .free-delivery{width:78%;}
 
 }
+
+#push_sidebar{ display:flex !important}
+.nav-wrap nav ul.nav > li > a{ padding:10px 14px}
+
+@media (max-width:1024px){
+#push_sidebar{ display:inherit !important}	
+}
