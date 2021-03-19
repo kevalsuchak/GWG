@@ -262,12 +262,14 @@ echo $cart_contents_count;
 
                 <!--Nav Start-->
                 <nav id="push_sidebar">
+				<ul class="nav">
                     <?php
                             wp_nav_menu(array(
                                 'theme_location' => 'top',
-                                'items_wrap' => '<ul class="nav">%3$s</ul>'
+                                'items_wrap' => '%3$s'
                             ));
                             ?>
+				</ul>
                 </nav>
             </div>
             <!--Nav End-->
