@@ -242,8 +242,8 @@ return true;
 					<?php if ( is_user_logged_in() )
 			{
 			$current_user = wp_get_current_user(); 
-			echo '<a class="myaccount" href="https://www.greatwestgraphics.com/my-account/customer-logout/"> <span class="text-label">Logout</span><i class="fa fa-sign-out"></i></a>';
-					echo 'Welcome! ' . $current_user->user_firstname .'&nbsp;'.$current_user->user_lastname; } else { ?>
+			echo '<a class="myaccount" href="https://www.greatwestgraphics.com/my-account/customer-logout/"> <span class="text-label">Welcome! ' . $current_user->user_firstname .'&nbsp;'.$current_user->user_lastnameLogout.'</span><i class="fa fa-sign-out"></i></a>';
+					echo ; } else { ?>
           <a href="<?php bloginfo('url') ?>/my-account/" class="myaccount"><span class="text-label">My
                                 Account</span><i class="fa fa-user-circle"></i></a>
 			<?php } ?>
