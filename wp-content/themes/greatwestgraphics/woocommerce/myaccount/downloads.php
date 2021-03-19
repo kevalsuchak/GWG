@@ -101,9 +101,9 @@ if ( $customer_orders ) : ?>
                                    
 									// Displaying this data (to check)
 									echo 'Product name: '.$product_name;
-									if (CFS()->get('pdf_media_file',$producID)) { ?>           
+									/*if (CFS()->get('pdf_media_file',$producID)) { ?>           
                                     <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file',$producID); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>                
-            <?php }
+            <?php }*/
 }
  }?>
 								
