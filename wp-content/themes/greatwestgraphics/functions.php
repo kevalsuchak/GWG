@@ -1937,7 +1937,7 @@ return $fields;
 
 add_filter ( 'woocommerce_account_menu_items', 'gwg_rename_downloads' );
  
-function misha_rename_downloads( $menu_links ){
+function gwg_rename_downloads( $menu_links ){
  
 	// $menu_links['TAB ID HERE'] = 'NEW TAB NAME HERE';
 	$menu_links['downloads'] = 'Mockup Download';
