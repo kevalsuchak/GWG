@@ -262,14 +262,24 @@ echo $cart_contents_count;
 
                 <!--Nav Start-->
                 <nav id="push_sidebar">
-				<ul class="nav">
                     <?php
                             wp_nav_menu(array(
                                 'theme_location' => 'top',
-                                'items_wrap' => '%3$s'
+                                'items_wrap' => '<ul class="nav">%3$s</ul>'
                             ));
                             ?>
-				</ul>
+					<ul class="nav">
+					<li><a href="#"><img src="https://www.greatwestgraphics.com/wp-content/uploads/2021/03/images1-19x19.jpg" class="menu-image menu-image-title-after" alt="" width="21" height="19"><span class="menu-image-title-after menu-image-title">My account</span></a>
+<?php if(is_user_login()) { echo '<ul class="woocommerce-MyAccount-navigation">'?>
+                               <?php foreach ( wc_get_account_menu_items() as $endpoint => $label ) : ?>
+                                            <li class="<?php echo wc_get_account_menu_item_classes( $endpoint ); ?>">
+                                                <a
+                                                    href="<?php echo esc_url( wc_get_account_endpoint_url( $endpoint ) ); ?>"><?php echo esc_html( $label ); ?></a>
+                                            </li>
+                                            <?php endforeach; ?>
+<?php echo "</ul>"; }?>					
+					</li>						
+                    </ul> 					
                 </nav>
             </div>
             <!--Nav End-->
