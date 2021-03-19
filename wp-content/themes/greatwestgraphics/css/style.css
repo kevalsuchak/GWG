@@ -941,4 +941,4 @@ header .top-head .free-delivery{width:78%;}
     padding-left: 5px;
     margin-left: 5px;}
 	.myaccount span.text-label{display:inline-block;}
-	header .cart-account .myaccount a em.customized i {font-size:16px;}
+	header .cart-account a.myaccount  em.customized i {font-size:16px;}
