@@ -946,3 +946,6 @@ header .top-head .free-delivery{width:78%;}
 .myaccount em.customized{ border-left:none;  padding-left: 0px; margin-left: 0px; }	
 .myaccount em.customized { width: 33px;}
 }
+.nav-wrap nav ul.my-account ul{ background:#fff!important;}
+.nav-wrap nav ul.my-account ul li a{ color:#23527c!important;}
+.nav-wrap nav ul.my-account ul li a:hover{ background:#23527c!important; color:#fff!important;}
