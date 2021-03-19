@@ -24,7 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $my_orders_columns = apply_filters( 'woocommerce_my_account_my_orders_columns', array(
 	'order-number'  => __( 'Order', 'woocommerce' ),
-	'order-date'    => __( 'Item Info', 'woocommerce' ),
 	'downloads'    => __( 'Downloads', 'woocommerce' )
 	
 ) );
@@ -70,22 +69,10 @@ if ( $customer_orders ) : ?>
 								<?php elseif ( 'downloads' === $column_id ):
 								    	foreach ($order->get_items() as $item_id => $item ) {
 									// Get an instance of corresponding the WC_Product object
-									$product        = $item_data->get_product();
-                                    $producID       = $product->get_id(); 
-									$active_price   = $product->get_price(); // The product active raw price
-									$regular_price  = $product->get_sale_price(); // The product raw sale price
-									$sale_price     = $product->get_regular_price(); // The product raw regular price
+									$product        = $item->get_product();
+                                   // $producID       = $product->get_id(); 
 									$product_name   = $item->get_name(); // Get the item name (product name)
-									$item_quantity  = $item->get_quantity(); // Get the item quantity
-									$item_subtotal  = $item->get_subtotal(); // Get the item line total non discounted
-									$item_subto_tax = $item->get_subtotal_tax(); // Get the item line total tax non discounted
-									$item_total     = $item->get_total(); // Get the item line total discounted
-									$item_total_tax = $item->get_total_tax(); // Get the item line total  tax discounted
-									$item_taxes     = $item->get_taxes(); // Get the item taxes array
-									$item_tax_class = $item->get_tax_class(); // Get the item tax class
-									$item_tax_status= $item->get_tax_status(); // Get the item tax status
-									$item_downloads = $item->get_item_downloads(); // Get the item downloads
-                               		echo 'Product name: '.$product_name;
+								    echo 'Product name: '.$product_name;
 									/*if (CFS()->get('pdf_media_file',$producID)) { ?>           
                                     <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file',$producID); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>                
             <?php }*/
