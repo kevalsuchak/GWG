@@ -930,3 +930,15 @@ header .top-head .free-delivery{width:78%;}
 @media (max-width:1024px){
 #push_sidebar{ display:inherit !important}	
 }
+.myaccount em.customized{width: 56px;
+    display: inline-block;
+    vertical-align: top;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-style: normal;
+    border-left: solid 1px #ccc;
+    padding-left: 5px;
+    margin-left: 5px;}
+	.myaccount span.text-label{display:inline-block;}
+	header .cart-account .myaccount a em.customized i {font-size:16px;}
