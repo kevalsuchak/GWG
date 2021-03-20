@@ -67,11 +67,8 @@ if ( $customer_orders ) : ?>
 								</a>
 								
 								<?php elseif ( 'downloads' === $column_id ):
-                                      echo $order->get_id();								
-								?>
-								
-								
-<?php endif; ?>
+								if (CFS()->get('order_mockup',$order->get_id())) {  echo '<p class="specification_pdf"><a href="'.CFS()->get('order_mockup',$order->get_id()).'" target="_blank" class="btn pdf-btn">Product Specifications</a></p>';}
+                       endif; ?>
 						</td>
 					<?php endforeach; ?>
 				</tr>
