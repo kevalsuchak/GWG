@@ -67,17 +67,11 @@ if ( $customer_orders ) : ?>
 								</a>
 								
 								<?php elseif ( 'downloads' === $column_id ):
-								    	foreach ($order->get_items() as $item_id => $item ) {
-									// Get an instance of corresponding the WC_Product object
-									$product        = $item->get_product();
-                                   // $producID       = $product->get_id(); 
-									$product_name   = $item->get_name(); // Get the item name (product name)
-								    echo 'Product name: '.$product_name;
-									/*if (CFS()->get('pdf_media_file',$producID)) { ?>           
-                                    <p class="specification_pdf"><a href="<?php echo CFS()->get('pdf_media_file',$producID); ?>" target="_blank" class="btn pdf-btn">Product Specifications</a></p>                
-            <?php }*/
-}
-endif; ?>
+                                      echo $order->get_id();								
+								?>
+								
+								
+<?php endif; ?>
 						</td>
 					<?php endforeach; ?>
 				</tr>
