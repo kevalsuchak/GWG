@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <?php if((is_product() || is_cart())) {?>
 <html <?php language_attributes(); ?>   >
 <?php } else {?>
@@ -14,7 +15,192 @@
     <!--Fonts-->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,600,700,700i,900" rel="stylesheet">
     <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/style.css" />
-<?php wp_head();?>
+<?php if(is_product()) {?>
+<script>
+//////////F12 disable code////////////////////////
+document.onkeypress = function (event) {
+event = (event || window.event);
+if (event.keyCode == 123) {
+//alert('No F-12');
+return false;
+}
+}
+document.onmousedown = function (event) {
+event = (event || window.event);
+if (event.keyCode == 123) {
+//alert('No F-keys');
+return false;
+}
+}
+document.onkeydown = function (event) {
+event = (event || window.event);
+if (event.keyCode == 123) {
+//alert('No F-keys');
+return false;
+}
+}
+/////////////////////end///////////////////////
+//Disable right click script
+//visit http://www.rainbow.arch.scriptmania.com/scripts/
+var message="Sorry, right-click has been disabled";
+///////////////////////////////////
+function clickIE() {if (document.all) {(message);return false;}}
+function clickNS(e) {if
+(document.layers||(document.getElementById&&!document.all)) {
+if (e.which==2||e.which==3) {(message);return false;}}}
+if (document.layers)
+{document.captureEvents(Event.MOUSEDOWN);document.onmousedown=clickNS;}
+else{document.onmouseup=clickNS;document.oncontextmenu=clickIE;}
+document.oncontextmenu=new Function("return false")
+//
+function disableCtrlKeyCombination(e)
+{
+//list all CTRL + key combinations you want to disable
+var forbiddenKeys = new Array('a', 'n', 'c', 'x', 'v', 'j' , 'w');
+var key;
+var isCtrl;
+if(window.event)
+{
+key = window.event.keyCode;     //IE
+if(window.event.ctrlKey)
+isCtrl = true;
+else
+isCtrl = false;
+}
+else
+{
+key = e.which;     //firefox
+if(e.ctrlKey)
+isCtrl = true;
+else
+isCtrl = false;
+}
+//if ctrl is pressed check if other key is in forbidenKeys array
+if(isCtrl)
+{
+for(i=0; i<forbiddenKeys.length; i++)
+{
+//case-insensitive comparation
+if(forbiddenKeys[i].toLowerCase() == String.fromCharCode(key).toLowerCase())
+{
+alert('Key combination CTRL + '+String.fromCharCode(key) +' has been disabled.');
+return false;
+}
+}
+}
+return true;
+}
+</script>
+<?php }?>
+  
+
+    <?php wp_head(); ?>
+    <!--Css-->
+    <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/custom-woocommerce.css" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144591706-1"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-144591706-1');
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Ads: 1036648786 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-1036648786"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-1036648786');
+    </script>
+    <?php if(is_page('thank-you')) {?>
+    <!-- Event snippet for Sales conversion page -->
+    <script>
+    gtag('event', 'conversion', {
+        'send_to': 'AW-1036648786/M2ILCKD8mJUBENKCqO4D',
+        'transaction_id': ''
+    });
+    </script>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    ! function(f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function() {
+            n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = '2.0';
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '260456221430711');
+    fbq('track', 'PageView');
+    fbq('track', 'Lead');
+    </script>
+    <noscript>
+        <img height="1" width="1" src="https://www.facebook.com/tr?id=260456221430711&ev=PageView
+&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+    <?php } else{?>
+    <!-- Facebook Pixel Code -->
+    <script>
+    ! function(f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function() {
+            n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = '2.0';
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '260456221430711');
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" src="https://www.facebook.com/tr?id=260456221430711&ev=PageView
+&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+    <?php }?>
+    <script type="text/javascript">
+    document.addEventListener('wpcf7mailsent', function(event) {
+        location = '<?php echo get_bloginfo('
+        url ');?>/thank-you/';
+    }, false);
+    </script>
+    <?php if(is_front_page()) {?>
+    <meta name="google-site-verification" content="RBCZJo_lUARxdHbTv9O9vd8Ri6fwrOJsrtRIBJnjwQc" />
+    <?php }?>
 </head>
 
 <body <?php body_class(); ?>>
