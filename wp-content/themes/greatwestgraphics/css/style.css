@@ -952,3 +952,19 @@ header .top-head .free-delivery{width:78%;}
 input[name="nm-wooconvo-send"]{z-index:99999;background-color: #e53842!important;}
 .wooconvo-send .chat li{list-style:none;}
 .content-sec .wooconvo-send .chat li:before{display:none;}
+.woo-revise-btn,.woo-cancel-revise-btn {
+    position: relative;
+    border-color: #e53842;
+    background-color: #e53842;
+    border-radius: 3px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 20px;
+    padding: 14px 40px;
+    text-transform: capitalize;
+    text-decoration: none;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
