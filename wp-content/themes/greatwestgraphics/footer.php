@@ -130,7 +130,7 @@ echo home_url(add_query_arg(array(), $wp->request));
 </div>
 <a href="#" title="scroll up" class="scrollup"></a> 
 <?php wp_footer(); ?>
-<script src="<?php bloginfo('template_directory'); ?>/js/jquery.min.js"></script> 
+
 <script src="<?php bloginfo('template_directory'); ?>/js/bootstrap.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/bootstrap-filestyle.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.flexslider.min.js"></script> 
