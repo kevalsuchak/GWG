@@ -129,7 +129,13 @@ echo home_url(add_query_arg(array(), $wp->request));
   </div>
 </div>
 <a href="#" title="scroll up" class="scrollup"></a> 
-
+<?php wp_footer(); ?>
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/bootstrap.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/bootstrap-filestyle.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.flexslider.min.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.owl.js"></script> 
+<script src="<?php bloginfo('template_directory'); ?>/js/jquery.magnific.popup.min.js"></script>
 <?php if (!is_single()) { ?>
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.selectric.min.js"></script>
 <?php } ?>
@@ -241,5 +247,5 @@ if (is_product_category() || is_shop() || is_single() || is_front_page()) {
 <?php
 }
 ?>
-<?php wp_footer(); ?>
+
 </body></html>
