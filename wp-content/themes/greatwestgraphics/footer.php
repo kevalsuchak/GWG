@@ -129,8 +129,9 @@ echo home_url(add_query_arg(array(), $wp->request));
   </div>
 </div>
 <a href="#" title="scroll up" class="scrollup"></a> 
-<?php wp_footer(); ?>
+<?php wp_footer(); if(!is_wc_endpoint_url( 'view-order' )){ ?>
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.min.js"></script> 
+<?php } ?>
 <script src="<?php bloginfo('template_directory'); ?>/js/bootstrap.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/bootstrap-filestyle.min.js"></script> 
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.flexslider.min.js"></script> 
