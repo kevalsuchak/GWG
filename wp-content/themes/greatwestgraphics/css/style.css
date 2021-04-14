@@ -949,3 +949,6 @@ header .top-head .free-delivery{width:78%;}
 .nav-wrap nav ul.my-account ul{ background:#fff!important;}
 .nav-wrap nav ul.my-account ul li a{ color:#23527c!important;}
 .nav-wrap nav ul.my-account ul li a:hover{ background:#23527c!important; color:#fff!important;}
+input[name="nm-wooconvo-send"]{z-index:99999;background-color: #e53842!important;}
+.wooconvo-send .chat li{list-style:none;}
+.content-sec .wooconvo-send .chat li:before{display:none;}
