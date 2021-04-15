@@ -1135,7 +1135,7 @@ function fr_show_prodduct_price() {
                             <input type="hidden" name="number_of_colour_price" id="number_of_colour_price" value="0" />
                             <input type="hidden" name="markup_price_fixed" id="markup_price_fixed" value="0" />
                            
-                            <p>(Required file type png, jpg, pdf, doc, docx and maximum size 50MB)<br/><strong>Note:</strong> for multiple artwork upload please send email to <a href="mailto:info@greatwestgraphics.com">info@greatwestgraphics.com</a></p>
+                            <p>(Required file type png, jpg, pdf, doc, docx and maximum size 50MB)<br/><strong>Note:</strong> For multiple artwork please select all files together to upload.</p>
                         </div>
                     </div>
 					
