@@ -1816,12 +1816,16 @@ function add_custom_price($cart_object) {
 		if($value['print_price_hidden_val']!="")
 		{
 			$custom_price=round($value['print_price_hidden_val']/$value['quantity'],4);
+			$value['data']->set_price($custom_price);
+		}
+		else
+		{
+			$value['data']->set_price($custom_price);
 		}
 		
 		
         
     }
-	$value['data']->set_price($custom_price);
 }
 
 //add product price based on the user role in cart items end  
