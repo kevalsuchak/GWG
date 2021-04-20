@@ -1819,8 +1819,9 @@ function add_custom_price($cart_object) {
 		}
 		
 		
-        $value['data']->set_price($custom_price);
+        
     }
+	$value['data']->set_price($custom_price);
 }
 
 //add product price based on the user role in cart items end  
