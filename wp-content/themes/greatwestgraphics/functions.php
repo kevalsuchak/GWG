@@ -903,9 +903,7 @@ function gwg_show_product_images() {
 
         $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-product-details');
         ?>
-   <li> 
- <img  src="<?php echo $productDetails[0]; ?>" ?>" /> 
-   </li>
+   <li>  <img  src="<?php echo $productDetails[0]; ?>" ></li>
     <?php } ?>
 			 <?php foreach( $attachment_ids as $attachment_id ) { ?>
                     	 <li><img src="<?php echo wp_get_attachment_url( $attachment_id, 'large');?>" title=""></li>
