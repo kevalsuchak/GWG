@@ -861,7 +861,7 @@ function wp_get_attachment( $attachment_id ) {
 function gwg_show_product_images() {
     echo do_shortcode('[yith_wcwl_add_to_wishlist]');
     global $post, $product, $woocommerce;
-    $attachment_ids = $product->get_gallery_attachment_ids();
+    $attachment_ids = $product->get_gallery_image_ids();
     
 		$product = wc_get_product($product->id);
         // Get children product variation IDs in an array
@@ -873,8 +873,8 @@ function gwg_show_product_images() {
 	 if($product->get_sale_price()){ ?>
         <span class="tags"> Sale </span>
       <?php } ?>
-	 <?php $attachment_ids = $product->get_gallery_attachment_ids(); 
-	 var_dump($attachment_ids);
+	 <?php $attachment_ids = $product->get_gallery_image_ids(); 
+	// var_dump($attachment_ids);
 	 if ( ! empty($attachment_ids) ) {
 	 ?>
           <div id="thumb-slide" class="flexslider product-banner">
