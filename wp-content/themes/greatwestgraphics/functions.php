@@ -847,7 +847,17 @@ remove_action('woocommerce_before_single_product_summary', 'woocommerce_show_pro
 remove_action('woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 20);
 
 add_action('woocommerce_before_single_product_summary', 'gwg_show_product_images', 20);
-
+function wp_get_attachment( $attachment_id ) {
+                    $attachment = get_post( $attachment_id );
+                     return array(
+                    'alt' => get_post_meta( $attachment->ID, '_wp_attachment_image_alt', true ),
+                    'caption' => $attachment->post_excerpt,
+                    'description' => $attachment->post_content,
+                    'href' => get_permalink( $attachment->ID ),
+                    'src' => $attachment->guid,
+                    'title' => $attachment->post_title
+                                 );
+                    }
 function gwg_show_product_images() {
     echo do_shortcode('[yith_wcwl_add_to_wishlist]');
     global $post, $product, $woocommerce;
@@ -863,27 +873,46 @@ function gwg_show_product_images() {
 	 if($product->get_sale_price()){ ?>
         <span class="tags"> Sale </span>
       <?php } ?>
-	 
+	 <?php $attachment_ids = $product->get_gallery_attachment_ids(); 
+	 if ( ! empty($attachment_ids) ) {
+	 ?>
           <div id="thumb-slide" class="flexslider product-banner">
             <ul class="slides">
-              <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
-              <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
-              <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
-              <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
-              <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
-              <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
-            </ul>
+<?php if (has_post_thumbnail()) { ?>
+        <?php
+        $large_image_url = wp_get_attachment_image_src(get_post_thumbnail_id(), 'full');
+
+        $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-product-details');
+        ?>
+   <li> 
+ <img class="xzoom lazyFade" id="xzoom-magnific" src="<?php echo $productDetails[0]; ?>" xoriginal="<?php echo $large_image_url[0]; ?>" /> 
+   </li>
+    <?php } ?>
+			
+            <?php foreach( $attachment_ids as $attachment_id ) { ?>
+                    	 <li><img class="xzoom lazyFade" id="xzoom-magnific" src="<?php echo wp_get_attachment_url( $attachment_id, 'large');?>"  xoriginal="<?php echo wp_get_attachment_url( $attachment_id, 'large');?>" title=""></li>
+             <?php } ?>
+					</ul>
           </div>
           <div id="thumb-slide-small" class="flexslider product-banner">
             <ul class="slides">
-              <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
-              <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
-              <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
-              <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
-              <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
-              <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
+			<?php if (has_post_thumbnail()) { ?>
+        <?php
+        $large_image_url = wp_get_attachment_image_src(get_post_thumbnail_id(), 'full');
+
+        $productDetails = wp_get_attachment_image_src(get_post_thumbnail_id(), 'gwg-product-details');
+        ?>
+   <li> 
+ <img  src="<?php echo $productDetails[0]; ?>" ?>" /> 
+   </li>
+    <?php } ?>
+			 <?php foreach( $attachment_ids as $attachment_id ) { ?>
+                    	 <li><img src="<?php echo wp_get_attachment_url( $attachment_id, 'large');?>" title=""></li>
+             <?php } ?>
+             
             </ul>
           </div>
+	 <?php } else { ?>
         
 	  
   <div class="lazy-image zoom-gallery">
@@ -900,7 +929,7 @@ function gwg_show_product_images() {
     <?php } else { ?>
       <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
 
-   <?php } ?>
+	 <?php }  } ?>
     
 </div>
   <div class="gallery_swatch">  
