@@ -928,9 +928,10 @@ function gwg_show_product_images() {
     <?php } else { ?>
       <img data-src="<?php bloginfo('template_directory'); ?>/images/no-image-found.jpg" src="<?php bloginfo('template_directory') ?>/images/loader.png" class="lazy"> 
 
-	 <?php }  } ?>
+	 <?php }  ?>
     
 </div>
+	 <?php } ?>
   <div class="gallery_swatch">  
       <div class="color-wrap">
               <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
