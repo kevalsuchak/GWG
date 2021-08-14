@@ -15,7 +15,7 @@
     <!--Fonts-->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,600,700,700i,900" rel="stylesheet">
     <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/style.css" />
-<?php if(is_product()) {?>
+<?php if(is_product()) { /*?>
 <script>
 //////////F12 disable code////////////////////////
 document.onkeypress = function (event) {
@@ -91,7 +91,7 @@ return false;
 return true;
 }
 </script>
-<?php }?>
+<?php */ }?>
   
 
     <?php wp_head(); ?>
