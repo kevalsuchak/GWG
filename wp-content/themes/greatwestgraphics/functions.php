@@ -874,6 +874,7 @@ function gwg_show_product_images() {
         <span class="tags"> Sale </span>
       <?php } ?>
 	 <?php $attachment_ids = $product->get_gallery_attachment_ids(); 
+	 var_dump($attachment_ids);
 	 if ( ! empty($attachment_ids) ) {
 	 ?>
           <div id="thumb-slide" class="flexslider product-banner">
