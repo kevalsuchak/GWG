@@ -968,3 +968,39 @@ input[name="nm-wooconvo-send"]{z-index:99999;background-color: #e53842!important
     -webkit-box-shadow: none;
     box-shadow: none;
 }
+
+.product-banner { position: relative; margin: 0; padding: 0; overflow: hidden }
+.product-banner:before { margin: -20px 0 0 -20px; width: 40px; height: 40px; border-width: 0.2rem; }
+.product-banner .slides { margin: 0; float: left; width: 100% }
+.product-banner li, .product-banner ul { padding: 0 !important; }
+.product-banner :not(.slides) { overflow: visible }
+.product-banner :not(.slides) li { position: static !important }
+.product-banner li:before { display: none !important }
+.product-banner .slides > li { display: none; -webkit-backface-visibility: hidden; background-position: center center; background-repeat: no-repeat; background-size: cover; -moz-background-size: cover; -webkit-background-size: cover; -ms-background-size: cover; -o-background-size: cover; }
+html[xmlns] .product-banner .slides { display: block; }
+* html .product-banner .slides { height: 1%; }
+.no-js .product-banner .slides > li:first-child { display: block; }
+.product-banner .flex-control-paging-wrap { position: absolute; left: 0; right: 0; top: 10px; text-align: right; padding-right: 10px; z-index: 99; }
+.product-banner .flex-control-paging { margin: 0; display: inline-block; z-index: 98; height: auto; }
+.product-banner .flex-control-paging li { float: left; width: auto; margin: 2px; height: auto }
+.product-banner .flex-control-paging li a { border: none; width: 10px; height: 10px; line-height: 10px; font-size: 0; color: #fff; text-align: center; display: block; position: relative; cursor: pointer; background-color: #292123; border-radius: 34px; transition: none; -moz-transition: none; -webkit-transition: none; -ms-transition: none; -o-transition: none; }
+.product-banner .flex-control-paging li .flex-active, .product-banner .flex-control-paging li a:hover { background-color: #e53842 }
+.product-banner .flex-control-paging li .flex-active:after, .product-banner .flex-control-paging li a:hover:after { display: none }
+.product-banner .flex-direction-nav a { transition: .2s ease-in-out; -moz-transition: .2s ease-in-out; -webkit-transition: .2s ease-in-out; }
+.product-banner .flex-direction-nav .flex-prev, .product-banner .flex-direction-nav .flex-next { background: rgba(229,56,66,0.3); position: absolute; left: 0; top: 50%; margin-top: -20px; width: 40px; height: 40px; z-index: 98; border-radius: 0; display: inline-block; font-size: 0; }
+.product-banner .flex-direction-nav { overflow: hidden; width: 100%; margin: 0 }
+.product-banner .flex-direction-nav .flex-next { left: auto; right: 0 }
+.product-banner .flex-direction-nav .flex-prev:before, .product-banner .flex-direction-nav .flex-next:before { content: '\f30a'; font-family: Font Awesome\ 5 Pro; font-size: 25px; font-weight: normal; line-height: 30px; color: #fff; display: block; position: absolute; top: 50%; left: 50%; -moz-transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+.product-banner .flex-direction-nav .flex-next:before { content: '\f30b'; left: auto; right: 50%; -moz-transform: translate(50%, -50%); -webkit-transform: translate(50%, -50%); transform: translate(50%, -50%) }
+.product-banner:hover .flex-direction-nav .flex-prev { left: 0 }
+.product-banner:hover .flex-direction-nav .flex-next { right: 0 }
+.product-banner .flex-direction-nav .flex-prev:hover, .product-banner .flex-direction-nav .flex-next:hover { background: rgba(229,56,66,0.8); }
+.product-banner .flex-direction-nav .flex-prev:hover:before, .product-banner .flex-direction-nav .flex-next:hover:before { color: #fff; }
+.product-banner:hover .flex-direction-nav .flex-prev { opacity: 1.0 }
+.product-banner:hover .flex-direction-nav .flex-next { opacity: 1.0 }
+.product-banner .flex-disabled { display: none!important }
+.product-banner img { width: 100% !important; }
+#thumb-slide.product-banner .flex-direction-nav { display: none !important }
+#thumb-slide-small.product-banner { margin-top: 20px }
+#thumb-slide-small.product-banner .flex-direction-nav .flex-prev, #thumb-slide-small.product-banner .flex-direction-nav .flex-next { width: 20px; height: 30px }
+#thumb-slide-small.product-banner .flex-direction-nav .flex-prev:before, #thumb-slide-small.product-banner .flex-direction-nav .flex-next:before { font-size: 14px; }
