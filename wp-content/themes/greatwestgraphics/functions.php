@@ -863,7 +863,7 @@ function gwg_show_product_images() {
 	 if($product->get_sale_price()){ ?>
         <span class="tags"> Sale </span>
       <?php } ?>
-	  <div class="image-box">
+	 
           <div id="thumb-slide" class="flexslider product-banner">
             <ul class="slides">
               <li><img class="xzoom lazyFade" id="xzoom-magnific" src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg" xoriginal="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1.jpg"></li>
@@ -884,7 +884,7 @@ function gwg_show_product_images() {
               <li><img src="https://www.greatwestgraphics.com/wp-content/uploads/2019/12/SWX-2_4_GRAPHITE_BLACK_b9277a37-6d4f-4eea-80c1-b071486417a3_800x1-537x600.jpg"></li>
             </ul>
           </div>
-        </div>
+        
 	  
   <div class="lazy-image zoom-gallery">
       <i class="fa fa-spinner shop_page_loader" style="display:none; font-size:25px;color: rgba(0,0,0,0); position:absolute; top:50%; left:50%; -moz-transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%); z-index:9"></i>
