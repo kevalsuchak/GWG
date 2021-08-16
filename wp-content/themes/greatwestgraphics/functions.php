@@ -968,10 +968,7 @@ function gwg_show_prodduct_title_and_sku() {
             <?php } ?>
         </h1>
         <div class="overview"> <?php echo get_the_content(); ?>
-            <?php 
-    
-                      do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' ); 
-           ?>
+            
         </div>
         <?php 
 
