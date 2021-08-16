@@ -970,6 +970,7 @@ function gwg_show_prodduct_title_and_sku() {
         <div class="overview"> <?php echo get_the_content(); ?>
             
         </div>
+		<?php do_action( 'woocommerce_after_add_to_cart_button' ); ?>
         <?php 
 
         $term_list = wp_get_post_terms(get_the_ID(), 'product_cat', array('fields' => 'ids'));
@@ -1310,7 +1311,7 @@ function fr_show_prodduct_price() {
                     </div>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
                     <div class="matrix-add-to-cart-wrap" style="display:none;">
-					    <?php  woocommerce_template_single_add_to_cart(); ?> 
+					    
                         <button type="submit" class="single_add_to_cart_button button alt"><?php echo apply_filters('single_add_to_cart_text', __('Add to cart', 'woocommerce'), 'variable'); ?></button>
                     </div>
                     <?php do_action('woocommerce_bv_after_add_to_cart_button'); ?>
