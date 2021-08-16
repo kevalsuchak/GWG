@@ -1,0 +1,47 @@
+*** Product Designer for WooCommerce ***
+
+2021-06-16 - version 1.8
+ * New   - Foreground/Background segmentation option for Product Base
+ * Tweak - Tested with WooCommerce V5.4.1
+ * Tweak - Moved Font background color and Font color outside tooltip
+ * Tweak - Custom Taxonomy page now added in plugin submenu
+ * Fix   - Flickering issue while designing the product
+ * Fix   - My Designs not restored properly
+
+2021-02-25 - version 1.7
+ * New   - Different Themes supported for Product Designer Page
+
+2021-02-04 - version 1.6
+ * Tweak   - Multiple products can be assigned to a Product Base
+
+2021-01-28 - version 1.5
+ * New   - Custom QR Code Generator
+
+2021-01-21 - version 1.4
+ * New   - Force Login Message Customization
+
+2021-01-01 - version 1.3
+ * New   - Background Color option for Text
+ * New   - Text Masking with Image
+ * New   - Overline option for Text
+ * New   - Linethrough option for Text
+ * New   - Copy/Paste a selected object
+ * Tweak - Improvements in Google Font List
+
+2020-12-17 - version 1.2
+ * New   - Superscript and Subscript option for Text
+ * New   - Uppercase and Lowercase option for Text
+ * New   - Price option for each Color in Product Color attribute
+ * Tweak - Edit each Color in Product Color attribute
+ * Tweak - Improvements in Text alignment
+ * Tweak - Text can be customized for selected characters
+
+2020-12-07 - version 1.1
+ * New	 - Option to convert Data URL to Blob
+ * New	 - Watermark on Print Designs before Purchase
+ * Tweak - Set newly added element to canvas in active selection
+ * Tweak - Undo Process in cart page supported to retrieve Product Designer data
+ * Tweak - Default print data for all sizes
+
+2020-11-09 - version 1.0
+ * Initial Release.
