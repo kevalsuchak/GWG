@@ -498,7 +498,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<div class="ui divider"></div>
 					<?php if ( is_pdr() ) { ?>
 						<div id="pdr-drawing-area" class="pdr-drawing-area">
-							<canvas id="c"></canvas>
+							<canvas width="300" height="300" id="c"></canvas>
 						</div>
 					<?php } else { ?>
 						<div class="ui one column stackable center aligned page grid">
