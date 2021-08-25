@@ -1004,3 +1004,25 @@ html[xmlns] .product-banner .slides { display: block; }
 #thumb-slide-small.product-banner { margin-top: 20px }
 #thumb-slide-small.product-banner .flex-direction-nav .flex-prev, #thumb-slide-small.product-banner .flex-direction-nav .flex-next { width: 20px; height: 30px }
 #thumb-slide-small.product-banner .flex-direction-nav .flex-prev:before, #thumb-slide-small.product-banner .flex-direction-nav .flex-next:before { font-size: 14px; }
+.yith-wcqv-main .summary { display: block !important }
+.yith-wcqv-main form.swatches-support .label label { color: #000 !important }
+.yith-wcqv-main h1, .yith-wcqv-main h2, .yith-wcqv-main h3, .yith-wcqv-main h4, .yith-wcqv-main h5 { font-weight: 600 !important }
+.yith-wcqv-main .woo-variation-gallery-wrapper.loading-gallery .woo-variation-gallery-container, .yith-wcqv-main .woo-variation-gallery-wrapper .woo-variation-gallery-thumbnail-wrapper { opacity: 1.0 !important; visibility: visible!important; -webkit-filter: none!important; filter: none!important; position: relative !important; z-index: 11 }
+.yith-wcqv-main .woo-variation-gallery-wrapper .woo-variation-gallery-thumbnail-wrapper { margin-top: 20px; }
+.yith-wcqv-main .woo-variation-gallery-wrapper .wvg-gallery-thumbnail-image { opacity: 1.0 !important }
+.yith-wcqv-main form.swatches-support table.variations tr { padding: 10px 0!important }
+.yith-wcqv-main .tawcvs-swatches { border-top: none; }
+.yith-wcqv-main .tawcvs-swatches .swatch-color { margin-right: 5px }
+.yith-wcqv-main .print-wrap { float: left; width: 100% }
+.yith-wcqv-main .box-row .box { margin: 15px 0 0 }
+.yith-wcqv-main .selectric-wrapper { min-width: 190px; }
+.yith-wcqv-main .variations_button .quantity { width: 100px !important }
+.yith-wcqv-main .bootstrap-filestyle .btn { background: #fff!important; border-color: #c2c2c2; }
+.yith-wcqv-main div.product .product_title { font-size: 24px; font-weight: bold; }
+.yith-wcqv-main .woocommerce div.product p.price, .yith-wcqv-main .woocommerce div.product span.price { color: #e53842; font: bold !important }
+.product-box a.button.yith-wcqv-button { float: left; font-size: 12px !important; width: 100%; padding: 5px 15px !important; border-radius: 0 !important; }
+.woocommerce .yith-wcqv-main div.product form.cart .button { vertical-align: middle; float: left; min-width: inherit; padding-left: 16px !important; padding-right: 16px !important; }
+.woocommerce .yith-wcqv-main .quantity .qty { width: 100% !important }
+ @media all and (max-width:768px) {
+.yith-wcqv-main .summary { display: block !important; width: 100% !important }
+}
