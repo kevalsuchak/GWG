@@ -169,8 +169,8 @@ if ( ! class_exists( 'YITH_WCQV_Frontend' ) ) {
 				if ( ! $label ) {
 					$label = $this->get_button_label();
 				}
-
-				$button = '<a href="#" class="button yith-wcqv-button" data-product_id="' . esc_attr( $product_id ) . '">' . $label . '</a>';
+            $url = get_permalink( $product_id );  
+				$button = '<a href="'.$url.'" class="button btn" data-product_id="' . esc_attr( $product_id ) . '">' . $label . '</a>';
 				$button = apply_filters( 'yith_add_quick_view_button_html', $button, $label, $product );
 			}
 
@@ -302,7 +302,7 @@ if ( ! class_exists( 'YITH_WCQV_Frontend' ) ) {
 			// Summary.
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_title', 5 );
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_rating', 10 );
-			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_price', 15 );
+			// add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_price', 15 );
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_excerpt', 20 );
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_add_to_cart', 25 );
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_meta', 30 );
