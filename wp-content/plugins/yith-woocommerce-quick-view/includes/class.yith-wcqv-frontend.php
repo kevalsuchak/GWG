@@ -304,7 +304,7 @@ if ( ! class_exists( 'YITH_WCQV_Frontend' ) ) {
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_rating', 10 );
 			// add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_price', 15 );
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_excerpt', 20 );
-			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_add_to_cart', 25 );
+			// add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_add_to_cart', 25 );
 			add_action( 'yith_wcqv_product_summary', 'woocommerce_template_single_meta', 30 );
 		}
 
