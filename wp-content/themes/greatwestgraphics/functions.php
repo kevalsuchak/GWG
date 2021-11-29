@@ -1209,7 +1209,7 @@ function fr_show_prodduct_price() {
                                         <th></th>
                                     <?php endif; ?>
                                     <th>Plain Product Price</th>
-                                    <th>Printed Product Price</th>
+                                    <th>Decorated Garment Price</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1299,6 +1299,7 @@ function fr_show_prodduct_price() {
 
                             </tbody>
                         </table>
+						<p>Please call to get embroidery pricing at <a href="tel:6043213285">6043213285</a></p>
                         </div>
                         </div>
                             <?php do_action('woocommerce_bv_before_add_to_cart_button'); ?>
