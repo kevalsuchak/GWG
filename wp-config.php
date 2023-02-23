@@ -144,7 +144,7 @@ $table_prefix = 'gwg_';
  * "true" in dev, but false in test and live.
  */
 if ( ! defined( 'WP_DEBUG' ) ) {
-    define('WP_DEBUG', true);
+    define('WP_DEBUG', false);
 }
 
 
