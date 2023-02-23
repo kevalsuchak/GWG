@@ -57,14 +57,15 @@ spl_autoload_register(function($class) {
         'MailChimp_WooCommerce_Abstract_Sync' => 'includes/processes/class-mailchimp-woocommerce-abstract-sync.php',
         'MailChimp_WooCommerce_Cart_Update' => 'includes/processes/class-mailchimp-woocommerce-cart-update.php',
         'MailChimp_WooCommerce_Process_Coupons' => 'includes/processes/class-mailchimp-woocommerce-process-coupons.php',
-        'MailChimp_WooCommerce_Process_Coupons_Initial_Sync' => 'includes/processes/class-mailchimp-woocommerce-process-coupons-initial-sync.php',
         'MailChimp_WooCommerce_Process_Orders' => 'includes/processes/class-mailchimp-woocommerce-process-orders.php',
         'MailChimp_WooCommerce_Process_Products' => 'includes/processes/class-mailchimp-woocommerce-process-products.php',
         'MailChimp_WooCommerce_SingleCoupon' => 'includes/processes/class-mailchimp-woocommerce-single-coupon.php',
         'MailChimp_WooCommerce_Single_Order' => 'includes/processes/class-mailchimp-woocommerce-single-order.php',
         'MailChimp_WooCommerce_Single_Product' => 'includes/processes/class-mailchimp-woocommerce-single-product.php',
         'MailChimp_WooCommerce_User_Submit' => 'includes/processes/class-mailchimp-woocommerce-user-submit.php',
-        
+        'MailChimp_WooCommerce_Process_Full_Sync_Manager' => 'includes/processes/class-mailchimp-woocommerce-full-sync-manager.php',
+        'MailChimp_WooCommerce_Subscriber_Sync' => 'includes/processes/class-mailchimp-woocommerce-subscriber-sync.php',
+
         'MailChimp_WooCommerce_Public' => 'public/class-mailchimp-woocommerce-public.php',
         'MailChimp_WooCommerce_Admin' => 'admin/class-mailchimp-woocommerce-admin.php',
     );
@@ -87,7 +88,7 @@ function mailchimp_environment_variables() {
     return (object) array(
         'repo' => 'master',
         'environment' => 'production', // staging or production
-        'version' => '2.3.6',
+        'version' => '2.6.2',
         'php_version' => phpversion(),
         'wp_version' => (empty($wp_version) ? 'Unknown' : $wp_version),
         'wc_version' => function_exists('WC') ? WC()->version : null,
@@ -105,56 +106,78 @@ function mailchimp_environment_variables() {
  */
 function mailchimp_as_push( Mailchimp_Woocommerce_Job $job, $delay = 0 ) {			
     global $wpdb;
-    $job_id = isset($job->id) ? $job->id : get_class($job);
+    $current_page = isset($job->current_page) && $job->current_page >= 0 ? $job->current_page : false;
+    $job_id = isset($job->id) ? $job->id : ($current_page ? $job->current_page : get_class($job));
+
+
+    $message = ($job_id != get_class($job)) ? ' :: '. (isset($job->current_page) ? 'page ' : 'obj_id ') . $job_id : '';
     
-    $args = array(
-        'job' => maybe_serialize($job),
-        'obj_id' => $job_id,
-        'created_at'   => gmdate( 'Y-m-d H:i:s', time() )
-    );
-    
-    $existing_actions =  function_exists('as_get_scheduled_actions') ? as_get_scheduled_actions(array(
-        'hook' => get_class($job), 
-        'status' => ActionScheduler_Store::STATUS_PENDING,  
-        'args' => array(
-            'obj_id' => isset($job->id) ? $job->id : null), 
-            'group' => 'mc-woocommerce'
-        )
-    ) : null;
-    
-    if (!empty($existing_actions)) {
-        as_unschedule_action(get_class($job), array('obj_id' => $job->id), 'mc-woocommerce');
-    }
-    else {
-        $inserted = $wpdb->insert($wpdb->prefix."mailchimp_jobs", $args);
-        if (!$inserted) {
+    $attempts = $job->get_attempts() > 0 ? ' attempt:' . $job->get_attempts() : '';
+
+    if ($job->get_attempts() <= 5) {
+        
+        $args = array(
+            'job' => maybe_serialize($job),
+            'obj_id' => $job_id,
+            'created_at'   => gmdate( 'Y-m-d H:i:s', time() )
+        );
+        
+        $existing_actions =  function_exists('as_get_scheduled_actions') ? as_get_scheduled_actions(array(
+            'hook' => get_class($job), 
+            'status' => ActionScheduler_Store::STATUS_PENDING,  
+            'args' => array(
+                'obj_id' => isset($job->id) ? $job->id : null), 
+                'group' => 'mc-woocommerce'
+            )
+        ) : null;
+        
+        if (!empty($existing_actions)) {
             try {
-                if (mailchimp_string_contains($wpdb->last_error, 'Table')) {
-                    mailchimp_debug('DB Issue: `mailchimp_job` table was not found!', 'Creating Tables');
-                    install_mailchimp_queue();
-                    $inserted = $wpdb->insert($wpdb->prefix."mailchimp_jobs", $args);
-                    if (!$inserted) {
-                        mailchimp_debug('Queue Job '.get_class($job), $wpdb->last_error);
+                as_unschedule_action(get_class($job), array('obj_id' => $job->id), 'mc-woocommerce');
+            } catch (\Exception $e) {}
+        }
+        else {
+            $inserted = $wpdb->insert($wpdb->prefix."mailchimp_jobs", $args);
+            if (!$inserted) {
+                try {
+                    if (mailchimp_string_contains($wpdb->last_error, 'Table')) {
+                        mailchimp_debug('DB Issue: `mailchimp_job` table was not found!', 'Creating Tables');
+                        install_mailchimp_queue();
+                        $inserted = $wpdb->insert($wpdb->prefix."mailchimp_jobs", $args);
+                        if (!$inserted) {
+                            mailchimp_debug('Queue Job '.get_class($job), $wpdb->last_error);
+                        }
                     }
+                } catch (\Exception $e) {
+                    mailchimp_error_trace($e, 'trying to create queue tables');
                 }
-            } catch (\Exception $e) {
-                mailchimp_error_trace($e, 'trying to create queue tables');
             }
         }
-    }
+        
+        $action_args = array(
+            'obj_id' => $job_id,
+        );
 
-    $action = as_schedule_single_action( strtotime( '+'.$delay.' seconds' ), get_class($job), array('obj_id' => $job_id), "mc-woocommerce");
+        if ($current_page !== false) {
+            $action_args['page'] = $current_page;
+        }
+
+        $action = as_schedule_single_action( strtotime( '+'.$delay.' seconds' ), get_class($job), $action_args, "mc-woocommerce");
+      
+        if (!empty($existing_actions)) {
+            mailchimp_debug('action_scheduler.reschedule_job', get_class($job) . ($delay > 0 ? ' restarts in '.$delay. ' seconds' : ' re-queued' ) . $message . $attempts);
+        } 
+        else {
+            mailchimp_log('action_scheduler.queue_job', get_class($job) . ($delay > 0 ? ' starts in '.$delay. ' seconds' : ' queued' ) . $message . $attempts);
+        }
     
-    $message = ($job_id != get_class($job)) ? ' :: obj_id '.$job_id : '';
-    $attempts = $job->get_attempts() > 0 ? ' attempt:' . $job->get_attempts() : '';
-    if (!empty($existing_actions)) {
-        mailchimp_debug('action_scheduler.reschedule_job', get_class($job) . ($delay > 0 ? ' restarts in '.$delay. ' seconds' : ' restarts in the next minute' ) . $message . $attempts);
-    } 
-    else {
-        mailchimp_log('action_scheduler.queue_job', get_class($job) . ($delay > 0 ? ' starts in '.$delay. ' seconds' : ' starts in the next minute' ) . $message . $attempts);
+        return $action;	
     }
-
-    return $action;	
+    else {
+        $job->set_attempts(0);
+        mailchimp_log('action_scheduler.fail_job', get_class($job) . ' cancelled. Too many attempts' . $message . $attempts);
+        return false;
+    }
 }
 
 
@@ -181,6 +204,49 @@ function mailchimp_handle_or_queue(Mailchimp_Woocommerce_Job $job, $delay = 0)
     }
 }
 
+function mailchimp_get_remaining_jobs_count($job_hook) {
+    $existing_actions =  function_exists('as_get_scheduled_actions') ? as_get_scheduled_actions(
+        array(
+            'hook' => $job_hook, 
+            'status' => ActionScheduler_Store::STATUS_PENDING,  
+            'group' => 'mc-woocommerce', 
+            'per_page' => -1,
+        ), 'ids'
+    ) : null;
+    // mailchimp_log('sync.full_sync_manager.queue', "counting {$job_hook} actions:", array($existing_actions));		
+    return count($existing_actions);
+}
+
+function mailchimp_submit_subscribed_only() {
+    return ! (bool) mailchimp_get_option('mailchimp_ongoing_sync_status', '1');
+}
+
+/**
+ * @return bool
+ */
+function mailchimp_carts_disabled() {
+    return mailchimp_get_option('mailchimp_cart_tracking', 'all') === 'disabled';
+}
+
+/**
+ * @return bool
+ */
+function mailchimp_carts_subscribers_only() {
+    return mailchimp_get_option('mailchimp_cart_tracking', 'all') === 'subscribed';
+}
+
+/**
+ * @param $email
+ * @return string|null
+ */
+function mailchimp_get_subscriber_status($email) {
+    try {
+        return mailchimp_get_api()->member(mailchimp_get_list_id(), $email)['status'];
+    } catch (\Exception $e) {
+        return null;
+    }
+}
+
 /**
  * @param bool $force
  * @return bool
@@ -190,9 +256,9 @@ function mailchimp_list_has_double_optin($force = false) {
         return false;
     }
 
-    $key = 'mailchimp_double_optin';
+    $key = 'double_optin';
 
-    $double_optin = get_site_transient($key);
+    $double_optin = mailchimp_get_transient($key);
 
     if (!$force && ($double_optin === 'yes' || $double_optin === 'no')) {
         return $double_optin === 'yes';
@@ -201,10 +267,11 @@ function mailchimp_list_has_double_optin($force = false) {
     try {
         $data = mailchimp_get_api()->getList(mailchimp_get_list_id());
         $double_optin = array_key_exists('double_optin', $data) ? ($data['double_optin'] ? 'yes' : 'no') : 'no';
-        set_site_transient($key, $double_optin, 600);
+        mailchimp_set_transient($key, $double_optin, 600);
         return $double_optin === 'yes';
     } catch (\Exception $e) {
-        set_site_transient($key, 'no', 600);
+        mailchimp_error('api.list', __('Error retrieving list for double_optin check', 'mailchimp-for-woocommerce'));
+        throw $e;
     }
 
     return $double_optin === 'yes';
@@ -216,6 +283,13 @@ function mailchimp_list_has_double_optin($force = false) {
  */
 function mailchimp_is_configured() {
     return (bool) (mailchimp_get_api_key() && mailchimp_get_list_id());
+}
+
+/**
+ * @return bool
+ */
+function mailchimp_action_scheduler_exists() {
+    return ( did_action( 'plugins_loaded' ) && ! doing_action( 'plugins_loaded' ) && class_exists( 'ActionScheduler', false ) );
 }
 
 /**
@@ -285,22 +359,25 @@ function mailchimp_get_store_id() {
 /**
  * @return array
  */
-function mailchimp_get_user_tags_to_update() {
+function mailchimp_get_user_tags_to_update($email = null, $order = null) {
     $tags = mailchimp_get_option('mailchimp_user_tags');
+    $formatted_tags = array();
+    
+    if (!empty($tags)) {
+        $tags = explode(',', $tags);
 
-    if (empty($tags)) {
-        return false;
-    }
-
-    $tags = explode(',', $tags);
-
-    foreach ($tags as $tag) {
-        $formatted_tags[] = array("name" => $tag, "status" => 'active');
+        foreach ($tags as $tag) {
+            $formatted_tags[] = array("name" => $tag, "status" => 'active');
+        }
     }
 
     // apply filter to user custom tags addition/removal
-    $formatted_tags = apply_filters('mailchimp_user_tags', $formatted_tags);
+    $formatted_tags = apply_filters('mailchimp_user_tags', $formatted_tags, $email, $order);
     
+    if (empty($formatted_tags)){
+        return false;
+    }
+
     return $formatted_tags;
 }
 
@@ -378,7 +455,8 @@ function mailchimp_date_utc($date) {
  * @return DateTime
  */
 function mailchimp_date_local($date) {
-    $timezone = mailchimp_get_option('store_timezone', 'America/New_York');
+    $timezone = str_replace(':', '', mailchimp_get_timezone());
+    
     if (is_numeric($date)) {
         $stamp = $date;
         $date = new \DateTime('now', new DateTimeZone('UTC'));
@@ -424,6 +502,36 @@ function mailchimp_get_timezone_list() {
     date_default_timezone_set($current);
 
     return $zones_array;
+}
+
+/**
+ * Gets the current tomezone from wordpress settings
+ * 
+ * @return String timezone 
+ */
+function mailchimp_get_timezone($humanReadable = false) {
+    // get timezone data from options
+    $timezone_string = get_option( 'timezone_string' );
+    $offset  = get_option( 'gmt_offset' );
+    
+    $signal = ($offset <=> 0 ) < 0 ? "-" : "+";
+    $offset = sprintf('%1s%02d:%02d', $signal, abs((int) $offset), abs(fmod($offset, 1) * 60));
+    
+    // shows timezone name + offset in hours and minutes, or only the timezone name. If no timezone string is set, show only offset
+    if (!$humanReadable && $timezone_string) {
+        $timezone = $timezone_string;
+    }
+    else if ($humanReadable && $timezone_string) {
+        $timezone = "UTC" . $offset .' '. $timezone_string;
+    }
+    else if ($humanReadable && !$timezone_string) {
+         $timezone = "UTC" . $offset;
+    }
+    else if (!$timezone_string) {
+        $timezone = $offset;
+    }
+    
+    return $timezone;
 }
 
 /**
@@ -486,14 +594,33 @@ function mailchimp_woocommerce_get_all_image_sizes_list() {
  * This action is documented in includes/class-mailchimp-woocommerce-activator.php
  */
 function activate_mailchimp_woocommerce() {
-    // if we don't have woocommerce we need to display a horrible error message before the plugin is installed.
+
+    // if we don't have any of these dependencies,
+    // we need to display a horrible error message before the plugin is installed.
+    mailchimp_check_curl_is_installed();
+    mailchimp_check_woocommerce_is_installed();
+    // good to go - activate the plugin.
+    MailChimp_WooCommerce_Activator::activate();
+}
+
+function mailchimp_check_curl_is_installed() {
+    if (!function_exists('curl_exec')) {
+        // Deactivate the plugin
+        deactivate_plugins(__FILE__);
+        $error_message = __('The MailChimp For WooCommerce plugin requires <a href="https://www.php.net/manual/en/book.curl.php/">curl</a> to be enabled!', 'woocommerce');
+        wp_die($error_message);
+    }
+    return true;
+}
+
+function mailchimp_check_woocommerce_is_installed() {
     if (!mailchimp_check_woocommerce_plugin_status()) {
         // Deactivate the plugin
         deactivate_plugins(__FILE__);
         $error_message = __('The MailChimp For WooCommerce plugin requires the <a href="http://wordpress.org/extend/plugins/woocommerce/">WooCommerce</a> plugin to be active!', 'woocommerce');
         wp_die($error_message);
     }
-    MailChimp_WooCommerce_Activator::activate();
+    return true;
 }
 
 /**
@@ -555,7 +682,7 @@ function mailchimp_error($action, $message, $data = array()) {
  * @param string $wrap
  * @return string
  */
-function mailchimp_error_trace(\Exception $e, $wrap = "") {
+function mailchimp_error_trace($e, $wrap = "") {
     $error = "Error Code {$e->getCode()} :: {$e->getMessage()} on {$e->getLine()} in {$e->getFile()}";
     if (empty($wrap)) return $error;
     return "{$wrap} :: {$error}";
@@ -581,6 +708,18 @@ function mailchimp_string_contains($haystack, $needles) {
     return false;
 }
 
+/**
+ * @return int
+ */
+function mailchimp_get_coupons_count() {
+    $posts = mailchimp_count_posts('shop_coupon');
+    unset($posts['auto-draft'], $posts['trash']);
+    $total = 0;
+    foreach ($posts as $status => $count) {
+        $total += $count;
+    }
+    return $total;
+}
 
 /**
  * @return int
@@ -617,6 +756,9 @@ function mailchimp_count_posts($type) {
     if ($type === 'shop_order') {
         $query = "SELECT post_status, COUNT( * ) AS num_posts FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s";
         $posts = $wpdb->get_results( $wpdb->prepare($query, $type, 'wc-completed'));
+    } else if ($type === 'product') {
+        $query = "SELECT post_status, COUNT( * ) AS num_posts FROM {$wpdb->posts} WHERE post_type = %s AND post_status IN (%s, %s, %s) group BY post_status";
+        $posts = $wpdb->get_results( $wpdb->prepare($query, $type, 'private', 'publish', 'draft'));
     } else {
         $query = "SELECT post_status, COUNT( * ) AS num_posts FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s";
         $posts = $wpdb->get_results( $wpdb->prepare($query, $type, 'publish'));
@@ -640,11 +782,6 @@ function mailchimp_update_connected_site_script() {
     if ($store_id && ($api = mailchimp_get_api())) {
         // if we have a store
         if (($store = $api->getStore($store_id))) {
-            // handle the coupon sync if we don't have a flag that says otherwise.
-            $job = new MailChimp_WooCommerce_Process_Coupons();
-            if ($job->getData('sync.coupons.completed_at', false) === false) {
-                mailchimp_handle_or_queue($job);
-            }
             return mailchimpi_refresh_connected_site_script($store);
         }
     }
@@ -854,7 +991,11 @@ function mailchimp_tell_system_about_user_submit($email, $status_meta, $seconds 
  * @return array
  */
 function mailchimp_get_subscriber_status_options($subscribed) {
-    $requires = mailchimp_list_has_double_optin();
+    try {
+        $requires = mailchimp_list_has_double_optin();
+    } catch (\Exception $e) {
+        return false;
+    }
 
     // if it's true - we set this value to NULL so that we do a 'pending' association on the member.
     $status_if_new = $requires ? null : $subscribed;
@@ -862,6 +1003,7 @@ function mailchimp_get_subscriber_status_options($subscribed) {
 
     // set an array of status meta that we will use for comparison below to the transient data
     return array(
+        'requires_double_optin' => $requires,
         'created' => $status_if_new,
         'updated' => $status_if_update
     );
@@ -895,6 +1037,17 @@ function mailchimp_flush_database_tables() {
     } catch (\Exception $e) {}
 }
 
+function mailchimp_flush_sync_job_tables() {
+    try {
+        /** @var \ */
+        global $wpdb;
+        
+        mailchimp_delete_as_jobs();
+        
+        $wpdb->query("TRUNCATE `{$wpdb->prefix}mailchimp_jobs`");
+    } catch (\Exception $e) {}
+}
+
 function mailchimp_delete_as_jobs() {
 
     $existing_as_actions = function_exists('as_get_scheduled_actions') ? as_get_scheduled_actions(
@@ -907,7 +1060,9 @@ function mailchimp_delete_as_jobs() {
     
     if (!empty($existing_as_actions)) {
         foreach ($existing_as_actions as $as_action) {
-            as_unschedule_action($as_action->get_hook(), $as_action->get_args(), 'mc-woocommerce');    # code...
+            try {
+                as_unschedule_action($as_action->get_hook(), $as_action->get_args(), 'mc-woocommerce');    # code...
+            } catch (\Exception $e) {}
         }
         return true;
     }
@@ -919,31 +1074,26 @@ function mailchimp_flush_sync_pointers() {
     foreach (array('orders', 'products', 'coupons') as $resource_type) {
         delete_option("mailchimp-woocommerce-sync.{$resource_type}.started_at");
         delete_option("mailchimp-woocommerce-sync.{$resource_type}.completed_at");
+        delete_option("mailchimp-woocommerce-sync.{$resource_type}.started_at");
         delete_option("mailchimp-woocommerce-sync.{$resource_type}.current_page");
     }
 }
 
 /**
- * To be used when running clean up for uninstalls or re-installs.
+ * To be used when running clean up for uninstalls or store disconnection.
  */
 function mailchimp_clean_database() {
+    global $wpdb;
+    
     // delete custom tables data
     mailchimp_flush_database_tables();
 
-    // clean up the initial sync pointers
-    mailchimp_flush_sync_pointers();
+    // delete plugin options
+    $plugin_options = $wpdb->get_results( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'mailchimp%woocommerce%'" );
 
-    delete_option('mailchimp-woocommerce');
-    delete_option('mailchimp-woocommerce-store_id');
-    delete_option('mailchimp-woocommerce-sync.syncing');
-    delete_option('mailchimp-woocommerce-sync.started_at');
-    delete_option('mailchimp-woocommerce-sync.completed_at');
-    delete_option('mailchimp-woocommerce-sync.initial_sync');
-    delete_option('mailchimp-woocommerce-validation.api.ping');
-    delete_option('mailchimp-woocommerce-cached-api-lists');
-    delete_option('mailchimp-woocommerce-cached-api-ping-check');
-    delete_option('mailchimp-woocommerce-errors.store_info');
-    delete_option('mailchimp-woocommerce-empty_line_item_placeholder');
+    foreach( $plugin_options as $option ) {
+        delete_option( $option->option_name );
+    }
 }
 
 /**
@@ -961,7 +1111,8 @@ function mailchimp_has_started_syncing() {
 function mailchimp_is_done_syncing() {
     $sync_started_at = get_option('mailchimp-woocommerce-sync.started_at');
     $sync_completed_at = get_option('mailchimp-woocommerce-sync.completed_at');
-    return ($sync_completed_at >= $sync_started_at);
+    if ($sync_completed_at == false) return false;
+    else return ($sync_completed_at >= $sync_started_at);
 }
 
 function run_mailchimp_woocommerce() {
@@ -973,22 +1124,18 @@ function run_mailchimp_woocommerce() {
     }
 }
 
-function mailchimp_woocommerce_add_meta_tags() {
-    echo '<meta name="referrer" content="always"/>';
-}
-
 function mailchimp_on_all_plugins_loaded() {
     if (mailchimp_check_woocommerce_plugin_status()) {
-        add_action('wp_head', 'mailchimp_woocommerce_add_meta_tags');
         run_mailchimp_woocommerce();
     }
 }
 
 function mailchimp_get_allowed_capability() {
+    $capability = 'manage_options';
     if (current_user_can('manage_woocommerce') && mailchimp_get_option('mailchimp_permission_cap') == 'manage_woocommerce') {
         return 'manage_woocommerce';
     }
-    return 'manage_options';
+    return apply_filters('mailchimp_allowed_capability', $capability);
 }
 
 /**
@@ -1033,7 +1180,7 @@ function mailchimp_update_member_with_double_opt_in(MailChimp_WooCommerce_Order 
         } else {
             // if we've set the wordpress user correctly on the customer
             if (($wordpress_user = $order->getCustomer()->getWordpressUser())) {
-                $user_submit = new MailChimp_WooCommerce_User_Submit($wordpress_user->ID, true, null, substr( get_locale(), 0, 2 ));
+                $user_submit = new MailChimp_WooCommerce_User_Submit($wordpress_user->ID, true, null);
                 $user_submit->handle();
             }
         }
@@ -1044,20 +1191,46 @@ function mailchimp_update_member_with_double_opt_in(MailChimp_WooCommerce_Order 
 function mailchimp_update_communication_status() {
     $plugin_admin = MailChimp_WooCommerce_Admin::instance();
     $original_opt = $plugin_admin->getData('comm.opt',0);
-    $admin_email = $plugin_admin->getOptions()['admin_email'];
-
-    $plugin_admin->mailchimp_set_communications_status_on_server($original_opt, $admin_email);
-
+    $options = $plugin_admin->getOptions();
+    if (is_array($options) && array_key_exists('admin_email', $options)) {
+        $plugin_admin->mailchimp_set_communications_status_on_server($original_opt, $options['admin_email']);
+    }
 }
 
 // call server to update comm status
 function mailchimp_remove_communication_status() {
     $plugin_admin = MailChimp_WooCommerce_Admin::instance();
     $original_opt = $plugin_admin->getData('comm.opt',0);
-    $admin_email = $plugin_admin->getOptions()['admin_email'];
-    $remove = true;
+    $options = $plugin_admin->getOptions();
+    if (is_array($options) && array_key_exists('admin_email', $options)) {
+        $remove = true;
+        $plugin_admin->mailchimp_set_communications_status_on_server($original_opt, $options['admin_email'], $remove);
+    }
+}
 
-    $plugin_admin->mailchimp_set_communications_status_on_server($original_opt, $admin_email, $remove);
+/**
+ * Removes any Woocommece inbox notes this plugin created.
+ */
+function mailchimp_remove_activity_panel_inbox_notes() {
+    if ( ! class_exists( '\Automattic\WooCommerce\Admin\Notes\WC_Admin_Notes' ) ) {
+        return;
+    }
+
+    // if we can't use woocommerce for some reason - just return null
+    if (!function_exists('WC')) {
+        return;
+    }
+
+    // if we do not have the ability to use notes, just cancel out here.
+    if (!method_exists(WC(), 'is_wc_admin_active') || !WC()->is_wc_admin_active()) {
+        return;
+    }
+
+    try {
+        \Automattic\WooCommerce\Admin\Notes\WC_Admin_Notes::delete_notes_with_name( 'mailchimp-for-woocommerce-incomplete-install' );
+    } catch (\Exception $e) {
+        // do nothing.
+    }
 }
 
 // Print notices outside woocommerce admin bar
@@ -1069,6 +1242,122 @@ function mailchimp_settings_errors() {
     }
     return $notices_html;
 }
+
+/**
+ * @param null $user_email
+ * @param null $language
+ * @param string $caller
+ * @param string $status_if_new
+ * @param MailChimp_WooCommerce_Order|null $order
+ * @throws MailChimp_WooCommerce_Error
+ * @throws MailChimp_WooCommerce_ServerError
+ */
+function mailchimp_member_data_update($user_email = null, $language = null, $caller = '', $status_if_new = 'transactional', $order = null, $gdpr_fields = null, $update_status = false) {
+    mailchimp_debug('debug', "mailchimp_member_data_update", array(
+        'user_email' => $user_email,
+        'user_language' => $language,
+        'caller' => $caller,
+        'status_if_new' => $status_if_new,
+    ));
+    if (!$user_email) return;
+    
+    $hash = md5(strtolower(trim($user_email)));
+    $gdpr_fields_to_save = null;
+
+    if ($caller !== 'cart' || !mailchimp_get_transient($caller . ".member.{$hash}")) {
+        $list_id = mailchimp_get_list_id();
+        try {
+            // try to get the member to update if already synced
+            $member = mailchimp_get_api()->member($list_id, $user_email);
+            // update member with new data
+            // if the member's subscriber status was transactional - and if we're passing in either one of these options below,
+            // we can attach the new status to the member.
+            
+
+            if ($member['status'] === 'transactional' && in_array($status_if_new, array('subscribed', 'pending'))) {
+                $member['status'] = $status_if_new;
+            }
+
+            if (($member['status'] === 'transactional' && in_array($status_if_new, array('subscribed', 'pending'))) || $member['status'] === 'subscribed') {
+                if (!empty($gdpr_fields)) {
+                    $gdpr_fields_to_save = [];
+                    foreach ($gdpr_fields as $id => $value) {
+                        $gdpr_field['marketing_permission_id'] = $id;
+                        $gdpr_field['enabled'] = (bool) $value;
+                        $gdpr_fields_to_save[] = $gdpr_field;
+                    }
+                }
+            }
+            $merge_fields = $order ? apply_filters('mailchimp_get_ecommerce_merge_tags', array(), $order) : array();
+            if (!is_array($merge_fields)) $merge_fields = array();
+
+            if ($update_status && in_array($member['status'], array('unsubscribed', 'cleaned'))) {
+                $member['status'] = $status_if_new;
+            }
+            
+            $result = mailchimp_get_api()->update($list_id, $user_email, $member['status'], $merge_fields, null, $language, $gdpr_fields_to_save);
+            // set transient to prevent too many calls to update language
+            mailchimp_set_transient($caller . ".member.{$hash}", true, 3600);
+
+            mailchimp_log($caller . '.member.updated', "Updated {$user_email} subscriber status to {$result['status']} and language to {$language}");
+        } catch (\Exception $e) {
+            if ($e->getCode() == 404) {
+                $merge_fields = $order ? apply_filters('mailchimp_get_ecommerce_merge_tags', array(), $order) : array();
+                if (!is_array($merge_fields)) $merge_fields = array();
+                // member doesn't exist yet, create as transactional ( or what was passed in the function args )
+                mailchimp_get_api()->subscribe($list_id, $user_email, $status_if_new, $merge_fields, array(), $language);
+                // set transient to prevent too many calls to update language
+                mailchimp_set_transient($caller . ".member.{$hash}", true, 3600);
+                mailchimp_log($caller . '.member.created', "Added {$user_email} as transactional, setting language to [{$language}]");
+            } else {
+                mailchimp_error($caller . '.member.sync.error', $e->getMessage(), $user_email);
+            }
+        }
+    }
+}
+
+/**
+ * @param string $name
+ * @param string $value
+ * @param int $expire
+ * @param string $path
+ * @param string $domain
+ * @param bool $secure
+ * @param bool $httponly
+ * @param string $samesite
+ * @return void
+ */
+function mailchimp_set_cookie($name, $value, $expire, $path, $domain = '', $secure = true, $httponly = false, $samesite = 'Strict') {
+    if (PHP_VERSION_ID < 70300) {
+        @setcookie($name, $value, $expire, $path . '; samesite=' . $samesite, $domain, $secure, $httponly);
+        return;
+    }
+    @setcookie($name, $value, [
+        'expires' => $expire,
+        'path' => $path,
+        'domain' => $domain,
+        'samesite' => $samesite,
+        'secure' => $secure,
+        'httponly' => $httponly,
+    ]);
+}
+
+/**
+ * We will allow people to filter this value - turn it off if they would like.
+ * add_filter( 'mailchimp_allowed_to_use_cookie', 'custom_cookie_callback_function', 10, 1 );
+ * @return bool
+ */
+function mailchimp_allowed_to_use_cookie($cookie) {
+    $result = apply_filters('mailchimp_allowed_to_use_cookie', $cookie);
+    if (is_bool($result)) return $result;
+    return $result === $cookie;
+}
+
+// the cookie name will be whatever we're trying to set, but the most simple
+// return the $cookie_name if you will allow it -
+// otherwise it is going to turn this feature off.
+
+
 
 // Add WP CLI commands
 if (defined( 'WP_CLI' ) && WP_CLI) {

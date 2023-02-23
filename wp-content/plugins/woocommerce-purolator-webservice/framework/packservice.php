@@ -6,7 +6,7 @@ purowebservice_packservice.php
 Requires Pack class for box packing
 (pack.php)
 
-Copyright (c) 2013-2019 Jamez Picard
+Copyright (c) 2013-2022 Jamez Picard
 
 */
 class purowebservice_packservice
@@ -62,6 +62,7 @@ class purowebservice_packservice
         $this->pack = new purowebservice_pack();
         // Set up Boxes
         $this->boxes = $boxes;
+        $this->init_max_box();
         
         if (!empty($this->products)){
             // Rotate packages for best packing.
@@ -102,14 +103,12 @@ class purowebservice_packservice
     public function boxpack($products, $boxes, $containers = array()){
         // Set up Boxes
         $this->boxes = $boxes;
-        $this->init_max_box();
-        // Advanced Box packing.
-        $this->pack = new purowebservice_pack();
         if ($this->log_enable) { $this->pack->enable_debug(); }
-        $packrotate = new purowebservice_pack();
         $pack_with_boxes = $this->settings->pack_with_boxes;
+        $box_count = count($this->boxes);
+        $packrotate = $pack_with_boxes ? new purowebservice_packrotate() : null;
         $box_switch = false;
-        	
+        
         // Loop over products to pack.
         while (!empty($products) && is_array($products)){
              
@@ -132,55 +131,72 @@ class purowebservice_packservice
                  
                 if ($products_topack == count($products) && $products_topack > 0){
                     // No products were packed this loop. (probably too big or too heavy, hitting the max)  Have to finish this while loop.
-                     // Best thing to do is pack the largest product separately. Products were sorted as largest to smallest, so remove first product.
-                    $containers[] = $this->to_container($products[0]);
-                    // And remove this as it was just packed individually.
-                    unset($products[0]);
+                    // Best thing to do is pack the largest product separately. Products were sorted as largest to smallest, so remove first product.
+                    // Remove (array_shift) this as it was just packed individually.
+                    $containers[] = $this->to_container(array_shift($products));
                     // This will eventually finish the while loop, but giving each product a chance to be packed.
                 }
                  
             } elseif ($this->settings->pack_with_boxes) {
                 $products_topack = count($products);
                 // Loop [get remaining products] and start with smallest box and go up to biggest box
-                // Boxes have been sorted already. (default is from smallest to biggest)
+                // Boxes have been sorted already. (default is from smallest to biggest of boxes that fit by volume)
             	    
-                foreach ($this->boxes as $box){
+                foreach ($this->boxes as $boxindex => $box){
                      
                     if (!empty($box) && is_array($box)){
-                        // Pack and Check Container
-                        $this->pack->pack($products, $box, $this->settings->max_cp_box);
-                        $packed_boxes = $this->pack->get_packed_boxes();
+                        if ($packrotate->has_next){
+                            // Packed on previous loop.
+                            $this->pack = $packrotate->pnext;
+                        } else {
+                            // Pack and Check Container
+                            $this->pack->pack($products, $box, $this->settings->max_cp_box);
+                        }
+                        $packrotate->has_next = false;
                          
-                        // Try again, but rotate box so that length and height are swapped. This is to optimize the box-picking process.
-	                    $rotated_box = $packrotate->rotate_box_once($box);
-	                    $packrotate->pack($products, $rotated_box, $this->settings->max_cp_box);
-	                    $rotated_packed_boxes = $packrotate->get_packed_boxes();
-	                    
-	                    // Analyze packing results.
-	                    $rotated_packed = false;
-	                    if (!empty($packed_boxes) && !empty($rotated_packed_boxes)){
-	                       // Use the one that has more cubic volume, as that means more items were packed.
-	                       if($packrotate->get_packed_volume() >  $this->pack->get_packed_volume()){
-	                           // Continue with the rotated box instead, since it was more efficient.
-	                           $rotated_packed = true;
-	                       }
-	                    } elseif(empty($packed_boxes) && !empty($rotated_packed_boxes)) {
-	                        // Packed_boxes was empty. Give rotation a chance since it packed some.
-	                        $rotated_packed = true;
-	                    }
-                        // Done trying rotated box containers.
+                        // Only rotate if dimensions are different.
+                        $optimalpack = $this->pack;
+                        if (!$this->pack->is_box_square($box)){
+
+                            // Try again, but rotate box so that width is now height. This is to optimize the box-picking process.
+                            $rotated_box = $this->pack->rotate_box_once($box);
+                            $packrotate->p1->pack($products, $rotated_box, $this->settings->max_cp_box);
+
+                            // Rotate box so that length is now height. This is to optimize the box-picking process.
+                            $rotated_box2 = $this->pack->rotate_box_once($rotated_box);
+                            $packrotate->p2->pack($products, $rotated_box2, $this->settings->max_cp_box);
+
+                            // Analyze packing results. Compares number of items packed and volume packed.
+                            $optimalpack = $packrotate->compare_rotated($this->pack);
+                        }
+                        // Check the next box (if available) for a greater number of products packed.
+                        // Only do this check if this current box has packed items to compare against.
+                        if (!empty($optimalpack->get_packed_boxes())) {
+                            if ($boxindex < $box_count - 1 && !empty($this->boxes[$boxindex + 1])){
+                                $next_box = $this->boxes[$boxindex + 1];
+                                // Pack next box
+                                $packnextbox = $packrotate->next();
+                                $packnextbox->pack($products, $next_box, $this->settings->max_cp_box);
+                                // Compare by volume
+                                $packrotate->has_next = ($packnextbox->get_packed_volume() >  $optimalpack->get_packed_volume());
+                                if ($packrotate->has_next) {
+                                    // Pack using next box instead. Its next in the foreach.
+                                    continue;
+                                }
+                            }
+                        }
                          
                         // Determine if boxes were packed.
-                        if ((is_array($packed_boxes) && count($packed_boxes) > 0) || ($rotated_packed && is_array($rotated_packed_boxes) && count($rotated_packed_boxes) > 0)){
+                        if (!empty($optimalpack->get_packed_boxes())){
                             
                             // Great! Products were packed in this box.
-                            $container = $rotated_packed ? $packrotate->get_container_complete($rotated_box) : $this->pack->get_container_complete($box);
+                            $container = $optimalpack->get_container_complete($optimalpack->get_container_box());
                             
                             // Add to containers array.
                             $containers[] = $container;
         
                             // Loop to pack remaining products
-                            $products = $rotated_packed ? $packrotate->get_remaining_boxes() : $this->pack->get_remaining_boxes();
+                            $products = $optimalpack->get_remaining_boxes();
                              
                             // Optimize the order of the boxes for the next package.
                             $this->optimize_sort_boxes($products);
@@ -207,10 +223,8 @@ class purowebservice_packservice
                         continue;
                     } else {
                         // Alternatively, break from loop and... ship products individually. Add remaining products as containers themselves
-                        // Best thing to do is pack the largest product separately. Products were sorted as largest to smallest, so remove first product.
-                        $containers[] = $this->to_container($products[0]);
-                        // And remove this as it was just packed individually.
-                        unset($products[0]);
+                        // Remove this (array_shift) as it was just packed individually.
+                        $containers[] = $this->to_container(array_shift($products));
                         // This will eventually finish the while loop, but giving each product a chance to be packed.
                     }
                 } // endif
@@ -231,8 +245,6 @@ class purowebservice_packservice
     public function volumepack($products, $boxes, $containers = array()){
         // Set up Boxes
         $this->boxes = $boxes;
-        $this->init_max_box();
-        $this->pack = new purowebservice_pack();
         $box_switch = false;
         
         // Loop over products to pack.
@@ -260,10 +272,9 @@ class purowebservice_packservice
                 
                 if ($products_topack == count($products) && $products_topack > 0){
                     // No products were packed this loop. (probably too big or too heavy, hitting the max)  Have to finish this while loop.
-                     // Best thing to do is pack the largest product separately. Products were sorted as largest to smallest, so remove first product.
-                    $containers[] = $this->to_container($products[0]);
-                    // And remove this as it was just packed individually.
-                    unset($products[0]);
+                    // Best thing to do is pack the largest product separately. Products were sorted as largest to smallest, so remove first product.
+                    // Remove this as it was just packed individually.
+                     $containers[] = $this->to_container(array_shift($products));
                     // This will eventually finish the while loop, but giving each product a chance to be packed.
                 }
                  
@@ -313,9 +324,8 @@ class purowebservice_packservice
                     } else {
                         // Alternatively, break from loop and... ship products individually. Add remaining products as containers themselves
                         // Best thing to do is pack the largest product separately. Products were sorted as largest to smallest, so remove first product.
-                        $containers[] = $this->to_container($products[0]);
-                        // And remove this as it was just packed individually.
-                        unset($products[0]);
+                        // Remove (array_shift) this as it was just packed individually.
+                        $containers[] = $this->to_container(array_shift($products));
                         // This will eventually finish the while loop, but giving each product a chance to be packed.
                     }
                 } // endif
@@ -434,5 +444,76 @@ class purowebservice_packservice
         return $box['length'] * $box['width'] * $box['height'];
     }
     
+    // Returns log with pack log appended
+    function get_log($include_pack = false) {
+        return $include_pack ? array_merge($this->log,array($this->pack->get_debug_log())) : $this->log;
+    }
     
+}
+
+
+class purowebservice_packrotate {
+
+    /**
+     * __construct function.
+     *
+     * @access public
+     * @return purowebservice_packrotate
+     */
+    function __construct() {
+        $this->init();
+    }
+
+    /*
+     * Usage:
+     * $packrotate = new purowebservice_packrotate();
+     * $pack1 = $packrotate->p1;
+     */
+
+    public $p1    = null;
+    public $p2    = null;
+    public $pnext = null;
+    public $has_next = false;
+    //public $usenext = false;
+     /*
+     * Init/Construct
+     */
+    private function init() {
+        $this->p1 = new purowebservice_pack();
+        $this->p2 = new purowebservice_pack();
+    }
+
+    /*
+    * Next pack
+    */
+    public function next() {
+        $this->pnext = new purowebservice_pack();
+        return $this->pnext;
+    }
+
+    /*
+    * Compare 2x rotated box packing to primary pack
+    */
+    public function compare_rotated($p){
+        $optimalpack = $this->optimal($p, $this->p1);
+        $optimalpack = $this->optimal($optimalpack, $this->p2);
+
+        return $optimalpack;
+    }
+    /*
+    * Return optimal box pack
+    */
+    public function optimal($p, $r){
+        // Use the one that has more cubic volume, as that means more items were packed.
+        if(!empty($p->get_packed_boxes()) && !empty($r->get_packed_boxes())
+            && $r->get_packed_volume() >  $p->get_packed_volume()){
+            // Continue with the rotated box instead, since it was more efficient.
+            return $r;
+        }
+        // Continue with the packed box
+        return $p;
+    }
+
+    
+
 }

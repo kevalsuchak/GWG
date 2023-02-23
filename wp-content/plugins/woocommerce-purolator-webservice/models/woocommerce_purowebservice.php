@@ -3,7 +3,7 @@
  Main Purolator Webserivce Class
  woocommerce_purowebservice.php
 
-Copyright (c) 2014-2018 Jamez Picard
+Copyright (c) 2014-2022 Jamez Picard
 
 */
 class woocommerce_purowebservice extends purowebservice_shippingmethod
@@ -27,7 +27,6 @@ class woocommerce_purowebservice extends purowebservice_shippingmethod
 				'PurolatorGround9AM'=>__('Purolator Ground 9AM', 'woocommerce-purolator-webservice'),
 				'PurolatorGround10:30AM'=>__('Purolator Ground 10:30AM', 'woocommerce-purolator-webservice'),
 				'PurolatorGroundEvening'=>__('Purolator Ground Evening', 'woocommerce-purolator-webservice'),
-				/*'PurolatorGroundDistribution'=>__('Purolator Ground Distribution', 'woocommerce-purolator-webservice'),*/
 				'PurolatorExpress'=>__('Purolator Express', 'woocommerce-purolator-webservice'),
 				'PurolatorExpress9AM'=>__('Purolator Express 9AM', 'woocommerce-purolator-webservice'),
 				'PurolatorExpress10:30AM'=>__('Purolator Express 10:30AM', 'woocommerce-purolator-webservice'),
@@ -44,7 +43,7 @@ class woocommerce_purowebservice extends purowebservice_shippingmethod
 				'PurolatorExpressBox10:30AM'=>__('Purolator Express Box 10:30AM', 'woocommerce-purolator-webservice'),
 				'PurolatorExpressBox'=>__('Purolator Express Box', 'woocommerce-purolator-webservice'),
 				'PurolatorExpressBoxEvening'=>__('Purolator Express Box Evening', 'woocommerce-purolator-webservice'),
-				
+
 				'PurolatorGroundU.S.'=>__('Purolator Ground U.S.', 'woocommerce-purolator-webservice'),
 				'PurolatorExpressU.S.'=>__('Purolator Express U.S.', 'woocommerce-purolator-webservice'),
 				'PurolatorExpressU.S.9AM'=>__('Purolator Express U.S. 9AM', 'woocommerce-purolator-webservice'),
@@ -387,7 +386,7 @@ XML
 	            $exp_date = DateTime::createFromFormat('Y-m-d',$expected_delivery_date);
 	            $exp_date->add(DateInterval::createFromDateString( floatval($this->options->delivery) . ' days'));
 	            
-	            if (!empty($this->options->delivery_format) && ($this->options->delivery_format == 'D M j, Y' || $this->options->delivery_format == 'F j, Y' || $this->options->delivery_format == 'M j, Y') ){
+	            if (!empty($this->options->delivery_format) && ($this->options->delivery_format == 'D M j, Y' || $this->options->delivery_format == 'F j, Y' || $this->options->delivery_format == 'M j, Y' || $this->options->delivery_format == 'M j' || $this->options->delivery_format == 'l M j, Y' || $this->options->delivery_format == 'D j M Y') ){
 	                return date_i18n( $this->options->delivery_format , $exp_date->getTimestamp() );
 	            } else {
 	                return  date_format($exp_date, 'Y-m-d');
@@ -419,7 +418,7 @@ XML
     	    $this->options->mode=$mode;
     	    
 			// REST URL  (Get Service Info)
-			$service_url = ($this->options->mode=='live') ? 'https://webservices.purolator.com/PWS/V1/Tracking/TrackingService.asmx' : 'https://devwebservices.purolator.com/PWS/V1/Tracking/TrackingService.asmx';
+			$service_url = ($this->options->mode=='live') ? 'https://webservices.purolator.com/EWS/V1/Tracking/TrackingService.asmx' : 'https://devwebservices.purolator.com/EWS/V1/Tracking/TrackingService.asmx';
 			
 			// If using WPML:
 			if (defined('ICL_LANGUAGE_CODE')){
@@ -452,7 +451,7 @@ XML
 			
 			$xmlRequestString = $xmlRequest->asXML();
 			
-			echo ($this->options->mode=='live') ? __('Production/Live Server', 'woocommerce-purolator-webservice') . ': ' : __('Development Server', 'woocommerce-purolator-webservice') . ': ';
+			echo ($this->options->mode=='live') ? esc_html__('Production/Live Server', 'woocommerce-purolator-webservice') . ': ' : esc_html__('Development Server', 'woocommerce-purolator-webservice') . ': ';
 			
 			if (!empty($username) && !empty($password)){ 
 				try { 
@@ -532,12 +531,12 @@ XML
 				}
 			}
 			
-			echo str_replace("\n","<br />",$message);
+			echo str_replace("\n","<br />", esc_html($message));
 			
 			if ($apiValid) {
-				echo '<strong>Success!</strong> API Credentials validated with Purolator.';
+				echo '<strong>'.esc_html_e('Success', 'woocommerce-purolator-webservice').'!</strong> '.esc_html_e('API Credentials validated with Purolator', 'woocommerce-purolator-webservice');
 			} else {
-				echo '<strong>Failed</strong> API Credentials did not validate.';
+				echo '<strong>'.esc_html_e('Failed', 'woocommerce-purolator-webservice').'</strong> '.esc_html_e('API Credentials did not validate', 'woocommerce-purolator-webservice');
 			}
 			
 			// Try get_rates to see if customer info works.

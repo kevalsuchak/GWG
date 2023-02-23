@@ -349,7 +349,7 @@ class BEWPI_Template_Settings extends BEWPI_Abstract_Settings {
 				'section'  => 'body',
 				'type'     => 'text',
 				'desc'     => sprintf( __( 'Allowed HTML tags: %s.', 'woocommerce-pdf-invoices' ), self::formatted_html_tags() ) . ' '
-				              . sprintf( __( 'Visible below customer notes and above footer. Want to attach additional pages to the invoice? Take a look at <a href="%1$s">%2$s</a> plugin.', 'woocommerce-pdf-invoices' ), 'http://wcpdfinvoices.com', 'WooCommerce PDF Invoices Premium' ),
+				              . sprintf( __( 'Visible below customer notes and above footer. Want to attach additional pages to the invoice? Take a look at <a href="%1$s">%2$s</a> plugin.', 'woocommerce-pdf-invoices' ), 'http://wcpdfinvoices.com', 'Invoices for WooCommerce Premium' ),
 				'default'  => '',
 			),
 			array(
@@ -592,6 +592,48 @@ class BEWPI_Template_Settings extends BEWPI_Abstract_Settings {
 
 		if ( isset( $input['bewpi_reset_counter'] ) && $input['bewpi_reset_counter'] ) {
 			set_transient( 'bewpi_next_invoice_number', intval( $input['bewpi_next_invoice_number'] ) );
+		}
+
+		if ( isset( $input['bewpi_invoice_number_prefix'] ) ) {
+
+			$output['bewpi_invoice_number_prefix'] = $this->strip_invoice_number( $input['bewpi_invoice_number_prefix'] );
+
+			if ( $output['bewpi_invoice_number_prefix'] !== $input['bewpi_invoice_number_prefix'] ) {
+				$error          = new stdClass();
+				$error->message = __( 'Invoice Number Prefix contains a character which is not allowed.', 'woocommerce-pdf-invoices' );
+				$error->type    = 'error';
+				$this->add_error( $error );
+			}
+		}
+
+		if ( ! isset( $input['bewpi_invoice_number_format'] ) || false === strpos( $input['bewpi_invoice_number_format'], '[number]' ) ) {
+			$error          = new stdClass();
+			$error->message = __( 'Invoice number format field must contain at least the [number] placeholder.', 'woocommerce-pdf-invoices' );
+			$error->type    = 'error';
+			$this->add_error( $error );
+
+			$output['bewpi_invoice_number_format'] = '[number]';
+		} else {
+			$output['bewpi_invoice_number_format'] = $this->strip_invoice_number( $input['bewpi_invoice_number_format'] );
+
+			if ( $output['bewpi_invoice_number_format'] !== $input['bewpi_invoice_number_format'] ) {
+				$error          = new stdClass();
+				$error->message = __( 'Invoice Number Format contains a character which is not allowed.', 'woocommerce-pdf-invoices' );
+				$error->type    = 'error';
+				$this->add_error( $error );
+			}
+		}
+
+		if ( isset( $input['bewpi_invoice_number_suffix'] ) ) {
+
+			$output['bewpi_invoice_number_suffix'] = $this->strip_invoice_number( $input['bewpi_invoice_number_suffix'] );
+
+			if ( $output['bewpi_invoice_number_suffix'] !== $input['bewpi_invoice_number_suffix'] ) {
+				$error          = new stdClass();
+				$error->message = __( 'Invoice Number Suffix contains a character which is not allowed.', 'woocommerce-pdf-invoices' );
+				$error->type    = 'error';
+				$this->add_error( $error );
+			}
 		}
 
 		return apply_filters( 'bewpi_sanitized_' . $this->settings_key, $output, $input );

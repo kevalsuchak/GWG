@@ -1,3 +1,4 @@
+"use strict";
 // Require Postal Code.
 jQuery(function($){
 	$('.button[name="calc_shipping"]').on('click', function() {

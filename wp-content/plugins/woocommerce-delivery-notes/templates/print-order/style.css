@@ -47,13 +47,13 @@ h4 {
 }
 
 ul {
-	margin-bottom: 1.25em;
+	margin-bottom: 0.1em;
 }
 
 li,
 dt,
 dd  {
-	padding: 0.375em 0;
+	padding: 0.1em 0;
 }
 
 dt {
@@ -168,16 +168,6 @@ h2 {
 	width: 50%;
 	float: left;
 }
-
-.order-addresses.no-shipping-address .shipping-address {
-	display: none;
-}
-
-/*
-.order-addresses.no-shipping-address .billing-address {
-	margin-left: 50%;
-}
-*/
 
 /* Switch the addresses for invoices */
 

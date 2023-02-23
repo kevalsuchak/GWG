@@ -7,9 +7,7 @@
  * @version 1.1.1
  */
 
-if ( ! defined( 'YITH_WCQV' ) ) {
-	exit;
-} // Exit if accessed directly.
+defined( 'YITH_WCQV' ) || exit; // Exit if accessed directly.
 
 if ( ! class_exists( 'YITH_WCQV_Admin' ) ) {
 	/**
@@ -152,8 +150,8 @@ if ( ! class_exists( 'YITH_WCQV_Admin' ) ) {
 			$args = array(
 				'create_menu_page' => true,
 				'parent_slug'      => '',
-				'page_title'       => _x( 'YITH WooCommerce Quick View', 'options page title', 'yith-woocommerce-quick-view' ),
-				'menu_title'       => _x( 'Quick View', 'plugin menu title', 'yith-woocommerce-quick-view' ),
+				'page_title'       => 'YITH WooCommerce Quick View',
+				'menu_title'       => 'Quick View',
 				'capability'       => 'manage_options',
 				'parent'           => '',
 				'parent_page'      => 'yith_plugin_panel',
@@ -226,7 +224,7 @@ if ( ! class_exists( 'YITH_WCQV_Admin' ) ) {
 		 * @return  string The premium landing link
 		 */
 		public function get_premium_landing_uri() {
-			return $this->premium_landing;
+			return apply_filters( 'yith_plugin_fw_premium_landing_uri', $this->premium_landing, YITH_WCQV_SLUG );
 		}
 
 	}

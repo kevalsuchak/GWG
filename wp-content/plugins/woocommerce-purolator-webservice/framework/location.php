@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright (c) 2015-2016 Jamez Picard
+ * Copyright (c) 2015-2021 Jamez Picard
  * Simple and approximate geo location.
  * Using avg and near lat/long for zip code prefixes and postal code prefixes.
  * Also using state approx lat/long

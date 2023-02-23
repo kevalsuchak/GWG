@@ -18,7 +18,7 @@
 	echo '<div class="error" style="padding-bottom:0.5%;"><p>Could not create an account. Please contact <a href="http://blogvault.net/contact/">blogVault Support</a><br />
 		<font color="red">NOTE: We do not support automated migration of locally hosted sites.</font></p></div>';
 } else if (($_error == "custom") && isset($_REQUEST['bvnonce']) && wp_verify_nonce($_REQUEST['bvnonce'], "bvnonce")) {
-	echo '<div class="error" style="padding-bottom:0.5%;"><p>'.base64_decode($_REQUEST['message']).'</p></div>';
+	echo '<div class="error" style="padding-bottom:0.5%;"><p>'.esc_html(base64_decode($_REQUEST['message'])).'</p></div>';
 }
 ?>
 				<input type="hidden" name="bvsrc" value="wpplugin" />

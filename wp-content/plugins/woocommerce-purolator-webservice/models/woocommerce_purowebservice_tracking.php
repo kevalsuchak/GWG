@@ -3,7 +3,7 @@
  Main Purolator Tracking Class
 woocommerce_purowebservice_tracking.php
 
-Copyright (c) 2014-2018 Jamez Picard, TrueMedia
+Copyright (c) 2014-2022 Jamez Picard, TrueMedia
 
 */
 class woocommerce_purowebservice_tracking extends purowebservice_tracking
@@ -21,11 +21,14 @@ class woocommerce_purowebservice_tracking extends purowebservice_tracking
     /*
      * Look up tracking from Purolator API
      */
-	public function lookup_tracking($post_id, $trackingPin, $refresh=false){
-		global $woocommerce;
+	public function lookup_tracking($order_id, $trackingPin, $refresh=false){
 		if (!empty($trackingPin)) {
-			// Get post meta (cached) data
-			$trackingData =  $this->get_tracking_meta($post_id, $trackingPin);
+			// Get tracking data
+			$tracking = $this->get_tracking_pin($order_id, $trackingPin);
+			$trackingData = $this->get_tracking_meta($tracking);
+			if (empty($tracking)){
+                $tracking = (object) array('pin'=> $trackingPin, 'meta' => array(), 'events'=> array(), 'dateshipped'=>'','datedelivered'=>'');
+            }
 			
 			// If data is older than 4 hrs but less than 1 week, auto-update.
 			if (!empty($trackingData) && is_array($trackingData) && isset($trackingData[0]['update-date-time'])){
@@ -45,7 +48,7 @@ class woocommerce_purowebservice_tracking extends purowebservice_tracking
 				$trackingData = array();
 				
 				// Get shipping postal code from order.
-				$order = new WC_Order($post_id);
+				$order = new WC_Order($order_id);
 				$postal_code = $order->get_shipping_postcode();
 				$dest_prov = $order->get_shipping_state();
 								
@@ -54,7 +57,7 @@ class woocommerce_purowebservice_tracking extends purowebservice_tracking
 		        $password = ($this->options->mode=='live') ? $this->options->api_key  : $this->options->api_dev_key;
 				
 				// SOAP URL
-				$service_url = ($this->options->mode=='live') ? 'https://webservices.purolator.com/PWS/V1/Tracking/TrackingService.asmx' : 'https://devwebservices.purolator.com/PWS/V1/Tracking/TrackingService.asmx'; 
+				$service_url = ($this->options->mode=='live') ? 'https://webservices.purolator.com/EWS/V1/Tracking/TrackingService.asmx' : 'https://devwebservices.purolator.com/EWS/V1/Tracking/TrackingService.asmx'; 
 				
 				// Service Language: (English or Francais) sent as Accept-language header with a value of 'fr-CA' or 'en-CA'
 				// If using WPML:
@@ -195,7 +198,15 @@ XML
 											$row['customer-ref-1'] =  $matches['ref'];
 										}
 										$row['mailed-on-date'] = $trackingDataRaw[$first_scan_index]['event-date-time'];
-									}
+                                    }
+                                    
+                                    if (!empty($row['mailed-on-date'])){
+                                        $tracking->dateshipped = $row['mailed-on-date'];
+                                    }
+                                    if (!empty($row['actual-delivery-date'])){
+                                        $tracking->datedelivered = $row['actual-delivery-date'];
+                                    }
+
 									// Save to Tracking Data.
 									$trackingData[] = $row;
 								}
@@ -236,10 +247,12 @@ XML
 					// No tracking was available. just save pin so that this can be displayed to user/and/or able to be removed.
 					$row['pin'] = $trackingPin;
 					$trackingData[] = $row;
-				}
+                }
+                $tracking->pin = $trackingPin;
+                $tracking->meta = $trackingData;
 			
-				// Save data post meta
-				$this->save_tracking_meta($post_id, $trackingPin, $trackingData);
+				// Save tracking data
+				$this->save_tracking($order_id, $tracking->pin, $tracking->meta, $tracking->events, $tracking->dateshipped, $tracking->datedelivered);
 			}
 			
 			return $trackingData;

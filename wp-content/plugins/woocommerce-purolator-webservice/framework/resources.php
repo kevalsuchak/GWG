@@ -3,7 +3,7 @@
  Resource class
  purowebservice_resources.php
 
- Copyright (c) 2013-2019 Jamez Picard
+ Copyright (c) 2013-2022 Jamez Picard
 
  */
 abstract class purowebservice_resources

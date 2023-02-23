@@ -2,14 +2,14 @@
 
 Contributors: yithemes
 Tags: wishlist, woocommerce, products, yit, e-commerce, shop, ecommerce wishlist, yith, woocommerce wishlist, shop wishlist
-Requires at least: 4.0
-Tested up to: 5.4
-Stable tag: 3.0.9
+Requires at least: 5.9
+Tested up to: 6.1
+Stable tag: 3.17.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 YITH WooCommerce Wishlist add all Wishlist features to your website. Needs WooCommerce to work.
-WooCommerce 4.0.x compatible.
+WooCommerce 7.3.x compatible.
 
 == Description ==
 
@@ -21,7 +21,7 @@ The wishlist is one of the most powerful and popular tools in an ecommerce shop.
 
 This means that you’ll be able to loyalise customers, push them to buy and attract new customers any time a wishlist is shared. Not bad for one plugin only, don’t you think?
 
-Our YITH WooCommerce Wishlist has more than **700,000 active installations** and that’s why it’s **the most popular wishlist plugin ever.**
+Our YITH WooCommerce Wishlist has more than **900,000 active installations** and that’s why it’s **the most popular wishlist plugin ever.**
 
 To celebrate this record and say thanks to all the plugin users, we’ve decided to release a new 3.0 version that has improved the design tremendously  and added many new options.
 
@@ -56,6 +56,7 @@ The free version of our plugin works like a charm, but the premium one is an eve
 * Allow users to manage wishlists, rename and delete them, add or remove items
 * Allow users to search and see registered wishlists
 * Allow users to set visibility options for each wishlist, by making them either public (visible to everyone), private (visible to the owner only) or shared (visible only to people it has been shared with)
+* Allow users to manage the item quantity in the wishlist
 * Show multiple ‘Add to Cart’ buttons in the wishlist table
 * Show product price variations (Amazon style)
 * Allow users to move an element from one wishlist to another, right from the wishlist table
@@ -112,18 +113,266 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 
 == Changelog ==
 
-= 3.0.9 - Released on 09 March 2020 =
+= 3.17.0 - Released on 10 January 2023 =
+
+* New: support for WooCommerce 7.3
+* Update: YITH plugin framework
+
+= 3.16.0 - Released on 14 December 2022 =
+
+* New: support for WooCommerce 7.2
+* Update: YITH plugin framework
+
+= 3.15.0 - Released on 14 November 2022 =
+
+* New: support for WordPress 6.1
+* New: support for WooCommerce 7.1
+* Update: YITH plugin framework
+* Fix: patched security vulnerability
+
+= 3.14.0 - Released on 5 October 2022 =
+
+* New: support for WooCommerce 7.0
+* Update: YITH plugin framework
+
+= 3.13.0 - Released on 20 September 2022 =
+
+* New: support for WooCommerce 6.9
+* Update: YITH plugin framework
+
+= 3.12.0 - Released on 4 August 2022 =
+
+* New: support for WooCommerce 6.8
+* Update: YITH plugin framework
+
+= 3.11.0 - Released on 11 July 2022 =
+
+* New: support for WooCommerce 6.7
+* Update: YITH plugin framework
+
+= 3.10.0 - Released on 19 June 2022 =
+
+* New: support for WooCommerce 6.6
+* Update: YITH plugin framework
+
+= 3.9.0 - Released on 16 May 2022 =
+
+* New: support for WordPress 6.0
+* New: support for WooCommerce 6.5
+* Update: YITH plugin framework
+
+= 3.8.0 - Released on 6 April 2022 =
+
+* New: support for WooCommerce 6.4
+* Update: YITH plugin framework
+
+= 3.7.0 - Released on 8 March 2022 =
+
+* New: support for WooCommerce 6.3
+* Update: YITH plugin framework
+
+= 3.6.0 - Released on 9 February 2022 =
+
+* New: support for WooCommerce 6.2
+* Update: YITH plugin framework
+
+= 3.5.0 - Released on 12 January 2022 =
+
+* New: support for WordPress 5.9
+* New: support for WooCommerce 6.1
+* Update: YITH plugin framework
+
+= 3.4.0 - Released on 21 December 2021 =
+
+* New: support for WooCommerce 6.0
+* Update: YITH plugin framework
+
+= 3.3.0 - Released on 11 November 2021 =
+
+* New: support for WooCommerce 5.9
+* Update: YITH plugin framework
+* Dev: added yith_wcwl_table_product_show_add_to_cart filter to wishlist-view-mobile.php template
+
+= 3.2.0 - Released on 13 October 2021 =
+
+* New: support for WooCommerce 5.8
+* Update: YITH plugin framework
+
+= 3.1.1 - Released on 27 September 2021 =
+
+* Update: YITH Plugin Framework
+* Fix: debug info feature removed for all logged in users
+
+= 3.1.0 - Released on 8 September 2021 =
+
+* New: support for WooCommerce 5.7
+* Update: YITH Plugin Framework
+* Tweak: enforcing a more strict nonce verification
+* Fix: use absolute URL in 'Remove from Wishlist' anchors, to avoid problems when template is loaded via AJAX
+* Dev: added yith_wcwl_plugin_icons filter, to allow third party add custom icons (thanks to swallow2603)
+
+= 3.0.25 - Released on 5 August 2021 =
+
+* New: support for WooCommerce 5.6
+* New: support for WordPress 5.8
+* Update: YITH Plugin Framework
+
+= 3.0.23 - Released on 18 June 2021 =
+
+* New: support for WooCommerce 5.4
+* Update: YITH plugin framework
+* Fix: filters to alter resources dependencies not actually affecting assets loaded in the page (thanks to deothemes)
+* Fix: better support for wishlist page with non-standard characters in slug
+
+= 3.0.22 - Released on 17 May 2021 =
+
+* New: support for WooCommerce 5.3
+* Update: YITH plugin framework
+* Tweak: use share link title for WhatsApp sharing link too
+* Tweak: enqueue plugin scripts only when needed
+* Fix: visibility param for wishlist queries not working correctly
+* Fix: generic selectors used at found_variations (thanks to vivik93)
+
+= 3.0.21 - Released on 21 April 2021 =
+
+* New: support for WooCommerce 5.2
+* New: added no-robots headers for add_to_wishlist url (thanks to brix720)
+* Update: YITH plugin framework
+* Tweak: code refactoring according to PHPCS
+* Fix: avoid setting session_id, until guest performs any edit operation over the lists
+* Fix: removed deprecated unbind from scripts
+* Dev: added yith_wcwl_main_style_deps filter to allow devs remove unnecessary deps
+* Dev: added yith_wcwl_custom_icon_alt and yith_wcwl_custom_width filters, to allow dev customize ATW custom icon
+
+= 3.0.20 - Released on 22 February 2021 =
+
+* New: support for WordPress 5.7
+* New: support for WooCommerce 5.1
+* Update: YITH plugin framework
+* Fix: wrong data type for item insert query (thanks to jonatanmenendez)
+* Dev: added new yith_wcwl_get_wishlist_on_remove filter
+
+= 3.0.19 - Released on 18 February 2021 =
+
+* New: support for WooCommerce 5.0
+* Update: YITH plugin framework
+* Tweak: added transient for hidden products
+* Dev: fixed issue when unchecking all products in wishlist page
+* Dev: added yith_wcwl_mobile_media_query filter
+* Dev: added new filters yith_wcwl_remove_after_add_to_cart and yith_wcwl_allow_remove_after_add_to_cart
+
+= 3.0.18 - Released on 13 January 2021 =
+
+* New: support for WooCommerce 4.9
+* Update: plugin framework
+* Tweak: improved product name sanitization on wishlist template
+* Dev: added fifth parameter for yith_wcwl_add_to_wishlist_button_html filter
+
+= 3.0.17 - Released on 11 December 2020 =
+
+* New: support for WooCommerce 4.8
+* Update: plugin framework
+* Update: Spanish translation
+* Tweak: added rel="noopener" attribute to sharing links (thanks to onetimelord)
+* Tweak: avoid slugs that overflow column width
+* Tweak: changed set of default columns for wishlist table
+* Tweak: improved style for Edit Title form in wishlist page
+* Fix: prevent load_fragments ajax call when no fragment is found for current page (thanks to powernic)
+* Fix: correctly sanitize fragments options
+
+= 3.0.16 - Released on 10 November 2020 =
+
+* New: support for WordPress 5.6
+* New: support for WooCommerce 4.7
+* New: possibility to update plugin via WP-CLI
+* Update: plugin framework
+* Tweak: default wishlist sorting now places last added item as heading item
+* Fix: avoid using localized string as param name for bulk action on wishlists table
+* Dev: added yith_wcwl_reload_on_found_variation filter to allow dev programmatically disable ATW reload on found_variation
+* Dev: removed deprecated .ready method from scripts
+
+= 3.0.15 - Released on 16 October 2020 =
+
+* New: support for WooCommerce 4.6
+* Update: plugin framework
+* Tweak: return product price as float in item class
+* Fix: prevent possible fatal error when printing ATW button
+* Fix: original price being sent to database as int instead of float
+* Dev: added new filter yith_wcwl_set_session_cookie
+* Dev: added new filter yith_wcwl_privacy_value
+* Dev: added new parameter to yith_wcwl_{privacy}_wishlist_visibility filter
+
+= 3.0.14 - Released on 19 September 2020 =
+
+* New: support for WooCommerce 4.5
+* Update: plugin framework
+* Tweak: filter fragments to update only visible ATW when reset_data js event occurs
+* Tweak: added error message when trying to add variable products to cart
+* Fix: issue with cart redirect when using YITH WCCL
+
+= 3.0.13 - Released on 17 August 2020 =
+
+* Fix: moved check over Ajax Loading option on first wishlist init only, to avoid problems when dynamically loading ATW on variable products
+
+= 3.0.12 - Released on 14 August 2020 =
+
+* New: support for WordPress 5.5
+* New: support for WooCommerce 4.4
+* New: support for Polylang PRO
+* New: load correct Add to Wishlist (ATW) template for selected variation, and refresh it when changing variations on product page
+* Update: plugin framework
+* Fix: upsells are now correctly identified as loop by wishlist
+* Fix: icon select at backend showing [Object object]
+* Fix: changed fragments indexes to work with a greater set of configurations
+* Fix: notice when using custom icons for ATW buttons
+* Dev: added new filter yith_wcwl_fragments_index_glue
+
+= 3.0.11 - Released on 8 Jun 2020 =
+
+* New: support for WooCommerce 4.2
+* Update: plugin framework
+* Tweak: added WordPress among blocked bot user agents
+* Tweak: make sure to finalize session when possible
+* Tweak: added link to product in wishlist mobile template
+* Fix: Prevent error if default wishlist doesn't exists
+* Fix: correctly applied yith_wcwl_is_wishlist_responsive filter to yith_wcwl_is_mobile function
+* Fix: avoid to use cache that cannot be invalidated (stop caching queries results, use cache for user wishlists)
+* Fix: clear_caches method wasnt properly cleaning cache for guest users
+* Dev: added yith_wcwl_add_to_wishlist_icon_html filter
+* Dev: added yith_wcwl_add_to_wishlist_heading_icon_html filter
+* Dev: added yith_wcwl_add_to_wishlist_data trigger, to allow third party code change data submitted with ATW ajax call
+
+= 3.0.10 - Released on 7 May 2020 =
+
+* New: support for WooCommerce 4.1
+* New: prevent some UserAgents from triggering wishlist handling (avoid spam)
+* New: added minor css fixes for Storefront theme
+* Update: plugin framework
+* Tweak: review add process, to avoid unnecessary items update
+* Tweak: improved localized date on wishlist table
+* Tweak: added wishlist as gutenberg block in new wishlist page
+* Tweak: added "Wishlist page" post status
+* Tweak: added new check to avoid "Cannot read property contains of undefined" error
+* Tweak: added search box to All Wishlist view
+* Fix: show remove button on list mobile when at least one of the two buttons is shown on desktop
+* Fix: fatal error on empty wishlist page
+* Dev: added yith_wcwl_is_wishlist_responsive filter, to allow developers disable responsive behaviour for the wishlist
+* Dev: added yith_wcwl_generated_default_wishlist action
+* Dev: added yith_wcwl_default_wishlist filter
+* Dev: added yith_wcwl_add_notice wrapper function, to avoid possible fatal errors when calling wc_add_notice
+
+= 3.0.9 - Released on 9 March 2020 =
 
 * Tweak: use wp_kses_post instead of esc_html for browse wishlist text
 * Update: plugin framework
 
-= 3.0.8 - Released on 04 March 2020 =
+= 3.0.8 - Released on 4 March 2020 =
 
 * Tweak: use wp_kses_post sanitization instead of esc_html for button labels to allow developers to add HTML to them
 * Tweak: minor improvements for OceanWP theme style
 * Fix: notice on empty wishlist page (thanks to ashimhastech)
 
-= 3.0.7 - Released on 03 March 2020 =
+= 3.0.7 - Released on 3 March 2020 =
 
 * New: support for WordPress 5.4
 * New: support for WooCommerce 4.0
@@ -142,7 +391,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Dev: new actions on wishlist-view.php template (thanks to Jory)
 * Dev: added .editorconfig (thanks to Jory)
 
-= 3.0.6 – Released on 04 February 2020 =
+= 3.0.6 – Released on 4 February 2020 =
 
 * Tweak: avoid redirect for guest users if wishlist page is set to my-account
 * Tweak: minor improvements to localization
@@ -199,7 +448,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Update: language files
 * Tweak: restored global $yith_wcwl
 
-= 3.0.0 - Released on 09 December 2019 =
+= 3.0.0 - Released on 9 December 2019 =
 
 * New: option to show Add to Wishlist button on loops
 * New: Add to Wishlist button style when placed over product image
@@ -241,7 +490,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Dev: added new yith_wcwl_product_already_in_wishlist_text_button and yith_wcwl_product_added_to_wishlist_message_button filters
 * Dev: added new yith_wcwl_out_of_stock_label and yith_wcwl_in_stock_label filters
 
-= 2.2.15 - Released on 05 November 2019  =
+= 2.2.15 - Released on 5 November 2019  =
 
 * Update: Plugin framework
 
@@ -311,7 +560,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 
 * New: updated plugin framework
 
-= 2.2.4 - Released on 04 October 2018 =
+= 2.2.4 - Released on 4 October 2018 =
 
 * New: added support to WooCoommerce 3.5
 * New: added support to WordPress 4.9.8
@@ -375,7 +624,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Fix: problem with duplicated meta
 * Fix: product created wince WC 3.0.x not being shown on wishlist
 
-= 2.1.0 - Released on 03 April 2017 =
+= 2.1.0 - Released on 3 April 2017 =
 
 * New: WooCommerce 3.0-RC2 compatibility
 * New: WordPress 4.7.3 compatibility
@@ -407,7 +656,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Tweak: removed description and image from facebook share link (fb doesn't allow anymore)
 * Fixed: product query (GROUP By and LIMIT statement conflicting)
 
-= 2.0.15 - Released on 04 April 2016 =
+= 2.0.15 - Released on 4 April 2016 =
 
 * Added: filter yith_wcwl_is_product_in_wishlist to choose whether a product is in wishlist or not
 * Added: filter yith_wcwl_cookie_expiration to set default wishlist cookie expiration time in seconds
@@ -506,7 +755,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Fixed: Escaped add_query_arg() and remove_query_arg()
 * Removed: use of pretty permalinks if WPML enabled
 
-= 2.0.6 - Released on 08 April 2015 =
+= 2.0.6 - Released on 8 April 2015 =
 
 * Added: system to overwrite wishlist js
 * Added: trailingslashit() to wishlist permalink
@@ -525,7 +774,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Tweak: added wishlist table id to .load(), to update only that part of template
 * Fixed: yith_wcwl_locate_template causing 500 Internal Server Error
 
-= 2.0.4 - Released on 04 March 2015 =
+= 2.0.4 - Released on 4 March 2015 =
 
 * Added: Options for browse wishlist/already in wishlist/product added strings
 * Added: rel nofollow to add to wishlist button
@@ -563,7 +812,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Updated: Plugin core framework
 
 
-= 1.1.7 - Released on 03 December 2014 =
+= 1.1.7 - Released on 3 December 2014 =
 
 * Added: Support to WooCommerce Endpoints (@use yit_wcwl_add_to_cart_redirect_url filter)
 * Added: Filter to shortcode html
@@ -584,7 +833,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Fixed: wrong string for inline js on remove link
 * Fixed: wrong string for inline js on add to cart link
 
-= 1.1.3 - Released on 05 June 2014 =
+= 1.1.3 - Released on 5 June 2014 =
 
 * Added: Options Tabs Filter
 * Fixed: Various Bugs
@@ -623,7 +872,7 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 * Updated: German translation by Stephanie Schlieske
 * Fixed: Add to cart button does not appear if the product is out of stock
 
-= 1.0.4 - Released on 04 September 2013 =
+= 1.0.4 - Released on 4 September 2013 =
 
 * Added: partial Ukrainian translation
 * Added: complete German translation. Thanks to Stephanie Schliesk

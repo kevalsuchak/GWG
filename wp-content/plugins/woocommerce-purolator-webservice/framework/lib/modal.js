@@ -1,5 +1,5 @@
+"use strict";
 jQuery( function ( $ ) {
-	
 	
 	/**
 	 * Attaches the event handler for .purowebservice_iframe_modal.click

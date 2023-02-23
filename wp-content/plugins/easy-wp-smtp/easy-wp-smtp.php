@@ -1,10 +1,12 @@
 <?php
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 /*
 Plugin Name: Easy WP SMTP
-Version: 1.3.9.2
-Plugin URI: https://wp-ecommerce.net/easy-wordpress-smtp-send-emails-from-your-wordpress-site-using-a-smtp-server-2197
-Author: wpecommerce, alexanderfoxc
-Author URI: https://wp-ecommerce.net/
+Version: 1.5.3
+Plugin URI: https://easywpsmtp.com/
+Author: Easy WP SMTP team
+Author URI: https://easywpsmtp.com/
 Description: Send email via SMTP from your WordPress Blog
 Text Domain: easy-wp-smtp
 Domain Path: /languages
@@ -12,11 +14,15 @@ Domain Path: /languages
 
 //Prefix/Slug - swpsmtp
 
+define( 'EasyWPSMTP_PLUGIN_VERSION', '1.5.3' );
+define( 'EasyWPSMTP_PLUGIN_FILE', __FILE__ );
+
 class EasyWPSMTP {
 
 	public $opts;
 	public $plugin_file;
-	protected static $instance = null;
+	protected static $instance   = null;
+	public static $reset_log_str = "Easy WP SMTP debug log file\r\n\r\n";
 
 	public function __construct() {
 		$this->opts        = get_option( 'swpsmtp_options' );
@@ -29,13 +35,23 @@ class EasyWPSMTP {
 		add_action( 'phpmailer_init', array( $this, 'init_smtp' ), 999 );
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
 
+		if ( ! empty( $this->opts['smtp_settings']['enable_debug'] ) ) {
+			add_action( 'wp_mail_failed', array( $this, 'wp_mail_failed' ) );
+		}
+
 		if ( is_admin() && ! ( defined( 'DOING_AJAX' ) && DOING_AJAX ) ) {
 			require_once 'class-easywpsmtp-admin.php';
 			register_activation_hook( __FILE__, array( $this, 'activate' ) );
+			register_deactivation_hook( __FILE__, array( $this, 'deactivate' ) );
 			register_uninstall_hook( __FILE__, 'swpsmtp_uninstall' );
 			add_filter( 'plugin_action_links', array( $this, 'plugin_action_links' ), 10, 2 );
 			add_filter( 'plugin_row_meta', array( $this, 'register_plugin_links' ), 10, 2 );
 			add_action( 'admin_notices', array( $this, 'admin_notices' ) );
+
+			// Set plugin activation time for all installs.
+			if ( empty( get_option( 'easy_wp_smtp_activated_time' ) ) ) {
+				add_option( 'easy_wp_smtp_activated_time', time() );
+			}
 		}
 	}
 
@@ -56,8 +72,32 @@ class EasyWPSMTP {
 					'To: ' . $args['to'] . '; Subject: ' . $args['subject'] . "\r\n" .
 					"------------------------------------------------------------------------------------------------------\r\n\r\n"
 			);
+			return $args;
 		}
+
+		if ( ! empty( $this->opts['smtp_settings']['enable_debug'] ) ) {
+			//Check if the "to" field has multiple emails in an array.
+			$to_address = "";
+			if ( !empty( $args['to'] ) ) {
+				$to_address = is_array( $args['to'] ) ? implode( ' ; ', $args['to'] ) : $args['to'];
+			}
+			//Prepare the debug logging line
+	$line = sprintf(
+	'Headers: %s, To: %s, Subject: %s',
+	! empty( $args['headers'] && is_array( $args['headers'] ) ) ? implode( ' | ', $args['headers'] ) : '',
+	! empty( $args['to'] ) ? $to_address : '',
+	! empty( $args['subject'] ) ? $args['subject'] : ''
+);
+$this->log( $line . "\r\n" );
+}
+
 		return $args;
+	}
+
+	public function wp_mail_failed( $wp_error ) {
+		if ( ! empty( $wp_error->errors ) && ! empty( $wp_error->errors['wp_mail_failed'] ) && is_array( $wp_error->errors['wp_mail_failed'] ) ) {
+			$this->log( '*** ' . implode( ' | ', $wp_error->errors['wp_mail_failed'] ) . " ***\r\n" );
+		}
 	}
 
 	public function init_smtp( &$phpmailer ) {
@@ -97,8 +137,34 @@ class EasyWPSMTP {
 		//set ReplyTo option if needed
 		//this should be set before SetFrom, otherwise might be ignored
 		if ( ! empty( $this->opts['reply_to_email'] ) ) {
-			$phpmailer->AddReplyTo( $this->opts['reply_to_email'], $from_name );
+			if ( isset( $this->opts['sub_mode'] ) && 1 === $this->opts['sub_mode'] ) {
+				if ( count( $phpmailer->getReplyToAddresses() ) >= 1 ) {
+					// Substitute from_email_field with reply_to_email
+					if ( array_key_exists( $this->opts['from_email_field'], $phpmailer->getReplyToAddresses() ) ) {
+						$reply_to_emails = $phpmailer->getReplyToAddresses();
+						unset( $reply_to_emails[ $this->opts['from_email_field'] ] );
+						$phpmailer->clearReplyTos();
+						foreach ( $reply_to_emails as $reply_to_email => $reply_to_name ) {
+							$phpmailer->AddReplyTo( $reply_to_email, $reply_to_name );
+						}
+						$phpmailer->AddReplyTo( $this->opts['reply_to_email'], $from_name );
+					}
+				} else { // Reply-to array is empty so add reply_to_email
+					$phpmailer->AddReplyTo( $this->opts['reply_to_email'], $from_name );
+				}
+			} else { // Default behaviour
+				$phpmailer->AddReplyTo( $this->opts['reply_to_email'], $from_name );
+			}
 		}
+
+		if ( ! empty( $this->opts['bcc_email'] ) ) {
+				$bcc_emails = explode( ',', $this->opts['bcc_email'] );
+			foreach ( $bcc_emails as $bcc_email ) {
+						$bcc_email = trim( $bcc_email );
+						$phpmailer->AddBcc( $bcc_email );
+			}
+		}
+
 		// let's see if we have email ignore list populated
 		if ( isset( $this->opts['email_ignore_list'] ) && ! empty( $this->opts['email_ignore_list'] ) ) {
 			$emails_arr  = explode( ',', $this->opts['email_ignore_list'] );
@@ -131,6 +197,7 @@ class EasyWPSMTP {
 		$phpmailer->Port = $this->opts['smtp_settings']['port'];
 
 		/* If we're using smtp auth, set the username & password */
+		$phpmailer->SMTPAuth = false;
 		if ( 'yes' === $this->opts['smtp_settings']['autentication'] ) {
 			$phpmailer->SMTPAuth = true;
 			$phpmailer->Username = $this->opts['smtp_settings']['username'];
@@ -150,12 +217,6 @@ class EasyWPSMTP {
 			);
 		}
 
-		if ( isset( $this->opts['smtp_settings']['enable_debug'] ) && $this->opts['smtp_settings']['enable_debug'] ) {
-			$phpmailer->Debugoutput = function ( $str, $level ) {
-				$this->log( $str );
-			};
-			$phpmailer->SMTPDebug   = 1;
-		}
 		//set reasonable timeout
 		$phpmailer->Timeout = 10;
 	}
@@ -166,8 +227,17 @@ class EasyWPSMTP {
 			return false;
 		}
 
-		require_once ABSPATH . WPINC . '/class-phpmailer.php';
-		$mail = new PHPMailer( true );
+		global $wp_version;
+
+		if ( version_compare( $wp_version, '5.4.99' ) > 0 ) {
+			require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
+			require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
+			require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
+			$mail = new PHPMailer( true );
+		} else {
+			require_once ABSPATH . WPINC . '/class-phpmailer.php';
+			$mail = new \PHPMailer( true );
+		}
 
 		try {
 
@@ -212,9 +282,21 @@ class EasyWPSMTP {
 			/* Set the other options */
 			$mail->Host = $this->opts['smtp_settings']['host'];
 			$mail->Port = $this->opts['smtp_settings']['port'];
+
+			//Add reply-to if set in settings.
 			if ( ! empty( $this->opts['reply_to_email'] ) ) {
 				$mail->AddReplyTo( $this->opts['reply_to_email'], $from_name );
 			}
+
+			//Add BCC if set in settings.
+			if ( ! empty( $this->opts['bcc_email'] ) ) {
+				$bcc_emails = explode( ',', $this->opts['bcc_email'] );
+				foreach ( $bcc_emails as $bcc_email ) {
+					$bcc_email = trim( $bcc_email );
+					$mail->AddBcc( $bcc_email );
+				}
+			}
+
 			$mail->SetFrom( $from_email, $from_name );
 			//This should set Return-Path header for servers that are not properly handling it, but needs testing first
 			//$mail->Sender		 = $mail->From;
@@ -235,7 +317,9 @@ class EasyWPSMTP {
 			$mail->Send();
 			$mail->ClearAddresses();
 			$mail->ClearAllRecipients();
-		} catch ( Exception $e ) {
+		} catch ( \Exception $e ) {
+			$ret['error'] = $mail->ErrorInfo;
+		} catch ( \Throwable $e ) {
 			$ret['error'] = $mail->ErrorInfo;
 		}
 
@@ -245,6 +329,12 @@ class EasyWPSMTP {
 	}
 
 	public function admin_init() {
+
+		// Require and initialize the User Feedback functionality.
+		require_once 'inc/UserFeedback.php';
+
+		( new UserFeedback() )->init();
+
 		if ( current_user_can( 'manage_options' ) ) {
 			if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
 				add_action( 'wp_ajax_swpsmtp_clear_log', array( $this, 'clear_log' ) );
@@ -253,92 +343,26 @@ class EasyWPSMTP {
 			//view log file
 			if ( isset( $_GET['swpsmtp_action'] ) ) {
 				if ( 'view_log' === $_GET['swpsmtp_action'] ) {
-					$log_file_name = $this->opts['smtp_settings']['log_file_name'];
-					if ( ! file_exists( plugin_dir_path( __FILE__ ) . $log_file_name ) ) {
-						if ( $this->log( "Easy WP SMTP debug log file\r\n\r\n" ) === false ) {
-							wp_die( esc_html( sprintf( 'Can\'t write to log file. Check if plugin directory (%s) is writeable.', plugin_dir_path( __FILE__ ) ) ) );
+					$log_file_root_path = $this->get_log_file_root_path();
+					$log_file_name = isset( $this->opts['smtp_settings']['log_file_name'] ) ? $this->opts['smtp_settings']['log_file_name'] : '';
+
+					if ( empty( $log_file_name ) ) {
+						//Nothing in the log file yet so nothing to show.
+						wp_die( 'Nothing in the log file yet.' );
+					}
+
+					if ( ! file_exists( $log_file_root_path . $log_file_name ) ) {
+						if ( $this->log( self::$reset_log_str ) === false ) {
+							wp_die( esc_html( sprintf( 'Can\'t write to log file. Check if plugin directory (%s) is writeable.', $log_file_root_path ) ) );
 						};
 					}
-					$logfile = fopen( plugin_dir_path( __FILE__ ) . $log_file_name, 'rb' ); //phpcs:ignore
+					$logfile = fopen( $log_file_root_path . $log_file_name, 'rb' ); //phpcs:ignore
 					if ( ! $logfile ) {
 						wp_die( 'Can\'t open log file.' );
 					}
 					header( 'Content-Type: text/plain' );
 					fpassthru( $logfile );
 					die;
-				}
-			}
-
-			//check if this is export settings request
-			$is_export_settings = filter_input( INPUT_POST, 'swpsmtp_export_settings', FILTER_SANITIZE_NUMBER_INT );
-			if ( $is_export_settings ) {
-				check_admin_referer( 'easy_wp_smtp_export_settings', 'easy_wp_smtp_export_settings_nonce' );
-				$data                           = array();
-				$opts                           = get_option( 'swpsmtp_options', array() );
-				$data['swpsmtp_options']        = $opts;
-				$swpsmtp_pass_encrypted         = get_option( 'swpsmtp_pass_encrypted', false );
-				$data['swpsmtp_pass_encrypted'] = $swpsmtp_pass_encrypted;
-				if ( $swpsmtp_pass_encrypted ) {
-					$swpsmtp_enc_key         = get_option( 'swpsmtp_enc_key', false );
-					$data['swpsmtp_enc_key'] = $swpsmtp_enc_key;
-				}
-				$smtp_test_mail         = get_option( 'smtp_test_mail', array() );
-				$data['smtp_test_mail'] = $smtp_test_mail;
-				$out                    = array();
-				$out['data']            = wp_json_encode( $data );
-				$out['ver']             = 2;
-				$out['checksum']        = md5( $out['data'] );
-
-				$filename = 'easy_wp_smtp_settings.json';
-				header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-				header( 'Content-Type: application/json' );
-				echo wp_json_encode( $out );
-				exit;
-			}
-
-			$is_import_settings = filter_input( INPUT_POST, 'swpsmtp_import_settings', FILTER_SANITIZE_NUMBER_INT );
-			if ( $is_import_settings ) {
-				check_admin_referer( 'easy_wp_smtp_import_settings', 'easy_wp_smtp_import_settings_nonce' );
-				$err_msg = __( 'Error occurred during settings import', 'easy-wp-smtp' );
-				if ( empty( $_FILES['swpsmtp_import_settings_file'] ) ) {
-					echo esc_html( $err_msg );
-					wp_die();
-				}
-				$in_raw = file_get_contents( $_FILES['swpsmtp_import_settings_file']['tmp_name'] ); //phpcs:ignore
-				try {
-					$in = json_decode( $in_raw, true );
-					if ( json_last_error() !== 0 ) {
-						$in = unserialize( $in_raw ); //phpcs:ignore
-					}
-					if ( empty( $in['data'] ) ) {
-						echo esc_html( $err_msg );
-						wp_die();
-					}
-					if ( empty( $in['checksum'] ) ) {
-						echo esc_html( $err_msg );
-						wp_die();
-					}
-					if ( md5( $in['data'] ) !== $in['checksum'] ) {
-						echo esc_html( $err_msg );
-						wp_die();
-					}
-					$data = json_decode( $in['data'], true );
-					if ( json_last_error() !== 0 ) {
-						$data = unserialize( $in['data'] ); //phpcs:ignore
-					}
-					update_option( 'swpsmtp_options', $data['swpsmtp_options'] );
-					update_option( 'swpsmtp_pass_encrypted', $data['swpsmtp_pass_encrypted'] );
-					if ( $data['swpsmtp_pass_encrypted'] ) {
-						update_option( 'swpsmtp_enc_key', $data['swpsmtp_enc_key'] );
-					}
-					update_option( 'smtp_test_mail', $data['smtp_test_mail'] );
-					set_transient( 'easy_wp_smtp_settings_import_success', true, 60 * 60 );
-					$url = admin_url() . 'options-general.php?page=swpsmtp_settings';
-					wp_safe_redirect( $url );
-					exit;
-				} catch ( Exception $ex ) {
-					echo esc_html( $err_msg );
-					wp_die();
 				}
 			}
 		}
@@ -350,23 +374,23 @@ class EasyWPSMTP {
 			?>
 		<div class="error">
 			<p>
-                            <?php
-                            printf( __( 'Please configure your SMTP credentials in the <a href="%s">settings menu</a> in order to send email using Easy WP SMTP plugin.', 'easy-wp-smtp' ), esc_url( $settings_url ) );
-                            ?>
+							<?php // translators: %s URL to the plugin's settings page.
+							printf( __( 'Please configure your SMTP credentials in the <a href="%s">settings menu</a> in order to send email using Easy WP SMTP plugin.', 'easy-wp-smtp' ), esc_url( $settings_url ) );
+							?>
 			</p>
 		</div>
 			<?php
 		}
+	}
 
-		$settings_import_notice = get_transient( 'easy_wp_smtp_settings_import_success' );
-		if ( $settings_import_notice ) {
-			delete_transient( 'easy_wp_smtp_settings_import_success' );
-			?>
-		<div class="updated">
-			<p><?php echo esc_html( __( 'Settings have been imported successfully.', 'easy-wp-smtp' ) ); ?></p>
-		</div>
-			<?php
-		}
+	public function get_log_file_path() {
+		$log_file_name = 'logs' . DIRECTORY_SEPARATOR . '.' . uniqid( '', true ) . '.txt';
+		$log_file_name = apply_filters( 'swpsmtp_log_file_path_override', $log_file_name );
+		return $log_file_name;
+	}
+
+	private function get_log_file_root_path() {
+		return apply_filters( 'easy_wp_mail_get_log_file_root_path', plugin_dir_path( __FILE__ ) );
 	}
 
 	public function clear_log() {
@@ -374,7 +398,7 @@ class EasyWPSMTP {
 			echo esc_html( __( 'Nonce check failed.', 'easy-wp-smtp' ) );
 			exit;
 		};
-		if ( $this->log( "Easy WP SMTP debug log file\r\n\r\n", true ) !== false ) {
+		if ( $this->log( self::$reset_log_str, true ) !== false ) {
 			echo '1';
 		} else {
 			echo esc_html( __( "Can't clear log - file is not writeable.", 'easy-wp-smtp' ) );
@@ -383,16 +407,29 @@ class EasyWPSMTP {
 	}
 
 	public function log( $str, $overwrite = false ) {
-		if ( isset( $this->opts['smtp_settings']['log_file_name'] ) ) {
-			$log_file_name = $this->opts['smtp_settings']['log_file_name'];
-		} else {
-			// let's generate log file name
-			$log_file_name                                = uniqid() . '_debug_log.txt';
-			$this->opts['smtp_settings']['log_file_name'] = $log_file_name;
-			update_option( 'swpsmtp_options', $this->opts );
-			file_put_contents( plugin_dir_path( __FILE__ ) . $log_file_name, "Easy WP SMTP debug log file\r\n\r\n" ); //phpcs:ignore
+		try {
+			$log_file_root_path = $this->get_log_file_root_path();
+			$log_file_name = '';
+			if ( isset( $this->opts['smtp_settings']['log_file_name'] ) ) {
+				$log_file_name = $this->opts['smtp_settings']['log_file_name'];
+			}
+			if ( empty( $log_file_name ) || $overwrite ) {
+				if ( ! empty( $log_file_name ) && file_exists( $log_file_root_path . $log_file_name ) ) {
+					unlink( $log_file_root_path . $log_file_name );
+				}
+				$log_file_name = $this->get_log_file_path();
+
+				$this->opts['smtp_settings']['log_file_name'] = $log_file_name;
+				update_option( 'swpsmtp_options', $this->opts );
+				file_put_contents( $log_file_root_path . $log_file_name, self::$reset_log_str ); //phpcs:ignore
+			}
+                        //Timestamp the log output
+                        $str = '[' . date( 'm/d/Y g:i:s A' ) . '] - ' . $str;
+                        //Write to the log file
+                        return ( file_put_contents( $log_file_root_path . $log_file_name, $str, ( ! $overwrite ? FILE_APPEND : 0 ) ) ); //phpcs:ignore
+		} catch ( \Exception $e ) {
+			return false;
 		}
-		return ( file_put_contents( plugin_dir_path( __FILE__ ) . $log_file_name, $str, ( ! $overwrite ? FILE_APPEND : 0 ) ) ); //phpcs:ignore
 	}
 
 	public function plugin_action_links( $links, $file ) {
@@ -518,6 +555,7 @@ class EasyWPSMTP {
 			'from_email_field'        => '',
 			'from_name_field'         => '',
 			'force_from_name_replace' => 0,
+			'sub_mode'                => 0,
 			'smtp_settings'           => array(
 				'host'            => 'smtp.example.com',
 				'type_encryption' => 'none',
@@ -533,6 +571,8 @@ class EasyWPSMTP {
 			$this->opts = $swpsmtp_options_default;
 		}
 		$this->opts = array_merge( $swpsmtp_options_default, $this->opts );
+		// reset log file
+		$this->log( self::$reset_log_str, true );
 		update_option( 'swpsmtp_options', $this->opts, 'yes' );
 		//add current domain to allowed domains list
 		if ( ! isset( $this->opts['allowed_domains'] ) ) {
@@ -561,6 +601,11 @@ class EasyWPSMTP {
 		}
 	}
 
+	public function deactivate() {
+		// reset log file
+		$this->log( self::$reset_log_str, true );
+	}
+
 	public function self_destruct_handler() {
 		$err_msg = __( 'Please refresh the page and try again.', 'easy-wp-smtp' );
 		$trans   = get_transient( 'easy_wp_smtp_sd_code' );
@@ -568,11 +613,12 @@ class EasyWPSMTP {
 			echo esc_html( $err_msg );
 			exit;
 		}
-		$sd_code = filter_input( INPUT_POST, 'sd_code', FILTER_SANITIZE_STRING );
+                $sd_code = isset( $_POST['sd_code'] ) ? sanitize_text_field( stripslashes ( $_POST['sd_code'] ) ) : '';
 		if ( $trans !== $sd_code ) {
 			echo esc_html( $err_msg );
 			exit;
 		}
+		$this->log( self::$reset_log_str, true );
 		delete_site_option( 'swpsmtp_options' );
 		delete_option( 'swpsmtp_options' );
 		delete_site_option( 'smtp_test_mail' );

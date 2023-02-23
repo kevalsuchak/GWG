@@ -6,7 +6,7 @@
  * @version 3.0.0
  */
 
-jQuery( document ).ready( function( $ ) {
+jQuery( function( $ ) {
 
     /* === CUSTOM DEPENDENCIES HANDLER === */
 
@@ -164,7 +164,7 @@ jQuery( document ).ready( function( $ ) {
                         return;
                     }
 
-                    if( field.is( 'select' ) && ! field.find( 'option[value="' + v + '"]' ).length ){
+                    if( field.is( 'select' ) && v && ! field.find( 'option[value="' + v + '"]' ).length ){
                         field.append( '<option value="' + v + '" selected="selected">' + v + ' </option>' );
                     }
                     else {
@@ -292,7 +292,7 @@ jQuery( document ).ready( function( $ ) {
             }
 
             updatePreviewXHR = $.ajax( {
-                url: ajaxurl + '?action=preview_promotion_email',
+                url: ajaxurl + '?action=preview_promotion_email&_wpnonce=' + yith_wcwl.nonce.preview_promotion_email,
                 data: modal.find('form').serialize(),
                 method: 'POST',
                 beforeSend: function(){
@@ -316,15 +316,15 @@ jQuery( document ).ready( function( $ ) {
             return {
                 template: 'yith-wcwl-promotion-wizard',
                 template_data: function( el ){
-                    var data;
+                    var data = el.data( 'draft' );
 
-                    if( el.hasClass( 'restore-draft' ) ) {
-                        data = el.data( 'draft' );
-                    }
-                    else{
+                    if( ! data ) {
                         data = $.extend( data, {
-                            product_id: el.data('product_id'),
-                            user_id   : el.data('user_id')
+                            product_id  : el.data('product_id'),
+                            user_id     : el.data('user_id'),
+                            content_html: yith_wcwl.promotion.content_html,
+                            content_text: yith_wcwl.promotion.content_html,
+                            coupon      : false,
                         } );
                     }
 
@@ -350,7 +350,7 @@ jQuery( document ).ready( function( $ ) {
                         }
 
                         $.ajax({
-                            url: ajaxurl + '?action=calculate_promotion_email_receivers',
+                            url: ajaxurl + '?action=calculate_promotion_email_receivers&_wpnonce=' + yith_wcwl.nonce.calculate_promotion_email_receivers,
                             data: modal.find('form').serialize(),
                             method: 'post',
                             beforeSend: function(){
@@ -485,8 +485,7 @@ jQuery( document ).ready( function( $ ) {
             };
 
         t.select2({
-            templateResult: renderOption,
-            templateSelection: renderOption
+            templateResult: renderOption
         });
     } );
 
@@ -725,6 +724,15 @@ jQuery( document ).ready( function( $ ) {
         '#woocommerce_yith_wcwl_on_sale_item_settings\\[content_text\\]'
     ], function(){
         return ( 'multipart' === on_sale_item_mail_type.val() || 'plain' === on_sale_item_mail_type.val() ) && isChecked( on_sale_item_mail_enabled )
+    } );
+
+    /* === DATEPICKER === */
+
+    // commissions filter
+    $( ".date-picker-field, .date-picker" ).datepicker ({
+        dateFormat: "yy-mm-dd",
+        numberOfMonths: 1,
+        showButtonPanel: true
     } );
 
     /* === TOGGLE BOX HANDLING === */

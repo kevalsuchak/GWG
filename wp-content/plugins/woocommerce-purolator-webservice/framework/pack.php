@@ -12,6 +12,7 @@
  * @link http://www.zahidgurbuz.com/yayinlar/An%20Efficient%20Algorithm%20for%203D%20Rectangular%20Box%20Packing.pdf
  *
  * Copyright (C) 2012 Maarten de Boer
+ * Copyright (C) 2013-2022 Jamez Picard
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
  *
@@ -32,6 +33,9 @@ class purowebservice_pack {
 	
 	/** @var array $container_dimensions Current container dimensions */
 	private $container_dimensions = null;
+
+    /** @var array $container_box Provided container */
+	private $container_box = null;
 	
 	/** @var bool $container_preset Container dimensions preset */
 	private $container_preset = false;
@@ -73,6 +77,7 @@ class purowebservice_pack {
 			$this->packed_boxes = array();
 			$this->level = -1;
 			$this->container_dimensions = null;
+            $this->container_preset = false;
 			
 			// Calculate container size
 			if(!is_array($container) || $container == null) {
@@ -83,7 +88,7 @@ class purowebservice_pack {
 				if(!array_key_exists('length', $container) || !array_key_exists('width', $container)) {
 						throw new InvalidArgumentException("Pack function only accepts array with (length, width) as argument for \$container");
 				}
-			
+                $this->container_box = $container;
 				$this->container_preset = true;
 				$this->container_dimensions['length'] = $container['length'];
 				$this->container_dimensions['width'] = $container['width'];
@@ -95,13 +100,13 @@ class purowebservice_pack {
 			}
 			
 			// Maximum Container size (& weight)
-			if (is_array($max)){
+			if ($max != null && is_array($max)){
 				if(!array_key_exists('height', $max) && !array_key_exists('weight', $max)) {
 					throw new InvalidArgumentException("Function _pack only accepts array (height, weight) as argument for $max");
 				}
 				$this->max_container = $max;
-				
-				if ($this->container_preset){
+
+				if ($this->container_preset && $container != null){
     				// If box/container provided, change max_container.height to the box/container's height, since this will limit it.
     				$this->max_container['height'] =  $container['height'];
 				}
@@ -788,6 +793,12 @@ class purowebservice_pack {
 	    $this->container_dimensions['weight'] += isset($box['weight']) ? $box['weight'] : 0;
 	}
 	
+    /*
+	 * Returns container as constructed.
+	 */
+    public function get_container_box() {
+        return $this->container_box;
+    }
 	
     /**
 	 * Utility function to enable debugging/diagnostics
@@ -994,6 +1005,17 @@ class purowebservice_pack {
     function rotate_box_once($box){
         // Returns a copy of the array.
         return array_merge($box, array('length'=>$box['height'], 'width'=>$box['length'], 'height'=>$box['width']));
+    }
+    
+    /**
+     * Returns if box is square
+     *
+     * @access public
+     * @param array $box box array to identify
+     */
+    public function is_box_square($box){
+        // If all sides are the same dimension
+        return (($box['length'] == $box['width'] && $box['width'] == $box['height']));
     }
 	    
 }

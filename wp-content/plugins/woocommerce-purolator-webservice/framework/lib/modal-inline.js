@@ -1,3 +1,4 @@
+"use strict";
 /**
  *  Modal / Workflow specific code
  */
@@ -12,7 +13,7 @@ jQuery( function($){
 		type : 'POST'
 	});
 	
-	// Tells Cancel button to close the modal.
+	// Cancel button to close the modal.
 	$('#btn-cancel' ).on( 'click' , parent.purowebservice_iframe_modal_close_handler );
 	
 	// Saves data on form as draft.
@@ -168,6 +169,12 @@ jQuery( function($){
 	});
 	// init
 	$('#customs_export_other_display').toggle($('#customs_export').val() == 'OTH');
+
+    $('#customs_currency').on('change', function() {
+		$('#customs_currency_conversion_display').toggle($('#customs_currency').val() != 'CAD');
+	});
+	// init
+	$('#customs_currency_conversion_display').toggle($('#customs_currency').val() != 'CAD');
 	
 	$('#form_shipment').validate({
         highlight: function(element) {
@@ -358,9 +365,13 @@ jQuery( function($){
 					if (template.data.customs_export_other){
 						$('#customs_export_other').val(template.data.customs_export_other);
 					}
+                    if (template.data.customs_currency_conversion){
+						$('#customs_currency_conversion').val(template.data.customs_currency_conversion);
+					}
 					if (template.data.customs_currency){  
 						var opt = $('#customs_currency option[value="'+template.data.customs_currency+'"]'); 
 						if (opt.length > 0) { opt.prop('selected', true); }
+                        $('#customs_currency_conversion_display').toggle(template.data.customs_currency != "CAD");
 					}
 				}
 				

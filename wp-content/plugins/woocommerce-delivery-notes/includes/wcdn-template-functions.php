@@ -200,12 +200,33 @@ function wcdn_company_logo() {
 	if ( $attachment_id ) {
 		$attachment_src = wp_get_attachment_image_src( $attachment_id, 'full', false );
 
-		// resize the image to a 1/4 of the original size to have a printing point density of about 288ppi.
+	  	// resize the image to a 1/4 of the original size to have a printing point density of about 288ppi.
 		?>
-		<img src="<?php echo esc_url( $attachment_src[0] ); ?>" width="<?php echo esc_attr( round( $attachment_src[1] / 4 ) ); ?>" height="<?php echo esc_attr( round( $attachment_src[2] / 4 ) ); ?>" alt="<?php echo esc_attr( $company ); ?>" />
+		<style>
+         /* hide mobile version by default */
+        .logo .mobile {
+         display: none;
+        }
+         /* when screen is less than 600px wide show mobile version and hide desktop */
+        @media ( max-width: 600px ) {
+         .logo .mobile {
+           display: block;
+        }
+         .logo .desktop {
+           display: none;
+       }
+     }
+       </style>
+
+      <div class="logo">
+        <img src="<?php echo esc_url( $attachment_src[0] ); ?>"  class="desktop"  width="<?php echo esc_attr( round( $attachment_src[1] / 4 ) ); ?>" height="<?php echo esc_attr( round( $attachment_src[2] / 4 ) ); ?>" alt="<?php echo esc_attr( $company ); ?>" />
+        <img src="<?php echo esc_url( $attachment_src[0] ); ?>" class="mobile" width="<?php echo esc_attr( round( $attachment_src[1] / 4 ) ); ?>" height="<?php echo esc_attr( round( $attachment_src[2] / 4 ) ); ?>" alt="<?php echo esc_attr( $company ); ?>" />
+      </div>
+		
 		<?php
+		
 	}
-}
+}  
 
 /**
  * Return default title name of Delivery Note
@@ -265,7 +286,7 @@ function wcdn_get_order_info( $order ) {
 	$wdn_order_billing_id           = ( version_compare( get_option( 'woocommerce_version' ), '3.0.0', '>=' ) ) ? $order->get_billing_email() : $order->billing_email;
 	$wdn_order_billing_phone        = ( version_compare( get_option( 'woocommerce_version' ), '3.0.0', '>=' ) ) ? $order->get_billing_phone() : $order->billing_phone;
 
-	if ( 'invoice' === wcdn_get_template_type() && ! empty( $create_invoice_number ) && 'yes' === $create_invoice_number ) {
+	if ( ( 'invoice' === wcdn_get_template_type() || 'order' === wcdn_get_template_type() ) && ! empty( $create_invoice_number ) && 'yes' === $create_invoice_number ) {
 
 		$fields['invoice_number'] = array(
 			'label' => __( 'Invoice Number', 'woocommerce-delivery-notes' ),
@@ -340,7 +361,7 @@ function wcdn_get_order_invoice_date( $order_id ) {
  * @param object $product Product Object.
  * @param object $order Order object.
  */
-function wcdn_additional_product_fields( $fields = null, $product = null, $order ) {
+function wcdn_additional_product_fields( $fields, $product, $order ) {
 	$new_fields = array();
 
 	// Stock keeping unit.
@@ -355,18 +376,12 @@ function wcdn_additional_product_fields( $fields = null, $product = null, $order
 
 /**
  * Check if a shipping address is enabled
+ * Note: In v4.6.3, we have removed this function but it throws the fatal error on printing the invoice if someone have customized the invoice and copied print-content.php file in thier theme so from v4.6.4 we need to keep this function as blank and returning true value to avoid errors when function is called.
  *
  * @param object $order Order object.
+ * @return boolean true
  */
 function wcdn_has_shipping_address( $order ) {
-	// Works only with WooCommerce 2.2 and higher.
-	if ( version_compare( WC_VERSION, '2.2.0', '>=' ) ) {
-		if ( ! wc_ship_to_billing_address_only() && $order->needs_shipping_address() && 'no' !== get_option( 'woocommerce_calc_shipping' ) ) {
-			return true;
-		} else {
-			return false;
-		}
-	}
 	return true;
 }
 
@@ -522,6 +537,7 @@ function wcdn_remove_semicolon_from_totals( $total_rows, $order ) {
  */
 function wcdn_remove_payment_method_from_totals( $total_rows, $order ) {
 	unset( $total_rows['payment_method'] );
+	unset( $total_rows['refund_0'] );
 	return $total_rows;
 }
 
@@ -609,5 +625,65 @@ function wcdn_imprint() {
 	echo wp_kses_post( wcdn_get_imprint() );
 }
 
+/**
+ * Show PIF Fileds in the invoice
+ */
+function wcdn_print_extra_fields( $item ) {
+	// Check if Product Input Field Pro is active.
+	$product_input_field_pro = 'product-input-fields-for-woocommerce-pro/product-input-fields-for-woocommerce-pro.php';
+	// Check if Product Input Field Lite is active.
+	$product_input_field     = 'product-input-fields-for-woocommerce/product-input-fields-for-woocommerce.php';
 
+	if ( ( in_array( $product_input_field_pro, apply_filters( 'active_plugins', get_option( 'active_plugins', array() ) ) ) || ( is_multisite() && array_key_exists( $product_input_field_pro, get_site_option( 'active_sitewide_plugins', array() ) ) )
+	) || ( in_array( $product_input_field, apply_filters( 'active_plugins', get_option( 'active_plugins', array() ) ) ) || ( is_multisite() && array_key_exists( $product_input_field, get_site_option( 'active_sitewide_plugins', array() ) ) )
+	) ) {
+
+		$pif_global_fields = $item->get_meta( '_alg_wc_pif_global', true );
+		$pif_local_fields  = $item->get_meta( '_alg_wc_pif_local', true );
+
+		if( $pif_global_fields ) {
+			foreach( $pif_global_fields as $pif_global_field ) {
+				$key   = $pif_global_field['title'];
+				$value = $pif_global_field['_value'];
+				?>
+				<dt><?php echo wp_kses_post( $key . ' : ' . $value ); ?> </dt>
+				<?php
+			}
+		}
+		if( $pif_local_fields ) {
+			foreach( $pif_local_fields as $pif_local_field ) {
+				$key   = $pif_local_field['title'];
+				$value = $pif_local_field['_value'];
+				?>
+				<dt><?php echo wp_kses_post( $key . ' : ' . $value ); ?> </dt>
+				<?php
+			}
+		}
+	}
+
+}
+
+/**
+ * Function to show the correct quantity on the frontend when Composite/Bundle products are there.
+ *
+ * @param int      $count Total Quantity.
+ * @param string   $type Item Type.
+ * @param WC_Order $order Order object.
+ */
+function wcdn_order_item_count( $count, $type, $order ) {
+	global $wp;
+	// Check that print button is been clicked or not.
+	if ( ! empty( $wp->query_vars['print-order'] ) ) {
+		if ( in_array( 'woocommerce-composite-products/woocommerce-composite-products.php', apply_filters( 'active_plugins', get_option( 'active_plugins', array() ) ), true ) || in_array( 'woocommerce-product-bundles/woocommerce-product-bundles.php', apply_filters( 'active_plugins', get_option( 'active_plugins', array() ) ), true ) ) {
+			if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+				$count = 0;
+				foreach ( $order->get_items() as $item ) {
+					$count += $item->get_quantity();
+				}
+			}
+		}
+	}
+	return $count;
+}
+add_filter( 'woocommerce_get_item_count', 'wcdn_order_item_count', 20, 3 );
 ?>

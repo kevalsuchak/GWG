@@ -2,9 +2,9 @@
 Contributors: akshatc, blogvault, getpantheon
 Tags: pantheon, migration
 Requires at least: 4.0
-Tested up to: 5.5
+Tested up to: 6.0
 Requires PHP: 5.4.0
-Stable tag: 4.35
+Stable tag: 4.78
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,30 @@ No, that's the beauty of this plugin. It runs on a SAAS based technology and a s
 2. Adding information to the Pantheon Migrations plugin
 
 == Changelog ==
+= 4.78 =
+* Better handling for plugin, theme infos
+* Sync Improvements
+
+= 4.69 =
+* Improved network call efficiency for site info callbacks.
+
+= 4.68 =
+* Removing use of constants for arrays for PHP 5.4 support.
+* Post type fetch improvement.
+
+= 4.65 =
+* Robust handling of requests params.
+* Callback wing versioning.
+
+= 4.62 =
+* MultiTable Sync in single callback functionality added.
+* Improved host info
+* Fixed services data fetch bug
+* Fixed account listing bug in wp-admin
+
+= 4.58 =
+* Better Handling of error message from Server on signup
+
 = 4.35 =
 * Improved scanfiles and filelist api
 

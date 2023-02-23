@@ -1,10 +1,10 @@
 	=== Print Invoice & Delivery Notes for WooCommerce ===
 
-Contributors: ashokrane, tychesoftwares, rashmim
+Contributors: ashokrane, tychesoftwares
 Donate link: https://www.paypal.me/TycheSoftwares
-Tags: packing slips, invoices, pdf, print, woocommerce
+Tags: packing slips, invoice, pdf invoice, delivery notes, woocommerce print invoice, print, pdf, invoices
 Requires at least: 4.0
-Tested up to: 5.3.2
+Tested up to: 6.1.1
 Author URI: https://www.tychesoftwares.com/
 Stable tag: trunk
 License: GPLv3 or later
@@ -237,7 +237,7 @@ add_filter( 'wcdn_order_info_fields', 'example_removed_payment_method' );
 
 =  How can I add some more fields to the order info section? =
 
-Use the `wcdn_order_info_fields` filter hook. It returns all the fields as array. Read the WooCommerce documentation to learn how you get custom checkout and order fields. Tip: To get custom meta field values you will most probably need the `get_post_meta( $order->id, 'your_meta_field_name', true);` function and of course the `your_meta_field_name`. 
+Use the `wcdn_order_info_fields` filter hook. It returns all the fields as array. Read the WooCommerce documentation to learn how you get custom checkout and order fields. Tip: To get custom meta field values you will most probably need the `get_post_meta( $order->get_id(), 'your_meta_field_name', true);` function and of course the `your_meta_field_name`. 
 
 An example that adds a 'VAT' and 'Customer Number' field to the end of the list. Paste the code in the `functions.php` file of your theme:
 
@@ -245,17 +245,17 @@ An example that adds a 'VAT' and 'Customer Number' field to the end of the list.
 function example_custom_order_fields( $fields, $order ) {
 	$new_fields = array();
 		
-	if( get_post_meta( $order->id, 'your_meta_field_name', true ) ) {
+	if( get_post_meta( $order->get_id(), 'your_meta_field_name', true ) ) {
 		$new_fields['your_meta_field_name'] = array( 
 			'label' => 'VAT',
-			'value' => get_post_meta( $order->id, 'your_meta_field_name', true )
+			'value' => get_post_meta( $order->get_id(), 'your_meta_field_name', true )
 		);
 	}
 	
-	if( get_post_meta( $order->id, 'your_meta_field_name', true ) ) {
+	if( get_post_meta( $order->get_id(), 'your_meta_field_name', true ) ) {
 		$new_fields['your_meta_field_name'] = array( 
 			'label' => 'Customer Number',
-			'value' => get_post_meta( $order->id, 'your_meta_field_name', true )
+			'value' => get_post_meta( $order->get_id(), 'your_meta_field_name', true )
 		);
 	}
 	
@@ -272,8 +272,8 @@ An example that adds a 40px large product image. Paste the code in the `function
 
 `
 function example_product_image( $product ) {	
-	if( isset( $product->id ) && has_post_thumbnail( $product->id ) ) {
-		echo get_the_post_thumbnail( $product->id, array( 40, 40 ) );
+	if( ( '' !== $product->get_id() ) && has_post_thumbnail( $product->get_id() ) ) {
+		 echo get_the_post_thumbnail( $product->get_id(), array( 40, 40 ), array( 'loading' => false ) );
 	}
 }
 add_action( 'wcdn_order_item_before', 'example_product_image' );
@@ -337,6 +337,59 @@ Please [contribute your translation](https://github.com/TycheSoftwares/woocommer
 6. Customers can also print the order.
 
 == Changelog ==
+
+= 4.7.2 (02.02.2023) =
+* Fix - Fixed a Reflected XSS vulnerability in the plugin.
+* Fix - Fixed a fatal error which occurs when plugins apart from ours are customizing the Bulk Actions on the WooCommerce Orders page.
+
+= 4.7.1 (07.12.2022) =
+* Fix :- Fix :- Removed the labels for shipping and billing address. This was added in 4.7.0, which is now reverted back.
+
+= 4.7.0 (06.12.2022) =
+* Fix :- Logo was not showing on Android phone earlier. This is fixed now.
+* Fix :- Display labels for shipping and billing address
+* Fix :- Removed redundant "Refund" line. 
+* Fix :- Compatibility with WooCommerce Product Addons plugin. All the fields from the plugin will be shown in the Invoice, Receipt & Delivery Note.
+
+= 4.6.5 (08.02.2022) =
+* Enhancement :- Added an option to print the invoice text in Right to Left direction.
+* Enhancement :- Added a filter called 'wcdn_product_meta_data' to remove the meta fields of the product in the invoice.
+* Fix :- Quantity column was showing wrong total in the print invoice on the frontend when the invoice contains WooCommerce Composite products.
+* Fix :- Extra tabs were added in the bulk action print link.
+* Fix :- When using the file field in the WooCommerce Product Addons plugin whole path was getting printed instead of the filename.
+* Fix :- The invoice number was not appearing when we open the invoice from the Order email sent to the customer.
+* Fix :- Debug log errors are been fixed.
+
+= 4.6.4 (21.07.2021) =
+* Fix :- After updating to v4.6.3 , fatal error was coming in some sites where the invoice template has been customized by copying print-content.php file in the theme folder. This is fixed now.
+
+= 4.6.3 (19.07.2021) =
+* Fix :- Fixed the errors coming with PHP 8.
+* Fix :- Shipping address was not printed in invoice when the order is created manually. This is fixed now.
+* Fix :- When printing receipts, the number of downloaded files is displayed as "%s files". This is fixed now. Props to @inc2734 for the PR.
+* Dev :- Translated the plugin in Korean language. Props to @shga89 for the PR.
+
+= 4.6.2 (11.12.2020) =
+
+Enhancement :- Added an option to insert the print link in the admin emails.
+Fix :- Strings of Bulk Printing options were not getting translated. This is fixed now. Props to @pomegranate
+Fix :- Finnish language locale name was incorrect. This is fixed now.
+Fix :- Custom fields on WooCommerce product page from Product Input Fields for WooCommerce plugin were not coming in the invoice. This is fixed now.
+Fix :- The BULK printing options of WooCommerce DYMO Print (PRO version) stopped working after installing our Print invoices plugin. This has been fixed. Props to @pepbc
+Tweak :- In FAQ page changed the code snippet to add the products image in the invoice.
+
+= 4.6.1 (23.10.2020) =
+
+* Fix :- Tracker cron event was not running properly which is fixed now.
+* Dev :- With the help of filters now able to change the name of the print invoice and delivery notes in the dropdown menu on Orders page.
+
+= 4.6.0 (22.09.2020) =
+
+* Fix :- Notice was coming since WooCommerce V4.4.0 which is fixed now.
+* Fix :- Bulk printing function was using old hooks & filters.Have changed them with the new ones.
+* Dev :- Now the Total number of quantity of the products in the row of quantity in invoice will be shown.
+* Dev :- With the help of filter now one can hide the child products in Composite Products.
+* Dev :- Translated the plugin in Greek language. Props to @edeuter for the PR.
 
 = Minimum Requirements: WooCommerce 3.0 =
 

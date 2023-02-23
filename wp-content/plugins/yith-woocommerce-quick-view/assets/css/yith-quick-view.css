@@ -121,6 +121,7 @@ html.yith-quick-view-is-open body {
     padding: 15px;
     width: 60%;
     float: left;
+    font-size: inherit;
 }
 #yith-quick-view-content div.woocommerce-product-rating:after,
 #yith-quick-view-content div.woocommerce-product-rating:before {
@@ -135,6 +136,9 @@ html.yith-quick-view-is-open body {
     top: 5px;
     right: auto;
     left: 5px;
+}
+#yith-quick-view-content figure.woocommerce-product-gallery__wrapper > div:not(:first-child) {
+    display: none;
 }
 
 li.product .yith-wcqv-button .blockUI.blockOverlay:before {

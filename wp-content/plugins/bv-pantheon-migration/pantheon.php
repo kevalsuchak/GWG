@@ -5,7 +5,7 @@ Plugin URI: https://pantheon.io
 Description: The easiest way to migrate your site to Pantheon
 Author: Pantheon
 Author URI: https://pantheon.io
-Version: 4.35
+Version: 4.78
 Network: True
  */
 
@@ -28,6 +28,7 @@ Network: True
 /* Global response array */
 
 if (!defined('ABSPATH')) exit;
+##OLDWPR##
 
 require_once dirname( __FILE__ ) . '/wp_settings.php';
 require_once dirname( __FILE__ ) . '/wp_site_info.php';
@@ -36,6 +37,7 @@ require_once dirname( __FILE__ ) . '/wp_api.php';
 require_once dirname( __FILE__ ) . '/wp_actions.php';
 require_once dirname( __FILE__ ) . '/info.php';
 require_once dirname( __FILE__ ) . '/account.php';
+##WPCACHEMODULE##
 
 
 $bvsettings = new PTNWPSettings();
@@ -52,6 +54,8 @@ register_activation_hook(__FILE__, array($wp_action, 'activate'));
 register_deactivation_hook(__FILE__, array($wp_action, 'deactivate'));
 
 add_action('wp_footer', array($wp_action, 'footerHandler'), 100);
+add_action('clear_bv_services_config', array($wp_action, 'clear_bv_services_config'));
+##SOADDUNINSTALLACTION##
 
 ##WPCLIMODULE##
 if (is_admin()) {
@@ -69,6 +73,7 @@ if (is_admin()) {
 	add_action('admin_head', array($wpadmin, 'removeAdminNotices'), 3);
 	##ACTIVATEWARNING##
 	add_action('admin_enqueue_scripts', array($wpadmin, 'ptnsecAdminMenu'));
+	##SOADMINMENU##
 }
 
 
@@ -97,6 +102,7 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 		##BVBASEPATH##
 
 		require_once dirname( __FILE__ ) . '/callback/handler.php';
+
 		$params = $request->processParams($_REQUEST);
 		if ($params === false) {
 			$resp = array(
@@ -129,6 +135,10 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 		$response->terminate($resp);
 	}
 } else {
-	##PROTECTMODULE##
-	##DYNSYNCMODULE##
+	if ($bvinfo->hasValidDBVersion()) {
+		##PROTECTMODULE##
+		##DYNSYNCMODULE##
+		##ACTLOGMODULE##
+	}
+	##WPAUTOUPDATEBLOCKMODULE##
 }

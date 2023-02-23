@@ -3,7 +3,7 @@
  Product Options class
 woocommerce_purowebservice_products.php
 
-Copyright (c) 2013-2019 Jamez Picard
+Copyright (c) 2013-2022 Jamez Picard
 
 */
 abstract class purowebservice_products
@@ -20,6 +20,8 @@ abstract class purowebservice_products
 	
 	protected $origin_states;
 	protected $origin_countries;
+
+    protected $options;
 
 	/**
 	 * init function.
@@ -59,7 +61,7 @@ abstract class purowebservice_products
 		?>
 		<h4 class="purowebservice_option_title" style="padding: 20px 20px 5px 12px; border-top: 1px solid #eee;margin:0;"><?php echo esc_html($this->get_resource('method_title')); ?></h4>
 		<p class="form-field purowebservice_product_shipping_field">
-		<label for="purowebservice_product_shipping"><?php echo esc_html($this->get_resource('method_title')); ?>: <?php _e('Package Separately (Pre-packaged)', 'woocommerce-purolator-webservice' ); ?>:</label> 
+		<label for="purowebservice_product_shipping"><?php echo esc_html($this->get_resource('method_title')); ?>: <?php esc_html_e('Package Separately (Pre-packaged)', 'woocommerce-purolator-webservice' ); ?>:</label> 
 		<input name="purowebservice_product_shipping" type="checkbox" value="1" <?php checked($product_shipping, 'yes'); ?> /> 
 		<span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'If this is selected, this item will not be placed in any box but assumed already packed and ready to ship when calculating rates with', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span></p>
 		<?php
@@ -70,8 +72,8 @@ abstract class purowebservice_products
 		  $product_warehouse = get_post_meta( $post->ID, '_purowebservice_product_warehouse', true );
 		?>
 		<p class="form-field purowebservice_product_warehouse_field">
-		<label for="purowebservice_product_warehouse"><?php echo esc_html($this->get_resource('method_title')); ?>: <?php _e('Sender Address/Warehouse', 'woocommerce-purolator-webservice' ); ?>:</label>
-		<select name="purowebservice_product_warehouse[]" class="form-control chosen_select" style="width:100%" data-placeholder="<?php _e('Any Sender Address/Warehouse' , 'woocommerce-purolator-webservice' )?>" multiple>
+		<label for="purowebservice_product_warehouse"><?php echo esc_html($this->get_resource('method_title')); ?>: <?php esc_html_e('Sender Address/Warehouse', 'woocommerce-purolator-webservice' ); ?>:</label>
+		<select name="purowebservice_product_warehouse[]" class="form-control chosen_select" style="width:100%" data-placeholder="<?php esc_attr_e('Any Sender Address/Warehouse' , 'woocommerce-purolator-webservice' )?>" multiple>
 				    <?php foreach ( $shipment_addresses as $id=>$address ) : ?>
     							<option value="<?php echo esc_attr( $id.'_'.$address['postalcode'] ); ?>" <?php selected( !empty($product_warehouse) && in_array($id.'_'.$address['postalcode'], $product_warehouse) ); ?>><?php echo esc_attr( $address['contact'] . ' ' . $address['postalcode'] ); ?></option>
     				<?php endforeach; ?>
@@ -90,19 +92,19 @@ abstract class purowebservice_products
 		     $product_customs = (object) array_merge($default, !empty($product_customs) ? $product_customs : array());
 		    ?>
 		  <p class="form-field purowebservice_product_hscodes_field">
-		  <label for="purowebservice_product_hscodes"><?php _e('Customs HS Code', 'woocommerce-purolator-webservice' ); ?>:  <small><a href="<?php echo $this->get_resource('hscode_search_url'); ?>" target="_blank">(<?php _e('HS Code Search','woocommerce-purolator-webservice')?> )</a></small></label>
+		  <label for="purowebservice_product_hscodes"><?php esc_html_e('Customs HS Code', 'woocommerce-purolator-webservice' ); ?>:  <small><a href="<?php echo esc_attr($this->get_resource('hscode_search_url')); ?>" target="_blank">(<?php esc_html_e('HS Code Search','woocommerce-purolator-webservice')?> )</a></small></label>
 		  <span class="wrap">
 		  <input name="purowebservice_product_hscodes" type="input" class="input-text" size="16" value="<?php echo esc_attr($product_customs->hscodes); ?>" />
 		  </span> 
 			<span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'This value will be populated for this product on the Shipment Label Form for ', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span></p>
 			<p class="form-field">
-		  <label for="purowebservice_product_hscodes_descr"><?php _e('Customs', 'woocommerce-purolator-webservice' ); ?> <?php _e('Product', 'woocommerce-purolator-webservice' ); ?> <?php _e('Description', 'woocommerce-purolator-webservice'); ?>: </label>
+		  <label for="purowebservice_product_hscodes_descr"><?php esc_html_e('Customs', 'woocommerce-purolator-webservice' ); ?> <?php esc_html_e('Product', 'woocommerce-purolator-webservice' ); ?> <?php _e('Description', 'woocommerce-purolator-webservice'); ?>: </label>
 		  <span class="wrap">
 		  <input name="purowebservice_product_hscodes_descr" type="input" class="input-text" size="30" value="<?php echo esc_attr($product_customs->hscodes_descr); ?>" placeholder="<?php echo esc_attr(get_the_title($post)); ?>" />
 		  </span> 
 		  <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'This value will be populated for this product on the Shipment Label Form for ', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span></p>
 		    <p class="form-field">
-		        <label class="control-label"><?php _e('Country of Origin', 'woocommerce-purolator-webservice') ?>: </label>
+		        <label class="control-label"><?php esc_html_e('Country of Origin', 'woocommerce-purolator-webservice') ?>: </label>
 		          <select name="purowebservice_product_origin_country" class="purolator-origin-country short" data-origincountry="<?php echo esc_attr($origin_country); ?>">
 				    <option value="" <?php selected( '', esc_attr( $product_customs->origin_country ) ); ?>></option>
 				     <?php if ($this->origin_countries): ?>
@@ -113,7 +115,7 @@ abstract class purowebservice_products
 					</select>
 		    </p>
 		    <p class="form-field purolator-origin-prov" <?php if($product_customs->origin_country != $origin_country){ ?> style="display:none"<?php }?>>
-		         <label><?php _e('Province of Origin', 'woocommerce-purolator-webservice') ?>:  </label>
+		         <label><?php esc_html_e('Province of Origin', 'woocommerce-purolator-webservice') ?>:  </label>
 		         <select name="purowebservice_product_origin_prov" class="purolator-origin-prov-control">
 				    <option value="" <?php selected( '', esc_attr( $product_customs->origin_prov ) ); ?>></option>
 					<?php foreach ( (array) $this->origin_states as $option_key => $option_value ) : ?>
@@ -138,7 +140,7 @@ abstract class purowebservice_products
 		}
 		// Let the backend only access the page
 		if( !is_admin() ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+			wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 		}
 		// Check the user privileges
 		if( !current_user_can( 'manage_woocommerce' ) ) {
@@ -184,7 +186,7 @@ abstract class purowebservice_products
 		<?php $product_shipping = get_post_meta( $variation->ID, '_purowebservice_product_shipping', true ); ?>
 			<h4 class="form-row form-row-full purowebservice_variation_option_title"><?php echo esc_html($this->get_resource('method_title')); ?></h4>
 			<p class="form-field">
-				<label><?php echo esc_html($this->get_resource('method_title')); ?>: <?php _e('Package Separately (Pre-packaged)', 'woocommerce-purolator-webservice' )?> <input name="variable_purowebservice_product_shipping[<?php echo esc_attr($loop) ?>]" type="checkbox" class="checkbox" value="1" <?php checked($product_shipping, 'yes'); ?> /> <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'If this is selected, this item will not be placed in any box but assumed already packed and ready to ship when calculating rates with', 'woocommerce' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span></label>
+				<label><?php echo esc_html($this->get_resource('method_title')); ?>: <?php esc_html_e('Package Separately (Pre-packaged)', 'woocommerce-purolator-webservice' )?> <input name="variable_purowebservice_product_shipping[<?php echo esc_attr($loop) ?>]" type="checkbox" class="checkbox" value="1" <?php checked($product_shipping, 'yes'); ?> /> <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'If this is selected, this item will not be placed in any box but assumed already packed and ready to ship when calculating rates with', 'woocommerce' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span></label>
 			</p>
 		<?php
 		if($this->options->geolocate_limit){
@@ -194,8 +196,8 @@ abstract class purowebservice_products
 		  $product_warehouse = get_post_meta( $variation->ID, '_purowebservice_product_warehouse', true );
 		?>
 		<p class="form-row">
-			      <label for="variable_purowebservice_product_warehouse"><?php echo esc_html($this->get_resource('method_title')); ?>: <?php _e('Sender Address/Warehouse', 'woocommerce-purolator-webservice' ); ?>:  <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Limit this item to only be shipped from selected Address/Warehouses. Default is allow from all.', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span> </label>
-			      <select name="variable_purowebservice_product_warehouse[<?php echo esc_attr($loop) ?>][]" class="form-control chosen_select" style="width:100%" data-placeholder="<?php _e('Any Sender Address/Warehouse' , 'woocommerce-purolator-webservice' )?>" multiple>
+			      <label for="variable_purowebservice_product_warehouse"><?php echo esc_html($this->get_resource('method_title')); ?>: <?php esc_html_e('Sender Address/Warehouse', 'woocommerce-purolator-webservice' ); ?>:  <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'Limit this item to only be shipped from selected Address/Warehouses. Default is allow from all.', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span> </label>
+			      <select name="variable_purowebservice_product_warehouse[<?php echo esc_attr($loop) ?>][]" class="form-control chosen_select" style="width:100%" data-placeholder="<?php esc_attr_e('Any Sender Address/Warehouse' , 'woocommerce-purolator-webservice' )?>" multiple>
 					    <?php foreach ( $shipment_addresses as $id=>$address ) : ?>
 	    							<option value="<?php echo esc_attr( $id.'_'.$address['postalcode'] ); ?>" <?php selected( !empty($product_warehouse) && in_array($id.'_'.$address['postalcode'], $product_warehouse) ); ?>><?php echo esc_attr( $address['contact'] . ' ' . $address['postalcode'] ); ?></option>
 	    				<?php endforeach; ?>
@@ -215,16 +217,16 @@ abstract class purowebservice_products
 		     
 		    ?>
 		   <p class="form-field">
-		 		  <label><?php echo esc_html($this->get_resource('method_title')); ?>: <?php _e('Customs HS Code', 'woocommerce-purolator-webservice' ); ?>:</label>  <small><a href="<?php echo $this->get_resource('hscode_search_url'); ?>" target="_blank">(<?php _e('HS Code Search','woocommerce-purolator-webservice')?>)</a></small>
+		 		  <label><?php echo esc_html($this->get_resource('method_title')); ?>: <?php esc_html_e('Customs HS Code', 'woocommerce-purolator-webservice' ); ?>:</label>  <small><a href="<?php echo esc_attr($this->get_resource('hscode_search_url')); ?>" target="_blank">(<?php esc_html_e('HS Code Search','woocommerce-purolator-webservice')?>)</a></small>
 				<input name="variable_purowebservice_product_hscodes[<?php echo esc_attr($loop) ?>]" type="input" value="<?php echo esc_attr($product_customs->hscodes); ?>" /> 
 				<span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'This value will be populated for this product on the Shipment label form for ', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span>
 			</p>
 			<p class="form-field">
-		  <label><?php _e('Customs', 'woocommerce-purolator-webservice' ); ?> <?php _e('Product', 'woocommerce-purolator-webservice' ); ?> <?php _e('Description', 'woocommerce-purolator-webservice'); ?>: </label>
+		  <label><?php esc_html_e('Customs', 'woocommerce-purolator-webservice' ); ?> <?php esc_html_e('Product', 'woocommerce-purolator-webservice' ); ?> <?php esc_html_e('Description', 'woocommerce-purolator-webservice'); ?>: </label>
 		  <input name="variable_purowebservice_product_hscodes_descr[<?php echo esc_attr($loop) ?>]" type="input" class="input-text" size="30" value="<?php echo esc_attr($product_customs->hscodes_descr); ?>" placeholder="<?php echo esc_attr(method_exists($variation,'get_title') ? $variation->get_title() : get_the_title($variation)); ?>" />
 		  <span class="woocommerce-help-tip" data-tip="<?php esc_attr_e( 'This value will be populated for this product on the Shipment Label Form for ', 'woocommerce-purolator-webservice' ); ?> <?php esc_attr_e($this->get_resource('method_title')); ?>"></span></p>
           <div class="form-row">
-		        <label class="control-label"><?php _e('Country of Origin', 'woocommerce-purolator-webservice') ?>: </label><br />
+		        <label class="control-label"><?php esc_html_e('Country of Origin', 'woocommerce-purolator-webservice') ?>: </label><br />
 		          <select name="variable_purowebservice_product_origin_country[<?php echo esc_attr($loop) ?>]" class="purolator-origin-country short" data-origincountry="<?php echo esc_attr($origin_country); ?>">
 				    <option value="" <?php selected( '', esc_attr( $product_customs->origin_country ) ); ?>></option>
 				     <?php if ($this->origin_countries): ?>
@@ -235,7 +237,7 @@ abstract class purowebservice_products
 					</select>
 		    </div>
 		    <div class="purolator-origin-prov"<?php if($product_customs->origin_country!=$origin_country){ ?> style="display:none"<?php }?>>
-		         <label><?php _e('Province of Origin', 'woocommerce-purolator-webservice') ?>:  </label><br />
+		         <label><?php esc_html_e('Province of Origin', 'woocommerce-purolator-webservice') ?>:  </label><br />
 		         <select name="variable_purowebservice_product_origin_prov[<?php echo esc_attr($loop) ?>]" class="purolator-origin-prov-control">
 				    <option value="" <?php selected( '', esc_attr( $product_customs->origin_prov ) ); ?>></option>
 					<?php foreach ( (array) $this->origin_states as $option_key => $option_value ) : ?>

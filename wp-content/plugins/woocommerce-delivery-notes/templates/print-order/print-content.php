@@ -30,16 +30,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php do_action( 'wcdn_after_branding', $order ); ?>
 	</div><!-- .order-branding -->
 
-	<div class="order-addresses 
-	<?php
-	if ( ! wcdn_has_shipping_address( $order ) ) :
-		?>
-		no-shipping-address<?php endif; ?>">
+	<div class="order-addresses">
 		<div class="billing-address">
 			<h3><?php esc_attr_e( 'Billing Address', 'woocommerce-delivery-notes' ); ?></h3>
 			<address>
 
 				<?php
+				
 				if ( ! $order->get_formatted_billing_address() ) {
 					esc_attr_e( 'N/A', 'woocommerce-delivery-notes' );
 				} else {
@@ -104,11 +101,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 				if ( count( $order->get_items() ) > 0 ) :
 					?>
-					<?php foreach ( $order->get_items() as $item ) : ?>
+					<?php foreach ( $order->get_items() as $item_id => $item ) : ?>
 
 						<?php
-							$product = apply_filters( 'wcdn_order_item_product', $order->get_product_from_item( $item ), $item );
 
+						$product = apply_filters( 'wcdn_order_item_product', $item->get_product(), $item );
+						if ( ! $product ) {
+							continue;
+						}
 						if ( version_compare( get_option( 'woocommerce_version' ), '3.0.0', '>=' ) ) {
 							$item_meta = new WC_Order_Item_Product( $item['item_meta'], $product );
 						} else {
@@ -140,17 +140,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 									</span>
 
 									<?php
+									$item_meta_fields = wc_display_item_meta( $item, apply_filters( 'wcdn_product_meta_data', $item['item_meta'] , $item ) ); 
+									if ( $item_meta_fields === null ) {
+										$item_meta_fields = array();
+									}
 
+									$product_addons            = array();
+									$woocommerce_product_addon = 'woocommerce-product-addons/woocommerce-product-addons.php';
+									if ( in_array( $woocommerce_product_addon, apply_filters( 'active_plugins', get_option( 'active_plugins', array() ) ), true ) ) {
+										$product_id     = $item['product_id'];
+										$product_addons = WC_Product_Addons_Helper::get_product_addons( $product_id );
+									}
 									if ( version_compare( get_option( 'woocommerce_version' ), '3.0.0', '>=' ) ) {
 										if ( isset( $item['variation_id'] ) && 0 !== $item['variation_id'] ) {
 											$variation = wc_get_product( $item['product_id'] );
-											foreach ( $item['item_meta'] as $key => $value ) {
+											foreach ( $item_meta_fields as $key => $value ) {
 												if ( ! ( 0 === strpos( $key, '_' ) ) ) {
 													if ( is_array( $value ) ) {
 														continue;
 													}
 													$term_wp        = get_term_by( 'slug', $value, $key );
 													$attribute_name = wc_attribute_label( $key, $variation );
+													if ( ! empty( $product_addons ) ) {
+														foreach ( $product_addons as $addon ) {
+															if ( 'file_upload' === $addon['type'] ) {
+																if ( $key === $addon['name'] ) {
+																	$value = wp_basename( $value );
+																}
+															}
+														}
+													}
 													if ( isset( $term_wp->name ) ) {
 														echo '<br>' . wp_kses_post( $attribute_name . ':' . $term_wp->name );
 													} else {
@@ -159,22 +178,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 												}
 											}
 										} else {
-											foreach ( $item['item_meta'] as $key => $value ) {
+											foreach ( $item_meta_fields as $key => $value ) {
 												if ( ! ( 0 === strpos( $key, '_' ) ) ) {
 													if ( is_array( $value ) ) {
 														continue;
+													}
+													if ( ! empty( $product_addons ) ) {
+														foreach ( $product_addons as $addon ) {
+															if ( 'file_upload' === $addon['type'] ) {
+																if ( $key === $addon['name'] ) {
+																	$value = wp_basename( $value );
+																}
+															}
+														}
 													}
 													echo '<br>' . wp_kses_post( $key . ':' . $value );
 												}
 											}
 										}
 									} else {
-										$item_meta_new = new WC_Order_Item_Meta( $item['item_meta'], $product );
+										$item_meta_new = new WC_Order_Item_Meta( $item_meta_fields, $product );
 										$item_meta_new->display();
 
 									}
 									?>
-									<br>
 									<dl class="extras">
 										<?php if ( $product && $product->exists() && $product->is_downloadable() && $order->is_download_permitted() ) : ?>
 
@@ -182,15 +209,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 											<dd>
 											<?php
 											// translators: files count.
-											printf( esc_attr_e( '%s Files', 'woocommerce-delivery-notes' ), count( $item->get_item_downloads() ) );
+											printf( esc_attr__( '%s Files', 'woocommerce-delivery-notes' ), count( $item->get_item_downloads() ) );
 											?>
 											</dd>
 
 										<?php endif; ?>
 
 										<?php
-
-											$fields = apply_filters( 'wcdn_order_item_fields', array(), $product, $order, $item );
+										wcdn_print_extra_fields( $item );
+										$fields = apply_filters( 'wcdn_order_item_fields', array(), $product, $order, $item );
 
 										foreach ( $fields as $field ) :
 											?>
@@ -227,7 +254,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<tr>
 							<td class="total-name"><span><?php echo wp_kses_post( $total['label'] ); ?></span></td>
 							<td class="total-item-price"></td>
+							<?php if ( 'Total' === $total['label'] ) { ?>
+							<td class="total-quantity"><?php echo wp_kses_post( $order->get_item_count() ); ?></td>
+							<?php } else {  ?>
 							<td class="total-quantity"></td>
+							<?php } ?>
 							<td class="total-price"><span><?php echo wp_kses_post( $total['value'] ); ?></span></td>
 						</tr>
 					<?php endforeach; ?>

@@ -2,11 +2,7 @@
 
 class EasyWPSMTP_Admin {
 
-	private $sd_code;
-
 	public function __construct() {
-		$this->sd_code = md5( uniqid( 'swpsmtp', true ) );
-		set_transient( 'easy_wp_smtp_sd_code', $this->sd_code, 12 * 60 * 60 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 	}
@@ -16,6 +12,11 @@ class EasyWPSMTP_Admin {
 		if ( 'settings_page_swpsmtp_settings' !== $hook ) {
 			return;
 		}
+
+		//generate secret code for self-destruct function
+		$sd_code = md5( uniqid( 'swpsmtp', true ) );
+		set_transient( 'easy_wp_smtp_sd_code', $sd_code, 12 * 60 * 60 );
+
 		$core           = EasyWPSMTP::get_instance();
 		$plugin_data    = get_file_data( $core->plugin_file, array( 'Version' => 'Version' ), false );
 		$plugin_version = $plugin_data['Version'];
@@ -23,7 +24,7 @@ class EasyWPSMTP_Admin {
 		wp_register_script( 'swpsmtp_admin_js', plugins_url( 'js/script.js', __FILE__ ), array(), $plugin_version, true );
 		$params = array(
 			'sd_redir_url'    => get_admin_url(),
-			'sd_code'         => $this->sd_code,
+			'sd_code'         => $sd_code,
 			'clear_log_nonce' => wp_create_nonce( 'easy-wp-smtp-clear-log' ),
 			'str'             => array(
 				'clear_log'               => __( 'Are you sure want to clear log?', 'easy-wp-smtp' ),
@@ -97,6 +98,7 @@ function swpsmtp_settings() {
 		/* Update settings */
 		$swpsmtp_options['from_name_field']         = isset( $_POST['swpsmtp_from_name'] ) ? sanitize_text_field( wp_unslash( $_POST['swpsmtp_from_name'] ) ) : '';
 		$swpsmtp_options['force_from_name_replace'] = isset( $_POST['swpsmtp_force_from_name_replace'] ) ? 1 : false;
+		$swpsmtp_options['sub_mode']                = isset( $_POST['swpsmtp_sub_mode'] ) ? 1 : false;
 
 		if ( isset( $_POST['swpsmtp_from_email'] ) ) {
 			if ( is_email( $_POST['swpsmtp_from_email'] ) ) {
@@ -108,21 +110,24 @@ function swpsmtp_settings() {
 		if ( isset( $_POST['swpsmtp_reply_to_email'] ) ) {
 			$swpsmtp_options['reply_to_email'] = sanitize_email( $_POST['swpsmtp_reply_to_email'] );
 		}
+		if ( isset( $_POST['swpsmtp_bcc_email'] ) ) {
+			$swpsmtp_options['bcc_email'] = sanitize_text_field( $_POST['swpsmtp_bcc_email'] );//Can contain comma seperated addresses.
+		}
 
 		if ( isset( $_POST['swpsmtp_email_ignore_list'] ) ) {
 			$swpsmtp_options['email_ignore_list'] = sanitize_text_field( $_POST['swpsmtp_email_ignore_list'] );
 		}
 
-		$swpsmtp_options['smtp_settings']['host']            = stripslashes( $_POST['swpsmtp_smtp_host'] );
+		$swpsmtp_options['smtp_settings']['host']            = sanitize_text_field( stripslashes( $_POST['swpsmtp_smtp_host'] ) );
 		$swpsmtp_options['smtp_settings']['type_encryption'] = ( isset( $_POST['swpsmtp_smtp_type_encryption'] ) ) ? sanitize_text_field( $_POST['swpsmtp_smtp_type_encryption'] ) : 'none';
 		$swpsmtp_options['smtp_settings']['autentication']   = ( isset( $_POST['swpsmtp_smtp_autentication'] ) ) ? sanitize_text_field( $_POST['swpsmtp_smtp_autentication'] ) : 'yes';
-		$swpsmtp_options['smtp_settings']['username']        = stripslashes( $_POST['swpsmtp_smtp_username'] );
+		$swpsmtp_options['smtp_settings']['username']        = sanitize_text_field( stripslashes( $_POST['swpsmtp_smtp_username'] ) );
 
 		$swpsmtp_options['smtp_settings']['enable_debug'] = isset( $_POST['swpsmtp_enable_debug'] ) ? 1 : false;
 		$swpsmtp_options['smtp_settings']['insecure_ssl'] = isset( $_POST['swpsmtp_insecure_ssl'] ) ? 1 : false;
 		$swpsmtp_options['smtp_settings']['encrypt_pass'] = isset( $_POST['swpsmtp_encrypt_pass'] ) ? 1 : false;
 
-		$smtp_password = $_POST['swpsmtp_smtp_password'];
+		$smtp_password = sanitize_text_field( $_POST['swpsmtp_smtp_password'] );
 		if ( $smtp_password !== $gag_password ) {
 			$swpsmtp_options['smtp_settings']['password'] = $easy_wp_smtp->encrypt_password( $smtp_password );
 		}
@@ -144,7 +149,7 @@ function swpsmtp_settings() {
 
 		/* Check value from "SMTP port" option */
 		if ( isset( $_POST['swpsmtp_smtp_port'] ) ) {
-			if ( empty( $_POST['swpsmtp_smtp_port'] ) || 1 > intval( $_POST['swpsmtp_smtp_port'] ) || ( ! preg_match( '/^\d+$/', $_POST['swpsmtp_smtp_port'] ) ) ) {
+			if ( empty( $_POST['swpsmtp_smtp_port'] ) || 1 > intval( $_POST['swpsmtp_smtp_port'] ) || ( ! preg_match( '/^\d+$/', intval($_POST['swpsmtp_smtp_port'] ) ) ) ) {
 				$swpsmtp_options['smtp_settings']['port'] = '25';
 				$error                                   .= ' ' . __( "Please enter a valid port in the 'SMTP Port' field.", 'easy-wp-smtp' );
 			} else {
@@ -198,6 +203,7 @@ function swpsmtp_settings() {
 		<a href="#smtp" data-tab-name="smtp" class="nav-tab"><?php esc_html_e( 'SMTP Settings', 'easy-wp-smtp' ); ?></a>
 		<a href="#additional" data-tab-name="additional" class="nav-tab"><?php esc_html_e( 'Additional Settings', 'easy-wp-smtp' ); ?></a>
 		<a href="#testemail" data-tab-name="testemail" class="nav-tab"><?php esc_html_e( 'Test Email', 'easy-wp-smtp' ); ?></a>
+		<?php do_action( 'easy_wp_smtp_admin_settings_tabs_menu' ); ?>
 	</div>
 
 	<div class="swpsmtp-settings-container">
@@ -241,8 +247,21 @@ function swpsmtp_settings() {
 									<td>
 										<input id="swpsmtp_reply_to_email" type="email" name="swpsmtp_reply_to_email" value="<?php echo isset( $swpsmtp_options['reply_to_email'] ) ? esc_attr( $swpsmtp_options['reply_to_email'] ) : ''; ?>" /><br />
 										<p class="description"><?php esc_html_e( "Optional. This email address will be used in the 'Reply-To' field of the email. Leave it blank to use 'From' email as the reply-to value.", 'easy-wp-smtp' ); ?></p>
+										<p>
+											<label><input type="checkbox" id="swpsmtp_sub_mode" name="swpsmtp_sub_mode" value="1" <?php echo ( isset( $swpsmtp_options['sub_mode'] ) && ( $swpsmtp_options['sub_mode'] ) ) ? ' checked' : ''; ?> /> <?php esc_html_e( 'Substitute Mode', 'easy-wp-smtp' ); ?></label>
+										</p>
+										<p class="description"><?php esc_html_e( 'When enabled, the plugin will substitute occurances of the above From Email with the Reply-To Email address. The Reply-To Email will still be used if no other Reply-To Email is present. This option can prevent conflicts with other plugins that specify reply-to email addresses but still replaces the From Email with the Reply-To Email.', 'easy-wp-smtp' ); ?></p>
+										<p>
 									</td>
 								</tr>
+								<tr valign="top">
+									<th scope="row"><?php esc_html_e( 'BCC Email Address', 'easy-wp-smtp' ); ?></th>
+									<td>
+										<input id="swpsmtp_bcc_email" type="text" name="swpsmtp_bcc_email" value="<?php echo isset( $swpsmtp_options['bcc_email'] ) ? esc_attr( $swpsmtp_options['bcc_email'] ) : ''; ?>" /><br />
+										<p class="description"><?php esc_html_e( "Optional. This email address will be used in the 'BCC' field of the outgoing emails. Use this option carefully since all your outgoing emails from this site will add this address to the BCC field. You can also enter multiple email addresses (comma separated).", 'easy-wp-smtp' ); ?></p>
+									</td>
+								</tr>
+
 								<tr class="ad_opt swpsmtp_smtp_options">
 									<th><?php esc_html_e( 'SMTP Host', 'easy-wp-smtp' ); ?></th>
 									<td>
@@ -253,19 +272,19 @@ function swpsmtp_settings() {
 								<tr class="ad_opt swpsmtp_smtp_options">
 									<th><?php esc_html_e( 'Type of Encryption', 'easy-wp-smtp' ); ?></th>
 									<td>
-										<label for="swpsmtp_smtp_type_encryption_1"><input type="radio" id="swpsmtp_smtp_type_encryption_1" name="swpsmtp_smtp_type_encryption" value='none' 
+										<label for="swpsmtp_smtp_type_encryption_1"><input type="radio" id="swpsmtp_smtp_type_encryption_1" name="swpsmtp_smtp_type_encryption" value='none'
 										<?php
 										if ( isset( $swpsmtp_options['smtp_settings']['type_encryption'] ) && 'none' === $swpsmtp_options['smtp_settings']['type_encryption'] ) {
 											echo 'checked="checked"';}
 										?>
 										/> <?php esc_html_e( 'None', 'easy-wp-smtp' ); ?></label>
-										<label for="swpsmtp_smtp_type_encryption_2"><input type="radio" id="swpsmtp_smtp_type_encryption_2" name="swpsmtp_smtp_type_encryption" value='ssl' 
+										<label for="swpsmtp_smtp_type_encryption_2"><input type="radio" id="swpsmtp_smtp_type_encryption_2" name="swpsmtp_smtp_type_encryption" value='ssl'
 										<?php
 										if ( isset( $swpsmtp_options['smtp_settings']['type_encryption'] ) && 'ssl' === $swpsmtp_options['smtp_settings']['type_encryption'] ) {
 											echo 'checked="checked"';}
 										?>
 										/> <?php esc_html_e( 'SSL/TLS', 'easy-wp-smtp' ); ?></label>
-										<label for="swpsmtp_smtp_type_encryption_3"><input type="radio" id="swpsmtp_smtp_type_encryption_3" name="swpsmtp_smtp_type_encryption" value='tls' 
+										<label for="swpsmtp_smtp_type_encryption_3"><input type="radio" id="swpsmtp_smtp_type_encryption_3" name="swpsmtp_smtp_type_encryption" value='tls'
 										<?php
 										if ( isset( $swpsmtp_options['smtp_settings']['type_encryption'] ) && 'tls' === $swpsmtp_options['smtp_settings']['type_encryption'] ) {
 											echo 'checked="checked"';}
@@ -284,13 +303,13 @@ function swpsmtp_settings() {
 								<tr class="ad_opt swpsmtp_smtp_options">
 									<th><?php esc_html_e( 'SMTP Authentication', 'easy-wp-smtp' ); ?></th>
 									<td>
-										<label for="swpsmtp_smtp_autentication"><input type="radio" id="swpsmtp_smtp_autentication_1" name="swpsmtp_smtp_autentication" value='no' 
+										<label for="swpsmtp_smtp_autentication"><input type="radio" id="swpsmtp_smtp_autentication_1" name="swpsmtp_smtp_autentication" value='no'
 										<?php
 										if ( isset( $swpsmtp_options['smtp_settings']['autentication'] ) && 'no' === $swpsmtp_options['smtp_settings']['autentication'] ) {
 											echo 'checked="checked"';}
 										?>
 										/> <?php esc_html_e( 'No', 'easy-wp-smtp' ); ?></label>
-										<label for="swpsmtp_smtp_autentication"><input type="radio" id="swpsmtp_smtp_autentication_2" name="swpsmtp_smtp_autentication" value='yes' 
+										<label for="swpsmtp_smtp_autentication"><input type="radio" id="swpsmtp_smtp_autentication_2" name="swpsmtp_smtp_autentication" value='yes'
 										<?php
 										if ( isset( $swpsmtp_options['smtp_settings']['autentication'] ) && 'yes' === $swpsmtp_options['smtp_settings']['autentication'] ) {
 											echo 'checked="checked"';}
@@ -347,7 +366,7 @@ function swpsmtp_settings() {
 										<p>
 											<label><input type="checkbox" id="swpsmtp_block_all_emails" name="swpsmtp_block_all_emails" value="1" <?php echo ( isset( $swpsmtp_options['block_all_emails'] ) && ( $swpsmtp_options['block_all_emails'] ) ) ? ' checked' : ''; ?><?php echo ( isset( $swpsmtp_options['enable_domain_check'] ) && ( $swpsmtp_options['enable_domain_check'] ) ) ? '' : ' disabled'; ?> /> <?php esc_html_e( 'Block all emails', 'easy-wp-smtp' ); ?></label>
 										</p>
-										<p class="description"><?php esc_html_e( 'When enabled, plugin attempts to block ALL emails from being sent out if domain mismtach.', 'easy-wp-smtp' ); ?></p>
+										<p class="description"><?php esc_html_e( 'When enabled, plugin attempts to block ALL emails from being sent out if domain mismatch.', 'easy-wp-smtp' ); ?></p>
 									</td>
 								</tr>
 								<tr valign="top">
@@ -372,7 +391,10 @@ function swpsmtp_settings() {
 									<th scope="row"><?php esc_html_e( 'Enable Debug Log', 'easy-wp-smtp' ); ?></th>
 									<td>
 										<input id="swpsmtp_enable_debug" type="checkbox" name="swpsmtp_enable_debug" value="1" <?php echo ( isset( $swpsmtp_options['smtp_settings']['enable_debug'] ) && ( $swpsmtp_options['smtp_settings']['enable_debug'] ) ) ? 'checked' : ''; ?> />
-										<p class="description"><?php esc_html_e( 'Check this box to enable mail debug log', 'easy-wp-smtp' ); ?></p>
+										<p class="description"><?php esc_html_e( 'Check this box to enable mail debug log', 'easy-wp-smtp' ); ?>
+											<br/>
+											<b><?php echo esc_html( _x( 'Note:', '"Note" as in "Note: keep this in mind"', 'easy-wp-smtp' ) ); ?></b> <?php esc_html_e( 'debug log is reset when the plugin is activated, deactivated or updated.', 'easy-wp-smtp' ); ?>
+										</p>
 										<a href="<?php echo esc_attr( admin_url() ); ?>?swpsmtp_action=view_log" target="_blank"><?php esc_html_e( 'View Log', 'easy-wp-smtp' ); ?></a> | <a style="color: red;" id="swpsmtp_clear_log_btn" href="#0"><?php esc_html_e( 'Clear Log', 'easy-wp-smtp' ); ?></a>
 									</td>
 								</tr>
@@ -389,16 +411,10 @@ function swpsmtp_settings() {
 						<div class="inside">
 							<p><?php esc_html_e( 'Actions in this section can (and some of them will) erase or mess up your settings. Use it with caution.', 'easy-wp-smtp' ); ?></p>
 							<table class="form-table">
-								<tr valign="top">
-									<th scope="row"><?php esc_html_e( 'Export\Import Settings', 'easy-wp-smtp' ); ?></th>
-									<td>
-										<button id="swpsmtp_export_settings_btn" type="button" class="button"><?php esc_html_e( 'Export Settings', 'easy-wp-smtp' ); ?></button>
-										<p class="description"><?php esc_html_e( 'Use this to export plugin settings to a file.', 'easy-wp-smtp' ); ?></p>
-										<p></p>
-										<button id="swpsmtp_import_settings_btn" type="button" class="button"><?php esc_html_e( 'Import Settings', 'easy-wp-smtp' ); ?></button>
-										<p class="description"><?php esc_html_e( 'Use this to import plugin settings from a file. Note this would replace all your existing settings, so use with caution.', 'easy-wp-smtp' ); ?></p>
-									</td>
-								</tr>
+
+								<!-- Requires plugin: easy-wp-smtp-export-import-settings -->
+								<?php do_action("easy_wp_smtp_export_import_settings"); ?>
+
 								<tr valign="top">
 									<th scope="row"><?php esc_html_e( 'Delete Settings and Deactivate Plugin', 'easy-wp-smtp' ); ?></th>
 									<td>
@@ -413,16 +429,8 @@ function swpsmtp_settings() {
 				</div>
 			</form>
 
-			<form id="swpsmtp_export_settings_frm" style="display: none;" method="POST">
-				<input type="hidden" name="swpsmtp_export_settings" value="1">
-				<?php wp_nonce_field( 'easy_wp_smtp_export_settings', 'easy_wp_smtp_export_settings_nonce' ); ?>
-			</form>
-
-			<form id="swpsmtp_import_settings_frm" style="display: none;" method="POST" enctype="multipart/form-data">
-				<input type="hidden" name="swpsmtp_import_settings" value="1">
-				<input id="swpsmtp_import_settings_select_file" type="file" name="swpsmtp_import_settings_file">
-				<?php wp_nonce_field( 'easy_wp_smtp_import_settings', 'easy_wp_smtp_import_settings_nonce' ); ?>
-			</form>
+			<!-- Requires plugin: easy-wp-smtp-export-import-settings -->
+			<?php do_action("easy_wp_smtp_export_import_hidden_forms_settings"); ?>
 
 			<div class="swpsmtp-tab-container" data-tab-name="testemail">
 				<div class="postbox">
@@ -517,6 +525,7 @@ function swpsmtp_settings() {
 				</div><!-- end of postbox -->
 
 			</div>
+			<?php do_action( 'easy_wp_smtp_admin_settings_tabs_content' ); ?>
 		</div>
 		<div class="swpsmtp-settings-grid swpsmtp-settings-sidebar-cont">
 			<div class="postbox" style="min-width: inherit;">
@@ -526,9 +535,9 @@ function swpsmtp_settings() {
 						printf(
 							esc_html(
 								// translators: %s is replaced by documentation page URL
-								_x( "Please visit the %s plugin's documentation page to learn how to use this plugin.", '%s is replaced by <a target="_blank" href="https://wp-ecommerce.net/easy-wordpress-smtp-send-emails-from-your-wordpress-site-using-a-smtp-server-2197">Easy WP SMTP</a>', 'easy-wp-smtp' )
+								_x( "Please visit the %s plugin's documentation page to learn how to use this plugin.", '%s is replaced by <a target="_blank" href="https://easywpsmtp.com/easy-wp-smtp-plugin-quick-setup-guide/">Easy WP SMTP</a>', 'easy-wp-smtp' )
 							),
-							'<a target="_blank" href="https://wp-ecommerce.net/easy-wordpress-smtp-send-emails-from-your-wordpress-site-using-a-smtp-server-2197">Easy WP SMTP</a>'
+							'<a target="_blank" href="https://easywpsmtp.com/easy-wp-smtp-plugin-quick-setup-guide/">Easy WP SMTP</a>'
 						);
 					?>
 				</div>

@@ -4,7 +4,7 @@
  * Allows plugins to display own versioning
 * Based on code by Pippin.
 * 
-* Copyright (c) 2015-2019 Jamez Picard
+* Copyright (c) 2015-2022 Jamez Picard
 */
 abstract class purowebservice_update {
 	public $api_url = null;
@@ -198,26 +198,26 @@ abstract class purowebservice_update {
 	public function validate_upgrades() {
 	    // Let the backend only access the page
 	    if( !is_admin() ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    // Check the user privileges
 	    if( !current_user_can( 'manage_woocommerce_orders' ) && !current_user_can( 'edit_shop_orders' ) ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    // Check the nonce
 	    if( empty( $_GET['action'] ) || !check_admin_referer( $_GET['action'] ) ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    if(empty( $_POST['licenseid'] )) {
-	        wp_die( __( 'License Key / Purchase Code is required.' , 'woocommerce-purolator-webservice' ) . ' response_false ' );
+	        wp_die( esc_attr__( 'License Key / Purchase Code is required.' , 'woocommerce-purolator-webservice' ) . ' response_false ' );
 	    }
 	    
 	    // Nonce.
 	    if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( $_GET['_wpnonce'], 'purowebservice_upgrades' ) ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    
@@ -323,21 +323,21 @@ abstract class purowebservice_update {
 	    
 	    //Ajax Request.
 	    if( !is_admin() ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    // Check the user privileges
 	    if( !current_user_can( 'manage_woocommerce_orders' ) && !current_user_can( 'edit_shop_orders' ) ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    // Check the nonce
 	    if( empty( $_GET['action'] ) || !check_admin_referer( $_GET['action'] ) ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    // Nonce.
 	    if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( $_GET['_wpnonce'], 'purowebservice_upgrade_notice_dismiss' ) ) {
-	        wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+	        wp_die( esc_attr__( 'You do not have sufficient permissions to access this page.' ) );
 	    }
 	    
 	    // Now do function.

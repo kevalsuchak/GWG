@@ -33,13 +33,13 @@ class BEWPI_Template {
 	 */
 	public $order;
 	/**
-	 * WooCommerce PDF Invoices invoice.
+	 * Invoices for WooCommerce invoice.
 	 *
 	 * @var BEWPI_Abstract_Invoice.
 	 */
 	public $invoice;
 	/**
-	 * WooCommerce PDF Invoices packing slip.
+	 * Invoices for WooCommerce packing slip.
 	 *
 	 * @var BEWPI_Packing_Slip.
 	 */
@@ -201,7 +201,7 @@ class BEWPI_Template {
 	 * @deprecated Make sure to remove it from your custom template since this will be removed in future releases.
 	 */
 	public function wc_display_item_meta( $item, $inline = false ) {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices 2.9.13', 'WPI()->templater()->display_item_meta( $item )' );
+		_deprecated_function( __FUNCTION__, 'Invoices for WooCommerce 2.9.13', 'WPI()->templater()->display_item_meta( $item )' );
 		if ( function_exists( 'wc_display_item_meta' ) ) {
 
 			if ( $inline ) {
@@ -227,7 +227,7 @@ class BEWPI_Template {
 	 * @return mixed
 	 */
 	public function strip_non_inline_tags( $string ) {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices 2.9.13', 'wp_filter_nohtml_kses()' );
+		_deprecated_function( __FUNCTION__, 'Invoices for WooCommerce 2.9.13', 'wp_filter_nohtml_kses()' );
 
 		return str_replace( array( '<p>', '</p>', '<br>', '</br>' ), '', $string );
 	}
@@ -241,7 +241,7 @@ class BEWPI_Template {
 	 * @deprecated No longer used within the template files since it is triggering a Fatal Error and does not get used anyway. Make sure to remove it from your custom template since this will be removed in future releases.
 	 */
 	public function wc_display_item_downloads( $item, $inline = false ) {
-		_deprecated_function( __FUNCTION__, 'WooCommerce PDF Invoices 2.9.13', 'wc_display_item_downloads( $item )' );
+		_deprecated_function( __FUNCTION__, 'Invoices for WooCommerce 2.9.13', 'wc_display_item_downloads( $item )' );
 		if ( function_exists( 'wc_display_item_downloads' ) ) {
 
 			if ( $inline ) {
@@ -338,7 +338,7 @@ class BEWPI_Template {
 		$order_id = BEWPI_WC_Order_Compatibility::get_id( $this->order );
 		$value    = apply_filters( $name, $template_options[ $name ], $name, $order_id );
 
-		if ( self::has_placeholder( $value ) ) {
+		if ( false === is_array( $value ) && self::has_placeholder( $value ) ) {
 			$value = $this->replace_placeholders( $value );
 		}
 
@@ -352,7 +352,7 @@ class BEWPI_Template {
 	 *
 	 * @return bool
 	 */
-	private static function has_placeholder( $value ) {
+	public static function has_placeholder( $value ) {
 		foreach ( self::$placeholders as $placeholder ) {
 			if ( strpos( $value, $placeholder ) !== false ) {
 				return true;
@@ -369,7 +369,7 @@ class BEWPI_Template {
 	 *
 	 * @return string
 	 */
-	private function replace_placeholders( $value ) {
+	public function replace_placeholders( $value ) {
 		$payment_gateway = wc_get_payment_gateway_by_order( $this->order );
 
 		$value = str_replace(
@@ -425,7 +425,7 @@ class BEWPI_Template {
 	/**
 	 * Set invoice.
 	 *
-	 * @param BEWPI_Packing_Slip $packing_slip WooCommerce PDF Invoices invoice object.
+	 * @param BEWPI_Packing_Slip $packing_slip Invoices for WooCommerce invoice object.
 	 */
 	public function set_packing_slip( $packing_slip ) {
 		$this->packing_slip = $packing_slip;

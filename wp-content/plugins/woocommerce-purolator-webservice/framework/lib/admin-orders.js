@@ -1,3 +1,4 @@
+"use strict";
 /* Order Details */
 jQuery( function ( $ ) {
 
@@ -9,6 +10,21 @@ jQuery( function ( $ ) {
 		var postUrl = this.href;
 		if (confirm(purowebservice_order_actions.confirm)){
 			$.ajax({ url : postUrl, method : 'POST', data: { _wpnonce : purowebservice_order_actions.removeNonce },
+				success : function(data) {
+					alert(data);
+					window.purowebservice_order_refresh();
+				} 
+			});
+			
+		}
+		
+		return false;
+	});
+    $('#purowebservice_shipping_info').on('click', '.purowebservice_package_remove', function(e) {
+		e.preventDefault();
+		var postUrl = this.href;
+		if (confirm(purowebservice_order_actions.confirm)){
+			$.ajax({ url : postUrl, method : 'POST', data: { _wpnonce : purowebservice_order_actions.removePackageNonce },
 				success : function(data) {
 					alert(data);
 					window.purowebservice_order_refresh();
@@ -58,6 +74,10 @@ jQuery( function ( $ ) {
 		}
 		return false;
 	});
+    $('.purowebservice_admin_notice').on('click', '.notice-dismiss', function() {
+         $.get(purowebservice_order_actions.ajaxurl + '?action=purowebservice_admin_notice_clear');
+         return false;
+    });
 });
 
 // Global methods

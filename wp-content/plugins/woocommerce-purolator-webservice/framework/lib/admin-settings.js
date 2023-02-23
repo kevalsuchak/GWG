@@ -1,3 +1,4 @@
+"use strict";
 /**
  *  Plugin Settings page
  */
@@ -266,7 +267,10 @@ jQuery( function($){
 	});
 	$('#btn_purowebservice_lettermail').click(function() {
 		purowebservice_add_elements('#purowebservice_lettermail','.purowebservice_lettermail_item');
-		$('#purowebservice_lettermail .purowebservice_lettermail_item').last().find('.purowebservice_lettermail_country').val('CA').trigger('change');
+        $('#purowebservice_lettermail .purowebservice_lettermail_item').last().find('.purowebservice_lettermail_country').val('CA').trigger('change');
+        // re-activate select2.
+        var fields = $('#purowebservice_lettermail .purowebservice_lettermail_item');
+		purowebservice_reactivate_select(fields, fields.length - 1);
 	});
 	$('#purowebservice_lettermail').on('change', '.purowebservice_lettermail_country', function(e) {
 		var country = $(e.target).val();
@@ -332,21 +336,11 @@ jQuery( function($){
 	$('#btn_purowebservice_add_rule').click(function() {
 		var row = $('tr.purowebservice_rules').first().clone(false);
 		$('#purowebservice_class_rules tbody').append(row);
-		// re-activate select2.
-		var fields = $('#purowebservice_class_rules tr:last td');
-		// update names.
-		var index = $('#purowebservice_class_rules tr').length-1;
-		fields.children('select').each(function(){
-			$(this).attr('name', $(this).attr('name').replace('[0]','['+index+']'));
-		});
-		if (typeof(jQuery.fn.select2) != 'undefined') {
-			fields.find('.select2-chosen,.select2-container').remove();
-			fields.children('select').select2();
-		} else { // chosen
-			fields.find('.chosen-container').remove();
-			fields.children('select').chosen();
-		}
-		
+        // re-activate select2.
+        var fields = $('#purowebservice_class_rules tr:last td');
+        // update names.
+        var index = $('#purowebservice_class_rules tr').length - 1;
+		purowebservice_reactivate_select(fields, index);
 	});
 	
 	$('#btn_purowebservice_license').on('click', function() {
@@ -385,10 +379,64 @@ jQuery( function($){
 	$('#btn_purowebservice_license_refresh_cancel').on('click', function() {
 		$('#purowebservice_update_display').show();
 		$('#purowebservice_update_form').hide();
+    });
+    $('#purowebservice_btn_tracking_migrate').on('click', function() {
+        var url = $(this).attr('href');
+        $('.purowebservice_ajax_tracking_migrate').show();
+        $.post(url,'',function(data){
+            $('#purowebservice_result_tracking_migrate').text(data);
+        })
+        .done(function() { 
+            $('.purowebservice_ajax_tracking_migrate').hide();
+        });
+        return false;
+    });
+	$('#purowebservice_btn_shipping_migrate').on('click', function() {
+        var url = $(this).attr('href');
+        if ($('#purowebservice_btn_shipping_migrate').data('continue')) {
+            url += '&continue=' + $('#purowebservice_btn_shipping_migrate').data('continue');
+        }
+        $('.purowebservice_ajax_shipping_migrate').show();
+        $.post(url,'',function(data){
+            if (data.indexOf('Continue') === 0){
+                window.setTimeout(function() { 
+                    var numupdated = /[0-9]+/g;
+                    $('#purowebservice_btn_shipping_migrate').data('continue', data.match(numupdated)[0]);
+                    $('#purowebservice_btn_shipping_migrate').click(); 
+                }, 100);
+            } else {
+                // complete
+                $('#purowebservice_btn_shipping_migrate').data('continue', 0);
+            }
+            $('#purowebservice_result_shipping_migrate').text(data);
+        })
+        .done(function() { 
+            $('.purowebservice_ajax_shipping_migrate').hide();
+        });
+        return false;
+    });
+    $('.purowebservice_tracking_template').on('change', function(e) { 
+		var template = $(e.target).find(':selected').data('template');
+		$('#purowebservice_tracking_template_preview img').attr('src', template);
 	});
-	
+    // On Load
+    $('#purowebservice_tracking_template_preview img').attr('src', $('.purowebservice_tracking_template').find(':selected').data('template')).parent().show();
 });
 
+
+function purowebservice_reactivate_select(fields, itemindex) {
+    
+    fields.children('select').each(function () {
+        jQuery(this).attr('name', jQuery(this).attr('name').replace('[0]', '[' + itemindex + ']'));
+    });
+    if (typeof (jQuery.fn.select2) != 'undefined') {
+        fields.find('.select2-chosen,.select2-container').remove();
+        fields.children('select').select2();
+    } else { // chosen
+        fields.find('.chosen-container').remove();
+        fields.children('select').chosen();
+    }
+}
 
 // Adds elements (by using the first element as a template)
 function purowebservice_add_elements(id,el) {

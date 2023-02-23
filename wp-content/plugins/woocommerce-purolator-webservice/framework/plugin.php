@@ -3,7 +3,7 @@
  Plugin Startup class
  plugin.php
  
- Copyright (c) 2017-2019 Jamez Picard
+ Copyright (c) 2017-2022 Jamez Picard
  
  */
 abstract class purowebservice_plugin
@@ -40,7 +40,10 @@ abstract class purowebservice_plugin
         
         // Hooks filter woocommerce_cart_shipping_method_full_label to allow for better formatting.
         add_filter('woocommerce_cart_shipping_method_full_label', array(&$this,'purowebservice_shipping_method_label') );
-        
+
+        // Database integration
+        add_action('init', array(&$this, 'purowebservice_db'));
+
         // Wire up product shipping options
         // Admin: Product Management
         add_action( 'admin_init', array(&$this,'load_product_options')); 
@@ -74,11 +77,11 @@ abstract class purowebservice_plugin
         // Action hook, run update on tracked orders.
         add_action('purowebservice_tracking_schedule_update',  array(&$this,'purowebservice_schedule_update') );
         
+        // Reschedule hook
+        add_action('purowebservice_schedule_hook_action', array(&$this, 'purowebservice_schedule_hook'));
+        
         // Check for Plugin updates (only pulls current version info).
         add_action ('admin_init', array(&$this,'purowebservice_load_update'));
-
-        // Database update if required
-        add_action ('admin_init', array(&$this, 'purowebservice_db_update'));
         
         // Wire up plugins settings.
         add_action( 'admin_init', array(&$this,'purowebservice_load_pluginsettings'));
@@ -124,19 +127,19 @@ abstract class purowebservice_plugin
     
     // Checkout order details
     public function orderdetails_init(){
+        $this->purowebservice_db_include();
         // Add orderdetails class.
         if (!class_exists('woocommerce_purowebservice_orderdetails')){
             require_once(PUROWEBSERVICE_PLUGIN_PATH . '/framework/orderdetails.php');
             require_once(PUROWEBSERVICE_PLUGIN_PATH . '/models/woocommerce_purowebservice_orderdetails.php');
         }
         $cp = new woocommerce_purowebservice_orderdetails();
-        // add_action( 'woocommerce_order_add_shipping', array(&$cp, 'order_add_shipping'), 10, 3 );
-        //[previous] add_action( 'woocommerce_checkout_order_processed', array(&$cp, 'order_processed') , 10, 2);
     }
     
     // Order Shipments
     public function shipments_init(){
         if ($this->get_resource('shipments_implemented')!==false) {
+            $this->purowebservice_db_include();
             // Add shipments class.
             if (!class_exists('woocommerce_purowebservice_shipments')){
                 require_once(PUROWEBSERVICE_PLUGIN_PATH . '/framework/shipments.php');
@@ -180,20 +183,15 @@ abstract class purowebservice_plugin
             require_once(PUROWEBSERVICE_PLUGIN_PATH . '/models/woocommerce_purowebservice_tracking.php');
         }
         
-        $cp = new woocommerce_purowebservice_tracking();
+        $tracking = new woocommerce_purowebservice_tracking();
     }
     
     public function purowebservice_schedule_update() {
-        // Tracking Details, Init, Include Class.
-        if (!class_exists('woocommerce_purowebservice_tracking')) {
-            // Load Class
-            require_once(PUROWEBSERVICE_PLUGIN_PATH . '/framework/tracking.php');
-            require_once(PUROWEBSERVICE_PLUGIN_PATH . '/models/woocommerce_purowebservice_tracking.php');
+        if (has_action('purowebservice_scheduled_tracking')){
+            do_action('purowebservice_scheduled_tracking');
         }
-        
-        $cp = new woocommerce_purowebservice_tracking();
-        if ($cp->options->email_tracking) {
-            $cp->scheduled_update_tracked_orders();
+        else {
+            throw new Exception('Cron action does not exist. purowebservice_scheduled_tracking');
         }
     }
     
@@ -207,20 +205,19 @@ abstract class purowebservice_plugin
         global $submenu;
         $settings_actions = array();
         if (isset($submenu['woocommerce']) && in_array( 'wc-settings', wp_list_pluck( $submenu['woocommerce'], 2 ) )){ // Woo 2.1
-            $settings_actions['settings'] = '<a href="admin.php?page=wc-settings&tab=shipping&section=woocommerce_purowebservice">'.__('Settings','woocommerce-purolator-webservice').'</a>';
+            $settings_actions['settings'] = '<a href="admin.php?page=wc-settings&tab=shipping&section=woocommerce_purowebservice">'.esc_attr__('Settings','woocommerce-purolator-webservice').'</a>';
         } else {
-            $settings_actions['settings'] = '<a href="admin.php?page=woocommerce_settings&tab=shipping&section=woocommerce_purowebservice">'.__('Settings','woocommerce-purolator-webservice').'</a>';
+            $settings_actions['settings'] = '<a href="admin.php?page=woocommerce_settings&tab=shipping&section=woocommerce_purowebservice">'.esc_attr__('Settings','woocommerce-purolator-webservice').'</a>';
         }
-        $settings_actions['support'] = sprintf( '<a href="%s" target="_blank">%s</a>', 'https://truemedia.ca/plugins/purowebservice/support/', __( 'Support', 'woocommerce-purolator-webservice' ) );
-        $settings_actions['review'] = sprintf( '<a href="%s" target="_blank">%s</a>', 'https://truemedia.ca/plugins/purowebservice/reviews/', __( 'Write a Review', 'woocommerce-purolator-webservice' ) );
+        $settings_actions['support'] = sprintf( '<a href="%s" target="_blank">%s</a>', 'https://truemedia.ca/plugins/purowebservice/support/', esc_attr__( 'Support', 'woocommerce-purolator-webservice' ) );
+        $settings_actions['review'] = sprintf( '<a href="%s" target="_blank">%s</a>', 'https://truemedia.ca/plugins/purowebservice/reviews/', esc_attr__( 'Write a Review', 'woocommerce-purolator-webservice' ) );
         
         return array_merge( $settings_actions, $links );
     }
     
     
     public function purowebservice_activation() {
-        wp_clear_scheduled_hook( 'purowebservice_tracking_schedule_update' );
-        wp_schedule_event( time() - 18 * 60 * 60, 'daily', 'purowebservice_tracking_schedule_update' );
+        $this->purowebservice_schedule_hook('6:00pm');
         // Add a shipping class if none exist.
         $shipclasses = get_terms( 'product_shipping_class', array('hide_empty'=>0, 'fields'=>'ids') );
         if (empty($shipclasses) || count($shipclasses) == 0) {
@@ -243,9 +240,23 @@ abstract class purowebservice_plugin
                 }
             }
         }
-        
+        // Ensure db is setup
+        $this->purowebservice_db_include();
+        $db = new woocommerce_purowebservice_db();
+        $version = get_option('purowebservice_version', '1.0');
+        $db->setup($version);
     }
     
+    public function purowebservice_schedule_hook($timeofday) {
+        wp_clear_scheduled_hook( 'purowebservice_tracking_schedule_update' );
+        // Daily schedule, local time.
+        $wp_timezone = get_option( 'timezone_string' );
+        $timeofday = in_array($timeofday, array('9:00pm','6:00pm','1:00pm','9:00am')) ? $timeofday : '6:00pm';
+        $date = new DateTime("today $timeofday", !empty($wp_timezone) ? new DateTimeZone($wp_timezone) : null);
+        // Schedule hook
+        wp_schedule_event( $date->getTimestamp() , 'daily', 'purowebservice_tracking_schedule_update' );
+    }
+
     public function purowebservice_deactivation() {
         wp_clear_scheduled_hook( 'purowebservice_tracking_schedule_update' );
     }
@@ -257,7 +268,7 @@ abstract class purowebservice_plugin
     public function purowebservice_require_postal_code($enabled) {
         if ($enabled && get_option('purowebservice_require_postal', false) == 'yes'){
             wp_enqueue_script('purolator-require-postalcode', plugins_url('lib/require-postalcode.js', PUROWEBSERVICE_PLUGIN_FILE), array('jquery'), '1.0', true);
-            echo '<div id="calc_shipping_postcode_required" class="hidden woocommerce-info" style="display:none">'.__('Zip / Postal Code is required to calculate shipping', 'woocommerce-purolator-webservice').'</div>';
+            echo '<div id="calc_shipping_postcode_required" class="hidden woocommerce-info" style="display:none">'.esc_html__('Zip / Postal Code is required to calculate shipping', 'woocommerce-purolator-webservice').'</div>';
         }
         return $enabled;
     }
@@ -291,19 +302,23 @@ abstract class purowebservice_plugin
             $update = new woocommerce_purowebservice_update( 'https://truemedia.ca/plugins/purowebservice/version/', PUROWEBSERVICE_PLUGIN_FILE, array('version' => PUROWEBSERVICE_VERSION, 'upgrade_url'=>'https://truemedia.ca/envato-server', 'product'=>'purowebservice'));
         }
     }
-    public function purowebservice_db_update() {
+
+    public function purowebservice_db_include() {
+        if (!class_exists('woocommerce_purowebservice_db')){
+            require_once(PUROWEBSERVICE_PLUGIN_PATH . '/framework/db.php');
+            require_once(PUROWEBSERVICE_PLUGIN_PATH . '/models/woocommerce_purowebservice_db.php');
+        }
+    }
+
+    public function purowebservice_db() {
+        $this->purowebservice_db_include();
         // Check for Database updates.
-        // Upcoming functionality.
-        // if (is_admin() && !class_exists('woocommerce_purowebservice_db')) {
-        //     $version = get_option('purowebservice_version', '1.0');
-        //     if( version_compare( $version, PUROWEBSERVICE_VERSION, '<' ) ){
-        //         require_once(PUROWEBSERVICE_PLUGIN_PATH . '/framework/db.php');
-        //         require_once(PUROWEBSERVICE_PLUGIN_PATH . '/models/woocommerce_purowebservice_db.php');
-        //         $db = new woocommerce_purowebservice_db();
-        //         // Setup / Run Migration.
-        //         $db->setup();
-        //     }
-        // }
+        $version = get_option('purowebservice_version', '1.0');
+        if( version_compare( $version, PUROWEBSERVICE_VERSION, '<' ) ){
+            $db = new woocommerce_purowebservice_db();
+            // Setup / Run Update.
+            $db->setup($version);
+        }
     }
     
     

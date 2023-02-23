@@ -3,7 +3,7 @@
 Resources class
 woocommerce_purowebservice_resources.php
 
-Copyright (c) 2013-2016 Jamez Picard
+Copyright (c) 2013-2022 Jamez Picard
 */
 class purowebservice_r extends purowebservice_resources
 {
@@ -47,6 +47,7 @@ class purowebservice_r extends purowebservice_resources
             case 'default_unitweight': return 'kg';
             case 'origin_postal_placeholder' : return 'A1A1A1';
             case 'display_shipmentstab' : return 'purowebservice_hidden';
+            case 'tracking_dateonly' : return false;
             case 'shipments_implemented' : return false;
         }
         return '';

@@ -21,7 +21,7 @@ The wishlist is one of the most powerful and popular tools in an ecommerce shop.
 
 This means that you’ll be able to loyalise customers, push them to buy and attract new customers any time a wishlist is shared. Not bad for one plugin only, don’t you think?
 
-Our YITH WooCommerce Wishlist has more than **700,000 active installations** and that’s why it’s **the most popular wishlist plugin ever.**
+Our YITH WooCommerce Wishlist has more than **900,000 active installations** and that’s why it’s **the most popular wishlist plugin ever.**
 
 To celebrate this record and say thanks to all the plugin users, we’ve decided to release a new 3.0 version that has improved the design tremendously  and added many new options.
 
@@ -56,6 +56,7 @@ The free version of our plugin works like a charm, but the premium one is an eve
 * Allow users to manage wishlists, rename and delete them, add or remove items
 * Allow users to search and see registered wishlists
 * Allow users to set visibility options for each wishlist, by making them either public (visible to everyone), private (visible to the owner only) or shared (visible only to people it has been shared with)
+* Allow users to manage the item quantity in the wishlist
 * Show multiple ‘Add to Cart’ buttons in the wishlist table
 * Show product price variations (Amazon style)
 * Allow users to move an element from one wishlist to another, right from the wishlist table
@@ -150,11 +151,10 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 
 ## Changelog
 
-### 3.0.9 - Released on 09 March 2020
+### 3.17.0 - Released on 10 January 2023
 
-* Tweak: use wp_kses_post instead of esc_html for browse wishlist text
-* Update: plugin framework
-
+* New: support for WooCommerce 7.3
+* Update: YITH plugin framework
 
 ## Support
 

@@ -3,17 +3,17 @@
 Plugin Name: WooCommerce Purolator Webservice Method
 Plugin URI: https://truemedia.ca/plugins/purowebservice/
 Description: Extends WooCommerce with Shipping Rates and Tracking from Purolator via eShip Web Services
-Version: 1.3.6
+Version: 1.4.13
 Author: Jamez Picard
 Author URI: https://truemedia.ca/
 Text Domain: woocommerce-purolator-webservice
 Domain Path: /languages
 Requires at least: 3.1
-Tested up to: 5.3.0
-WC requires at least: 2.2.0
-WC tested up to: 3.8.0
+Tested up to: 6.1.0
+WC requires at least: 2.4.0
+WC tested up to: 7.0.1
 
-Copyright (c) 2014-2019 Jamez Picard
+Copyright (c) 2014-2022 Jamez Picard
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED 
 TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL 
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 if (in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ||
    (is_multisite() && array_key_exists( 'woocommerce/woocommerce.php', get_site_option( 'active_sitewide_plugins') ))) {
 
-define('PUROWEBSERVICE_VERSION', '1.3.6');
+define('PUROWEBSERVICE_VERSION', '1.4.13');
     
 // Plugin Path
 define('PUROWEBSERVICE_PLUGIN_PATH', dirname(__FILE__));

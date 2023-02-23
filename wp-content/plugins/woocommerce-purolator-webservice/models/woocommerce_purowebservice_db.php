@@ -1,9 +1,9 @@
 <?php
 /*
- Plugin Load class
+Database Access class
 woocommerce_purowebservice_db.php
 
-Copyright (c) 2018 Jamez Picard
+Copyright (c) 2018-2022 Jamez Picard
 
 */
 class woocommerce_purowebservice_db extends purowebservice_db

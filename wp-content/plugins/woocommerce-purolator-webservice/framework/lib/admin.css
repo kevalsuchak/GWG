@@ -179,7 +179,8 @@
     padding: 2px;
     -webkit-border-radius: 100%;
     border-radius: 100%;
-    height: 26px;
+    height: 26px !important;
+    min-height: 26px;
     width: 26px!important;
     display: inline-block;
 	line-height:20px;
@@ -223,6 +224,9 @@
 	display:inline-block;
     padding: 0;
 	white-space: nowrap;
+}
+#purowebservice_tracking_template_preview {
+    margin: 4px 0;
 }
 .button.purolator-service-label-edit, .button.purolator-service-label-remove,.button.purolator-service-margin-edit, .button.purolator-service-margin-remove {
 	color: #999;
@@ -347,15 +351,15 @@
 	margin-right: 0;
 }
 .purowebservice_lettermail_item {
-    float: left;
+    /*float: left;*/
     padding: 12px;
     margin: 0 10px 10px 0;
     width: 100%;
-    height: 192px;
+    /*height: 192px;*/
     background: #eee no-repeat bottom right url(../../img/rates_rule.png);
    background-size: 100px 100px;
 }
-@media (min-width: 1538px) {
+/* @media (min-width: 1538px) {
 	.purowebservice_lettermail_item {
 		width: 46%;
 		max-width: 48%;
@@ -366,9 +370,9 @@
 		width: 43%;
 		max-width: 48%;
 	}
-}
+} */
 .woocommerce table.form-table .purowebservice_lettermail_item select {
-    width: 48% !important;
+    width: 42% !important;
 	margin-right: 4px;
 }
 .purowebservice_lettermail_item h4 {

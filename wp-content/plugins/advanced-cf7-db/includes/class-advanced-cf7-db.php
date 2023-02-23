@@ -69,7 +69,7 @@ class Advanced_Cf7_Db {
 	public function __construct() {
 
 		$this->plugin_name = 'advanced-cf7-db';
-		$this->version = '1.6.2';
+		$this->version = '1.9.2';
 
 		$this->load_dependencies();
 		$this->set_locale();
@@ -180,7 +180,7 @@ class Advanced_Cf7_Db {
 		$this->loader->add_action('vsz_cf7_admin_after_heading_field',$plugin_admin, 'vsz_cf7_admin_after_heading_field_callback', 11, 2);
 
 		//Display edit information link here
-		$this->loader->add_action('vsz_cf7_admin_after_body_field',$plugin_admin, 'vsz_cf7_admin_after_body_edit_field_func', 21, 2);
+		$this->loader->add_action('vsz_cf7_admin_after_body_field',$plugin_admin, 'vsz_cf7_admin_after_body_edit_field_func', 21, 3);
 
 		//Display field setting form here
 		$this->loader->add_action('vsz_cf7_after_admin_form', $plugin_admin,'vsz_cf7_after_admin_setting_form_callback');
@@ -210,6 +210,10 @@ class Advanced_Cf7_Db {
 
 		// Edit Popup file delete
 		$this->loader->add_action('wp_ajax_acf7_db_edit_scr_file_delete',$plugin_admin,'vsz_acf7_db_edit_scr_file_delete');
+
+		//adding filter for version check if php version lessthan 7.4 not send update
+		//added in version 1.9.2
+        $this->loader->add_filter('site_transient_update_plugins',$plugin_admin, 'vsz_acf7_db_check_php_version_callback');
 	}
 
 	/**

@@ -4,26 +4,60 @@ if (!defined('ABSPATH')) exit;
 if (!class_exists('PTNInfo')) :
 	class PTNInfo {
 		public $settings;
+		public $config;
 		public $plugname = 'pantheon';
 		public $brandname = 'Pantheon Migrate';
 		public $badgeinfo = 'ptnbadge';
 		public $ip_header_option = 'ptnipheader';
 		public $brand_option = 'ptnbrand';
-		public $version = '4.35';
+		public $version = '4.78';
 		public $webpage = 'https://pantheon.io';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'bv-pantheon-migration/pantheon.php';
 		public $plug_redirect = 'ptnredirect';
 		public $logo = '../img/logo.png';
 		public $brand_icon = '/img/icon.png';
+		public $services_option_name = 'BVSERVICESOPTIONNAME';
+
+		const DB_VERSION = '3';
 
 		public function __construct($settings) {
 			$this->settings = $settings;
+			$this->config = $this->settings->getOption($this->services_option_name);
 		}
 
-		public function isManualSignup() {
-			$scanOption = $this->settings->getOption('bvmanualsignup');
-			return (isset($scanOption) && $scanOption == 1);
+		public function getCurrentDBVersion() {
+			$bvconfig = $this->config;
+			if ($bvconfig && array_key_exists('db_version', $bvconfig)) {
+				return $bvconfig['db_version'];
+			}
+			return false;
+		}
+
+		public function hasValidDBVersion() {
+			return PTNInfo::DB_VERSION === $this->getCurrentDBVersion();
+		}
+
+		public static function getRequestID() {
+			if (!defined("BV_REQUEST_ID")) {
+				define("BV_REQUEST_ID", uniqid(mt_rand()));
+			}
+			return BV_REQUEST_ID;
+		}
+
+		public function canSetCWBranding() {
+			if (PTNWPSiteInfo::isCWServer()) {
+
+				$bot_protect_accounts = PTNAccount::accountsByType($this->settings, 'botprotect');
+				if (sizeof($bot_protect_accounts) >= 1)
+					return true;
+
+				$bot_protect_accounts = PTNAccount::accountsByPattern($this->settings, 'email', '/@cw_user\.com$/');
+				if (sizeof($bot_protect_accounts) >= 1)
+					return true;
+			}
+
+			return false;
 		}
 
 		public function getBrandInfo() {
@@ -69,14 +103,37 @@ if (!class_exists('PTNInfo')) :
 			return ($this->getWatchTime() > $expiry_time);
 		}
 
+		public function isValidEnvironment(){
+			$bvsiteinfo = new PTNWPSiteInfo();
+			$siteurl = $bvsiteinfo->siteurl();
+			$bvconfig = $this->config;
+			if ($bvconfig && array_key_exists("abspath", $bvconfig) &&
+					array_key_exists("siteurl", $bvconfig) && !empty($siteurl)) {
+				return ($bvconfig["abspath"] == ABSPATH && $bvconfig["siteurl"] == $siteurl);
+			}
+			return true;
+		}
+
 		public function isProtectModuleEnabled() {
-			return ($this->settings->getOption('bvptplug') === $this->plugname) &&
-				$this->isActivePlugin();
+			return $this->isServiceActive("protect") && $this->isValidEnvironment();
 		}
 
 		public function isDynSyncModuleEnabled() {
-			return ($this->settings->getOption('bvdynplug') === $this->plugname) &&
-				$this->isActivePlugin();
+			if ($this->isServiceActive("dynsync")) {
+				$dynconfig = $this->config['dynsync'];
+				if (array_key_exists('dynplug', $dynconfig) && ($dynconfig['dynplug'] === $this->plugname)) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		public function isServiceActive($service) {
+			$bvconfig = $this->config;
+			if ($bvconfig && array_key_exists('services', $bvconfig)) {
+				return in_array($service, $bvconfig['services']) && $this->isActivePlugin();
+			}
+			return false;
 		}
 
 		public function isActivateRedirectSet() {
@@ -84,7 +141,7 @@ if (!class_exists('PTNInfo')) :
 		}
 
 		public function isMalcare() {
-			return $this->getBrandName() === 'MalCare - Pro';
+			return $this->getBrandName() === 'MalCare';
 		}
 
 		public function isBlogvault() {

@@ -168,6 +168,9 @@ input {
 #shipment_label_pdf {
 	height: 700px;
 }
+#shipment_summary {
+    padding-top: 8px;
+}
 button, .button, .button-primary, .button-secondary, .button:visited, .button:focus {
     display: inline-block;
     font-size: 13px;

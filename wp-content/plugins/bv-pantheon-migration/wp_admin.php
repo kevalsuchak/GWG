@@ -93,19 +93,6 @@ class PTNWPAdmin {
 		}
 	}
 
-	public function showErrors() {
-		$error = NULL;
-		if (array_key_exists('error', $_REQUEST)) {
-			$error = $_REQUEST['error'];
-		}
-		if ($error == "email") {
-			echo '<div style="padding-bottom:0.5px; color:red;"><p>Incorrect Email.</p></div>';
-		}
-		else if (($error == "custom") && isset($_REQUEST['bvnonce']) && wp_verify_nonce($_REQUEST['bvnonce'], "bvnonce")) {
-			echo '<div style="padding-bottom:0.5px;color: red;"><p>'.base64_decode($_REQUEST['message']).'</p></div>';
-		}
-	}
-
 	public function getPluginLogo() {
 		$brand = $this->bvinfo->getBrandInfo();
 		if ($brand && array_key_exists('logo', $brand)) {

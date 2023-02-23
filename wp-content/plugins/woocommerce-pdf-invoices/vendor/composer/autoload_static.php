@@ -4,18 +4,8 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit45cf95829fd07145c60ebe1d126688a8
+class ComposerStaticInit22ec0d2adb8b2b90f6bed4f292a5f4b5
 {
-    public static $prefixesPsr0 = array (
-        'x' => 
-        array (
-            'xrstf\\Composer52' => 
-            array (
-                0 => __DIR__ . '/..' . '/xrstf/composer-php52/lib',
-            ),
-        ),
-    );
-
     public static $classMap = array (
         'BEWPI_Abstract_Document' => __DIR__ . '/../..' . '/includes/abstracts/abstract-document.php',
         'BEWPI_Abstract_Invoice' => __DIR__ . '/../..' . '/includes/abstracts/abstract-invoice.php',
@@ -42,6 +32,7 @@ class ComposerStaticInit45cf95829fd07145c60ebe1d126688a8
         'CGIFIMAGE' => __DIR__ . '/..' . '/mpdf/mpdf/classes/gif.php',
         'CGIFIMAGEHEADER' => __DIR__ . '/..' . '/mpdf/mpdf/classes/gif.php',
         'CGIFLZW' => __DIR__ . '/..' . '/mpdf/mpdf/classes/gif.php',
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'FPDF_TPL' => __DIR__ . '/..' . '/setasign/fpdi/fpdf_tpl.php',
         'FPDI' => __DIR__ . '/..' . '/setasign/fpdi/fpdi.php',
         'FilterASCII85' => __DIR__ . '/..' . '/setasign/fpdi/filters/FilterASCII85.php',
@@ -73,8 +64,7 @@ class ComposerStaticInit45cf95829fd07145c60ebe1d126688a8
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixesPsr0 = ComposerStaticInit45cf95829fd07145c60ebe1d126688a8::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInit45cf95829fd07145c60ebe1d126688a8::$classMap;
+            $loader->classMap = ComposerStaticInit22ec0d2adb8b2b90f6bed4f292a5f4b5::$classMap;
 
         }, null, ClassLoader::class);
     }

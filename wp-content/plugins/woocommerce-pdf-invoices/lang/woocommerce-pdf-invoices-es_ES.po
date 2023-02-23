@@ -1,41 +1,40 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WooCommerce PDF Invoices\n"
+"Project-Id-Version: Invoices for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-08-30 14:12+0200\n"
-"PO-Revision-Date: 2019-08-30 14:12+0200\n"
-"Last-Translator: iduran <iduran@solucionesc2.com>\n"
-"Language-Team: \n"
+"POT-Creation-Date: 2020-11-16 22:59+0100\n"
+"PO-Revision-Date: 2020-11-16 22:59+0100\n"
+"Last-Translator: Kolja Spyra <mail@kolja-spyra.de>\n"
+"Language-Team: Kolja Spyra <mail@kolja-spyra.de>\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Poedit-SourceCharset: UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.3\n"
 "X-Poedit-Basepath: ../..\n"
-"X-Poedit-KeywordsList: _:1;gettext:1;dgettext:2;ngettext:1,2;dngettext:2,3;"
-"__:1;_e:1;_c:1;_n:1,2;_n_noop:1,2;_nc:1,2;__ngettext:1,2;__ngettext_noop:1,2;"
-"_x:1,2c;_ex:1,2c;_nx:1,2,4c;_nx_noop:1,2,3c;_n_js:1,2;_nx_js:1,2,3c;"
-"esc_attr__:1;esc_html__:1;esc_attr_e:1;esc_html_e:1;esc_attr_x:1,2c;"
-"esc_html_x:1,2c;comments_number_link:2,3;t:1;st:1;trans:1;transChoice:1,2\n"
-"X-Loco-Target-Locale: es_ES\n"
-"X-Generator: Poedit 2.0.4\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bootstrap.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: woocommerce-pdf-invoices\n"
 "X-Poedit-SearchPath-1: woocommerce-pdf-invoices-premium\n"
-"X-Poedit-SearchPathExcluded-0: woocommerce-pdf-invoices/lib\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: woocommerce-pdf-invoices-premium/includes/admin/class-updater.php:165
 #, php-format
 msgid ""
 "Whoops, your license for %1$s has expired. To keep receiving updates and "
-"premium support, we offer you a 30%% discount when you <a href=\"%2$s\" "
-"target=\"_blank\">renew your license</a>."
+"premium support, we offer you a %s discount when you <a href=\"%2$s\" target="
+"\"_blank\">renew your license</a>."
 msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:29
 #: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:69
 #: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:110
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:189
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:194
 msgid "License"
 msgstr "Licencia"
 
@@ -86,17 +85,17 @@ msgstr ""
 msgid "Activation email cannot be empty."
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:195
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:200
 msgid "Inactive"
 msgstr "Inactivo"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:197
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-license.php:202
 msgid "Active"
 msgstr "Activo"
 
 #: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:26
 #: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:137
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:409
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:416
 msgid "Premium"
 msgstr "Premium"
 
@@ -160,7 +159,7 @@ msgid ""
 msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:230
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:479
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:478
 msgid "Date type"
 msgstr ""
 
@@ -212,21 +211,17 @@ msgstr ""
 msgid "PDF attachment"
 msgstr "Adjunto PDF"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:273
-msgid "Add for example a PDF with your terms & conditions."
-msgstr "Añade, por ejemplo, un PDF con tus términos y condiciones."
-
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:284
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:283
 #, fuzzy
 #| msgid "Show customer notes"
 msgid "Show used coupons"
 msgstr "Mostrar notas de cliente"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:291
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:290
 msgid "Suppliers"
 msgstr "Proveedores"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:296
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:295
 #, fuzzy
 #| msgid ""
 #| "<b>Hint</b>: Send customer invoices to suppliers' Cloud Storages by "
@@ -241,51 +236,51 @@ msgstr ""
 "del proveedor simplemente añadiendo sus direcciones de e-mail de Email It "
 "In. Las direcciones de e-mail deben estar separadas por comas."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:302
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:301
 #: woocommerce-pdf-invoices/includes/admin/settings/class-general.php:68
 msgid "Attach to Emails"
 msgstr "Adjuntar a e-mails"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:313
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:432
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:312
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:441
 msgid "Prefix"
 msgstr "Prefijo"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:324
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:443
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:323
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:452
 msgid "Suffix"
 msgstr "Sufijo"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:335
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:454
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:334
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:463
 msgid "Format"
 msgstr "Formato"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:340
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:459
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:339
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:468
 #, php-format
 msgid "Available placeholders: %s."
 msgstr "Módulos disponibles: %s."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:342
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:461
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:341
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:470
 #, php-format
 msgid "<b>Note:</b> %s is required and slashes aren't supported."
 msgstr "<b>Nota:</b> Se requiere %s y no se admiten barras (/, \\)."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:354
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:353
 msgid "Enable customer generation"
 msgstr "Activar generación de cliente"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:356
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:355
 msgid "Let customers generate a global invoice from their account"
 msgstr "Permitir a los clientes generar una factura global desde su cuenta"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:364
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:363
 msgid "Customer generation period"
 msgstr "Período de generación de cliente"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:369
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:368
 msgid ""
 "Should your customers have the ability to generate a global invoice by month "
 "or by year?<br/><strong>Note:</strong> Customer generation should be enabled."
@@ -294,100 +289,84 @@ msgstr ""
 "mes o por año?<br/><strong>Nota:</strong> \"Generación de cliente\" debe "
 "estar activada."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:371
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:370
 msgid "Month"
 msgstr "Mes"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:372
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:371
 msgid "Year"
 msgstr "Año"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:384
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:383
 msgid "Send to your Cloud Storage"
 msgstr "Mandar a tu almacenamiento en la nube"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:396
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:395
 msgid "Email to customer"
 msgstr "E-mail a cliente"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:408
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:407
 msgid "Email to supplier(s)"
 msgstr "E-mail a proveedor(es)"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:415
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:414
 #: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-credit-note.php:146
-#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:146
+#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:148
 msgid "Email subject"
 msgstr "Asunto del e-mail"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:420
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:419
 msgid "Subject for the global invoice email."
 msgstr "Asunto para el e-mail de factura global."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:427
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:426
 msgid "Email message"
 msgstr "Mensaje e-mail"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:432
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:431
 msgid "Message for the global invoice email."
 msgstr "Mensaje para el e-mail de factura global."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:444
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:443
 msgid "Enable reminder"
 msgstr "Activar recordatorio"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:451
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:450
 #, fuzzy
 #| msgid "Days until reminder"
 msgid "Days until due date"
 msgstr "Días hasta el recordatorio"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:456
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:455
 #, fuzzy
 #| msgid "Number of days from starting date until reminder date."
 msgid "Number of days from order or invoice date until due date."
 msgstr ""
 "Número de días desde la fecha de inicio hasta la fecha del recordatorio."
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:465
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:464
 msgid "Days until reminder"
 msgstr "Días hasta el recordatorio"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:470
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:469
 msgid "Number of days from order or invoice date until reminder date."
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:484
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:483
 msgid "Choose the type of date to count from."
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:486
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:485
 msgid "Order date"
 msgstr "Fecha del pedido"
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:487
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:486
 msgid "Invoice date"
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:499
+#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:498
 msgid "Enable Request Invoice."
 msgstr ""
-
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:575
-msgid "File to large."
-msgstr "Archivo demasiado largo."
-
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:581
-msgid "Only PDF files are allowed."
-msgstr "Sólo se permiten archivos PDF."
-
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:607
-msgid "Remove"
-msgstr "Eliminar"
-
-#: woocommerce-pdf-invoices-premium/includes/admin/settings/class-premium.php:611
-msgid "Choose"
-msgstr "Escoger"
 
 #: woocommerce-pdf-invoices-premium/includes/admin/views/html-credit-note.php:12
 #, php-format
@@ -417,12 +396,13 @@ msgid "Global invoice successfully generated!"
 msgstr "¡Factura global creada con éxito! "
 
 #: woocommerce-pdf-invoices-premium/includes/admin/views/html-global-notice.php:17
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:646
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:657
 msgid "View invoice"
 msgstr "Ver factura"
 
 #: woocommerce-pdf-invoices-premium/includes/admin/views/html-global-notice.php:17
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:728
+#: woocommerce-pdf-invoices/includes/class-packing-slip.php:179
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:738
 msgid "View"
 msgstr "Ver"
 
@@ -430,13 +410,13 @@ msgstr "Ver"
 msgid "Bulk Export PDF Invoices"
 msgstr "Exportar facturas PDF en lote"
 
-#: woocommerce-pdf-invoices-premium/includes/class-bulk-export.php:38
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-export.php:40
 msgid "Bulk Export PDF Packing Slips"
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/class-bulk-export.php:85
-#: woocommerce-pdf-invoices-premium/includes/class-bulk-generate.php:79
-#: woocommerce-pdf-invoices-premium/includes/class-bulk-print.php:78
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-export.php:88
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-generate.php:82
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-print.php:157
 msgid "No order selected."
 msgstr "No hay un pedido seleccionado."
 
@@ -445,25 +425,37 @@ msgid "Bulk Generate PDF Invoices"
 msgstr "Crear facturas PDF en lote"
 
 #: woocommerce-pdf-invoices-premium/includes/class-bulk-generate.php:38
-msgid "Bulk Generate PDF Packing Slips"
-msgstr ""
-
-#: woocommerce-pdf-invoices-premium/includes/class-bulk-generate.php:39
 #, fuzzy
 #| msgid "Bulk Generate PDF Invoices"
 msgid "Bulk Generate PDF Credit Notes"
 msgstr "Crear facturas PDF en lote"
 
-#: woocommerce-pdf-invoices-premium/includes/class-bulk-print.php:36
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-generate.php:41
+msgid "Bulk Generate PDF Packing Slips"
+msgstr ""
+
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-print.php:35
+#, fuzzy
+#| msgid "Bulk Export PDF Invoices"
+msgid "Bulk Print PDF Invoices"
+msgstr "Exportar facturas PDF en lote"
+
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-print.php:38
 #, fuzzy
 #| msgid "Disable Packing Slips"
 msgid "Bulk Print PDF Packing Slips"
 msgstr "Desactivar Notas de Empaquetado"
 
+#: woocommerce-pdf-invoices-premium/includes/class-bulk-print.php:113
+#, php-format
+msgid "Orders #%s do not contain an invoice."
+msgstr ""
+
 #: woocommerce-pdf-invoices-premium/includes/class-credit-note.php:162
 msgid "PDF Credit Notes"
 msgstr ""
 
+#. translators: credit note.
 #: woocommerce-pdf-invoices-premium/includes/class-credit-note.php:306
 #, php-format
 msgid ""
@@ -477,7 +469,7 @@ msgid "created on %1$s at %2$s"
 msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/class-credit-note.php:314
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:752
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:762
 msgid "Delete"
 msgstr ""
 
@@ -510,7 +502,7 @@ msgid "Credit Note #:"
 msgstr "Opciones de la cabecera"
 
 #: woocommerce-pdf-invoices-premium/includes/class-credit-note.php:588
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:704
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:714
 #, fuzzy
 #| msgid "Order Date: %s"
 msgid "Date:"
@@ -550,7 +542,7 @@ msgstr "Fecha Pedido: %s"
 msgid "Payment Method:"
 msgstr "Método de pago: %s"
 
-#: woocommerce-pdf-invoices-premium/includes/class-install.php:87
+#: woocommerce-pdf-invoices-premium/includes/class-install.php:93
 #, php-format
 msgid ""
 "%1$s requires %2$s to be activated. Install and activate it and you should "
@@ -559,7 +551,7 @@ msgstr ""
 "%1$s requiere que %2$s esté activado. Instálalo y actívalo y ya debería "
 "estar listo :)"
 
-#: woocommerce-pdf-invoices-premium/includes/class-install.php:96
+#: woocommerce-pdf-invoices-premium/includes/class-install.php:102
 #, php-format
 msgid ""
 "%1$s requires at least %2$s. Update it and get the best out of both "
@@ -591,12 +583,12 @@ msgid "Select more then one order to generate a global invoice."
 msgstr "Selecciona más de un pedido para poder generar una factura global."
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice-reminder.php:97
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:718
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:728
 msgid "Yes"
 msgstr "Sí"
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice-reminder.php:97
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:718
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:728
 msgid "No"
 msgstr "No"
 
@@ -608,28 +600,28 @@ msgstr ""
 msgid "Reminder sent?"
 msgstr "¿Recordatorio enviado?"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice-reminder.php:321
+#: woocommerce-pdf-invoices-premium/includes/class-invoice-reminder.php:320
 #, fuzzy
 #| msgid "Order Date: %s"
 msgid "Due Date:"
 msgstr "Fecha Pedido: %s"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice-ubl.php:98
+#: woocommerce-pdf-invoices-premium/includes/class-invoice-ubl.php:104
 #, fuzzy
 #| msgid "Bulk Generate PDF Invoices"
 msgid "Bulk Generate UBL"
 msgstr "Crear facturas PDF en lote"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice-ubl.php:397
+#: woocommerce-pdf-invoices-premium/includes/class-invoice-ubl.php:472
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:219
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:229
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:301
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:326
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:521
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:531
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:899
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:289
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:314
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:472
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:482
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:851
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:173
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:538
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:547
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:208
 msgid "Discount"
 msgstr "Descuento"
@@ -685,17 +677,17 @@ msgid "Line item columns"
 msgstr "Columna izquierda del pie de página."
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:209
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:507
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:458
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:48
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:420
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:422
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:53
 msgid "Description"
 msgstr "Descripción"
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:214
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:224
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:516
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:526
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:467
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:477
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:57
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:60
 msgid "Cost"
@@ -707,8 +699,8 @@ msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:244
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:254
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:540
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:550
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:491
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:501
 #, fuzzy
 #| msgid "Discount"
 msgid "Total Discount"
@@ -716,90 +708,91 @@ msgstr "Descuento"
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:249
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:259
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:346
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:351
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:545
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:555
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1160
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:334
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:339
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:496
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:506
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1097
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:77
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:235
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:422
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:424
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:71
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:276
 msgid "Total"
 msgstr "Total"
 
 #: woocommerce-pdf-invoices-premium/includes/class-invoice.php:273
-msgid "Force tax rate percentages"
-msgstr ""
-
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:285
 #, fuzzy
 #| msgid "Show customer notes"
 msgid "Show discounted amounts"
 msgstr "Mostrar notas de cliente"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:292
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:280
 #, fuzzy
 #| msgid "Total"
 msgid "Total rows"
 msgstr "Total"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:306
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:331
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:931
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:294
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:319
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:879
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:182
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:200
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:550
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:559
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:216
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:232
 msgid "Shipping"
 msgstr "Envío"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:311
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:341
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:299
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:329
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:212
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:243
 msgid "Fee"
 msgstr "Cuota"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:316
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:321
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:876
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:304
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:309
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:827
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:191
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:502
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:511
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:224
 msgid "Subtotal"
 msgstr "Subtotal"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:365
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:353
 msgid "Show tax labels"
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:426
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:414
 msgid "SKU:"
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:475
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1101
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:432
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1044
 #, fuzzy, php-format
 #| msgid "VAT 0%"
 msgid "VAT %s"
 msgstr "IVA 0%"
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:511
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:462
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:59
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:421
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:423
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:62
 #: woocommerce-pdf-invoices/includes/templates/packing-slip/simple/minimal/body.php:85
 msgid "Qty"
 msgstr "Cant."
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1299
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1057
+#: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:66
+msgid "VAT"
+msgstr "Impuestos"
+
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1254
 msgid "Request invoice"
 msgstr ""
 
-#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1347
+#: woocommerce-pdf-invoices-premium/includes/class-invoice.php:1303
 #, php-format
 msgid "Coupon(s): %s"
 msgstr ""
@@ -824,26 +817,30 @@ msgstr ""
 msgid "Credit note for order {order_number}"
 msgstr ""
 
+#. translators: %s: default subject
+#. translators: %s: default heading
+#. translators: %s: default subject
+#. translators: %s: default heading
 #: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-credit-note.php:149
 #: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-credit-note.php:158
-#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:149
-#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:158
+#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:151
+#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:160
 #, php-format
 msgid "Defaults to %s"
 msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-credit-note.php:155
-#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:155
+#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:157
 msgid "Email heading"
 msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-credit-note.php:164
-#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:164
+#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:166
 msgid "Email type"
 msgstr ""
 
 #: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-credit-note.php:166
-#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:166
+#: woocommerce-pdf-invoices-premium/includes/emails/class-wc-email-invoice-reminder.php:168
 msgid "Choose which format of email to send."
 msgstr ""
 
@@ -886,14 +883,14 @@ msgid "Ship to:"
 msgstr "Mandar a:"
 
 #: woocommerce-pdf-invoices-premium/includes/templates/credit-note/simple/minimal/body.php:138
-#: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:150
+#: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:160
 #: woocommerce-pdf-invoices/includes/templates/packing-slip/simple/minimal/body.php:131
 #, php-format
 msgid "Note from customer: %s"
 msgstr "Nota del cliente: %s"
 
 #: woocommerce-pdf-invoices-premium/includes/templates/credit-note/simple/minimal/body.php:143
-#: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:155
+#: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:165
 #: woocommerce-pdf-invoices/includes/templates/packing-slip/simple/minimal/body.php:136
 #, php-format
 msgid "Note to customer: %s"
@@ -901,7 +898,7 @@ msgstr "Nota al cliente: %s"
 
 #: woocommerce-pdf-invoices-premium/includes/templates/credit-note/simple/minimal/body.php:155
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:315
-#: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:167
+#: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:177
 msgid "Zero rated for VAT as customer has supplied EU VAT number"
 msgstr ""
 "No se aplican impuestos ya que el cliente ha aportado un VAT number para la "
@@ -941,7 +938,6 @@ msgstr "Factura a"
 
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:14
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:16
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:1083
 #, php-format
 msgid "Phone: %s"
 msgstr "Teléfono: %s"
@@ -951,15 +947,11 @@ msgid "Global Invoice"
 msgstr "Factura Global"
 
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:53
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:490
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:499
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/micro/body.php:57
 #: woocommerce-pdf-invoices/includes/templates/packing-slip/simple/minimal/body.php:77
 msgid "SKU"
 msgstr "Identificador"
-
-#: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:66
-msgid "VAT"
-msgstr "Impuestos"
 
 #: woocommerce-pdf-invoices-premium/includes/templates/invoice/global/micro/body.php:89
 #, php-format
@@ -967,7 +959,7 @@ msgid "Order #%d - %s"
 msgstr "Pedido nº %d - %s"
 
 #: woocommerce-pdf-invoices-premium/includes/woocommerce-pdf-invoices-premium.php:105
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:391
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:398
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -976,70 +968,70 @@ msgstr "Ajustes"
 msgid "Support"
 msgstr "Soporte"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-document.php:150
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-document.php:152
 #: woocommerce-pdf-invoices/includes/templates/invoice/simple/minimal/body.php:36
 msgid "Paid"
 msgstr "Pagado"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:512
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:514
 msgid "Subtotal:"
 msgstr "Subtotal:"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:527
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:529
 msgid "Discount:"
 msgstr "Descuento:"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:542
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:544
 msgid "Shipping:"
 msgstr "Envío:"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:615
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:611
 msgid "Total:"
 msgstr "Total:"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:684
-#, php-format
-msgid "VAT Number: %s"
-msgstr "VAT Number: %s"
-
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:702
-#, php-format
-msgid "Purchase Order Number: %s"
-msgstr "Comprar Pedido Número: %s"
-
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:906
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:732
 #, php-format
 msgid "%s of %s"
 msgstr "%s de %s"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:141
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:779
+#, php-format
+msgid "VAT Number: %s"
+msgstr "VAT Number: %s"
+
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-invoice.php:797
+#, php-format
+msgid "Purchase Order Number: %s"
+msgstr "Comprar Pedido Número: %s"
+
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:142
 #: woocommerce-pdf-invoices/includes/admin/settings/class-general.php:24
 msgid "General"
 msgstr "General"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:145
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:146
 #: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:24
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:100
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:98
 msgid "Template"
 msgstr "Plantilla"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:152
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:153
 #: woocommerce-pdf-invoices/includes/admin/settings/class-debug.php:24
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:760
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:774
 msgid "Debug"
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:178
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:179
 msgid "Invoices"
 msgstr "Facturas"
 
 #: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:259
 #, php-format
 msgid ""
-"If you like <strong>WooCommerce PDF Invoices</strong> please leave us a <a "
+"If you like <strong>Invoices for WooCommerce</strong> please leave us a <a "
 "href=\"%s\">★★★★★</a> rating. A huge thank you in advance!"
 msgstr ""
-"Si te gusta <strong>WooCommerce PDF Invoices</strong>, por favor, déjanos "
+"Si te gusta <strong>Invoices for WooCommerce</strong>, por favor, déjanos "
 "una valoración <a href=\"%s\">★★★★★</a>. ¡Muchas gracias!"
 
 #: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:268
@@ -1047,27 +1039,35 @@ msgstr ""
 msgid "Version %s"
 msgstr "Versión %s"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:381
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:392
 #, fuzzy
 #| msgid "Choose"
 msgid "Choose&hellip;"
 msgstr "Escoger"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:382
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:393
 msgid "Column"
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:391
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:402
 #, fuzzy
 #| msgid "Select a year"
 msgid "Select all"
 msgstr "Selecciona un año"
 
-#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:392
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:403
 #, fuzzy
 #| msgid "Select a month"
 msgid "Select none"
 msgstr "Selecciona un mes"
+
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:533
+msgid "Use file"
+msgstr ""
+
+#: woocommerce-pdf-invoices/includes/abstracts/abstract-settings.php:533
+msgid "Upload"
+msgstr ""
 
 #: woocommerce-pdf-invoices/includes/admin/settings/class-debug.php:40
 #: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:42
@@ -1263,47 +1263,47 @@ msgstr ""
 msgid "Enable or disable the columns."
 msgstr "Activar o desactivar las columnas."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:105
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:103
 #, php-format
 msgid "Create a custom template by copying it from %1$s to %2$s."
 msgstr "Crea una plantilla personalizada copiándola de %1$s a %2$s."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:107
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:105
 #, php-format
 msgid ""
 "<strong>Note:</strong> The %1$s template will probably no longer be "
 "supported in future versions, consider using the %2$s template."
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:115
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:113
 msgid "Color theme"
 msgstr "Color del tema"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:131
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:129
 msgid "Display theme text in black color"
 msgstr "Mostrar el texto de la plantilla en color negro"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:133
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:131
 msgid ""
 "Enable if you've set the color theme to white or some other light color."
 msgstr ""
 "Activar si has cambiado el color de la plantilla a blanco u otro color claro."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:141
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:139
 msgid "Date format"
 msgstr "Formato de fecha"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:146
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:144
 #, php-format
 msgid "<a href=\"%s\">Format</a> of invoice date and order date."
 msgstr ""
 "<a href=\"%s\">Formato</a> de la fecha de la factura y fecha del pedido."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:158
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:156
 msgid "Display prices including tax"
 msgstr "Mostrar precios con impuesto incluido"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:160
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:158
 msgid ""
 "Line item totals will be including tax. <br/><b>Note</b>: Subtotal will "
 "still be excluding tax, so disable it within the visible columns section."
@@ -1312,119 +1312,108 @@ msgstr ""
 "subtotal continuará excluyendo impuestos, así que desactívalo en la sección "
 "de columnas visibles."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:173
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:171
 msgid "Shipping taxable"
 msgstr "Envío sujeto a impuestos"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:175
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:173
 msgid "Enable to display subtotal including shipping."
 msgstr "Mostrar subtotal incluyendo envío."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:188
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:186
 msgid "Mark invoice as paid"
 msgstr "Marcar factura como pagada"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:190
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:188
 msgid "Invoice will be watermarked when order has been paid."
 msgstr "La factura se marcará cuando el pedido haya sido pagado."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:203
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:201
 msgid "Disable Packing Slips"
 msgstr "Desactivar Notas de Empaquetado"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:210
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:208
 msgid "Company logo"
 msgstr "Logo de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:215
-#, fuzzy, php-format
-#| msgid ""
-#| "Use the <a href=\"%1$s\">Media Library</a> to <a href=\"%2$s\">upload</a> "
-#| "or choose a .jpg, .jpeg, .gif or .png file and copy and paste the <a href="
-#| "\"%3$s\" target=\"_blank\">URL</a>."
-msgid ""
-"Use the <a href=\"%1$s\">Media Library</a> to <a href=\"%2$s\">upload</a> or "
-"choose a .jpg, .jpeg, .gif or .png file and copy and paste the <a href=\"%3$s"
-"\" target=\"_blank\">File URL</a>."
-msgstr ""
-"Usa la <a href=\"%1$s\">Librería de Medios</a> para <a href=\"%2$s\">subir "
-"una imagen</a> o escoge un archivo .jpg, .jpeg, .gif o .png y copia y pega "
-"la <a href=\"%3$s\" target=\"_blank\">URL</a>."
-
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:221
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:219
 msgid "Company name"
 msgstr "Nombre de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:232
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:230
 msgid "Company address"
 msgstr "Dirección de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:237
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:235
 #, php-format
 msgid ""
 "Allowed HTML tags: %s. Since WooCommerce +3.0 this setting is ignored and "
 "the WooCommerce store address is used."
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:243
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:241
 msgid "Company details"
 msgstr "Detalles de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:248
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:303
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:342
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:354
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:365
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:246
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:312
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:351
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:363
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:374
 #, php-format
 msgid "Allowed HTML tags: %s."
 msgstr "Etiquetas HTML permitidas: %s."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:254
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:252
 #, fuzzy
 #| msgid "Company name"
 msgid "Company phone"
 msgstr "Nombre de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:265
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:263
 #, fuzzy
 #| msgid "Company address"
 msgid "Company email address"
 msgstr "Dirección de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:276
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:274
+msgid "Company Registration Number"
+msgstr ""
+
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:285
 #, fuzzy
 #| msgid "Company name"
 msgid "Company VAT ID"
 msgstr "Nombre de la empresa"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:287
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:296
 msgid "Title"
 msgstr "Título"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:292
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:301
 msgid "Change the name of the invoice."
 msgstr "Cambia el nombre de la factura."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:293
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:841
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:302
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:857
 msgid "Invoice"
 msgstr "Factura"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:298
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:307
 msgid "Thank you text"
 msgstr "Texto de agradecimiento"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:304
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:313
 msgid "Visible in big colored bar directly after invoice total."
 msgstr ""
 "Se muestra en una barra grande coloreada justo después del total de la "
 "factura."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:315
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:324
 msgid "Show customers shipping address"
 msgstr "Mostrar la dirección de envío del cliente"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:317
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:326
 msgid ""
 "Customers shipping address won't be visible when order has only virtual "
 "products."
@@ -1432,15 +1421,15 @@ msgstr ""
 "La dirección de envío del cliente no será visible cuando el pedido sólo "
 "contenga productos virtuales."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:330
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:339
 msgid "Show customer notes"
 msgstr "Mostrar notas de cliente"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:337
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:346
 msgid "Terms & conditions, policies etc."
 msgstr "Términos y condiciones, políticas, etc."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:343
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:352
 #, php-format
 msgid ""
 "Visible below customer notes and above footer. Want to attach additional "
@@ -1450,39 +1439,39 @@ msgstr ""
 "añadir páginas adicionales a la factura? Échale un vistazo al plugin <a href="
 "\"%1$s\">%2$s</a>."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:349
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:358
 msgid "Left footer column."
 msgstr "Columna izquierda del pie de página."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:360
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:369
 msgid "Right footer column."
 msgstr "Columna derecha del pie de página."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:371
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:380
 msgid "Type"
 msgstr "Tipo"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:378
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:387
 msgid "WooCommerce order number"
 msgstr "Número de pedido de WooCommerce"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:379
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:388
 msgid "Sequential number"
 msgstr "Número secuencial"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:391
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:400
 msgid "Reset invoice counter"
 msgstr "Restablecer contador de facturas"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:399
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:408
 msgid "Next"
 msgstr "Siguiente"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:404
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:413
 msgid "Next invoice number when resetting counter."
 msgstr "Próximo número de factura al restablecer el contador."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:406
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:415
 msgid ""
 "<b>Note:</b> Only available for Sequential numbering. All PDF invoices with "
 "invoice number greater then next invoice number will be deleted!"
@@ -1491,19 +1480,19 @@ msgstr ""
 "PDF con un número superior al \"próximo número de factura\" especificado "
 "serán borradas!"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:416
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:425
 msgid "Digits"
 msgstr "Dígitos"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:473
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:482
 msgid "Reset yearly"
 msgstr "Restablecer anualmente"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:475
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:484
 msgid "Automatically reset invoice numbers on new year's day."
 msgstr "Restablecer números de factura automáticamente el día de año nuevo."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:477
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:486
 msgid ""
 "<b>Note</b>: You will have to generate all invoices again when changing "
 "option."
@@ -1511,52 +1500,62 @@ msgstr ""
 "<b>Nota</b>: Tendrás que generar todas las facturas de nuevo al cambiar la "
 "opción."
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:514
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:523
 msgid "Tax (item)"
 msgstr "Impuesto (item)"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:526
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:535
 msgid "Tax (total)"
 msgstr "Impuesto (total)"
 
-#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:597
-msgid ""
-"Company logo not found. Upload the image to the Media Library and try again."
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:603
+msgid "Invoice Number Prefix contains a character which is not allowed."
 msgstr ""
-"No se ha encontrado el logo de la empresa. Sube la imagen a la Librería de "
-"Medios e inténtalo de nuevo."
+
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:611
+msgid ""
+"Invoice number format field must contain at least the [number] placeholder."
+msgstr ""
+
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:621
+msgid "Invoice Number Format contains a character which is not allowed."
+msgstr ""
+
+#: woocommerce-pdf-invoices/includes/admin/settings/class-template.php:633
+msgid "Invoice Number Suffix contains a character which is not allowed."
+msgstr ""
 
 #: woocommerce-pdf-invoices/includes/admin/views/html-activation-notice.php:17
 #, php-format
 msgid ""
-"The settings of WooCommerce PDF Invoices are available <a href=\"%1$s\">on "
+"The settings of Invoices for WooCommerce are available <a href=\"%1$s\">on "
 "this page</a>."
 msgstr ""
-"Los ajustes de  WooCommerce PDF Invoices están disponibles <a href=\"%1$s"
+"Los ajustes de  Invoices for WooCommerce están disponibles <a href=\"%1$s"
 "\">en esta página</a>."
 
 #: woocommerce-pdf-invoices/includes/admin/views/html-deactivation-notice.php:19
 #, php-format
 msgid ""
-"Before we deactivate WooCommerce PDF Invoices, would you care to <a href="
+"Before we deactivate Invoices for WooCommerce, would you care to <a href="
 "\"%1$s\" target=\"_blank\">let us know why</a> so we can improve it for you? "
 "<a href=\"%2$s\">No, deactivate now</a>."
 msgstr ""
-"Antes de desactivar WooCommerce PDF Invoices, ¿podrías <a href=\"%1$s\" "
+"Antes de desactivar Invoices for WooCommerce, ¿podrías <a href=\"%1$s\" "
 "target=\"_blank\">decirnos por qué</a> quieres hacerlo, de manera que lo "
 "podamos mejorar? <a href=\"%2$s\">No, desactivar ahora</a>."
 
 #: woocommerce-pdf-invoices/includes/admin/views/html-rate-notice.php:26
 #, fuzzy, php-format
 #| msgid ""
-#| "Hi%1$s! You're using <b>WooCommerce PDF Invoices</b> for some time now "
+#| "Hi%1$s! You're using <b>Invoices for WooCommerce</b> for some time now "
 #| "and we would appreciate your <a href=\"%2$s\" target=\"_blank\">★★★★★</a> "
 #| "rating. It will support future development big-time."
 msgid ""
 "Hi%1$s! You're using %2$s for some time now and we would appreciate your "
 "%3$s rating. It will support future development big-time."
 msgstr ""
-"¡Hola%1$s! Llevas usando <b>WooCommerce PDF Invoices</b> un tiempo y "
+"¡Hola%1$s! Llevas usando <b>Invoices for WooCommerce</b> un tiempo y "
 "apreciaríamos mucho tu valoración <a href=\"%2$s\" target=\"_blank\">★★★★★</"
 "a>. Nos ayudaría mucho para seguir desarrollándolo."
 
@@ -1565,8 +1564,8 @@ msgid "Dismiss this notice."
 msgstr ""
 
 #: woocommerce-pdf-invoices/includes/admin/views/html-sidebar.php:2
-msgid "WooCommerce PDF Invoices Premium"
-msgstr "WooCommerce PDF Invoices Premium"
+msgid "Invoices for WooCommerce Premium"
+msgstr "Invoices for WooCommerce Premium"
 
 #: woocommerce-pdf-invoices/includes/admin/views/html-sidebar.php:4
 msgid ""
@@ -1708,7 +1707,7 @@ msgstr ""
 
 #: woocommerce-pdf-invoices/includes/admin/views/html-sidebar.php:88
 msgid ""
-"Checkout this amazing free WooCommerce PDF Invoices plugin for WordPress!"
+"Checkout this amazing free Invoices for WooCommerce plugin for WordPress!"
 msgstr ""
 "¡Échale un vistazo a este increíble plugin gratuito de facturas PDF para "
 "Wordpress y WooCommerce!"
@@ -1741,9 +1740,16 @@ msgstr "Pedido nº: %s"
 msgid "Shipping Method:"
 msgstr "Método de envío: %s"
 
-#: woocommerce-pdf-invoices/includes/class-packing-slip.php:68
+#: woocommerce-pdf-invoices/includes/class-packing-slip.php:69
 msgid "View packing slip"
 msgstr "Ver nota de empaquetado"
+
+#: woocommerce-pdf-invoices/includes/class-packing-slip.php:143
+#: woocommerce-pdf-invoices/includes/class-packing-slip.php:166
+#, fuzzy
+#| msgid "Packing Slip"
+msgid "PDF Packing Slip"
+msgstr "Nota Empaquetado"
 
 #: woocommerce-pdf-invoices/includes/compatibility/class-wc-core-compatibility.php:245
 msgid "WooCommerce"
@@ -1792,62 +1798,104 @@ msgstr "Método de pago: %s"
 msgid "Product"
 msgstr "Producto"
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:609
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:620
 msgid "Invoice No."
 msgstr "Factura nº"
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:661
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:683
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:672
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:694
 msgid "PDF Invoice"
 msgstr "PDF Factura"
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:698
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:708
 msgid "Create"
 msgstr "Crear"
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:708
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:718
 #, fuzzy
 #| msgid "VAT Number: %s"
 msgid "Number:"
 msgstr "VAT Number: %s"
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:717
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:727
 msgid "Sent?"
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:735
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:745
 msgid "Update"
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:740
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:750
 #, fuzzy
 #| msgid "Are you sure to delete the invoice?"
 msgid "Are you sure to delete the PDF invoice?"
 msgstr "¿Está seguro de eliminar la factura?"
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:744
+#. translators: $d: invoice number
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:754
 #, php-format
 msgid ""
 "You will be missing a PDF invoice with invoice number %d and thus creating "
 "an accounting gap!"
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:747
+#. translators: %s: plugin name.
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:757
 #, php-format
 msgid "Instead consider using Cancelled PDF invoices with %s."
 msgstr ""
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:1087
-#, fuzzy, php-format
-#| msgid "Email subject"
-msgid "Email: %s"
-msgstr "Asunto del e-mail"
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:1118
+#, php-format
+msgid "CRN: %s"
+msgstr ""
 
-#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:1091
+#: woocommerce-pdf-invoices/includes/woocommerce-pdf-invoices.php:1122
 #, fuzzy, php-format
 #| msgid "VAT 0%"
 msgid "VAT ID: %s"
 msgstr "IVA 0%"
+
+#~ msgid "Add for example a PDF with your terms & conditions."
+#~ msgstr "Añade, por ejemplo, un PDF con tus términos y condiciones."
+
+#~ msgid "File to large."
+#~ msgstr "Archivo demasiado largo."
+
+#~ msgid "Only PDF files are allowed."
+#~ msgstr "Sólo se permiten archivos PDF."
+
+#~ msgid "Remove"
+#~ msgstr "Eliminar"
+
+#~ msgid "Choose"
+#~ msgstr "Escoger"
+
+#, fuzzy
+#~| msgid ""
+#~| "Use the <a href=\"%1$s\">Media Library</a> to <a href=\"%2$s\">upload</"
+#~| "a> or choose a .jpg, .jpeg, .gif or .png file and copy and paste the <a "
+#~| "href=\"%3$s\" target=\"_blank\">URL</a>."
+#~ msgid ""
+#~ "Use the <a href=\"%1$s\">Media Library</a> to <a href=\"%2$s\">upload</a> "
+#~ "or choose a .jpg, .jpeg, .gif or .png file and copy and paste the <a href="
+#~ "\"%3$s\" target=\"_blank\">File URL</a>."
+#~ msgstr ""
+#~ "Usa la <a href=\"%1$s\">Librería de Medios</a> para <a href=\"%2$s"
+#~ "\">subir una imagen</a> o escoge un archivo .jpg, .jpeg, .gif o .png y "
+#~ "copia y pega la <a href=\"%3$s\" target=\"_blank\">URL</a>."
+
+#~ msgid ""
+#~ "Company logo not found. Upload the image to the Media Library and try "
+#~ "again."
+#~ msgstr ""
+#~ "No se ha encontrado el logo de la empresa. Sube la imagen a la Librería "
+#~ "de Medios e inténtalo de nuevo."
+
+#, fuzzy
+#~| msgid "Email subject"
+#~ msgid "Email: %s"
+#~ msgstr "Asunto del e-mail"
 
 #~ msgid "Debug Options"
 #~ msgstr "Opciones de Debug"
@@ -2092,7 +2140,7 @@ msgstr "IVA 0%"
 #~ msgstr "Subtotal es incluyendo impuestos y excepto el descuento y el envío."
 
 #~ msgid ""
-#~ "Thank you for using <b>WooCommerce PDF Invoices</b> for some time now. "
+#~ "Thank you for using <b>Invoices for WooCommerce</b> for some time now. "
 #~ "Please show us your appreciation by leaving a ★★★★★ rating. A huge thank "
 #~ "you in advance! <br /> <a href='%s' target='_blank'>Yes, will do it right "
 #~ "away!</a> - <a href='%s'>No, already done it!</a>"

@@ -1,15 +1,14 @@
-=== Easy WP SMTP ===
-Contributors: wpecommerce, wp.insider, alexanderfoxc
-Donate link: https://wp-ecommerce.net/easy-wordpress-smtp-send-emails-from-your-wordpress-site-using-a-smtp-server-2197
+=== Easy WP SMTP - WordPress Email SMTP Plugin ===
+Contributors: easywpsmtp, jaredatch, smub, capuderg
 Tags: mail, wordpress smtp, phpmailer, smtp, wp_mail, email, gmail, outgoing mail, privacy, security, sendmail, ssl, tls, wp-phpmailer, mail smtp, wp smtp
-Requires at least: 4.3
-Tested up to: 5.4
-Requires PHP: 5.3
-Stable tag: 1.3.9.2
+Requires at least: 5.0
+Tested up to: 6.1
+Requires PHP: 5.6
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Easily send emails from your WordPress blog using your preferred SMTP server
+Easily send emails from your WordPress site using your preferred SMTP server
 
 == Description ==
 
@@ -23,7 +22,6 @@ Easy WP SMTP allows you to configure and send all outgoing emails via a SMTP ser
 * Securely deliver emails to your recipients.
 * Option to enable debug logging to see if the emails are getting sent out successfully or not.
 * Ability to specify a Reply-to email address.
-* Option to Export and Import the SMTP settings.
 
 = Easy WP SMTP Plugin Usage =
 
@@ -42,7 +40,7 @@ The general settings section consists of the following options
 * Username: The username that you use to login to your mail server
 * Password: The password that you use to login to your mail server
 
-For detailed documentation on how you can configure these options please visit the [Easy WordPress SMTP](https://wp-ecommerce.net/easy-wordpress-smtp-send-emails-from-your-wordpress-site-using-a-smtp-server-2197) plugin page
+For detailed documentation on how you can configure these options please visit the [Easy WordPress SMTP](https://easywpsmtp.com/easy-wp-smtp-plugin-quick-setup-guide/) plugin page
 
 **b)** Easy WP SMTP Testing & Debugging Settings
 
@@ -70,7 +68,7 @@ Yes.
 
 == Screenshots ==
 
-For screenshots please visit the [Easy WordPress SMTP](https://wp-ecommerce.net/easy-wordpress-smtp-send-emails-from-your-wordpress-site-using-a-smtp-server-2197) plugin page
+For screenshots please visit the [Easy WordPress SMTP](https://easywpsmtp.com/easy-wp-smtp-plugin-quick-setup-guide/) plugin page
 
 == Other Notes ==
 
@@ -78,6 +76,64 @@ Inspired by [WP Mail SMTP](http://wordpress.org/plugins/wp-mail-smtp/) plugin
 
 
 == Changelog ==
+
+= 1.5.3 =
+* Added logs file path location filter.
+* Updated plugin documentation links.
+
+= 1.5.2 =
+* Removed the export/import settings option. There will be a separate free addon to offer the export/import settings option.
+
+= 1.5.1 =
+* Removed the special Clicky plugin compatibility code as it is no longer necessary.
+* Removed the use of deprecated FILTER_SANITIZE_STRING.
+* Added sanitization to input fields(that were missing it).
+
+= 1.5.0 =
+* Removed the usage of serialize() / unserialize() functions. Replaced it with json_encode() and json_decode() where applicable.
+
+= 1.4.9 =
+* Two new action hooks regarding settings menu tabs for addon support.
+* Fixed error on SMTP with no AUTH.
+* Fixed a possible PHP object injection issue while importing a file.
+
+= 1.4.8 =
+* Debug option can now handle multiple "to" email addresses in an array.
+
+= 1.4.7 =
+* A timestamp is now added to the debug log file output.
+
+= 1.4.6 =
+* Fixed a typo in the description of a settings option.
+
+= 1.4.5 =
+* Made another change to the debug logging functionality to only output the email header (instead of the full email).
+* We understand that having the full email in the log file (when debug logging is enabled) to do troubleshooting is helpful but some users can forget to disable the logging feature afterwards. This change was necessary to ensure that sensitive info cannot be exposed unintentionally in the future.
+
+= 1.4.4 =
+* Debug log is now reset when plugin is activated or deactivated.
+* Debug log file is now in the `logs` folder and is hidden (it's name starts with `.`). It is additionally protected from public access by the .htaccess file. Thanks to @mathieg2, @burkingman and @shadowdao for their reports and input.
+* Added `swpsmtp_log_file_path_override` filter that can be used to override debug log file location.
+
+= 1.4.3 =
+* Added empty "index.html" file to this plugin's folder to prevent anyone from browsing the files (even if the Option -Indexes is missing on that server).
+
+= 1.4.2 =
+* Improved compatibility for sites using older version of PHP and WP5.5+
+
+= 1.4.1 =
+* Added an option to specify BCC email address for the outgoing emails.
+
+= 1.4.0 =
+* Added compatibility with WordPress 5.5 (regarding changes to PHPMailer in WordPress Core).
+* Fixed a conflict with the Clicky for WordPress plugin's user interface.
+
+= 1.3.9.4 =
+* Removed unnecessary SQL queries execution on every admin page (thanks to @r33d3m33r for reporting).
+
+= 1.3.9.3 =
+* Removed the warning: Undefined index log_file_name
+* Added "substitute mode" option for the "Reply-To" field. Thanks to @idave2012
 
 = 1.3.9.2 =
 * Settings are exported in JSON format now.
@@ -129,7 +185,7 @@ Inspired by [WP Mail SMTP](http://wordpress.org/plugins/wp-mail-smtp/) plugin
 * The plugin is no longer failing if PHP mbstring extension is not installed on the server.
 * Settings page is using tabs now.
 * Fixed default settings were not set upon plugin activation.
-* Fixed some lines that couldn't be translated to other languages (thanks to jranavas).
+* Fixed some lines that couldn't be translated to other languages.
 
 = 1.3.1 =
 * Fixed potential issue with passwords that had special characters.
@@ -239,6 +295,3 @@ Inspired by [WP Mail SMTP](http://wordpress.org/plugins/wp-mail-smtp/) plugin
 
 = 1.0.1 =
 * First commit of the plugin
-
-== Upgrade Notice ==
-Upgrade to 1.3.9.2 is highly recommended as it adds additional CSRF protection for some admin-side functions.
