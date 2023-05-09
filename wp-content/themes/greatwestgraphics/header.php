@@ -95,6 +95,17 @@ return true;
   
 
     <?php wp_head(); ?>
+	
+	<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0M446YCNS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0M446YCNS9');
+</script>
+	
     <!--Css-->
     <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/custom-woocommerce.css" />
     <!-- Global site tag (gtag.js) - Google Analytics -->
