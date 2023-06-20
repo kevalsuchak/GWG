@@ -3,7 +3,7 @@
  Main Shipping Method Webservice Class
  woocommerce_purowebservice.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 abstract class purowebservice_shippingmethod extends WC_Shipping_Method
@@ -835,7 +835,7 @@ abstract class purowebservice_shippingmethod extends WC_Shipping_Method
 						<label for="purowebservice_lettermail_override_weight">
 								<input name="purowebservice_lettermail_override_weight" id="purowebservice_lettermail_override_weight" type="checkbox" value="1" <?php checked($this->options->lettermail_override_weight); ?> /> <?php esc_html_e('Override Box/Envelope Weights for Lettermail/Flat Rates', 'woocommerce-purolator-webservice') ?></label>
 						<p class="form-field">
-							<input name="purowebservice_lettermail_packageweight" id="purowebservice_lettermail_packageweight" style="max-width:50px" class="input-text" size="6" type="text" value="<?php echo esc_attr(!empty($this->options->lettermail_packageweight) ? $this->display_weight($this->options->lettermail_packageweight) : ''); ?>" /><?php echo esc_html($this->options->display_weights)?> <span class="description"><?php esc_html_e('Envelope/Box weight. This is used instead of above Box/Envelope Weight, but only for calculating Lettermail/Flat Rates.', 'woocommerce-purolator-webservice') ?></span></p>
+							<input name="purowebservice_lettermail_packageweight" id="purowebservice_lettermail_packageweight" style="max-width:50px" class="input-text" size="6" type="text" value="<?php echo esc_attr(!empty($this->options->lettermail_packageweight) ? $this->display_weight($this->options->lettermail_packageweight) : ''); ?>" /><?php echo esc_html($this->options->display_weights)?> <span class="description"><?php esc_html_e('Envelope/Box weight. This is added to the total weight when calculating Lettermail/Flat Rates.', 'woocommerce-purolator-webservice') ?></span></p>
 					</td>
 				    </tr>
 			</table>
@@ -1729,10 +1729,10 @@ abstract class purowebservice_shippingmethod extends WC_Shipping_Method
                         }
                     }
         
-                    $shipping_weight = round($shipping_weight,2); // 2 decimal places.
-                    $length = round($shipping_package['length'], 2);
-                    $width = round($shipping_package['width'], 2);
-                    $height = round($shipping_package['height'], 2);
+                    $shipping_weight = round($shipping_weight, 4); // 4 decimal places.
+                    $length = round($shipping_package['length'], 4);
+                    $width = round($shipping_package['width'], 4);
+                    $height = round($shipping_package['height'], 4);
         
                     // Debug
                     if ($this->options->log_enable){
@@ -1961,9 +1961,8 @@ abstract class purowebservice_shippingmethod extends WC_Shipping_Method
                     if (!$class_rules_enabled || !$this->class_rules_match_exists($shipping_classes, array('CP.NOLM','CP.NONE'))){
                         // If override packing weight, remove package weight and add custom package weight.
                         if (!empty($this->options->lettermail_override_weight) && $this->options->lettermail_override_weight){
-                            $total_weight -= (!empty($this->options->packageweight) ? floatval($this->options->packageweight) : 0);
                             $total_weight += (!empty($this->options->lettermail_packageweight) ? floatval($this->options->lettermail_packageweight) : 0);
-                            $total_weight = round($total_weight,2); // 2 decimal places.
+                            $total_weight = round($total_weight, 4); // 4 decimal places.
                         }
                         $woocommerce = WC();
                         // Subtotal for lettermail min/max subtotal calculation.  (get_subtotal from wc 3.2)

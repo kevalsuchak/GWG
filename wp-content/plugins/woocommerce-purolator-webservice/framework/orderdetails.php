@@ -3,7 +3,7 @@
  Order Details class
 orderdetails.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 abstract class purowebservice_orderdetails
@@ -505,7 +505,7 @@ abstract class purowebservice_orderdetails
 
     public function get_next_package_index($shipping_info){
         // Next package_index
-        return !empty($shipping_info) ? ($shipping_info[count($shipping_info)-1]['package_index'] + 1) : 0;
+        return !empty($shipping_info) && is_array($shipping_info) ? ($shipping_info[count($shipping_info)-1]['package_index'] + 1) : 0;
     }
 
     public function admin_notice_dbmsg() {

@@ -5,11 +5,11 @@
 		}
 ?>
 		<div class="logo-container" style="padding: 50px 0px 10px 20px">
-			<a href="http://blogvault.net/" style="padding-right: 20px;"><img src="<?php echo plugins_url($this->getPluginLogo(), __FILE__); ?>" /></a>
+			<a href="http://blogvault.net/" style="padding-right: 20px;"><img src="<?php echo esc_url(plugins_url($this->getPluginLogo(), __FILE__)); ?>" /></a>
 		</div>
 
 		<div id="wrapper toplevel_page_ptn-automated-migration">
-			<form id="ptn_migrate_form" dummy=">" action="<?php echo $this->bvinfo->appUrl(); ?>/home/migrate" onsubmit="document.getElementById('migratesubmit').disabled = true;" style="padding:0 2% 2em 1%;" method="post" name="signup">
+			<form id="ptn_migrate_form" dummy=">" action="<?php echo esc_url($this->bvinfo->appUrl()); ?>/home/migrate" onsubmit="document.getElementById('migratesubmit').disabled = true;" style="padding:0 2% 2em 1%;" method="post" name="signup">
 				<h1>Migrate Site to Pantheon</h1>
 				<p><font size="3">This plugin makes it very easy to migrate your site to Pantheon</font></p>
 <?php if ($_error == "email") {

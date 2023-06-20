@@ -113,7 +113,9 @@ function vsz_cf7_add_extra_fields($cf7){
     $submission = WPCF7_Submission::get_instance();
 
     //Get time stamp value in valid date format
-    $cf7->posted_data['submit_time'] = date_i18n('Y-m-d H:i:s', $submission->get_meta('timestamp'));
+    //Changed dated 17-04-2023
+    //$cf7->posted_data['submit_time'] = date_i18n('Y-m-d H:i:s', $submission->get_meta('timestamp'));
+    $cf7->posted_data['submit_time'] = current_time("Y-m-d H:i:s");
 
 	if(!defined('vsz_cf7_display_ip')){
 		//Get submitted ip address

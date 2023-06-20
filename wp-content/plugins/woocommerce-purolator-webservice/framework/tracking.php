@@ -3,7 +3,7 @@
  Main Tracking Class
 woocommerce_purowebservice_tracking.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 abstract class purowebservice_tracking
@@ -61,7 +61,11 @@ abstract class purowebservice_tracking
             add_filter( 'woocommerce_order_actions', array(&$this, 'add_order_actions'), 15, 2 );
             add_action( 'woocommerce_order_action_purowebservice_tracking_email', array(&$this, 'process_order_actions' ) );
 		}
-
+        else 
+        {
+            // Cron action empty
+            add_action('purowebservice_scheduled_tracking', '__return_true');
+        }
 	}
 	
 	/*

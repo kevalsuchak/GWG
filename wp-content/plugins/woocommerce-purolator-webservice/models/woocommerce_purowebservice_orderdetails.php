@@ -3,7 +3,7 @@
 Order Details class
 woocommerce_purowebservice_orderdetails.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 class woocommerce_purowebservice_orderdetails extends purowebservice_orderdetails

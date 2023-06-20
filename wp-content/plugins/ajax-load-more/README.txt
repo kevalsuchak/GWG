@@ -4,8 +4,8 @@ Donate link: https://connekthq.com/donate/
 Tags: infinite scroll, load more, ajax, lazy load, endless scroll, infinite scrolling, lazy loading, pagination, ajax, ajax posts, woocommerce, ajax load more, masonry
 Requires at least: 4.4
 Requires PHP: 5.6
-Tested up to: 6.1
-Stable tag: 5.5.5
+Tested up to: 6.2
+Stable tag: 5.6.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,7 +128,6 @@ The following [add-ons](https://connekthq.com/plugins/ajax-load-more/add-ons/) a
 -  **[SEO](https://connekthq.com/plugins/ajax-load-more/add-ons/search-engine-optimization/)**: Generate unique paging URLs with each Ajax Load More query.
 -  **[Single Post](https://connekthq.com/plugins/ajax-load-more/add-ons/single-post/)**: Enable infinite scrolling of single posts on your WordPress post templates.
 -  **[Theme Repeaters](https://connekthq.com/plugins/ajax-load-more/add-ons/theme-repeaters/)**: Manage Ajax Load More repeater templates from within your current theme directory.
--  **[Users](https://connekthq.com/plugins/ajax-load-more/add-ons/users/)**: Lazy loading WordPress Users with Ajax Load More.
 -  **[WooCommerce](https://connekthq.com/plugins/ajax-load-more/add-ons/woocommerce/)**: Infinite scroll WooCommerce products with Ajax Load More.
 
 ### Extensions
@@ -139,7 +138,8 @@ The following free [extensions](https://connekthq.com/plugins/ajax-load-more/ext
 -  **[Relevanssi](https://connekthq.com/plugins/ajax-load-more/extensions/relevanssi/)**: Display Relevanssi search results with Ajax Load More.
 -  **[REST API](https://connekthq.com/plugins/ajax-load-more/extensions/rest-api/)**: Enable compatibility with the WordPress REST API.
 -  **[SearchWP](https://connekthq.com/plugins/ajax-load-more/extensions/searchwp/)**: Display SearchWP query results with Ajax Load More.
--  **[Term Query](https://wordpress.org/plugins/ajax-load-more-for-terms/)**: Infinite scroll WordPress Terms.
+-  **[Term Query](https://connekthq.com/plugins/ajax-load-more/extensions/terms/)**: Infinite scroll WordPress Terms.
+-  **[Users](https://connekthq.com/plugins/ajax-load-more/extensions/users/)**: Lazy loading WordPress Users with Ajax Load More.
 
 ### Callback Functions
 
@@ -262,6 +262,46 @@ How to install Ajax Load More.
 7. Shortcode and implementation examples
 
 == Changelog ==
+
+= 5.6.0.5 - April 3, 2023 =
+* HOTFIX: Fixed issue with `taxonomy_relation` parameter resolving to `AND`.
+
+
+= 5.6.0.4 - March 8, 2023 =
+* UPDATE: Restricting ALM ID to contain alphanumeric characters, dashes and underscores only.
+* FIX: Fixed issue with Filters target parameter and the security updates in ALM 5.6.0.3
+* FIX: Fix for `total_posts` value in new `getTotals()` method.
+
+
+= 5.6.0.3 - February 24, 2023 =
+* NEW: Add new `getTotalRemaining` public JS function that returns the total number of posts remaining to be loaded  by ALM instance ID. [See Docs](https://connekthq.com/plugins/ajax-load-more/docs/public-functions/#getTotalRemaining)
+* Update: Added support for disabling Images Loaded functionality in WooCommerce add-on.
+* Update: Cleaned up localized post count variables to make it easier to access across the plugin.
+* UPDATE: Various code cleanup and refactoring.
+* FIX: Added further security fixes to shortcode attribute rendering and escaping params.
+
+
+= 5.6.0.2 - February 17, 2023 =
+* HOTFIX: Fixed error with compiled Ajax Load More JS causing issues with addons.
+* FIX: Adding fix for new ALM JavaScript Object not rendering when using default ID.
+
+
+= 5.6.0.1 - February 16, 2023 =
+* FIX: Added security fix for missing escaping on various shortcode params.
+* FIX: Added fix for new alm object parameter.
+* UPDATE: HTML data-attribute clean up on rendered shortcode parameters.
+
+
+= 5.6.0 - February 14, 2023 =
+* NEW: Added new ajaxloadmore.click() public JS function to manually trigger an Ajax Load More load action from any element on the screen.
+* NEW: Added support for new Filter facets in Filters add-on version 2.0.
+* NEW: Added alm JavaScript object to the global `window` object so accessing config params can be done in browser. e.g. `window.ajax_load_more`
+* NEW: Added support for `include_children` when running a taxonomy query.
+* FIX: Fixed issue with localized data variables not working in Full Site Editing (FSE) themes.
+* FIX: Fixed deprecation notice in Elementor widgetregistration
+* UPDATE: Security fix for escaping data attributes in shortcode.
+* UPDATE: Code cleanup.
+
 
 = 5.5.5 - January 5, 2013 =
 * UPDATE: Removed requirement of `transition_container` to be present when using Preloaded.

@@ -262,17 +262,40 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 			return trim( $inline_css );
 		}
 
+		public function wpml_object_id( $object_id, $type = 'post', $language = null ) {
+			$current_language = apply_filters( 'wpml_current_language', $language );
+
+			return apply_filters( 'wpml_object_id', $object_id, $type, true, $current_language );
+		}
+
+
+		public function get_gallery_image_ids( $variation_id ) {
+
+			$images = get_post_meta( $variation_id, 'woo_variation_gallery_images', true );
+
+			if ( empty( $images ) ) {
+				return array();
+			}
+
+			return array_map( array( $this, 'wpml_object_id' ), (array) $images );
+		}
+
 		public function get_available_variation_gallery( $available_variation, $variationProductObject, $variation ) {
 
 			$product_id         = absint( $variation->get_parent_id() );
 			$variation_id       = absint( $variation->get_id() );
 			$variation_image_id = absint( $variation->get_image_id() );
+			$gallery_images     = $this->get_gallery_image_ids( $variation_id );
 
-			$has_variation_gallery_images = (bool) get_post_meta( $variation_id, 'woo_variation_gallery_images', true );
+			// $has_variation_gallery_images = (bool) get_post_meta( $variation_id, 'woo_variation_gallery_images', true );
+
+			$has_variation_gallery_images = count( $gallery_images ) > 0;
+
 			//  $product                      = wc_get_product( $product_id );
 
 			if ( $has_variation_gallery_images ) {
-				$gallery_images = (array) get_post_meta( $variation_id, 'woo_variation_gallery_images', true );
+				// $gallery_images = (array) get_post_meta( $variation_id, 'woo_variation_gallery_images', true );
+				$gallery_images = (array) $this->get_gallery_image_ids( $variation_id );
 			} else {
 				// $gallery_images = $product->get_gallery_image_ids();
 				$gallery_images = $variationProductObject->get_gallery_image_ids();
@@ -311,7 +334,6 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 
 			return apply_filters( 'woo_variation_gallery_available_variation_gallery', $available_variation, $variation, $product_id );
 		}
-
 
 		//-------------------------------------------------------------------------------
 		// Gallery Template
@@ -372,14 +394,14 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 				}
 
 				$alt_text     = array_filter( $alt_text );
-				$props['alt'] = isset( $alt_text[0] ) ? $alt_text[0] : '';
+				$props['alt'] = $alt_text[0] ?? '';
 
 				// Large version.
 				$full_size           = apply_filters( 'woocommerce_gallery_full_size', apply_filters( 'woocommerce_product_thumbnails_large_size', 'full' ) );
 				$full_size_src       = wp_get_attachment_image_src( $attachment_id, $full_size );
-				$props['full_src']   = esc_url( $full_size_src[0] );
-				$props['full_src_w'] = esc_attr( $full_size_src[1] );
-				$props['full_src_h'] = esc_attr( $full_size_src[2] );
+				$props['full_src']   = esc_url( $full_size_src[0] ?? '' );
+				$props['full_src_w'] = esc_attr( $full_size_src[1] ?? '' );
+				$props['full_src_h'] = esc_attr( $full_size_src[2] ?? '' );
 
 				$full_size_class = $full_size;
 				if ( is_array( $full_size_class ) ) {
@@ -398,9 +420,9 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 					$gallery_thumbnail['height']
 				) );
 				$gallery_thumbnail_src            = wp_get_attachment_image_src( $attachment_id, $gallery_thumbnail_size );
-				$props['gallery_thumbnail_src']   = esc_url( $gallery_thumbnail_src[0] );
-				$props['gallery_thumbnail_src_w'] = esc_attr( $gallery_thumbnail_src[1] );
-				$props['gallery_thumbnail_src_h'] = esc_attr( $gallery_thumbnail_src[2] );
+				$props['gallery_thumbnail_src']   = esc_url( $gallery_thumbnail_src[0] ?? '' );
+				$props['gallery_thumbnail_src_w'] = esc_attr( $gallery_thumbnail_src[1] ?? '' );
+				$props['gallery_thumbnail_src_h'] = esc_attr( $gallery_thumbnail_src[2] ?? '' );
 
 				$gallery_thumbnail_class = $gallery_thumbnail_size;
 				if ( is_array( $gallery_thumbnail_class ) ) {
@@ -415,9 +437,9 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 				// Archive/Shop Page version.
 				$thumbnail_size         = apply_filters( 'woocommerce_thumbnail_size', 'woocommerce_thumbnail' );
 				$thumbnail_size_src     = wp_get_attachment_image_src( $attachment_id, $thumbnail_size );
-				$props['archive_src']   = esc_url( $thumbnail_size_src[0] );
-				$props['archive_src_w'] = esc_attr( $thumbnail_size_src[1] );
-				$props['archive_src_h'] = esc_attr( $thumbnail_size_src[2] );
+				$props['archive_src']   = esc_url( $thumbnail_size_src[0] ?? '' );
+				$props['archive_src_w'] = esc_attr( $thumbnail_size_src[1] ?? '' );
+				$props['archive_src_h'] = esc_attr( $thumbnail_size_src[2] ?? '' );
 
 				$archive_thumbnail_class = $thumbnail_size;
 				if ( is_array( $archive_thumbnail_class ) ) {
@@ -432,9 +454,9 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 				// Image source.
 				$image_size     = apply_filters( 'woocommerce_gallery_image_size', 'woocommerce_single' );
 				$src            = wp_get_attachment_image_src( $attachment_id, $image_size );
-				$props['src']   = esc_url( $src[0] );
-				$props['src_w'] = esc_attr( $src[1] );
-				$props['src_h'] = esc_attr( $src[2] );
+				$props['src']   = esc_url( $src[0] ?? '' );
+				$props['src_w'] = esc_attr( $src[1] ?? '' );
+				$props['src_h'] = esc_attr( $src[2] ?? '' );
 
 				$image_size_class = $image_size;
 				if ( is_array( $image_size_class ) ) {
@@ -451,22 +473,81 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Frontend' ) ):
 			return apply_filters( 'woo_variation_gallery_get_image_props', $props, $attachment_id, $product_id );
 		}
 
-		public function get_embed_url( $main_link ) {
+		public function get_video_info( $url ) {
+
+			$videos = array(
+				'type'      => false,
+				'id'        => 0,
+				'url'       => $url,
+				'embed_url' => $url
+			);
+
+			$youtube_hosts = array( 'www.youtube.com', 'youtube.com', 'youtu.be', 'www.youtu.be' );
+			$vimeo_hosts   = array( 'vimeo.com', 'www.vimeo.com', 'player.vimeo.com' );
+
+			$_url  = wp_parse_url( esc_url( $url ) );
+			$_args = wp_parse_args( $_url['query'] ?? array() );
+
+			if ( ! $_url || ! isset( $_url['host'] ) ) {
+				return $videos;
+			}
 
 			// Youtube
-			$re    = '@https?://(www.)?youtube.com/watch\?v=([^&]+)@';
-			$subst = 'https://www.youtube.com/embed/$2?feature=oembed';
+			if ( in_array( $_url['host'], $youtube_hosts ) ) {
 
-			$link = preg_replace( $re, $subst, $main_link, 1 );
+
+				$id = str_ireplace( array( '/shorts/', '/embed/', '/' ), '', $_url['path'] );
+
+
+				// Old Watch Path
+				if ( stripos( $_url['path'], 'watch' ) === 1 ) {
+					wp_parse_str( $_url['query'], $query );
+					$id = $query ? $query['v'] : false;
+				}
+
+				$args = wp_parse_args( array(
+					'feature'     => 'oembed',
+					'enablejsapi' => '1',
+					'controls'    => '0'
+				), $_args );
+
+				return wp_parse_args( array(
+					'type'      => $id ? 'youtube' : false,
+					'id'        => $id,
+					'embed_url' => add_query_arg( $args, sprintf( 'https://www.youtube.com/embed/%s', $id ) )
+				), $videos );
+
+
+				// Shorts or embed video
+				//if ( stripos( $url['path'], 'shorts' ) === 1 || stripos( $url['path'], 'embed' ) === 1 ) {
+				//}
+			}
 
 			// Vimeo
-			$re    = '@https?://(www.)?vimeo.com/([^/]+)@';
-			$subst = 'https://player.vimeo.com/video/$2';
+			if ( in_array( $_url['host'], $vimeo_hosts ) ) {
 
-			$link = preg_replace( $re, $subst, $link, 1 );
+				$id = str_ireplace( array( '/video/', '/' ), '', $_url['path'] );
 
+				$args = wp_parse_args( array(
+					'api' => '1',
+					// 'background' => '1'
+				), $_args );
 
-			return apply_filters( 'woo_variation_gallery_get_embed_url', $link, $main_link );
+				return wp_parse_args( array(
+					'type'      => $id ? 'vimeo' : false,
+					'id'        => $id,
+					'embed_url' => add_query_arg( $args, sprintf( 'https://player.vimeo.com/video/%s', $id ) )
+				), $videos );
+			}
+
+			return $videos;
+		}
+
+		public function get_embed_url( $main_link ) {
+
+			$video_info = $this->get_video_info( $main_link );
+
+			return apply_filters( 'woo_variation_gallery_get_embed_url', $video_info['embed_url'], $video_info );
 		}
 
 		public function get_gallery_image_html( $product, $attachment_id, $options = array() ) {

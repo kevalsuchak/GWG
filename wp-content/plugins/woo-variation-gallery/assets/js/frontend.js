@@ -2,7 +2,7 @@
  * Variation Gallery for WooCommerce
  *
  * Author: Emran Ahmed ( emran.bd.08@gmail.com )
- * Date: 11/13/2022, 12:53:56 PM
+ * Date: 4/13/2023, 2:37:14 AM
  * Released under the GPLv3 license.
  */
 /******/ (function() { // webpackBootstrap
@@ -208,6 +208,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
               //}, 2000)
             }
           }).on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+            // this.stopVideo(this.$slider)
             _this4.$thumbnail.find('.wvg-gallery-thumbnail-image').not('.slick-slide').removeClass('current-thumbnail');
 
             _this4.$thumbnail.find('.wvg-gallery-thumbnail-image').not('.slick-slide').eq(nextSlide).addClass('current-thumbnail');
@@ -333,7 +334,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             var tag = $(this).prop('tagName').toLowerCase();
 
             if (tag === 'iframe') {
-              var src = $(this).attr('src'); //   $(this).attr('src', src);
+              var player = $(this)[0];
+              var src = $(this).attr('src');
+              var ytcommand = {
+                'event': 'command',
+                'func': 'pauseVideo',
+                'args': ''
+              };
+              var vcommand = {
+                'method': 'pause',
+                'value': 'true'
+              }; // https://gist.github.com/nickchauhan/0cf83516379ac7d545698af40b3d6ece
+
+              var url = new URL(src);
+              var searchParams = new URLSearchParams(url.search);
+              player.contentWindow.postMessage(JSON.stringify(ytcommand), '*'); // Vimeo Video running on background
+
+              if (!searchParams.has('background')) {
+                player.contentWindow.postMessage(JSON.stringify(vcommand), '*');
+              } //   $(this).attr('src', src);
+
             }
 
             if (tag === 'video') {
@@ -383,7 +403,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 case 'iframe':
                   src = img.attr('src');
                   item = {
-                    html: "<iframe class=\"wvg-lightbox-iframe\" src=\"".concat(src, "\" style=\"width: 100%; height: 100%; margin: 0;padding: 0; background-color: #000000\" frameborder=\"0\" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>")
+                    html: "<iframe loading=\"lazy\" class=\"wvg-lightbox-iframe\" src=\"".concat(src, "\" style=\"width: 100%; height: 100%; margin: 0;padding: 0; background-color: #000000\" frameborder=\"0\" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>")
                   };
                   break;
 

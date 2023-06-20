@@ -286,11 +286,13 @@ if(!empty($formArr)){
 										if(!empty($arr_field_type_info) && array_key_exists($k2,$arr_field_type_info) && $arr_field_type_info[$k2] == 'file'){
 											//Add download attributes in tag if field type is attachement
 											$_value = '<a href="'. esc_url($_value).'" target="_blank" title="'. esc_url($_value).'" download >'.esc_html(basename($_value)).'</a>';
-											$html .= '<td data-head="'.vsz_cf7_admin_get_field_name($v2).'">'. esc_url($_value).'</td>';
+											//Changed dated 17-04-2023
+											$html .= '<td data-head="'.vsz_cf7_admin_get_field_name($v2).'">'. $_value.'</td>';
 										}
 										else{
 											$_value = '<a href="'. esc_url($_value).'" target="_blank" title="'. esc_url($_value).'" >'.esc_html(basename($_value)).'</a>';
-											$html .= '<td data-head="'.vsz_cf7_admin_get_field_name($v2).'">'. esc_url($_value).'</td>';
+											//Changed dated 17-04-2023
+											$html .= '<td data-head="'.vsz_cf7_admin_get_field_name($v2).'">'. $_value.'</td>';
 										}
 									}
 									else{

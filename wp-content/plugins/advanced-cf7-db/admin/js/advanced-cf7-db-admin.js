@@ -471,8 +471,10 @@ function add_remove_file(index,filename){
 
 														var filename = dataArr[0];
 														var el = dataArr[1];
-
-														jQuery('form#cf7d-modal-form-edit-value .field-' + index).attr('value', filename);
+														
+														//Changed dated 17-04-2023
+														//jQuery('form#cf7d-modal-form-edit-value .field-' + index).attr('value', filename);
+														jQuery('form#cf7d-modal-form-edit-value .field-' + index).val(filename);
 														jQuery('form#cf7d-modal-form-edit-value .field-' + index).css("border","");
 														jQuery('form#cf7d-modal-form-edit-value .field-' + index).parent().append('<a class="margin_left" href="'+el+'" target="_blank" download >Download</a>');
 														jQuery('form#cf7d-modal-form-edit-value .field-' + index).parent().append('<a value="Change" class="vsz_cf7_db_file_edit" style="margin-left: 10px;" href="javascript:void(0);" >Remove</a>');
@@ -575,8 +577,10 @@ function add_remove_file(index,filename){
 
 								var filename = dataArr[0];
 								var el = dataArr[1];
-
-								jQuery('form#cf7d-modal-form-edit-value .field-' + index).attr('value', filename);
+								
+								//Changed dated 17-04-2023
+								//jQuery('form#cf7d-modal-form-edit-value .field-' + index).attr('value', filename);
+								jQuery('form#cf7d-modal-form-edit-value .field-' + index).val(filename);
 								jQuery('form#cf7d-modal-form-edit-value .field-' + index).css("border","");
 								jQuery('form#cf7d-modal-form-edit-value .field-' + index).parent().append('<a class="margin_left" href="'+el+'" target="_blank" download >Download</a>');
 								jQuery('form#cf7d-modal-form-edit-value .field-' + index).parent().append('<a value="Change" class="vsz_cf7_db_file_edit" style="margin-left: 10px;" href="javascript:void(0);" >Remove</a>');

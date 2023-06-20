@@ -3,7 +3,7 @@
  Main Purolator Tracking Class
 woocommerce_purowebservice_tracking.php
 
-Copyright (c) 2014-2022 Jamez Picard, TrueMedia
+Copyright (c) 2014-2023 Jamez Picard, TrueMedia
 
 */
 class woocommerce_purowebservice_tracking extends purowebservice_tracking

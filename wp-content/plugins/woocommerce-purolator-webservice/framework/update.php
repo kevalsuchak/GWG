@@ -4,7 +4,7 @@
  * Allows plugins to display own versioning
 * Based on code by Pippin.
 * 
-* Copyright (c) 2015-2022 Jamez Picard
+* Copyright (c) 2015-2023 Jamez Picard
 */
 abstract class purowebservice_update {
 	public $api_url = null;

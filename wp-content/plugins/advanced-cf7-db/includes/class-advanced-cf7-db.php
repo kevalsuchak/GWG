@@ -69,7 +69,7 @@ class Advanced_Cf7_Db {
 	public function __construct() {
 
 		$this->plugin_name = 'advanced-cf7-db';
-		$this->version = '1.9.2';
+		$this->version = VSZ_ADVANCE_CF7_DB_VERSION;
 
 		$this->load_dependencies();
 		$this->set_locale();

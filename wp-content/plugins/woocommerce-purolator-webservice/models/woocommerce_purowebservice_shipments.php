@@ -3,7 +3,7 @@
  Shipments (Order Details page)
 woocommerce_purowebservice_shipments.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 class woocommerce_purowebservice_shipments extends purowebservice_shipments

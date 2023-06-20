@@ -61,7 +61,7 @@ $has_gallery_thumbnail = ( $has_post_thumbnail && ( count( $attachment_ids ) > 0
 
 $only_has_post_thumbnail = ( $has_post_thumbnail && ( count( $attachment_ids ) === 0 ) );
 
-// $wrapper                          = sanitize_text_field( get_option( 'woo_variation_gallery_and_variation_wrapper', apply_filters( 'woo_variation_gallery_and_variation_default_wrapper', '.product' ) ) )
+// $wrapper = sanitize_text_field( get_option( 'woo_variation_gallery_and_variation_wrapper', apply_filters( 'woo_variation_gallery_and_variation_default_wrapper', '.product' ) ) )
 
 $slider_js_options = array(
 	'slidesToShow'   => 1,
@@ -131,7 +131,7 @@ $wrapper_classes = apply_filters( 'woo_variation_gallery_product_wrapper_classes
 	'woo-variation-product-gallery-thumbnail-columns-' . absint( $columns ),
 	$has_gallery_thumbnail ? 'woo-variation-gallery-has-product-thumbnail' : '',
 	$has_gallery_thumbnail ? '' : 'woo-variation-gallery-no-product-thumbnail',
-	( 'yes' === woo_variation_gallery()->get_option( 'thumbnail_slide', 'yes', 'woo_variation_gallery_thumbnail_slide' ) ) ? 'woo-variation-gallery-enabled-thumbnail-slider' : ''
+	wc_string_to_bool( woo_variation_gallery()->get_option( 'thumbnail_slide', 'yes' ) ) ? 'woo-variation-gallery-enabled-thumbnail-slider' : ''
 ) );
 
 $post_thumbnail_id = (int) apply_filters( 'woo_variation_gallery_post_thumbnail_id', $post_thumbnail_id, $attachment_ids, $product );
@@ -148,7 +148,9 @@ $loading_gallery_class = wc_string_to_bool( woo_variation_gallery()->get_option(
 
 				<div class="woo-variation-gallery-slider-wrapper">
 
-					<?php if ( $has_post_thumbnail && ( 'yes' === woo_variation_gallery()->get_option( 'lightbox', 'yes', 'woo_variation_gallery_lightbox' ) ) ): ?>
+					<?php do_action( 'woo_variation_product_gallery_slider_start', $product ); ?>
+
+					<?php if ( $has_post_thumbnail && wc_string_to_bool( woo_variation_gallery()->get_option( 'lightbox', 'yes' ) ) ): ?>
 						<a href="#" class="woo-variation-gallery-trigger woo-variation-gallery-trigger-position-<?php echo woo_variation_gallery()->get_option( 'zoom_position', 'top-right', 'woo_variation_gallery_zoom_position' ) ?>">
 							<span class="dashicons dashicons-search"></span>
 						</a>
@@ -178,6 +180,8 @@ $loading_gallery_class = wc_string_to_bool( woo_variation_gallery()->get_option(
 						}
 						?>
 					</div>
+
+					<?php do_action( 'woo_variation_product_gallery_slider_end', $product ); ?>
 				</div> <!-- .woo-variation-gallery-slider-wrapper -->
 
 				<div class="woo-variation-gallery-thumbnail-wrapper">

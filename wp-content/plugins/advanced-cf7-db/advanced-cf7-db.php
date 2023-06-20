@@ -9,7 +9,7 @@
  * Plugin Name:       Advanced CF7 DB
  * Plugin URI:        https://wordpress.org/plugins/advanced-cf7-db/
  * Description:       Save all contact form 7 submitted data to the database, View, Export, ordering, Change field labels, Import data using CSV very easily.
- * Version:           1.9.2
+ * Version:           1.9.3
  * Author:            Vsourz Digital
  * Author URI:        https://www.vsourz.com
  * License:           GPL-2.0+
@@ -23,7 +23,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 global $vsz_cf7db_current_version;
-$vsz_cf7db_current_version = '1.9.2';
+$vsz_cf7db_current_version = '1.9.3';
 /**
  * Defining all the table names and setting their prefix here
  */
@@ -32,6 +32,11 @@ global $wpdb;
 //added in  1.8.4
 if(!defined('VSZ_CF7_TEXT_DOMAIN')){
 	define('VSZ_CF7_TEXT_DOMAIN','advanced-cf7-db');
+}
+
+//added in  1.9.3
+if(!defined('VSZ_ADVANCE_CF7_DB_VERSION')){
+	define('VSZ_ADVANCE_CF7_DB_VERSION','1.9.3');
 }
 
 define('VSZ_CF7_DATA_TABLE_NAME',  $wpdb->prefix.'cf7_vdata');

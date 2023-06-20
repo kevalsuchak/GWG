@@ -3,7 +3,7 @@
 Resources class
 woocommerce_purowebservice_resources.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 */
 class purowebservice_r extends purowebservice_resources
 {

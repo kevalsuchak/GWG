@@ -1,59 +1,42 @@
-<?php 
-/*
-Plugin Name: WooCommerce Vendor and Member Conversation [WooConvo]
-Plugin URI: http://www.najeebmedia.com
-Description: This plugin allow users to upload files after checkout, like send message with files. Admin can also reply and send files.
-Version: 6.9
-Author: Najeeb Ahmad
-Text Domain: wooconvo
-WC requires at least: 3.0.0
-WC tested up to: 4.3.3
-Author URI: http://www.najeebmedia.com/
-*/
-
-
-/*
- * loading plugin config file
+<?php
+/**
+ * Plugin Name:       OrderConvo - Vendor & Customer Messages After Orders
+ * Plugin URI:        http://www.najeebmedia.com
+ * Description:       Order chat, messages and file sharing in WooCommerce.
+ * Author:            N-Media
+ * Author URI:        https://najeebmedia.com/
+ * License:           GPL v2 or later
+ * Version:           8.7
+ * Text Domain:       wooconvo
  */
-$_config = dirname(__FILE__).'/config.php';
-if( file_exists($_config))
-	include_once($_config);
-else
-	die('Reen, Reen, BUMP! not found '.$_config);
+ 
+define('WOOCONVO8_PATH', untrailingslashit(plugin_dir_path( __FILE__ )) );
+define('WOOCONVO8_URL', untrailingslashit(plugin_dir_url( __FILE__ )) );
+define('WOOCONVO8_VERSION', '8.7' );
+define('WOOCONVO8_SHORTNAME', 'wooconvo' );
 
+include_once WOOCONVO8_PATH.'/includes/helper_functions.php';
+include_once WOOCONVO8_PATH.'/includes/meta.json.php';
+include_once WOOCONVO8_PATH.'/includes/migration.class.php';
+include_once WOOCONVO8_PATH.'/includes/order.class.php';
+include_once WOOCONVO8_PATH.'/includes/wooconvo.class.php';
+include_once WOOCONVO8_PATH.'/includes/field.class.php';
+include_once WOOCONVO8_PATH.'/includes/wprest.class.php';
+include_once WOOCONVO8_PATH.'/includes/admin.class.php';
 
-
-
-/* ======= the plugin main class =========== */
-$_plugin = dirname(__FILE__).'/classes/plugin.class.php';
-if( file_exists($_plugin))
-	include_once($_plugin);
-else
-	die('Reen, Reen, BUMP! not found '.$_plugin);
+     
+function wooconvo_init(){
+    
+    $migrate = init_wooconvo_migration();
+    
+    $migrate->migrate_threads();
+    
+    
+    init_wooconvo_wp_rest();
+	init_wooconvo_main();
+	init_wooconvo_admin();
 	
-	
-
-/*
- * [1]
- * TODO: just replace class name with your plugin
- */
- // here object name will be shortname with out nm_
-$wooconvo = new NM_PLUGIN_WooConvo();//class name NM_PLUGIN_ShortName
-
-
-if( is_admin() ){
-
-	$_admin = dirname(__FILE__).'/classes/admin.class.php';
-	if( file_exists($_admin))
-		include_once($_admin );
-	else
-		die('file not found! '.$_admin);
-// for admin. rest same
-	$wooconvo_admin = new NM_PLUGIN_WooConvo_Admin();// for admin. rest same.
 }
 
-/*
- * activation/install the plugin data
-*/
-register_activation_hook( __FILE__, array('NM_PLUGIN_WooConvo', 'activate_plugin'));
-register_deactivation_hook( __FILE__, array('NM_PLUGIN_WooConvo', 'deactivate_plugin'));
+
+add_action('init', 'wooconvo_init');

@@ -1,3 +1,6 @@
 <?php
 /**
- * Silence is Golden
+ * Not Allowed
+ * Thanks.
+ */
+?>

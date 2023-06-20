@@ -3,7 +3,7 @@
  Plugin Startup class
  plugin.php
  
- Copyright (c) 2017-2022 Jamez Picard
+ Copyright (c) 2017-2023 Jamez Picard
  
  */
 abstract class purowebservice_plugin

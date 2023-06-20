@@ -112,7 +112,6 @@ jQuery(document).ready(function($){
 
             }
 
-            //console.log(attachment_id);
 
 
             totalPrice= totalPrice + parseFloat(price);
@@ -176,7 +175,6 @@ jQuery(document).ready(function($){
             html += '<span aria-label="Type" class="type hint--top">'+objectType+'</span>';
             html += '<span aria-label="Price" class="price hint--top">'+wc_currency_symbol+price+'</span>';
 
-            //console.log(objectList[i]);
             html += '</div>';
 
 
@@ -204,7 +202,6 @@ jQuery(document).ready(function($){
     $('.product-designer .tabs').tabs();
     //alert('Hello');
 
-    //console.log(typeof canvas);
 
 
     function product_designer_editor_busy(status, message, icon){
@@ -232,6 +229,7 @@ jQuery(document).ready(function($){
             icon = '<i class="fa fa-check"></i>';
         }
 
+
         $('.product-designer .toast').addClass("active");
         $('.product-designer .toast .message').html(message);
         $('.product-designer .toast .icon').html(icon);
@@ -250,7 +248,6 @@ jQuery(document).ready(function($){
 
         canvas.renderAll();
 
-       //console.log("Active side id:"+ current_side_id);
 
         if (typeof product_designer_editor.side_serialized_data[current_side_id] == "undefined")
             product_designer_editor.side_serialized_data[current_side_id] = ["{}"];
@@ -262,7 +259,6 @@ jQuery(document).ready(function($){
         //json = canvas.toJSON(["price"]);
         json = canvas.toJSON(["price", "attachment_id"]);
 
-        //console.log(json_stringify);
 
 
 
@@ -271,14 +267,11 @@ jQuery(document).ready(function($){
 
 
         totalPrice = 0;
-        //console.log(product_designer_editor.side_serialized_data);
 
         for (i in product_designer_editor.side_json_data){
 
             sideData = product_designer_editor.side_json_data[i];
             sideObjects = sideData.objects;
-            //console.log( '############');
-            //console.log( i);
 
 
             for (j in sideObjects){
@@ -301,9 +294,7 @@ jQuery(document).ready(function($){
 
                 }
 
-                //console.log(object);
 
-                //console.log(attachment_id);
 
 
             }
@@ -313,7 +304,6 @@ jQuery(document).ready(function($){
 
         totalPrice = totalPrice.toFixed(2);
 
-        //console.log( totalPrice);
 
         $('#assets-price span').html(totalPrice);
         $('#assets-price-val').val(totalPrice);
@@ -364,7 +354,6 @@ jQuery(document).ready(function($){
         product_designer_editor.side_serialized_data[current_side_id] = json;
 
 
-        //console.log(json);
 
         if(current_side_id != side_id){
 
@@ -440,7 +429,6 @@ jQuery(document).ready(function($){
 
         product_designer_editor['side_ids_preview_data'][current_side_id] = base_64;
 
-        //console.log(product_designer_editor['side_ids_preview_data']);
 
 
         //product_designer_editor_update_previews();
@@ -450,7 +438,6 @@ jQuery(document).ready(function($){
 
 
 
-    //console.log(product_designer_editor.side_serialized_data[current_side_id]);
 
 
 
@@ -461,7 +448,6 @@ function product_designer_editor_update_previews(){
      var side_data_ids = product_designer_editor.side_data_ids;
 
 
-    //console.log(product_designer_editor.side_ids_preview_data);
     html = '';
     html_input = '';
     for(i=0; i<side_data_ids.length; i++){
@@ -502,10 +488,7 @@ function product_designer_inc_attach_ids_to_cart(side_id, attach_id, attach_url,
     var side_serialized_data = product_designer_editor.side_serialized_data;
     var side_json_data =product_designer_editor.side_json_data;
 
-    //console.log(side_serialized_data);
 
-    //console.log(JSON.stringify(side_json_data[side_id]));
-    //console.log(side_json_data[side_id]);
 
     if(action=='add'){
         product_designer_editor.cart_attach_ids[side_id] = {'attach_id':attach_id, 'attach_url': attach_url };
@@ -537,7 +520,6 @@ function product_designer_inc_attach_ids_to_cart(side_id, attach_id, attach_url,
     $('.output-side-items-json').html(html_json);
 
 
-    //console.log(cart_attach_ids);
 
     var total_side = 0;
     for(var i in cart_attach_ids) {
@@ -587,7 +569,6 @@ $(document).on('click', ".pd-save-template", function(event) {
                 var data = JSON.parse( response );
                 var form_data	= data['form_data'];
                 var msg	= data['msg'];
-                //console.log(form_data);
 
                 $('.product-designer-notice .notices').html(msg).fadeIn();
                 $('.product-designer-notice').fadeIn();
@@ -614,7 +595,6 @@ $(document).on('submit', ".product-designer .cart", function(event) {
     //$(this).html( 'Adding...' );
 
 
-    //console.log(values);
 
 
     $.ajax(
@@ -639,7 +619,6 @@ $(document).on('submit', ".product-designer .cart", function(event) {
                 var cart_subtotal	= data['cart_subtotal'];
                 var side_ids_json	= data['side_ids_json'];
 
-                console.log(side_ids_json);
 
                 $('.product-designer-notice .notices').html(msg).fadeIn();
                 $('.product-designer-notice').fadeIn();
@@ -684,7 +663,6 @@ $(document).on('submit', ".product-designer .cart", function(event) {
                         //_this.setAttribute("attach_id", attach_id);
                         product_designer_inc_attach_ids_to_cart(side_id, attach_id, attach_url, 'add');
 
-                        //console.log('Temp Save done');
 
                         product_designer_editor_toast('<i class="fa fa-check" ></i>','Added to cart.');
                         product_designer_editor_busy('ready', 'Ready...', '<i class="fa fa-check"></i>');
@@ -742,7 +720,6 @@ $(document).on('click','.generate-side-output',function(event){
     var inc_preview_background = side_data[current_side_id].inc_preview_background;
     var inc_preview_overlay = side_data[current_side_id].inc_preview_overlay;
 
-    //console.log(output_file_format);
 
 
     product_designer_editor_busy('busy', 'Working...', '<i class="fa fa-spinner fa-spin"></i>');
@@ -757,11 +734,6 @@ $(document).on('click','.generate-side-output',function(event){
         canvas.backgroundImage = null;
     }
 
-    //console.log(side_data_ids);
-    //console.log(side_serialized_data);
-    //console.log(side_data);
-
-    //console.log(side_serialized_data);
 
     $('.output-side-items').html('');
 
@@ -779,8 +751,6 @@ $(document).on('click','.generate-side-output',function(event){
 
                 side_id = side_data_ids[i];
 
-                //console.log(i +':'+ side_id);
-                //console.log(side_serialized_data[side_id]);
 
                 if (typeof side_serialized_data[side_id] != "undefined"){
 
@@ -862,13 +832,11 @@ $(document).on('click','.generate-side-output',function(event){
         $(document).on('click','.product-designer .editor-preview',function(){
 
 
-            //console.log(side_data[current_side_id]);
 
             var inc_preview_background = side_data[current_side_id].inc_preview_background;
             var inc_preview_overlay = side_data[current_side_id].inc_preview_overlay;
             var preview_file_format = product_designer_editor.preview_file_format;
 
-            //console.log(preview_file_format);
 
 
 
@@ -904,7 +872,6 @@ $(document).on('click','.generate-side-output',function(event){
                 $('.product-designer .preview').fadeIn();
 
             }
-            // //console.log(base_64);
 
         })
 
@@ -913,7 +880,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             $('.product-designer .preview').fadeOut();
 
-            //console.log(canvas.getObjects());
 
 
         })
@@ -929,7 +895,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             // base_64 = canvas.toDataURL({format: preview_file_format});
             //
-            // //console.log(base_64);
             //
             // window.open(base_64, '_blank');
 
@@ -954,7 +919,6 @@ $(document).on('click','.generate-side-output',function(event){
 
                 var dataUrl = 'data:image/svg+xml,'+encodeURIComponent(trsvg);
 
-                //console.log(dataUrl);
                 //window.open(trsvg, '_blank');
 
                 var dl = document.createElement("a");
@@ -1106,10 +1070,7 @@ $(document).on('click','.generate-side-output',function(event){
         */
        // e.preventDefault();
 
-        //console.log(e.ctrlKey);
-        //console.log(e.shiftKey);
 
-        //console.log(e.keyCode);
 
 
         if(e.keyCode == 46){
@@ -1143,10 +1104,8 @@ $(document).on('click','.generate-side-output',function(event){
             activetabIndex = activetab.attr('data-id');
 
 
-            //console.log(activetabIndex);
 
             tab = parseInt(activetabIndex)+1;
-            //console.log(tab);
 
             if(tab == 3){
                 tools_tabs_switch(0);
@@ -1198,7 +1157,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             // base_64 = canvas.toDataURL({format: preview_file_format});
             //
-            // //console.log(base_64);
             //
             // window.open(base_64, '_blank');
 
@@ -1223,7 +1181,6 @@ $(document).on('click','.generate-side-output',function(event){
 
                 var dataUrl = 'data:image/svg+xml,'+encodeURIComponent(trsvg);
 
-                //console.log(dataUrl);
                 //window.open(trsvg, '_blank');
 
                 var dl = document.createElement("a");
@@ -1243,7 +1200,6 @@ $(document).on('click','.generate-side-output',function(event){
             var inc_preview_overlay = side_data[current_side_id].inc_preview_overlay;
             var preview_file_format = product_designer_editor.preview_file_format;
 
-            //console.log(preview_file_format);
 
 
 
@@ -1279,7 +1235,6 @@ $(document).on('click','.generate-side-output',function(event){
                 $('.product-designer .preview').fadeIn();
 
             }
-            // //console.log(base_64);
 
         }
 
@@ -1341,7 +1296,6 @@ $(document).on('click','.generate-side-output',function(event){
             //canvas.getActiveObject().setAngle(val);
             //canvas.getActiveObject().set("textDecoration", 'line-through');
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save()
 
 
@@ -1377,7 +1331,6 @@ $(document).on('click','.generate-side-output',function(event){
             e.preventDefault();
             $(".product-designer .upper-canvas").toggleClass("canvas-grid");
 
-            //console.log('Clear');
 
 
 
@@ -1391,7 +1344,6 @@ $(document).on('click','.generate-side-output',function(event){
             e.preventDefault();
             var selected_object = canvas.getActiveObject();
 
-            //console.log(selected_object);
 
             if(selected_object != null){
                 selected_object.remove();
@@ -1432,7 +1384,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             product_designer_editor_save()
 
-            //console.log('delete');
         })
 
 
@@ -1455,7 +1406,6 @@ $(document).on('click','.generate-side-output',function(event){
                 product_designer_editor_toast('<i class="fa fa-pencil"></i>','Drawing mode enabled.');
             }
             product_designer_editor_save()
-            //console.log('DrawingMode');
 
         })
 
@@ -1536,7 +1486,6 @@ $(document).on('click','.generate-side-output',function(event){
             //canvas.getActiveObject().setAngle(val);
             //canvas.getActiveObject().set("textDecoration", 'line-through');
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save()
         })
 
@@ -1613,7 +1562,6 @@ $(document).on('click','.generate-side-output',function(event){
 
 
             canvas.renderAll();
-            //console.log('flipY');
             product_designer_editor_save()
 
         })
@@ -1825,7 +1773,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         $(document).on('click','.product-designer #editor-undo',function(){
 
-           //console.log('Undo');
 
            undo();
 
@@ -1835,7 +1782,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         $(document).on('click','.product-designer #editor-redo',function(){
 
-            //console.log('Redo');
             redo();
 
 
@@ -1861,14 +1807,12 @@ $(document).on('click','.generate-side-output',function(event){
          //canvas.setActiveObject(obj_id);
          canvas.setActiveObject(canvas.item(obj_id));
         //
-         //console.log(obj_id);
 
 
 
 
         product_designer_editor_save();
 
-        //console.log(obj_id);
     })
 
 
@@ -1885,15 +1829,13 @@ $(document).on('click','.generate-side-output',function(event){
 
         var selected_object = canvas.getActiveObject();
 
-        console.log(obj_id);
-        console.log(selected_object);
+
 
         selected_object.remove();
 
         product_designer_get_object_list();
         product_designer_editor_save();
 
-        //console.log(obj_id);
     })
 
     $(document).on('click','.product-designer .layers-list .layer .hide',function(event){
@@ -1906,12 +1848,10 @@ $(document).on('click','.generate-side-output',function(event){
         //canvas.setActiveObject(canvas.item(obj_id));
         //var selected_object = canvas.getActiveObject();
 
-        //console.log(obj_id);
 
 
         if($(this).hasClass('active')){
 
-            //console.log('Has class');
             $(this).removeClass('active');
 
             canvas.item(obj_id).visible = true;
@@ -1920,7 +1860,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             $(this).addClass('active');
             canvas.item(obj_id).visible = false;
-            //console.log('No class');
 
             $(this).html('<i class="fa fa-eye-slash"></i>');
 
@@ -1933,7 +1872,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         product_designer_editor_save()
 
-        //console.log(obj_id);
     })
 
 
@@ -1948,12 +1886,10 @@ $(document).on('click','.generate-side-output',function(event){
         //canvas.setActiveObject(canvas.item(obj_id));
         //var selected_object = canvas.getActiveObject();
 
-        //console.log(obj_id);
 
 
         if($(this).hasClass('active')){
 
-            //console.log('Has class');
             $(this).removeClass('active');
 
             canvas.item(obj_id).selectable  = true;
@@ -1969,7 +1905,6 @@ $(document).on('click','.generate-side-output',function(event){
             canvas.item(obj_id).evented   = false;
 
 
-            //console.log('No class');
             $(this).html('<i class="fa fa-lock"></i>');
 
 
@@ -1982,7 +1917,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         product_designer_editor_save()
 
-        //console.log(obj_id);
     })
 
 
@@ -2003,8 +1937,6 @@ $(document).on('click','.generate-side-output',function(event){
 
 
 
-        //console.log(type);
-        //console.log(ActiveObject);
 
 
         if(type=='text'){
@@ -2014,7 +1946,8 @@ $(document).on('click','.generate-side-output',function(event){
             val = canvas.getActiveObject().getText();
             $('.product-designer #text-content').val(val);
 
-            }
+
+        }
 
         else if(type=='curvedText'){
             $('.edit-curvedText').addClass('active');
@@ -2026,13 +1959,14 @@ $(document).on('click','.generate-side-output',function(event){
 
         else if(type=='image'){
             $('.edit-img').addClass('active');
-            }
-
-        else if(type=='circle' || type=='triangle' || type=='rect' || type=='polygon' || type=='path' ){
 
             }
 
-        $('.edit-shape').addClass('active');
+        else if(type=='circle' || type=='triangle' || type=='rect' || type=='polygon' || type=='path'  || type=='path-group' || type=='group' ){
+            $('.edit-shape').addClass('active');
+            }
+
+
 
         tools_tabs_switch(0);
         product_designer_editor_save();
@@ -2050,7 +1984,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         type = e.target.get('type');
 
-        //console.log(type);
 
 
         product_designer_editor_save();
@@ -2078,7 +2011,6 @@ $(document).on('click','.generate-side-output',function(event){
 		//alert(val);
 		canvas.getActiveObject().setText(val);
 		canvas.renderAll();
-		//console.log(val);
 
         product_designer_editor_save();
 
@@ -2095,7 +2027,6 @@ $(document).on('click','.generate-side-output',function(event){
 		//alert(val);
 		canvas.getActiveObject().set("fontSize", val);
 		canvas.renderAll();
-		//console.log(val);
         product_designer_editor_save();
 		})
 
@@ -2107,7 +2038,6 @@ $(document).on('click','.generate-side-output',function(event){
 		//alert('Hello');
 		canvas.getActiveObject().setColor(val);
 		canvas.renderAll();
-		//console.log(val);
 
         product_designer_editor_save();
 
@@ -2122,9 +2052,79 @@ $(document).on('click','.generate-side-output',function(event){
             //alert('Hello');
             canvas.getActiveObject().set('strokeWidth',val);
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
+
+    $(document).on('change','.product-designer #text-charSpacing',function(){
+
+        val = $(this).val();
+
+        //alert('Hello');
+        canvas.getActiveObject().set('charSpacing',val);
+        canvas.renderAll();
+        product_designer_editor_save();
+    })
+
+    $(document).on('change','.product-designer #text-angle',function(){
+
+        val = $(this).val();
+
+        //alert('Hello');
+        canvas.getActiveObject().set('angle',val);
+        canvas.renderAll();
+        product_designer_editor_save();
+    })
+
+    $(document).on('change','.product-designer #text-skewX',function(){
+
+        val = $(this).val();
+
+        //alert('Hello');
+        canvas.getActiveObject().set('skewX',val);
+        canvas.renderAll();
+        product_designer_editor_save();
+    })
+
+    $(document).on('change','.product-designer #text-skewY',function(){
+
+        val = $(this).val();
+
+        //alert('Hello');
+        canvas.getActiveObject().set('skewY',val);
+        canvas.renderAll();
+        product_designer_editor_save();
+    })
+
+
+
+
+    $(document).on('change','.product-designer #text-transform',function(){
+
+        val = $(this).val();
+
+        //alert('Hello');
+        active = canvas.getActiveObject();
+
+        var text = active.text;
+
+        if(val == 'uppercase'){
+            active.text = text.toUpperCase();
+
+        }
+        else if(val == 'lowercase'){
+            active.text = text.toLowerCase();
+        }
+        else if(val == 'capitalize'){
+            active.text = text.charAt(0).toUpperCase() + text.slice(1);
+        }
+
+
+
+
+        canvas.renderAll();
+        product_designer_editor_save();
+    })
+
 
         $(document).on('change','.product-designer #stroke-color',function(){
 
@@ -2133,7 +2133,6 @@ $(document).on('click','.generate-side-output',function(event){
             //alert('Hello');
             canvas.getActiveObject().set('stroke',val);
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
 
@@ -2147,7 +2146,6 @@ $(document).on('click','.generate-side-output',function(event){
             //alert('Hello');
             canvas.getActiveObject().set('backgroundColor',val);
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
 
@@ -2177,7 +2175,6 @@ $(document).on('click','.generate-side-output',function(event){
         canvas.getActiveObject().set({fill: fill_color});
 
 		canvas.renderAll();
-		//console.log(fill_color);
         product_designer_editor_save();
 		})
 
@@ -2190,7 +2187,6 @@ $(document).on('click','.generate-side-output',function(event){
 		canvas.getActiveObject().set("opacity", val);
 		//canvas.getActiveObject().opacity(val);
 		canvas.renderAll();
-		//console.log(val);
         product_designer_editor_save();
 		})
 
@@ -2216,6 +2212,23 @@ $(document).on('click','.generate-side-output',function(event){
         product_designer_editor_save();
 		})
 
+    $(document).on('click','.product-designer #text-oblique',function(){
+
+        var $this = $(this);
+
+        if($this.hasClass('active')){
+            $this.removeClass('active').addClass('inactive')
+            canvas.getActiveObject().set("fontStyle", 'normal');
+        }else{
+            $this.removeClass('inactive').addClass('active');
+            canvas.getActiveObject().set("fontStyle", 'oblique');
+        }
+
+        canvas.renderAll();
+        product_designer_editor_save();
+    })
+
+
 	$(document).on('click','.product-designer #text-italic',function(){
 
 
@@ -2231,7 +2244,6 @@ $(document).on('click','.generate-side-output',function(event){
 
 		//canvas.getActiveObject().set("fontStyle", 'italic');
 		canvas.renderAll();
-		//console.log(val);
         product_designer_editor_save();
 		})
 
@@ -2252,7 +2264,6 @@ $(document).on('click','.generate-side-output',function(event){
 		//canvas.getActiveObject().fontWeight('bold');
 		//canvas.getActiveObject().set("textDecoration", 'underline');
 		canvas.renderAll();
-		//console.log(val);
         product_designer_editor_save();
 		})
 
@@ -2272,7 +2283,6 @@ $(document).on('click','.generate-side-output',function(event){
 		//canvas.getActiveObject().fontWeight('bold');
 		//canvas.getActiveObject().set("textDecoration", 'line-through');
 		canvas.renderAll();
-		//console.log(val);
         product_designer_editor_save();
 		})
 
@@ -2287,7 +2297,6 @@ $(document).on('click','.generate-side-output',function(event){
 		canvas.getActiveObject().setAngle(-val);
 		//canvas.getActiveObject().set("textDecoration", 'line-through');
 		canvas.renderAll();
-		//console.log(val);
 
 		})
 
@@ -2301,7 +2310,6 @@ $(document).on('click','.generate-side-output',function(event){
 		canvas.getActiveObject().setAngle(val);
 		//canvas.getActiveObject().set("textDecoration", 'line-through');
 		canvas.renderAll();
-		//console.log(val);
 
 		})
 
@@ -2333,7 +2341,6 @@ $(document).on('click','.generate-side-output',function(event){
             product_designer_editor_save();
 
 
-            //console.log(text);
             $('.edit-curvedText').addClass('active');
             $('.edit-text').removeClass('active');
 
@@ -2346,7 +2353,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             //alert(val);
             old_text = canvas.getActiveObject().getText();
-            //console.log(canvas.getActiveObject());
             canvas.getActiveObject().remove();
 
             var text = new fabric.Text(old_text, { left: 100, top: 100 });
@@ -2357,7 +2363,6 @@ $(document).on('click','.generate-side-output',function(event){
             product_designer_editor_save();
 
 
-            //console.log(old_text);
             $('.edit-curvedText').removeClass('active');
             $('.edit-text').addClass('active');
 
@@ -2385,6 +2390,7 @@ $(document).on('click','.generate-side-output',function(event){
                 fill: "red",
                 top: 0,
                 left:300,
+                angle: 90,
                 price: text_price
 
 
@@ -2413,7 +2419,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             product_designer_editor_save();
 
-            //console.log(val);
 
         })
 
@@ -2426,7 +2431,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             product_designer_editor_save();
 
-            //console.log(val);
 
         })
 
@@ -2438,7 +2442,6 @@ $(document).on('click','.generate-side-output',function(event){
             canvas.renderAll();
             product_designer_editor_save();
 
-            //console.log(val);
 
         })
 
@@ -2450,7 +2453,6 @@ $(document).on('click','.generate-side-output',function(event){
             product_designer_editor_save();
 
 
-            //console.log(val);
 
         })
 
@@ -2461,7 +2463,6 @@ $(document).on('click','.generate-side-output',function(event){
             canvas.renderAll();
             product_designer_editor_save();
 
-            //console.log(val);
 
         })
 
@@ -2475,7 +2476,6 @@ $(document).on('click','.generate-side-output',function(event){
             product_designer_editor_save();
 
 
-            //console.log(val);
 
         })
 
@@ -2486,7 +2486,6 @@ $(document).on('click','.generate-side-output',function(event){
             canvas.getActiveObject().set("opacity", val);
 
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
 
@@ -2529,7 +2528,6 @@ $(document).on('click','.generate-side-output',function(event){
 
             //canvas.getActiveObject().set("fontStyle", 'italic');
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
 
@@ -2550,7 +2548,6 @@ $(document).on('click','.generate-side-output',function(event){
             //canvas.getActiveObject().fontWeight('bold');
             //canvas.getActiveObject().set("textDecoration", 'underline');
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
 
@@ -2570,7 +2567,6 @@ $(document).on('click','.generate-side-output',function(event){
             //canvas.getActiveObject().fontWeight('bold');
             //canvas.getActiveObject().set("textDecoration", 'line-through');
             canvas.renderAll();
-            //console.log(val);
             product_designer_editor_save();
         })
 
@@ -2578,40 +2574,57 @@ $(document).on('click','.generate-side-output',function(event){
 
 
 
+    $(document).on('change','.product-designer #img-opacity',function(){
 
+        val = $(this).val();
+        toApply = $('#img-enable-opacity').is(':checked');
 
-
-
-        $(document).on('change','.product-designer #img-opacity',function(){
-
-            val = $(this).val();
-
+        if(toApply){
             //alert('Hello');
             canvas.getActiveObject().set("opacity", val);
             //canvas.getActiveObject().opacity(val);
-            canvas.renderAll();
-            //console.log(val);
-            product_designer_editor_save();
-        })
+
+        }else{
+            canvas.getActiveObject().set("opacity", 1);
+
+        }
+
+        canvas.renderAll();
+        product_designer_editor_save();
+
+    })
 
 
 
 
 
 
-	$(document).on('change','.product-designer #img-filter-grayscale',function(){
+
+
+
+    $(document).on('change','.product-designer #img-contrast',function(){
+
+        val = $(this).val();
 
         var selected_object = canvas.getActiveObject();
-        filter = new fabric.Image.filters.Grayscale();
-        toApply = $(this).is(':checked');
+        // filter = new fabric.Image.filters.Contrast();
+        var filter = new fabric.Image.filters.Contrast({
+            contrast: parseFloat(val)
+        });
+
+        enable = $('#img-enable-contrast').is(':checked');
+
+
+
+
         arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
             'brightness', 'noise', 'gradient-transparency', 'pixelate',
-            'blur', 'convolute'];
+            'blur', 'convolute','contrast'];
 
         var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
 
         if((selected_object != null) && (selected_object.type == "image")){
-            if (toApply)
+            if (enable)
                 selected_object.filters[filter_index] = filter;
             else
                 selected_object.filters[filter_index] = false;
@@ -2626,11 +2639,91 @@ $(document).on('click','.generate-side-output',function(event){
     })
 
 
-        $(document).on('change','.product-designer #img-filter-invert',function(){
+
+
+
+    $(document).on('change','.product-designer #img-saturation',function(){
+
+        val = $(this).val();
+
+        var selected_object = canvas.getActiveObject();
+        // filter = new fabric.Image.filters.Contrast();
+        var filter = new fabric.Image.filters.Saturation({
+            saturation: parseFloat(val)
+        });
+
+        enable = $('#img-enable-saturation').is(':checked');
+
+
+
+
+        arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
+            'brightness', 'noise', 'gradient-transparency', 'pixelate',
+            'blur', 'convolute','contrast'];
+
+        var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
+
+        if((selected_object != null) && (selected_object.type == "image")){
+            if (enable)
+                selected_object.filters[filter_index] = filter;
+            else
+                selected_object.filters[filter_index] = false;
+
+            selected_object.applyFilters(canvas.renderAll.bind(canvas));
+
+        }
+
+        product_designer_editor_save();
+
+
+    })
+
+
+
+
+
+
+
+
+
+	$(document).on('change','.product-designer #img-enable-grayscale',function(){
+
+        var selected_object = canvas.getActiveObject();
+        filter = new fabric.Image.filters.Grayscale();
+        enable = $(this).is(':checked');
+
+
+
+        arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
+            'brightness', 'noise', 'gradient-transparency', 'pixelate',
+            'blur', 'convolute'];
+
+        var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
+
+        if((selected_object != null) && (selected_object.type == "image")){
+            if (enable)
+                selected_object.filters[filter_index] = filter;
+            else
+                selected_object.filters[filter_index] = false;
+
+            selected_object.applyFilters(canvas.renderAll.bind(canvas));
+
+        }
+
+
+
+
+        product_designer_editor_save();
+
+
+    })
+
+
+        $(document).on('change','.product-designer #img-enable-invert',function(){
 
             var selected_object = canvas.getActiveObject();
             filter = new fabric.Image.filters.Invert();
-            toApply = $(this).is(':checked');
+            enable = $(this).is(':checked');
             arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
                 'brightness', 'noise', 'gradient-transparency', 'pixelate',
                 'blur', 'convolute'];
@@ -2638,7 +2731,7 @@ $(document).on('click','.generate-side-output',function(event){
             var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
 
             if((selected_object != null) && (selected_object.type == "image")){
-                if (toApply)
+                if (enable)
                     selected_object.filters[filter_index] = filter;
                 else
                     selected_object.filters[filter_index] = false;
@@ -2650,11 +2743,11 @@ $(document).on('click','.generate-side-output',function(event){
         })
 
 
-        $(document).on('change','.product-designer #img-filter-sepia',function(){
+        $(document).on('change','.product-designer #img-enable-sepia',function(){
 
             var selected_object = canvas.getActiveObject();
             filter = new fabric.Image.filters.Sepia();
-            toApply = $(this).is(':checked');
+            enable = $(this).is(':checked');
             arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
                 'brightness', 'noise', 'gradient-transparency', 'pixelate',
                 'blur', 'convolute'];
@@ -2662,7 +2755,7 @@ $(document).on('click','.generate-side-output',function(event){
             var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
 
             if((selected_object != null) && (selected_object.type == "image")){
-                if (toApply)
+                if (enable)
                     selected_object.filters[filter_index] = filter;
                 else
                     selected_object.filters[filter_index] = false;
@@ -2680,7 +2773,7 @@ $(document).on('click','.generate-side-output',function(event){
             var filter = new fabric.Image.filters.Blur({
                 blur: 0.5
             });
-            toApply = $(this).is(':checked');
+            enable = $(this).is(':checked');
             arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
                 'brightness', 'noise', 'gradient-transparency', 'pixelate',
                 'blur', 'convolute'];
@@ -2688,7 +2781,7 @@ $(document).on('click','.generate-side-output',function(event){
             var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
 
             if((selected_object != null) && (selected_object.type == "image")){
-                if (toApply)
+                if (enable)
                     selected_object.filters[filter_index] = filter;
                 else
                     selected_object.filters[filter_index] = false;
@@ -2700,13 +2793,15 @@ $(document).on('click','.generate-side-output',function(event){
         })
 
 
-        $(document).on('change','.product-designer #img-filter-pixelate',function(){
+        $(document).on('change','.product-designer #img-pixelate',function(){
+
+            val = $(this).val();
 
             var selected_object = canvas.getActiveObject();
             var filter = new fabric.Image.filters.Pixelate({
-                blocksize: 8
+                blocksize:parseFloat(val)
             });
-            toApply = $(this).is(':checked');
+            enable = $('#img-enable-pixelate').is(':checked');
             arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
                 'brightness', 'noise', 'gradient-transparency', 'pixelate',
                 'blur', 'convolute'];
@@ -2714,7 +2809,7 @@ $(document).on('click','.generate-side-output',function(event){
             var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
 
             if((selected_object != null) && (selected_object.type == "image")){
-                if (toApply)
+                if (enable)
                     selected_object.filters[filter_index] = filter;
                 else
                     selected_object.filters[filter_index] = false;
@@ -2726,21 +2821,65 @@ $(document).on('click','.generate-side-output',function(event){
         })
 
 
-        $(document).on('change','.product-designer #img-filter-noise',function(){
+    $(document).on('change','.product-designer #img-brightness',function(){
+
+        val = $(this).val();
+
+
+        var selected_object = canvas.getActiveObject();
+        var filter = new fabric.Image.filters.Brightness({
+            brightness:parseFloat(val)
+        });
+        enable = $('#img-enable-brightness').is(':checked');
+        arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
+            'brightness', 'noise', 'gradient-transparency', 'pixelate',
+            'blur', 'convolute'];
+
+        var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
+
+        if((selected_object != null) && (selected_object.type == "image")){
+            if (enable)
+                selected_object.filters[filter_index] = filter;
+            else
+                selected_object.filters[filter_index] = false;
+
+            selected_object.applyFilters(canvas.renderAll.bind(canvas));
+
+        }
+
+
+        canvas.renderAll();
+
+        product_designer_editor_save();
+    })
+
+
+
+
+
+        $(document).on('change','.product-designer #img-noise',function(){
+
+            val = $(this).val();
+
 
             var selected_object = canvas.getActiveObject();
             var filter = new fabric.Image.filters.Noise({
-                noise: 700
+                noise: val
             });
-            toApply = $(this).is(':checked');
+            enable = $('#img-enable-noise').is(':checked');
             arr_filters = ['grayscale', 'invert', 'remove-white', 'sepia', 'sepia2',
                 'brightness', 'noise', 'gradient-transparency', 'pixelate',
                 'blur', 'convolute'];
 
+
+
+
             var filter_index = jQuery.inArray(filter.type.toLowerCase(), arr_filters);
 
+
+
             if((selected_object != null) && (selected_object.type == "image")){
-                if (toApply)
+                if (enable)
                     selected_object.filters[filter_index] = filter;
                 else
                     selected_object.filters[filter_index] = false;
@@ -2751,6 +2890,11 @@ $(document).on('click','.generate-side-output',function(event){
             product_designer_editor_save();
         })
 
+
+    $(document).on('change','.product-designer #img-enable-vintage',function(){
+
+
+    })
 
 
 
@@ -2765,7 +2909,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         product_designer_editor_save();
 
-		//console.log(val);
 
 		})
 
@@ -2781,9 +2924,44 @@ $(document).on('click','.generate-side-output',function(event){
             product_designer_editor_save();
 
 
-            //console.log(val);
 
         })
+
+    $(document).on('click','.product-designer #editor-object-group',function(){
+
+
+        var activegroup = canvas.getActiveGroup();
+        var objectsInGroup = activegroup.getObjects();
+
+        activegroup.clone(function(newgroup) {
+            canvas.discardActiveGroup();
+            objectsInGroup.forEach(function(object) {
+                canvas.remove(object);
+            });
+            canvas.add(newgroup);
+
+        });
+
+    })
+    $(document).on('click','.product-designer #editor-object-ungroup',function(){
+
+
+        var activeObject = canvas.getActiveObject();
+        if(activeObject.type=="group"){
+            var items = activeObject._objects;
+            //alert(items);
+            activeObject._restoreObjectsState();
+            canvas.remove(activeObject);
+            for(var i = 0; i < items.length; i++){
+                canvas.add(items[i]);
+                canvas.item(canvas.size()-1).hasControls = true;
+            }
+
+            canvas.renderAll();
+        }
+
+
+    })
 
 
 
@@ -2795,10 +2973,8 @@ $(document).on('click','.generate-side-output',function(event){
         price = $(this).attr('data-price');
         attachment_id = $(this).attr('data-attachment-id');
 
-        console.log(attachment_id);
 
 
-        //console.log(src);
 
         // fabric.loadSVGFromURL(src, function(objects, options) {
         //
@@ -2817,10 +2993,6 @@ $(document).on('click','.generate-side-output',function(event){
 
 
         fabric.loadSVGFromURL(src, function(objects, options) {
-
-
-
-
 
             var obj = fabric.util.groupSVGElements(objects, options);
 
@@ -2874,10 +3046,7 @@ $(document).on('click','.generate-side-output',function(event){
         //
         //     json = JSON.stringify(canvas.toJSON(["price"]));
         //
-        //     //console.log(canvas.toJSON(["price"]));
         //
-        //     //console.log(json);
-        //     //console.log(img);
         //
         //     product_designer_get_object_list();
         //     product_designer_editor_save();
@@ -2906,7 +3075,6 @@ $(document).on('click','.generate-side-output',function(event){
 
         text_price = product_designer_editor.text_price;
 
-		//console.log(product_designer_editor);
 
 		var text = new fabric.Text(text, { left: 100, top: 100, price: text_price });
 
@@ -2916,7 +3084,6 @@ $(document).on('click','.generate-side-output',function(event){
         text.setCoords();
         canvas.setActiveObject(text);
         canvas.renderAll();
-		//console.log($.now());
         product_designer_get_object_list();
         product_designer_editor_save();
 
@@ -2927,14 +3094,13 @@ $(document).on('click','.generate-side-output',function(event){
 
 
 
-$(document).on('click','.clipart-list img',function(){
+$(document).on('click','.clipart-list img, .image-list img',function(){
 
     product_designer_editor_toast('','Clipart added.');
     src = $(this).attr('src');
     price = $(this).attr('data-price');
     attachment_id = $(this).attr('data-attachment-id');
 
-    console.log(attachment_id);
 
 
     var newImg = new Image();
@@ -2961,10 +3127,7 @@ $(document).on('click','.clipart-list img',function(){
 
         json = JSON.stringify(canvas.toJSON(["price", "attachment_id"]));
 
-        //console.log(canvas.toJSON(["price"]));
 
-        //console.log(json);
-        //console.log(img);
 
         product_designer_get_object_list();
         product_designer_editor_save()
@@ -2999,7 +3162,6 @@ $(document).on('click','.clipart-list img',function(){
 			success: function(data)
 					{
 
-					    //console.log(data);
 						$('.product-designer .menu .loading').fadeOut();
 
                         //location.reload();
@@ -3013,7 +3175,90 @@ $(document).on('click','.clipart-list img',function(){
 		})
 
 
-	$(document).on('click','.product-designer .menu .finalize',function(){
+
+    $(document).on('submit','.product-designer #stock-image-search',function(e){
+
+        e.preventDefault();
+
+        formData = $(this).serialize();
+
+
+        $.ajax(
+            {
+                type: 'POST',
+                url: product_designer_ajax.product_designer_ajaxurl,
+                data: {"action": "product_designer_fetch_stock_images","formData":formData  },
+                success: function(data)
+                {
+
+
+                    html = '';
+
+
+                    $('.stock-images .image-list').append(data);
+
+                    page = parseInt($('#stock-image-search input[name="page"]').val());
+
+                    $('#stock-image-search input[name="page"]').val(page+1)
+
+                    //$('.product-designer .menu .loading').fadeOut();
+
+                    //location.reload();
+
+                }
+            });
+
+
+
+    })
+
+
+
+
+    $(document).on('click','.product-designer .image-list-more',function(e){
+
+        e.preventDefault();
+
+        //alert('Hello');
+
+        formData = $('#stock-image-search').serialize();
+
+
+        $.ajax(
+            {
+                type: 'POST',
+                url: product_designer_ajax.product_designer_ajaxurl,
+                data: {"action": "product_designer_fetch_stock_images","formData":formData  },
+                success: function(data)
+                {
+
+                    $('.stock-images .image-list').append(data);
+
+                    page = parseInt($('#stock-image-search input[name="page"]').val());
+
+                    $('#stock-image-search input[name="page"]').val(page+1)
+
+                    //$('.product-designer .menu .loading').fadeOut();
+
+                    //location.reload();
+
+                }
+            });
+
+
+
+    })
+
+
+
+
+
+
+
+
+
+
+    $(document).on('click','.product-designer .menu .finalize',function(){
 
         //location.reload();
 
@@ -3089,7 +3334,7 @@ $(document).on('click','.clipart-list img',function(){
 
                     template_id = data['template_id'];
                     side_id = data['side_id'];
-                    mgs = data['mgs'];
+                    //mgs = data['mgs'];
 
                     html = '<li class="template" side_id="'+side_id+'" t_id="'+template_id+'">'+template_id+'</li>';
 
@@ -3097,7 +3342,6 @@ $(document).on('click','.clipart-list img',function(){
                     $(__this).children('.loading').fadeOut();
                     $(__this).trigger("reset");
 
-                    //console.log(data);
 
                 }
             });
@@ -3109,7 +3353,6 @@ $(document).on('click','.clipart-list img',function(){
         //
         //     var values = $(this).serialize();
         //
-        //     //console.log(values);
         //
         //
         //     $('.product-designer .menu .loading').fadeIn();
@@ -3133,7 +3376,6 @@ $(document).on('click','.clipart-list img',function(){
 
 	$(document).on('click','.product-designer .menu .export #export-update',function(){
 
-		//console.log(t_id);
 
 		$('.product-designer .menu .loading').fadeIn();
 		//json = JSON.stringify(canvas);
@@ -3161,6 +3403,7 @@ $(document).on('click','.clipart-list img',function(){
         side_serialized_data = product_designer_editor.side_serialized_data;
         pd_template_id = product_designer_editor.pd_template_id;
 
+
         product_designer_editor_busy('busy', 'Working...', '<i class="fa fa-spinner fa-spin"></i>');
         product_designer_editor_toast('','Please wait.');
 
@@ -3176,27 +3419,44 @@ $(document).on('click','.clipart-list img',function(){
 
         pre_template_id = $(this).attr('pre_template_id');
 
-		$.ajax(
-			{
-		type: 'POST',
-		url: product_designer_ajax.product_designer_ajaxurl,
-		data: {"action": "product_designer_ajax_load_pre_template","pd_template_id":pd_template_id,"pre_template_id":pre_template_id},
-		success: function(response){
 
-                    var data = JSON.parse( response );
-                    side_json_data = data['side_json_data'];
 
-					//console.log(current_side_id);
-                    product_designer_editor.side_serialized_data = side_json_data;
-                    product_designer_editor.pre_template_id = pre_template_id;
 
-                    canvas.loadFromJSON(product_designer_editor.side_serialized_data[current_side_id]);
 
-                    product_designer_editor_busy('ready', 'Ready...', '<i class="fa fa-check"></i>');
-                    product_designer_editor_toast('','Pre Template Loaded, Please go to <b>Sides</b> menu to navigate side.');
+        $.ajax({
 
-				}
-			});
+            type: 'POST',
+            url: product_designer_ajax.product_designer_ajaxurl,
+            data: {"action": "product_designer_ajax_load_pre_template","pd_template_id":pd_template_id,"pre_template_id":pre_template_id},
+            success: function(response){
+
+
+
+            var data = JSON.parse( response );
+
+
+
+            side_json_data = data['side_json_data'];
+
+
+            product_designer_editor.side_serialized_data = side_json_data;
+
+            product_designer_editor.pre_template_id = pre_template_id;
+
+
+            canvas.loadFromJSON(product_designer_editor.side_serialized_data[current_side_id]);
+
+
+            product_designer_editor_busy('ready', 'Ready...', '<i class="fa fa-check"></i>');
+
+            product_designer_editor_toast('','Pre Template Loaded, Please go to <b>Sides</b> menu to navigate side.');
+
+
+
+            }
+
+
+        });
 
 		//alert('Hello');
 
@@ -3243,7 +3503,6 @@ $(document).on('click','.clipart-list img',function(){
                 }
                 _config.currentStateIndex = _config.canvasState.length-1;
 
-                //console.log(_config.currentStateIndex);
 
 
                 if((_config.currentStateIndex == _config.canvasState.length-1) && _config.currentStateIndex != -1){
@@ -3337,10 +3596,7 @@ $(document).on('click','.clipart-list img',function(){
 
 
     var tourSubmitFunc = function(e,v,m,f){
-        //console.log(e);
-        //console.log(v);
-        //console.log(m);
-        //console.log(f);
+
 
         stateName = e.stateName;
 
@@ -3404,7 +3660,6 @@ $(document).on('click','.clipart-list img',function(){
         $('.product-designer .welcome-tour').fadeOut();
         tools_tabs_switch(1);
 
-        //console.log('Tour start');
 
         $.prompt(tour_steps);
 
@@ -3426,7 +3681,6 @@ $(document).on('click','.clipart-list img',function(){
 
         document.cookie = "product_designer_tour=false;"+expires;
 
-        //console.log('Tour end');
 
     });
 
@@ -3490,10 +3744,7 @@ $(document).on('click','.clipart-list img',function(){
 
         //$('#qrcode').html('');
 
-        //console.log(size);
-        //console.log(bg_color);
-        //console.log(fill_color);
-        //console.log(radius);
+
 
 
 
@@ -3535,7 +3786,6 @@ $(document).on('click','.clipart-list img',function(){
             });
             img.id = $.now();
             //img.clipart_data = clipart_data;
-            //console.log(img);
 
             canvas.add(img);
 
@@ -3559,7 +3809,6 @@ $(document).on('click','.clipart-list img',function(){
         height = $('.barcode-height').val();
         color = $('.barcode-color').val();
 
-        //console.log(text);
 
         JsBarcode("#barcode", text, {
             format: "CODE128A",
@@ -3599,7 +3848,6 @@ $(document).on('click','.clipart-list img',function(){
             });
             img.id = $.now();
             //img.clipart_data = clipart_data;
-            //console.log(img);
 
             canvas.add(img);
             product_designer_editor_save();

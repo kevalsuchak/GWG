@@ -3,7 +3,7 @@
  Plugin Load class
 woocommerce_purowebservice_plugin.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 class woocommerce_purowebservice_plugin extends purowebservice_plugin

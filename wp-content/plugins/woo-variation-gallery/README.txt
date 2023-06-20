@@ -1,12 +1,12 @@
 === Additional Variation Images Gallery for WooCommerce ===
 Contributors: EmranAhmed, getwooplugins
 Tags: woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery, additional image, additional variation image, WooCommerce variation product thumbnail gallery
-Requires PHP: 7.0
-Stable tag: 1.3.13
+Requires PHP: 7.4
+Stable tag: 1.3.17
 Requires at least: 5.5
-Tested up to: 6.1
+Tested up to: 6.2
 WC requires at least: 5.3
-WC tested up to: 7.1
+WC tested up to: 7.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -292,9 +292,7 @@ The video expresses more words than images. With variation images gallery plugin
 <ul>
 <li><a target="_blank" href="https://wordpress.org/plugins/woo-cart-redirect-to-checkout-page">Add to Cart Redirect for WooCommerce</a></li>
 </ul>
-<ul>
-<li><a target="_blank" href="https://wordpress.org/plugins/leo-product-recommendations">WooCommerce Upsell Product Popup</a></li>
-</ul>
+
 </blockquote>
 
 = Forum and Feature Request =
@@ -378,6 +376,28 @@ Yes, it is.
 4. Adding Images on gallery
 
 == Changelog ==
+
+= 1.3.17 - 13-04-2023 =
+
+* Update: Improve Video Function to support YouTube shorts.
+* Add: WP 6.2+ compatibility.
+* ADD: Action `woo_variation_product_gallery_slider_start` added to slider markup start
+* ADD: Action `woo_variation_product_gallery_slider_end` added to slider markup end
+
+= 1.3.16 - 28-03-2023 =
+
+* Fix: Variation loading issue when no variation image available
+
+= 1.3.15 - 27-03-2023 =
+
+* Fix: PHP issue for PHP 8.* migration
+
+= 1.3.14 - 23-03-2023 =
+
+* Update: WooCommerce 7.5 Compatibility
+* Fix: PHP @putenv issue during migration
+* Update: Support WooCommerce High-Performance Order Storage
+* Fix: WPML Global Image translation issue.
 
 = 1.3.13 - 13-10-2022 =
 

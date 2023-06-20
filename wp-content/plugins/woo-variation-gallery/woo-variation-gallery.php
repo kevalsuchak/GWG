@@ -4,13 +4,13 @@
  * Plugin URI: https://wordpress.org/plugins/woo-variation-gallery/
  * Description: Allows inserting multiple images for per variation to let visitors see a different images when WooCommerce product variations are switched.
  * Author: Emran Ahmed
- * Version: 1.3.13
+ * Version: 1.3.17
  * Domain Path: /languages
- * Requires PHP: 7.0
+ * Requires PHP: 7.4
  * Requires at least: 5.7
- * Tested up to: 6.1
+ * Tested up to: 6.2
  * WC requires at least: 5.8
- * WC tested up to: 7.1
+ * WC tested up to: 7.5
  * Text Domain: woo-variation-gallery
  * Author URI: https://getwooplugins.com/
  */
@@ -22,7 +22,7 @@ if ( ! defined( 'WOO_VARIATION_GALLERY_PLUGIN_FILE' ) ) {
 }
 
 if ( ! defined( 'WOO_VARIATION_GALLERY_PLUGIN_VERSION' ) ) {
-	define( 'WOO_VARIATION_GALLERY_PLUGIN_VERSION', '1.3.13' );
+	define( 'WOO_VARIATION_GALLERY_PLUGIN_VERSION', '1.3.17' );
 }
 
 // Include the main class.
@@ -68,5 +68,14 @@ function woo_variation_gallery() { // phpcs:ignore WordPress.NamingConventions.V
 }
 
 add_action( 'plugins_loaded', 'woo_variation_gallery' );
+
+// Supporting WooCommerce High-Performance Order Storage
+function woo_variation_gallery_hpos_compatibility() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+}
+
+add_action( 'before_woocommerce_init', 'woo_variation_gallery_hpos_compatibility' );
 
 register_activation_hook( __FILE__, array( 'Woo_Variation_Gallery', 'plugin_activated' ) );

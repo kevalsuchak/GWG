@@ -1522,6 +1522,9 @@ function vsz_cf7_export_to_excel($fid, $ids_export){
 			foreach ($fields as $k2 => $v2){
 				$colVal = (isset($v[$k2]) ? html_entity_decode($v[$k2]) : '');
 				$cell = $xls->getCellNo($row, $col);
+				
+				//Changed dated 17-04-2023. Remove emoji character here
+				$colVal = preg_replace('/[\xF0-\xF7].../s', ' ', $colVal);
 				$xls->setActiveSheetIndex(0)->setCellValue($cell,$colVal);
 				$col++;
 

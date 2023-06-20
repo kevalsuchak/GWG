@@ -3,7 +3,7 @@
  Main Purolator Webserivce Class
  woocommerce_purowebservice.php
 
-Copyright (c) 2014-2022 Jamez Picard
+Copyright (c) 2014-2023 Jamez Picard
 
 */
 class woocommerce_purowebservice extends purowebservice_shippingmethod

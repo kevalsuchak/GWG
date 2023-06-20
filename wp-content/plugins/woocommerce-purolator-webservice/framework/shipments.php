@@ -3,7 +3,7 @@
  Shipments (Order Details page)
 woocommerce_purowebservice_shipments.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 abstract class purowebservice_shipments
@@ -1349,11 +1349,14 @@ abstract class purowebservice_shipments
 	            // convert to custom_products arrray.
 	            $product_reference = $this->orderdetails->get_product_array($package['products']);
 	            $product_groups = $this->orderdetails->group_products($package['products']);
+                $order_products = $order['order']->get_items();
 	            foreach($product_groups as $item){
 	                if (isset($item['item_id']) && isset($product_reference[$item['item_id']])){
 	                    $p = $product_reference[$item['item_id']];
 	                    $custom_info = $this->get_product_customs($p);
-	                    $custom_products[] = array('quantity'=>$item['count'], 'description'=> !empty($custom_info->hscodes_descr) ? $custom_info->hscodes_descr : ($this->get_product_variation($p) . $p->get_title()), 'sku' => $p->get_sku(), 'unitcost' => $p->get_price(),
+                        $order_item = $this->find_product($order_products, $item['item_id']);
+                        $item_price = !empty($order_item) && method_exists($order_item, 'get_total') && $item['count'] > 0 ? $order_item->get_total()/$item['count'] : $p->get_price();
+	                    $custom_products[] = array('quantity'=>$item['count'], 'description'=> !empty($custom_info->hscodes_descr) ? $custom_info->hscodes_descr : ($this->get_product_variation($p) . $p->get_title()), 'sku' => $p->get_sku(), 'unitcost' => $item_price,
 	                        'unitweight'=> purowebservice_resources::convert($p->get_weight(), get_option('woocommerce_weight_unit'), 'kg'), 'hs_code'=>$custom_info->hscodes, 'origin_country'=>$custom_info->origin_country, 'origin_prov'=>$custom_info->origin_prov
 	                    );
 	            	}// endif
@@ -1365,22 +1368,22 @@ abstract class purowebservice_shipments
 	            $order_product_ids = array();
 	            $item_qty = array();
 	            foreach($order_products as $item){
-	                $item_id = !empty($item['product_id']) ? (!empty($item['variation_id']) ? $item['variation_id'] : $item['product_id']) : 0;
-	                if ( $item_id > 0 ) { 
+                    $item_id = $this->get_product_id($item);
+                    if ( $item_id > 0 ) { 
 	                    $order_product_ids[] =  array('item_id' => $item_id); 
-	                    $item_qty[$item_id] = $item['qty']; 
+	                    $item_qty[$item_id] = method_exists($item, 'get_quantity') ? $item->get_quantity() : $item['qty']; 
 	                }
 	            } // end foreach
 	            if (count($order_product_ids) > 0){
     	            // get $product_reference arrray.
     	            $product_reference = $this->orderdetails->get_product_array(array($order_product_ids));
     	            foreach($order_products as $item){
-    	                $item_id = !empty($item['product_id']) ? (!empty($item['variation_id']) ? $item['variation_id'] : $item['product_id']) : 0;
+                        $item_id = $this->get_product_id($item);
     	                if (isset($item_id) && $item_id > 0 && isset($product_reference[$item_id])){
     	                    $p = $product_reference[$item_id];
     	                    $custom_info = $this->get_product_customs($p);
     	                    $qty = isset($item_qty[$item_id]) ? $item_qty[$item_id] : '';
-    	                    $custom_products[] = array('quantity'=>$qty, 'description'=>!empty($custom_info->hscodes_descr) ? $custom_info->hscodes_descr : ($this->get_product_variation($p) . $p->get_title()), 'sku' => $p->get_sku(), 'unitcost' => $p->get_price(),
+    	                    $custom_products[] = array('quantity'=>$qty, 'description'=>!empty($custom_info->hscodes_descr) ? $custom_info->hscodes_descr : ($this->get_product_variation($p) . $p->get_title()), 'sku' => $p->get_sku(), 'unitcost' => method_exists($item, 'get_total') && $qty > 0 ? $item->get_total()/$qty  : $p->get_price(),
     	                        'unitweight'=> purowebservice_resources::convert($p->get_weight(), get_option('woocommerce_weight_unit'), 'kg'), 'hs_code'=>$custom_info->hscodes, 'origin_country'=>$custom_info->origin_country, 'origin_prov'=>$custom_info->origin_prov
     	                    );
     	                }// endif
@@ -1408,7 +1411,7 @@ abstract class purowebservice_shipments
                         $method_title = !empty($s->get_method_title()) ? $s->get_method_title() : $s->get_name();
                         break;
                     }
-                    if (!empty($s) && !empty($s['method_id']) && $s['method_id'] == 'woocommerce_purowebservice'){
+                    else if (!empty($s) && !empty($s['method_id']) && $s['method_id'] == 'woocommerce_purowebservice'){
                         $method_title = !empty($s['method_title']) ? $s['method_title'] : ''; // instance_id
                         break;
                     }
@@ -1876,6 +1879,21 @@ abstract class purowebservice_shipments
 	    }
 	    return '';
 	}
+    // Get product id from Order Item
+    public function get_product_id($item){
+        $item_id = method_exists($item, 'get_product_id') ? $item->get_product_id() : (!empty($item['product_id']) ? $item['product_id'] : 0);
+        $item_id = method_exists($item, 'get_variation_id') && !empty($item->get_variation_id()) ? $item->get_variation_id() : (!empty($item['variation_id']) ? $item['variation_id'] : $item_id);
+        return $item_id;
+    }
+    // Find product in array of Order items.
+    public function find_product($items, $item_id){
+        foreach ($items as $item){
+            if ($this->get_product_id($item) == $item_id){
+                return $item;
+            }
+        }
+        return null;
+    }
 	
 	/*
 	 * Api function for refunding non-contract shipments.

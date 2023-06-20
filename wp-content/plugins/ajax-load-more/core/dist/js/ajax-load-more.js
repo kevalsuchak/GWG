@@ -164,7 +164,6 @@ function wooCache(alm, content) {
 
 	_axios2.default.post(alm_localize.ajaxurl, formData).then(function () {
 		console.log('Cache created for post: ' + alm.canonical_url);
-		//console.log(response);
 	});
 }
 
@@ -189,7 +188,7 @@ exports.elementorLoaded = elementorLoaded;
 exports.elementorGetContent = elementorGetContent;
 exports.elementorCreateParams = elementorCreateParams;
 
-var _getButtonURL = __webpack_require__(/*! ../modules/getButtonURL */ "./core/src/js/modules/getButtonURL.js");
+var _getButtonURL = __webpack_require__(/*! ../helpers/getButtonURL */ "./core/src/js/helpers/getButtonURL.js");
 
 var _lazyImages = __webpack_require__(/*! ../modules/lazyImages */ "./core/src/js/modules/lazyImages.js");
 
@@ -586,7 +585,7 @@ function elementorGetWidgetType(target) {
  *
  * @param  {HTMLElement} element   The target element
  * @param  {string}      classname The classname.
- * @return {HTMLElement | string}      
+ * @return {HTMLElement | string}
  */
 function elementorGetNextPage(element, classname) {
 	var pagination = element.querySelector(classname);
@@ -597,7 +596,7 @@ function elementorGetNextPage(element, classname) {
  * Get the URL of the next page to load from the a.next href
  *
  * @param {HTMLElement} element The target element
- * @return {HTMLElement | string} 
+ * @return {HTMLElement | string}
  */
 function elementorGetNextUrl(element) {
 	if (!element) {
@@ -637,11 +636,10 @@ function _interopRequireDefault(obj) {
 var FILTERS_CLASSNAME = 'alm-filters';
 
 /**
- * parseQuerystring
- * Parse a filter querystring for returning caches directories
+ * Parse a filter querystring for returning caches directories.
  *
- * @param {Object} alm
- * @param {Array} elements
+ * @param {object} alm      The ALM object.
+ * @param {array}  elements An array of filter elements.
  * @since 5.3.1
  */
 function parseQuerystring(path) {
@@ -682,11 +680,11 @@ function parseQuerystring(path) {
 }
 
 /**
- * Build new paging URL for filters
+ * Build new paging URL for filters.
  *
- * @param {Object} alm
- * @param {String} querystring
- * @param {Int} page
+ * @param {object} alm         The ALM object.
+ * @param {string} querystring The current querystring.
+ * @param {number} page        The page number.
  * @since 5.3.5
  */
 function buildFilterURL(alm) {
@@ -720,10 +718,10 @@ function buildFilterURL(alm) {
 }
 
 /**
- * Create data attributes for Filters paged results
+ * Create data attributes for Filters paged results.
  *
- * @param {Object} alm
- * @param {Array} elements
+ * @param {object} alm      The ALM object.
+ * @param {array}  elements An array of filter elements.
  * @since 5.3.1
  */
 function createMasonryFiltersPage(alm, element) {
@@ -742,8 +740,8 @@ function createMasonryFiltersPage(alm, element) {
 /**
  * Create data attributes for Filters - used when ?pg=2, ?pg=3 etc are hit on page load
  *
- * @param {Object} alm
- * @param {Array} elements
+ * @param {object} alm     The ALM object.
+ * @param {array} elements An array of filter elements.
  * @since 5.3.1
  */
 function createMasonryFiltersPages(alm, elements) {
@@ -784,7 +782,15 @@ function createMasonryFiltersPages(alm, elements) {
 	return elements;
 }
 
-// Create the attributes (page, url, classes)  for the masonry items
+/**
+ * Create the attributes (page, url, classes)  for the masonry items.
+ *
+ * @param {object}  alm         The ALM object.
+ * @param {Element} element     The container element.
+ * @param {string}  querystring The current querystring.
+ * @param {number}  page        The page number.
+ * @returns
+ */
 function masonryFiltersAtts(alm, element, querystring, pagenum) {
 	element.classList.add(FILTERS_CLASSNAME);
 	element.dataset.page = pagenum;
@@ -1087,7 +1093,7 @@ var _dispatchScrollEvent = __webpack_require__(/*! ../helpers/dispatchScrollEven
 
 var _dispatchScrollEvent2 = _interopRequireDefault(_dispatchScrollEvent);
 
-var _getButtonURL = __webpack_require__(/*! ../modules/getButtonURL */ "./core/src/js/modules/getButtonURL.js");
+var _getButtonURL = __webpack_require__(/*! ../helpers/getButtonURL */ "./core/src/js/helpers/getButtonURL.js");
 
 var _lazyImages = __webpack_require__(/*! ../modules/lazyImages */ "./core/src/js/modules/lazyImages.js");
 
@@ -1124,9 +1130,9 @@ function _asyncToGenerator(fn) {
 }
 
 /**
- * Set up the instance of ALM WooCommerce
+ * Set up instance of ALM WooCommerce
  *
- * @param {object} alm
+ * @param {object} alm ALM object.
  * @since 5.3.0
  */
 function wooInit(alm) {
@@ -1136,7 +1142,7 @@ function wooInit(alm) {
 
 	alm.button.dataset.page = alm.addons.woocommerce_settings.paged + 1; // Page
 
-	// URL
+	// Get upcoming URL.
 	var nextPage = alm.addons.woocommerce_settings.paged_urls[alm.addons.woocommerce_settings.paged];
 	if (nextPage) {
 		alm.button.dataset.url = nextPage;
@@ -1173,8 +1179,6 @@ function wooInit(alm) {
 
 		// Paged URL: Create previous button.
 		if (currentPage > 1) {
-			// almWooCommerceResultsTextInit(alm);
-
 			if (alm.addons.woocommerce_settings.settings.previous_products) {
 				var prevURL = alm.addons.woocommerce_settings.paged_urls[currentPage - 2];
 				var label = alm.addons.woocommerce_settings.settings.previous_products;
@@ -1189,9 +1193,9 @@ function wooInit(alm) {
 /**
  * Core ALM WooCommerce product loader
  *
- * @param {HTMLElement} content
- * @param {object} alm
- * @param {String} pageTitle
+ * @param {Element} content  WooCommerce content container.
+ * @param {object} alm       ALM object.
+ * @param {string} pageTitle Page title.
  * @since 5.3.0
  */
 function woocommerce(content, alm) {
@@ -1206,15 +1210,13 @@ function woocommerce(content, alm) {
 		var products = content.querySelectorAll(alm.addons.woocommerce_settings.products); // Get all `.products`
 		var page = alm.rel === 'prev' ? alm.pagePrev - 1 : alm.page;
 		var url = alm.addons.woocommerce_settings.paged_urls[page];
+		var _alm$addons$woocommer = alm.addons.woocommerce_settings.settings,
+		    settings = _alm$addons$woocommer === undefined ? {} : _alm$addons$woocommer;
+
+		var waitForImages = settings && settings.images_loaded === 'true' ? true : false;
 
 		if (container && products && url) {
-			// Convert NodeList to Array.
-			products = Array.prototype.slice.call(products);
-
-			// Trigger almWooCommerceLoaded callback.
-			if (typeof almWooCommerceLoaded === 'function') {
-				window.almWooCommerceLoaded(products);
-			}
+			var wooProducts = Array.prototype.slice.call(products); // Convert NodeList to Array.
 
 			// Load the Products
 			_asyncToGenerator( /*#__PURE__*/regeneratorRuntime.mark(function _callee() {
@@ -1223,7 +1225,7 @@ function woocommerce(content, alm) {
 						switch (_context.prev = _context.next) {
 							case 0:
 								_context.next = 2;
-								return (0, _loadItems2.default)(container, products, alm, pageTitle, url, 'alm-woocommerce');
+								return (0, _loadItems2.default)(container, wooProducts, alm, pageTitle, url, 'alm-woocommerce', waitForImages);
 
 							case 2:
 								resolve(true);
@@ -1237,6 +1239,11 @@ function woocommerce(content, alm) {
 			}))().catch(function (e) {
 				console.log(e, 'There was an error with WooCommerce');
 			});
+
+			// Trigger almWooCommerceLoaded callback.
+			if (typeof almWooCommerceLoaded === 'function') {
+				window.almWooCommerceLoaded(products);
+			}
 		}
 	});
 }
@@ -1244,7 +1251,7 @@ function woocommerce(content, alm) {
 /**
  * Handle WooCommerce loaded functionality and dispatch actions.
  *
- * @param {object} alm
+ * @param {object} alm ALM object.
  * @since 5.5.0
  */
 function woocommerceLoaded(alm) {
@@ -1309,7 +1316,7 @@ function wooReset() {
 /**
  * Get the content, title and results text from the Ajax response
  *
- * @param {object} alm The Ajax Load More object.
+ * @param {object} alm ALM object.
  * @since 5.3.0
  */
 function wooGetContent(response, alm) {
@@ -1343,8 +1350,8 @@ function wooGetContent(response, alm) {
 /**
  *  Set results text for WooCommerce Add-on.
  *
- *  @param {HTMLElement} target
- *  @param {Object} alm The Ajax Load More object.
+ *  @param {Element} target The target HTML element.
+ *  @param {Object}  alm    ALM object.
  *  @since 5.3
  */
 function almWooCommerceResultsText() {
@@ -1373,7 +1380,7 @@ function almWooCommerceResultsText() {
 /**
  * Initiate Results text.
  *
- * @param {Object} alm The Ajax Load More object.
+ * @param {Object} alm ALM object.
  * @since 5.3
  * @deprecated 5.5
  */
@@ -1398,10 +1405,10 @@ function almWooCommerceResultsTextInit(alm) {
 /**
  * Create button text for returning to the first page
  *
- * @param {*} text
- * @param {*} link
- * @param {*} label
- * @param {*} seperator
+ * @param {Element} text      The button text.
+ * @param {string}  link      Link URL.
+ * @param {string}  label     Button label.
+ * @param {string}  seperator HTML separator.
  */
 function returnButton(text, link, label, seperator) {
 	var button = ' ' + seperator + ' <a href="' + link + '">' + label + '</a>';
@@ -1412,7 +1419,7 @@ function returnButton(text, link, label, seperator) {
  * Get total count of WooCommerce containers.
  *
  * @param {string} container The container class.
- * @return {Number} The total umber of containers.
+ * @return {Number}          The total umber of containers.
  */
 function getContainerCount(container) {
 	if (!container) {
@@ -1441,7 +1448,7 @@ function getContainerCount(container) {
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
-exports.render = exports.getOffset = exports.almScroll = exports.start = exports.tab = exports.tracking = exports.getTotalPosts = exports.getPostCount = exports.reset = exports.filter = undefined;
+exports.click = exports.render = exports.getOffset = exports.almScroll = exports.start = exports.tab = exports.tracking = exports.getTotalRemaining = exports.getTotalPosts = exports.getPostCount = exports.reset = exports.filter = undefined;
 
 var _axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 
@@ -1453,55 +1460,57 @@ var _smoothscrollPolyfill2 = _interopRequireDefault(_smoothscrollPolyfill);
 
 __webpack_require__(/*! ./helpers/helpers */ "./core/src/js/helpers/helpers.js");
 
-var _getParameterByName = __webpack_require__(/*! ./helpers/getParameterByName */ "./core/src/js/helpers/getParameterByName.js");
+var _cache = __webpack_require__(/*! ./addons/cache */ "./core/src/js/addons/cache.js");
 
-var _getParameterByName2 = _interopRequireDefault(_getParameterByName);
+var _elementor = __webpack_require__(/*! ./addons/elementor */ "./core/src/js/addons/elementor.js");
+
+var _filters = __webpack_require__(/*! ./addons/filters */ "./core/src/js/addons/filters.js");
+
+var _seo = __webpack_require__(/*! ./addons/seo */ "./core/src/js/addons/seo.js");
+
+var _singleposts = __webpack_require__(/*! ./addons/singleposts */ "./core/src/js/addons/singleposts.js");
+
+var _woocommerce = __webpack_require__(/*! ./addons/woocommerce */ "./core/src/js/addons/woocommerce.js");
 
 var _almAppendChildren = __webpack_require__(/*! ./helpers/almAppendChildren */ "./core/src/js/helpers/almAppendChildren.js");
 
 var _almAppendChildren2 = _interopRequireDefault(_almAppendChildren);
 
-var _tableWrap = __webpack_require__(/*! ./helpers/tableWrap */ "./core/src/js/helpers/tableWrap.js");
+var _almDomParser = __webpack_require__(/*! ./helpers/almDomParser */ "./core/src/js/helpers/almDomParser.js");
 
-var _tableWrap2 = _interopRequireDefault(_tableWrap);
+var _almDomParser2 = _interopRequireDefault(_almDomParser);
 
 var _getCacheUrl = __webpack_require__(/*! ./helpers/getCacheUrl */ "./core/src/js/helpers/getCacheUrl.js");
 
 var _getCacheUrl2 = _interopRequireDefault(_getCacheUrl);
 
-var _almDomParser = __webpack_require__(/*! ./helpers/almDomParser */ "./core/src/js/helpers/almDomParser.js");
+var _getParameterByName = __webpack_require__(/*! ./helpers/getParameterByName */ "./core/src/js/helpers/getParameterByName.js");
 
-var _almDomParser2 = _interopRequireDefault(_almDomParser);
+var _getParameterByName2 = _interopRequireDefault(_getParameterByName);
 
-var _stripEmptyNodes = __webpack_require__(/*! ./helpers/stripEmptyNodes */ "./core/src/js/helpers/stripEmptyNodes.js");
+var _getScrollPercentage = __webpack_require__(/*! ./helpers/getScrollPercentage */ "./core/src/js/helpers/getScrollPercentage.js");
 
-var _stripEmptyNodes2 = _interopRequireDefault(_stripEmptyNodes);
+var _getScrollPercentage2 = _interopRequireDefault(_getScrollPercentage);
 
 var _queryParams = __webpack_require__(/*! ./helpers/queryParams */ "./core/src/js/helpers/queryParams.js");
 
 var queryParams = _interopRequireWildcard(_queryParams);
 
-var _resultsText = __webpack_require__(/*! ./modules/resultsText */ "./core/src/js/modules/resultsText.js");
+var _srcsetPolyfill = __webpack_require__(/*! ./helpers/srcsetPolyfill */ "./core/src/js/helpers/srcsetPolyfill.js");
 
-var resultsText = _interopRequireWildcard(_resultsText);
+var _srcsetPolyfill2 = _interopRequireDefault(_srcsetPolyfill);
 
-var _tableofcontents = __webpack_require__(/*! ./modules/tableofcontents */ "./core/src/js/modules/tableofcontents.js");
+var _stripEmptyNodes = __webpack_require__(/*! ./helpers/stripEmptyNodes */ "./core/src/js/helpers/stripEmptyNodes.js");
 
-var _setLocalizedVars = __webpack_require__(/*! ./modules/setLocalizedVars */ "./core/src/js/modules/setLocalizedVars.js");
+var _stripEmptyNodes2 = _interopRequireDefault(_stripEmptyNodes);
 
-var _setLocalizedVars2 = _interopRequireDefault(_setLocalizedVars);
+var _tableWrap = __webpack_require__(/*! ./helpers/tableWrap */ "./core/src/js/helpers/tableWrap.js");
 
-var _insertScript = __webpack_require__(/*! ./modules/insertScript */ "./core/src/js/modules/insertScript.js");
+var _tableWrap2 = _interopRequireDefault(_tableWrap);
 
-var _insertScript2 = _interopRequireDefault(_insertScript);
+var _almDebug = __webpack_require__(/*! ./modules/almDebug */ "./core/src/js/modules/almDebug.js");
 
-var _setFocus = __webpack_require__(/*! ./modules/setFocus */ "./core/src/js/modules/setFocus.js");
-
-var _setFocus2 = _interopRequireDefault(_setFocus);
-
-var _getButtonURL = __webpack_require__(/*! ./modules/getButtonURL */ "./core/src/js/modules/getButtonURL.js");
-
-var _masonry = __webpack_require__(/*! ./modules/masonry */ "./core/src/js/modules/masonry.js");
+var _almDebug2 = _interopRequireDefault(_almDebug);
 
 var _fadeIn = __webpack_require__(/*! ./modules/fadeIn */ "./core/src/js/modules/fadeIn.js");
 
@@ -1515,37 +1524,39 @@ var _filtering = __webpack_require__(/*! ./modules/filtering */ "./core/src/js/m
 
 var _filtering2 = _interopRequireDefault(_filtering);
 
+var _getButtonURL = __webpack_require__(/*! ./helpers/getButtonURL */ "./core/src/js/helpers/getButtonURL.js");
+
+var _insertScript = __webpack_require__(/*! ./modules/insertScript */ "./core/src/js/modules/insertScript.js");
+
+var _insertScript2 = _interopRequireDefault(_insertScript);
+
+var _lazyImages = __webpack_require__(/*! ./modules/lazyImages */ "./core/src/js/modules/lazyImages.js");
+
+var _masonry = __webpack_require__(/*! ./modules/masonry */ "./core/src/js/modules/masonry.js");
+
 var _noResults = __webpack_require__(/*! ./modules/noResults */ "./core/src/js/modules/noResults.js");
 
 var _noResults2 = _interopRequireDefault(_noResults);
 
-var _almDebug = __webpack_require__(/*! ./modules/almDebug */ "./core/src/js/modules/almDebug.js");
-
-var _almDebug2 = _interopRequireDefault(_almDebug);
-
-var _getScrollPercentage = __webpack_require__(/*! ./modules/getScrollPercentage */ "./core/src/js/modules/getScrollPercentage.js");
-
-var _getScrollPercentage2 = _interopRequireDefault(_getScrollPercentage);
-
-var _srcsetPolyfill = __webpack_require__(/*! ./helpers/srcsetPolyfill */ "./core/src/js/helpers/srcsetPolyfill.js");
-
-var _srcsetPolyfill2 = _interopRequireDefault(_srcsetPolyfill);
-
 var _placeholder = __webpack_require__(/*! ./modules/placeholder */ "./core/src/js/modules/placeholder.js");
 
-var _lazyImages = __webpack_require__(/*! ./modules/lazyImages */ "./core/src/js/modules/lazyImages.js");
+var _resultsText = __webpack_require__(/*! ./modules/resultsText */ "./core/src/js/modules/resultsText.js");
 
-var _singleposts = __webpack_require__(/*! ./addons/singleposts */ "./core/src/js/addons/singleposts.js");
+var resultsText = _interopRequireWildcard(_resultsText);
 
-var _cache = __webpack_require__(/*! ./addons/cache */ "./core/src/js/addons/cache.js");
+var _setFocus = __webpack_require__(/*! ./modules/setFocus */ "./core/src/js/modules/setFocus.js");
 
-var _woocommerce = __webpack_require__(/*! ./addons/woocommerce */ "./core/src/js/addons/woocommerce.js");
+var _setFocus2 = _interopRequireDefault(_setFocus);
 
-var _elementor = __webpack_require__(/*! ./addons/elementor */ "./core/src/js/addons/elementor.js");
+var _setLocalizedVars = __webpack_require__(/*! ./modules/setLocalizedVars */ "./core/src/js/modules/setLocalizedVars.js");
 
-var _filters = __webpack_require__(/*! ./addons/filters */ "./core/src/js/addons/filters.js");
+var _setLocalizedVars2 = _interopRequireDefault(_setLocalizedVars);
 
-var _seo = __webpack_require__(/*! ./addons/seo */ "./core/src/js/addons/seo.js");
+var _tableofcontents = __webpack_require__(/*! ./modules/tableofcontents */ "./core/src/js/modules/tableofcontents.js");
+
+var _getTotals = __webpack_require__(/*! ./helpers/getTotals */ "./core/src/js/helpers/getTotals.js");
+
+var _getTotals2 = _interopRequireDefault(_getTotals);
 
 function _interopRequireWildcard(obj) {
 	if (obj && obj.__esModule) {
@@ -1595,7 +1606,7 @@ function _asyncToGenerator(fn) {
 	};
 }
 
-/*
+/**
  * Ajax Load More
  * https://connekthq.com/plugins/ajax-load-more/
  * Author: Darren Cooney
@@ -1611,9 +1622,8 @@ __webpack_require__(/*! ./helpers/polyfills.js */ "./core/src/js/helpers/polyfil
 // External Modules
 var qs = __webpack_require__(/*! qs */ "./node_modules/qs/lib/index.js");
 var imagesLoaded = __webpack_require__(/*! imagesloaded */ "./node_modules/imagesloaded/imagesloaded.js");
-
-_axios2.default.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 // Smooth scrolling polyfill
+_axios2.default.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 _smoothscrollPolyfill2.default.polyfill();
 
 // ALM Modules
@@ -1621,7 +1631,7 @@ _smoothscrollPolyfill2.default.polyfill();
 //import commentReplyFix from './helpers/commentReplyFix';
 
 
-// Global filtering var
+// Global filtering state.
 var alm_is_filtering = false;
 
 // Start ALM
@@ -1631,7 +1641,7 @@ var alm_is_filtering = false;
 	/**
   * Initiate Ajax Load More.
   *
-  * @param {HTMLElement} el The Ajax Load More DOM element/container.
+  * @param {Element} el   The Ajax Load More DOM element/container.
   * @param {Number} index The current index number of the Ajax Load More instance.
   */
 
@@ -1663,13 +1673,18 @@ var alm_is_filtering = false;
 		alm.vendor = window.navigator.vendor ? window.navigator.vendor : ''; // Browser Vendor
 		alm.isSafari = /Safari/i.test(alm.ua) && /Apple Computer/.test(alm.vendor) && !/Mobi|Android/i.test(alm.ua);
 
-		alm.master_id = el.dataset.id ? 'ajax-load-more-' + el.dataset.id : el.id; // The defined or generated ID of the ALM instance
 		el.classList.add('alm-' + index); // Add unique classname.
 		el.setAttribute('data-alm-id', index); // Add unique data id.
 
-		// Get localized <script/> variables
-		alm.master_id = alm.master_id.replace(/-/g, '_'); // Convert dashes to underscores for the var name
-		alm.localize = window[alm.master_id + '_vars']; // Get localize vars
+		// The defined or generated ID for the ALM instance.
+		alm.master_id = el.dataset.id ? 'ajax_load_more_' + el.dataset.id : el.id;
+		alm.master_id = alm.master_id.replace(/-/g, '_');
+
+		// Localized <script/> variables.
+		alm.localize = window[alm.master_id + '_vars'];
+
+		// Add ALM object to the global window scope.
+		window[alm.master_id] = alm; // e.g. window.ajax_load_more or window.ajax_load_more_{id}
 
 		// ALM Element Containers
 		alm.main = el; // Top level DOM element
@@ -1834,8 +1849,8 @@ var alm_is_filtering = false;
 		// Extension Shortcode Params
 
 		// REST API.
-		alm.extensions.restapi = alm.listing.dataset.restapi;
-		if (alm.extensions.restapi === 'true') {
+		alm.extensions.restapi = alm.listing.dataset.restapi === 'true' ? true : false;
+		if (alm.extensions.restapi) {
 			alm.extensions.restapi_base_url = alm.listing.dataset.restapiBaseUrl;
 			alm.extensions.restapi_namespace = alm.listing.dataset.restapiNamespace;
 			alm.extensions.restapi_endpoint = alm.listing.dataset.restapiEndpoint;
@@ -1844,26 +1859,24 @@ var alm_is_filtering = false;
 		}
 
 		// ACF.
-		alm.extensions.acf = alm.listing.dataset.acf;
-		if (alm.extensions.acf === 'true') {
+		alm.extensions.acf = alm.listing.dataset.acf === 'true' ? true : false;
+		if (alm.extensions.acf) {
 			alm.extensions.acf_field_type = alm.listing.dataset.acfFieldType;
 			alm.extensions.acf_field_name = alm.listing.dataset.acfFieldName;
 			alm.extensions.acf_parent_field_name = alm.listing.dataset.acfParentFieldName;
 			alm.extensions.acf_post_id = alm.listing.dataset.acfPostId;
-			alm.extensions.acf = alm.extensions.acf === 'true' ? true : false;
-			// if field type, name or post ID is empty
+			// if field type, name or post ID is empty.
 			if (alm.extensions.acf_field_type === undefined || alm.extensions.acf_field_name === undefined || alm.extensions.acf_post_id === undefined) {
 				alm.extensions.acf = false;
 			}
 		}
 
 		// Term Query.
-		alm.extensions.term_query = alm.listing.dataset.termQuery;
-		if (alm.extensions.term_query === 'true') {
+		alm.extensions.term_query = alm.listing.dataset.termQuery === 'true' ? true : false;
+		if (alm.extensions.term_query) {
 			alm.extensions.term_query_taxonomy = alm.listing.dataset.termQueryTaxonomy;
 			alm.extensions.term_query_hide_empty = alm.listing.dataset.termQueryHideEmpty;
 			alm.extensions.term_query_number = alm.listing.dataset.termQueryNumber;
-			alm.extensions.term_query = alm.extensions.term_query === 'true' ? true : false;
 		}
 
 		// Paging.
@@ -1905,7 +1918,7 @@ var alm_is_filtering = false;
 
 			// Display warning when `filters_target` parameter is missing.
 			if (!alm.addons.filters_target) {
-				console.warn('Ajax Load More: Unable to locate target for Filters. Make sure you set a filters_target in core Ajax Load More - e.g. [ajax_load_more filters="true" target="filters"]');
+				console.warn('Ajax Load More: Unable to locate a target for Filters. Make sure you set a target parameter in the core Ajax Load More shortcode - e.g. [ajax_load_more filters="true" target="filters"]');
 			}
 
 			// Get Paged Querystring Val
@@ -1944,24 +1957,19 @@ var alm_is_filtering = false;
 		} else {
 			alm.addons.tabs = false;
 		}
-		/* End Tabs  */
 
 		/* REST API */
-		if (alm.extensions.restapi === 'true') {
-			alm.extensions.restapi = true;
+		if (alm.extensions.restapi) {
 			alm.extensions.restapi_debug = alm.extensions.restapi_debug === undefined ? false : alm.extensions.restapi_debug;
 			alm.extensions.restapi = alm.extensions.restapi_template_id === '' ? false : alm.extensions.restapi;
-		} else {
-			alm.extensions.restapi = false;
 		}
-		/* End REST API  */
 
 		/* Preloaded */
 		if (alm.addons.preloaded === 'true') {
 			// Preloaded Amount
 			alm.addons.preloaded_amount = alm.addons.preloaded_amount === undefined ? alm.posts_per_page : alm.addons.preloaded_amount;
-			// Disable ALM if total_posts is less than or equal to preloaded_amount
-			if (alm.localize && alm.localize.total_posts) {
+			if (alm.localize && alm.localize.total_posts !== null) {
+				// Disable ALM if total_posts is equal to or less than preloaded_amount.
 				if (parseInt(alm.localize.total_posts) <= parseInt(alm.addons.preloaded_amount)) {
 					alm.addons.preloaded_total_posts = alm.localize.total_posts;
 					alm.disable_ajax = true;
@@ -2076,7 +2084,7 @@ var alm_is_filtering = false;
 		alm.repeater = alm.repeater === undefined ? 'default' : alm.repeater;
 		alm.theme_repeater = alm.theme_repeater === undefined ? false : alm.theme_repeater;
 
-		/* Max Pages (while scrolling) */
+		/* Max Pages */
 		alm.max_pages = alm.max_pages === undefined || alm.max_pages === 0 ? 9999 : alm.max_pages;
 
 		/* Scroll Distance */
@@ -2675,21 +2683,21 @@ var alm_is_filtering = false;
 				}
 			}
 
-			// Set Filter Facets
+			/**
+    * Set Filter Facets.
+    */
 			if (alm.addons.filters && alm.facets && data.facets && typeof almFiltersFacets === 'function') {
 				window.almFiltersFacets(data.facets);
 			}
 
 			/**
-    * Display alm_debug results
+    * Display alm_debug results.
     */
-
 			(0, _almDebug2.default)(alm);
 
 			/**
-    * Set localized variables and Results Text
+    * Set localized variables and Results Text.
     */
-
 			_asyncToGenerator( /*#__PURE__*/regeneratorRuntime.mark(function _callee() {
 				return regeneratorRuntime.wrap(function _callee$(_context) {
 					while (1) {
@@ -2709,7 +2717,6 @@ var alm_is_filtering = false;
 			/**
     * Render results
     */
-
 			if (total > 0) {
 				// We have results!
 
@@ -2980,7 +2987,7 @@ var alm_is_filtering = false;
 									}
 								}
 							}, _callee4, this);
-						}))().catch(function (e) {
+						}))().catch(function () {
 							console.log('There was an error with ALM Masonry');
 						});
 					}
@@ -3402,19 +3409,15 @@ var alm_is_filtering = false;
    */
 		alm.AjaxLoadMore.triggerAddons = function (alm) {
 			if (typeof almSetNextPage === 'function' && alm.addons.nextpage) {
-				// Next Page
 				window.almSetNextPage(alm);
 			}
 			if (typeof almSEO === 'function' && alm.addons.seo) {
-				// SEO
 				window.almSEO(alm, false);
 			}
 			if (typeof almWooCommerce === 'function' && alm.addons.woocommerce) {
-				// WooCommerce
 				window.almWooCommerce(alm);
 			}
 			if (typeof almElementor === 'function' && alm.addons.elementor) {
-				// Elementor
 				window.almElementor(alm);
 			}
 		};
@@ -3461,19 +3464,12 @@ var alm_is_filtering = false;
 			(0, _placeholder.hidePlaceholder)(alm);
 
 			if (!alm.addons.paging) {
-				// Update button text
-				// if (alm.button_done_label !== false) {
-				// 	setTimeout(function () {
-				// 		alm.button.innerHTML = alm.button_done_label;
-				// 	}, 75);
-				// }
-
 				alm.buttonPrev.classList.add('done');
 				alm.buttonPrev.removeAttribute('rel');
 				alm.buttonPrev.disabled = true;
 			}
 
-			// almDonePrev
+			// almDonePrev Callback.
 			if (typeof almDonePrev === 'function') {
 				// Delay done until animations complete
 				setTimeout(function () {
@@ -3490,47 +3486,6 @@ var alm_is_filtering = false;
 		alm.AjaxLoadMore.resetBtnText = function () {
 			if (alm.button_loading_label !== false && !alm.addons.paging) {
 				alm.button.innerHTML = alm.button_label;
-			}
-		};
-
-		/**
-   * Error function after failed data attempt.
-   *
-   * @since 2.6.0
-   */
-		alm.AjaxLoadMore.error = function (error) {
-			var location = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-
-			alm.loading = false;
-			if (!alm.addons.paging) {
-				alm.button.classList.remove('loading');
-				alm.AjaxLoadMore.resetBtnText();
-			}
-
-			console.log('Error: ', error);
-			if (error.response) {
-				// The request was made and the server responded with a status code
-				// that falls out of the range of 2xx
-				//console.log(error.response.data);
-				//console.log(error.response.status);
-				//console.log(error.response.headers);
-				console.log('Error Msg: ', error.message);
-			} else if (error.request) {
-				// The request was made but no response was received
-				// `error.request` is an instance of XMLHttpRequest in the browser and an instance of
-				// http.ClientRequest in node.js
-				console.log(error.request);
-			} else {
-				// Something happened in setting up the request that triggered an Error
-				console.log('Error Msg: ', error.message);
-			}
-
-			if (location) {
-				console.log('ALM Error started in ' + location);
-			}
-
-			if (error.config) {
-				console.log('ALM Error Debug: ', error.config);
 			}
 		};
 
@@ -3577,7 +3532,7 @@ var alm_is_filtering = false;
 		/**
    * Set the Load Previous button to alm object.
    *
-   * @param {HTMLElement} button The button element.
+   * @param {Element} button The button element.
    * @since 5.5.0
    */
 		alm.AjaxLoadMore.setPreviousButton = function (button) {
@@ -3806,8 +3761,8 @@ var alm_is_filtering = false;
 			var value = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
 
 			if (alm.localize && name !== '' && value !== '') {
-				alm.localize[name] = value.toString(); // Set ALM localize var
-				window[alm.master_id + '_vars'][name] = value.toString(); // Update global window obj vars
+				alm.localize[name] = value; // Set ALM localize var.
+				window[alm.master_id + '_vars'][name] = value; // Update vars.
 			}
 		};
 
@@ -3817,7 +3772,7 @@ var alm_is_filtering = false;
    * @since 2.0
    */
 		alm.AjaxLoadMore.init = function () {
-			// Preloaded and destroy_after is 1
+			// Preloaded and destroy_after is 1.
 			if (alm.addons.preloaded === 'true' && alm.destroy_after == 1) {
 				alm.AjaxLoadMore.destroyed();
 			}
@@ -3829,6 +3784,7 @@ var alm_is_filtering = false;
 				} else {
 					// Set button label.
 					alm.button.innerHTML = alm.button_label;
+
 					// If Pause.
 					if (alm.pause === 'true') {
 						alm.loading = false;
@@ -3864,14 +3820,13 @@ var alm_is_filtering = false;
 
 			// Preloaded && !Paging
 			if (alm.addons.preloaded === 'true' && !alm.addons.paging) {
-				// Delay for scripts to load
+				// Delay for scripts to load.
 				setTimeout(function () {
-					// triggerDone
 					if (alm.addons.preloaded_total_posts <= parseInt(alm.addons.preloaded_amount)) {
 						alm.AjaxLoadMore.triggerDone();
 					}
-					// almEmpty
-					if (alm.addons.preloaded_total_posts == 0) {
+					// almEmpty callback.
+					if (alm.addons.preloaded_total_posts === 0) {
 						if (typeof almEmpty === 'function') {
 							window.almEmpty(alm);
 						}
@@ -3981,9 +3936,46 @@ var alm_is_filtering = false;
 		};
 
 		/**
-   * Update Current Page.
-   * Callback function triggered from paging add-on.
+   * Handle error messages.
    *
+   * @since 2.6.0
+   */
+		alm.AjaxLoadMore.error = function (error) {
+			var location = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+
+			alm.loading = false;
+
+			if (!alm.addons.paging) {
+				alm.button.classList.remove('loading');
+				alm.AjaxLoadMore.resetBtnText();
+			}
+			console.log('Error: ', error);
+
+			if (error.response) {
+				// The request was made and the server responded with a status code
+				// that falls out of the range of 2xx
+				console.log('Error Msg: ', error.message);
+			} else if (error.request) {
+				// The request was made but no response was received
+				// `error.request` is an instance of XMLHttpRequest in the browser and an instance of ClientRequest in node.js
+				console.log(error.request);
+			} else {
+				// Something happened in setting up the request that triggered an Error
+				console.log('Error Msg: ', error.message);
+			}
+
+			if (location) {
+				console.log('ALM Error started in ' + location);
+			}
+			if (error.config) {
+				console.log('ALM Error Debug: ', error.config);
+			}
+		};
+
+		/**
+   * Update Current Page.
+   *
+   * Note: Callback function triggered from Paging add-on.
    * @since 2.7.0
    */
 		window.almUpdateCurrentPage = function (current, obj, alm) {
@@ -4100,7 +4092,7 @@ var alm_is_filtering = false;
  * @param {*} speed
  * @param {*} data
  */
-var filter = function filter() {
+var filter = exports.filter = function filter() {
 	var transition = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'fade';
 	var speed = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '200';
 	var data = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
@@ -4111,7 +4103,6 @@ var filter = function filter() {
 	alm_is_filtering = true;
 	(0, _filtering2.default)(transition, speed, data, 'filter');
 };
-exports.filter = filter;
 
 /**
  * Reset an Ajax Load More instance.
@@ -4119,8 +4110,7 @@ exports.filter = filter;
  * @since 5.3.8
  * @param {*} target
  */
-
-var reset = function reset() {
+var reset = exports.reset = function reset() {
 	var props = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
 	var data = {};
@@ -4167,43 +4157,49 @@ var reset = function reset() {
 		(0, _filtering2.default)('fade', '200', data, 'filter');
 	}
 };
-exports.reset = reset;
 
 /**
  * Get the total post count in the current query by ALM instance ID.
  *
- * @param  {string} id The ALM ID.
+ * Note: Uses localized ALM variables.
+ * @see https://github.com/dcooney/wordpress-ajax-load-more/blob/main/core/classes/class-alm-localize.php
+ *
+ * @param  {string} id An optional Ajax Load More ID.
  * @return {Number}    The results from the localized variable.
  */
+var getPostCount = exports.getPostCount = function getPostCount() {
+	var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
 
-var getPostCount = function getPostCount() {
-	var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'default';
-
-	var theID = window['ajax_load_more_' + id + '_vars'];
-	if (!theID && !theID.post_count) {
-		return null;
-	}
-	return parseInt(theID.post_count);
+	return (0, _getTotals2.default)('post_count', id);
 };
-exports.getPostCount = getPostCount;
 
 /**
  * Get the total number of posts by ALM instance ID.
  *
- * @param  {string} id The ALM ID.
+ * Note: Uses localized ALM variables.
+ * @param  {string} id An optional Ajax Load More ID.
  * @return {Number}    The results from the localized variable.
  */
+var getTotalPosts = exports.getTotalPosts = function getTotalPosts() {
+	var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
 
-var getTotalPosts = function getTotalPosts() {
-	var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'default';
-
-	var theID = window['ajax_load_more_' + id + '_vars'];
-	if (!theID && !theID.total_posts) {
-		return null;
-	}
-	return parseInt(theID.total_posts);
+	return (0, _getTotals2.default)('total_posts', id);
 };
-exports.getTotalPosts = getTotalPosts;
+
+/**
+ * Get the total posts remaining in the current query by ALM instance ID.
+ *
+ * Note: Uses localized ALM variables.
+ * @see https://github.com/dcooney/wordpress-ajax-load-more/blob/main/core/classes/class-alm-localize.php
+ *
+ * @param  {string} id An optional Ajax Load More ID.
+ * @return {Number}    The total remaining posts.
+ */
+var getTotalRemaining = exports.getTotalRemaining = function getTotalRemaining() {
+	var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+
+	return (0, _getTotals2.default)('remaining', id);
+};
 
 /**
  * Track Page Views in Google Analytics.
@@ -4211,8 +4207,7 @@ exports.getTotalPosts = getTotalPosts;
  * @since 5.0
  * @param {string} path The URL path.
  */
-
-var tracking = function tracking(path) {
+var tracking = exports.tracking = function tracking(path) {
 	setTimeout(function () {
 		// Delay to allow for state change.
 		path = path.replace(/\/\//g, '/'); // Replace instance of a double backslash.
@@ -4253,7 +4248,6 @@ var tracking = function tracking(path) {
 		}
 	}, 200);
 };
-exports.tracking = tracking;
 
 /**
  * Tabbed content for Ajax Load More instance.
@@ -4262,8 +4256,7 @@ exports.tracking = tracking;
  * @param {*} data
  * @param {*} url
  */
-
-var tab = function tab() {
+var tab = exports.tab = function tab() {
 	var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
 	var url = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
 
@@ -4277,31 +4270,27 @@ var tab = function tab() {
 	alm_is_filtering = true;
 	(0, _filtering2.default)(transition, speed, data, 'tab');
 };
-exports.tab = tab;
 
 /**
  * Trigger Ajax Load More from other events.
  *
  * @since 5.0
- * @param {*} el
+ * @param {Element} el
  */
-
-var start = function start(el) {
+var start = exports.start = function start(el) {
 	if (!el) {
 		return false;
 	}
 	window.almInit(el);
 };
-exports.start = start;
 
 /**
  *  Scroll window to position (global function).
  *
  *  @since 5.0
- *  @param {*} position
+ *  @param {string} position The position of the scrollto.
  */
-
-var almScroll = function almScroll(position) {
+var almScroll = exports.almScroll = function almScroll(position) {
 	if (!position) {
 		return false;
 	}
@@ -4310,7 +4299,6 @@ var almScroll = function almScroll(position) {
 		behavior: 'smooth'
 	});
 };
-exports.almScroll = almScroll;
 
 /**
  *  Get the current top/left coordinates of an element relative to the document.
@@ -4318,8 +4306,7 @@ exports.almScroll = almScroll;
  *  @since 5.0
  *  @param {*} el
  */
-
-var getOffset = function getOffset() {
+var getOffset = exports.getOffset = function getOffset() {
 	var el = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
 
 	if (!el) {
@@ -4330,15 +4317,13 @@ var getOffset = function getOffset() {
 	    scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 	return { top: rect.top + scrollTop, left: rect.left + scrollLeft };
 };
-exports.getOffset = getOffset;
 
 /**
  *  ALM Render (in progress)
  *
  *  @since 5.0
  */
-
-var render = function render(el) {
+var render = exports.render = function render(el) {
 	var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
 
 	if (!el) {
@@ -4346,7 +4331,30 @@ var render = function render(el) {
 	}
 	// console.log(el, options);
 };
-exports.render = render;
+
+/**
+ * Trigger a click event to load Ajax Load More content.
+ *
+ * @param {string} id The Ajax Load More ID.
+ */
+var click = exports.click = function click() {
+	var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+
+	var alm = document.querySelector('.ajax-load-more-wrap');
+	var button = '';
+	if (!id && alm) {
+		// Default ALM element.
+		button = alm.querySelector('button.alm-load-more-btn');
+		button && button.click();
+	} else {
+		// Ajax Load More by ID.
+		alm = document.querySelector('.ajax-load-more-wrap[data-id="' + id + '"]');
+		if (alm) {
+			button = alm.querySelector('button.alm-load-more-btn');
+			button && button.click();
+		}
+	}
+};
 
 /***/ }),
 
@@ -4363,17 +4371,16 @@ exports.render = render;
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
+var nodeNameArray = ['#text', '#comment'];
+
 /**
  * Append a child element to a container
  *
- * @param {*} target | Target element to append items
- * @param {*} element | The element to append
- * @param {*} transition | The transiton
+ * @param {Element} target | Target element to append items
+ * @param {Element} element | The element to append
+ * @param {string} transition | The transiton
  * @since 5.0
  */
-
-var nodeNameArray = ['#text', '#comment'];
-
 var almAppendChild = function almAppendChild() {
 	var target = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
 	var element = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
@@ -4422,9 +4429,9 @@ function _interopRequireDefault(obj) {
 /**
  * Loop array of elements and append to target
  *
- * @param {*} target | Target element to append items
- * @param {*} array | An array of elements
- * @param {*} transition | The transiton
+ * @param {Element} target | Target element to append items
+ * @param {Element} array | An array of elements
+ * @param {string} transition | The transiton
  * @since 5.0
  */
 
@@ -4511,6 +4518,65 @@ var dispatchScrollEvent = function dispatchScrollEvent() {
 };
 
 exports.default = dispatchScrollEvent;
+
+/***/ }),
+
+/***/ "./core/src/js/helpers/getButtonURL.js":
+/*!*********************************************!*\
+  !*** ./core/src/js/helpers/getButtonURL.js ***!
+  \*********************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+	value: true
+});
+exports.getButtonURL = getButtonURL;
+exports.setButtonAtts = setButtonAtts;
+/**
+ * Get the URL for Load More button.
+ *
+ * @param {object} alm The Ajax Load More object.
+ * @param {string} rel The type of load more, `next` or `previous`.
+ * @since 5.4.0
+ */
+function getButtonURL(alm) {
+	var rel = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'next';
+
+	if (!alm || !alm.trigger) {
+		return false;
+	}
+	var button = alm.trigger.querySelector('.alm-load-more-btn');
+	if (rel === 'prev') {
+		button = document.querySelector('.alm-load-more-btn--prev');
+	}
+
+	var url = button ? button.dataset.url : '';
+	return url ? url : '';
+}
+
+/**
+ * Set button dataset attributes.
+ *
+ * @param {Element} button The HTML element.
+ * @param {number} page The current page number.
+ * @param {string} url The URL for updating.
+ */
+function setButtonAtts(button, page, url) {
+	if (!button) {
+		return;
+	}
+
+	if (button.rel && button.rel === 'prev') {
+		button.href = url;
+	}
+
+	button.dataset.page = page; // Set Page.
+	button.dataset.url = url ? url : ''; // Set URL.
+}
 
 /***/ }),
 
@@ -4621,16 +4687,16 @@ exports.default = getCacheUrl;
 
 
 Object.defineProperty(exports, "__esModule", {
-   value: true
+	value: true
 });
 var getParameterByName = function getParameterByName(name, url) {
-   if (!url) url = window.location.href;
-   name = name.replace(/[\[\]]/g, "\\$&");
-   var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-       results = regex.exec(url);
-   if (!results) return null;
-   if (!results[2]) return '';
-   return decodeURIComponent(results[2].replace(/\+/g, " "));
+	if (!url) url = window.location.href;
+	name = name.replace(/[\[\]]/g, '\\$&');
+	var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+	    results = regex.exec(url);
+	if (!results) return null;
+	if (!results[2]) return '';
+	return decodeURIComponent(results[2].replace(/\+/g, ' '));
 };
 exports.default = getParameterByName;
 
@@ -4668,6 +4734,107 @@ var getQueryVariable = function getQueryVariable(variable) {
 };
 
 exports.default = getQueryVariable;
+
+/***/ }),
+
+/***/ "./core/src/js/helpers/getScrollPercentage.js":
+/*!****************************************************!*\
+  !*** ./core/src/js/helpers/getScrollPercentage.js ***!
+  \****************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+	value: true
+});
+exports.default = getScrollPercentage;
+/**
+ * Get the scroll distance in pixels from a percentage.
+ *
+ * @param {object} alm The Ajax Load More object.
+ * @return {number}    The new distance.
+ * @since 5.2
+ */
+function getScrollPercentage(alm) {
+	if (!alm) {
+		return false;
+	}
+
+	var is_negative = alm.scroll_distance_orig.toString().indexOf('-') === -1 ? false : true; // Is this a negative number
+	var raw_distance = alm.scroll_distance_orig.toString().replace('-', '').replace('%', ''); // Remove - and perc
+	var wh = alm.window.innerHeight; // window height
+	var height = Math.floor(wh / 100 * parseInt(raw_distance)); // Do math to get distance
+	var newdistance = is_negative ? '-' + height : height; // Set the distance
+
+	return parseInt(newdistance);
+}
+
+/***/ }),
+
+/***/ "./core/src/js/helpers/getTotals.js":
+/*!******************************************!*\
+  !*** ./core/src/js/helpers/getTotals.js ***!
+  \******************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+	value: true
+});
+exports.default = getTotals;
+/**
+ * Get the total posts remaining in the current query by ALM instance ID.
+ *
+ * Note: Uses localized ALM variables.
+ * @see https://github.com/dcooney/wordpress-ajax-load-more/blob/main/core/classes/class-alm-localize.php
+ *
+ * @param  {string} type The type of total to retrieve.
+ * @param  {string} id   An optional Ajax Load More ID.
+ * @return {Number}      A total post count.
+ */
+function getTotals(type) {
+	var id = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+
+	// Get the ALM localized variable name.
+	var localize_var = id ? 'ajax_load_more_' + id.replace(/-/g, '_') + '_vars' : 'ajax_load_more_vars';
+
+	// Get the localized value from the window object.
+	var localized = window[localize_var];
+	var total_posts = localized.total_posts;
+	var post_count = localized.post_count;
+	var page = localized.page;
+	var pages = localized.pages;
+
+	if (!localized) {
+		return null;
+	}
+
+	switch (type) {
+		case 'total_posts':
+			return total_posts ? parseInt(total_posts) : '';
+
+		case 'post_count':
+			return post_count ? parseInt(post_count) : '';
+
+		case 'page':
+			return page ? parseInt(page) : '';
+
+		case 'pages':
+			return pages ? parseInt(pages) : '';
+
+		case 'remaining':
+			if (!total_posts || !post_count) {
+				return '';
+			}
+			return parseInt(total_posts) - parseInt(post_count);
+	}
+}
 
 /***/ }),
 
@@ -5181,6 +5348,9 @@ function almGetAjaxParams(alm, action, queryType) {
 	if (alm.listing.dataset.taxonomyOperator) {
 		data.taxonomy_operator = alm.listing.dataset.taxonomyOperator;
 	}
+	if (alm.listing.dataset.taxonomyIncludeChildren) {
+		data.taxonomy_include_children = alm.listing.dataset.taxonomyIncludeChildren;
+	}
 	if (alm.listing.dataset.taxonomyRelation) {
 		data.taxonomy_relation = alm.listing.dataset.taxonomyRelation;
 	}
@@ -5316,15 +5486,15 @@ function almGetRestParams(alm) {
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
+exports.default = srcsetPolyfill;
 /**
- * srcsetPolyfill
- * A Safari srcset polyfill to get Masonry and ImagesLoaded working
+ * A srcset polyfill to get Masonry and ImagesLoaded working with Safari and Firefox.
  *
- * @param {*} container Element
- * @param {*} ua String
+ * @param {Element} container Contaienr HTML element.
+ * @param {string} ua The user-agent string.
  * @since 5.0.2
  */
-var srcsetPolyfill = function srcsetPolyfill() {
+function srcsetPolyfill() {
 	var container = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
 	var ua = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
 
@@ -5347,8 +5517,7 @@ var srcsetPolyfill = function srcsetPolyfill() {
 		img.classList.add('alm-loaded');
 		img.outerHTML = img.outerHTML;
 	}
-};
-exports.default = srcsetPolyfill;
+}
 
 /***/ }),
 
@@ -5363,7 +5532,7 @@ exports.default = srcsetPolyfill;
 
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+	value: true
 });
 /**
  * Remove empty HTML nodes from array of nodes
@@ -5374,22 +5543,22 @@ Object.defineProperty(exports, "__esModule", {
  * @since 5.1.3
  */
 var stripEmptyNodes = function stripEmptyNodes() {
-  var nodes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+	var nodes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
 
-  if (!nodes) {
-    return false;
-  }
+	if (!nodes) {
+		return false;
+	}
 
-  // Exclude these nodeNames from being rendered
-  var nodeNameArray = ['#text', '#comment'];
+	// Exclude these nodeNames from being rendered
+	var nodeNameArray = ['#text', '#comment'];
 
-  // Filter data by nodeName 
-  var results = nodes.filter(function (node) {
-    return nodeNameArray.indexOf(node.nodeName.toLowerCase()) === -1;
-  });
+	// Filter data by nodeName
+	var results = nodes.filter(function (node) {
+		return nodeNameArray.indexOf(node.nodeName.toLowerCase()) === -1;
+	});
 
-  // Send the results
-  return results;
+	// Send the results
+	return results;
 };
 exports.default = stripEmptyNodes;
 
@@ -5406,25 +5575,25 @@ exports.default = stripEmptyNodes;
 
 
 Object.defineProperty(exports, "__esModule", {
-   value: true
+	value: true
 });
 /**
  * Wrap `table` containers in tbody elements
  * innerHTML and DOMParser do not work with <tr/> <td/> elements etc.
  *
- * @param {*} html | Plain text
+ * @param {string} html Plain text HTML.
  * @since 5.0
  */
 var tableWrap = function tableWrap() {
-   var html = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+	var html = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
 
-   if (!html) {
-      return false;
-   }
-   var table_reveal = document.createElement('tbody');
-   table_reveal.innerHTML = html;
-   var table_reveal_array = [table_reveal];
-   return table_reveal_array; // Return new array
+	if (!html) {
+		return false;
+	}
+	var table_reveal = document.createElement('tbody');
+	table_reveal.innerHTML = html;
+	var table_reveal_array = [table_reveal];
+	return table_reveal_array; // Return new array
 };
 exports.default = tableWrap;
 
@@ -5443,14 +5612,15 @@ exports.default = tableWrap;
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
+exports.default = almDebug;
 /**
  * Display Ajax Load More debug results.
  *
  * @see https://connekthq.com/plugins/ajax-load-more/docs/filter-hooks/#alm_debug
- * @param {object} alm     Global alm object
+ * @param {object} alm ALM object.
  * @since 5.1.6
  */
-var almDebug = function almDebug(alm) {
+function almDebug(alm) {
 	if (alm && alm.debug) {
 		var obj = {
 			query: alm.debug,
@@ -5458,9 +5628,7 @@ var almDebug = function almDebug(alm) {
 		};
 		console.log('ALM Debug:', obj);
 	}
-};
-
-exports.default = almDebug;
+}
 
 /***/ }),
 
@@ -5577,6 +5745,8 @@ var _slicedToArray = function () {
 	};
 }();
 
+exports.default = almFilter;
+
 var _fadeIn = __webpack_require__(/*! ./fadeIn */ "./core/src/js/modules/fadeIn.js");
 
 var _fadeIn2 = _interopRequireDefault(_fadeIn);
@@ -5602,98 +5772,100 @@ function _toConsumableArray(arr) {
 }
 
 /**
- * Filter Ajax Load More
+ * Filter an Ajax Load More instance.
  *
- * @param {*} transition string;
- * @param {*} speed number;
- * @param {*} data obj;
- * @param {*} type string;
+ * @param {string} transition Transition type.
+ * @param {Number} speed      Transition speed.
+ * @param {Object} data       Data object.
+ * @param {string} type       Type of filter.
  * @since 2.6.1
  */
-
-var almFilter = function almFilter(transition, speed, data) {
+function almFilter(transition) {
+	var speed = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 150;
+	var data = arguments[2];
 	var type = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'filter';
 
 	if (data.target) {
-		// if a target has been specified
-		var target = document.querySelectorAll('.ajax-load-more-wrap[data-id="' + data.target + '"]');
-		target.forEach(function (element) {
-			almFilterTransition(transition, speed, data, element, type);
-		});
+		// Target has been specified.
+		var alm = document.querySelectorAll('.ajax-load-more-wrap[data-id="' + data.target.toLowerCase() + '"]');
+		if (alm) {
+			alm.forEach(function (element) {
+				almFilterTransition(transition, speed, data, type, element);
+			});
+		}
 	} else {
-		// Target not specified
-		var alm = document.querySelectorAll('.ajax-load-more-wrap');
-		alm.forEach(function (element) {
-			almFilterTransition(transition, speed, data, element, type);
-		});
+		// Target not specified.
+		var _alm = document.querySelectorAll('.ajax-load-more-wrap');
+		if (_alm) {
+			_alm.forEach(function (element) {
+				almFilterTransition(transition, speed, data, type, element);
+			});
+		}
 	}
 
-	// Clear table of contents if required
-	(0, _tableofcontents.clearTOC)();
-};
-exports.default = almFilter;
+	(0, _tableofcontents.clearTOC)(); // Clear table of contents if required
+}
 
 /**
  * Transition Ajax Load More
  *
- * @param {*} transition string;
- * @param {*} speed number;
- * @param {*} data obj;
- * @param {*} el element;
- * @param {*} type string;
+ * @param {string}  transition Transition type.
+ * @param {Number}  speed      Transition speed.
+ * @param {Object}  data       Data object.
+ * @param {string}  type       Type of filter.
+ * @param {Element} element    Target element.
  * @since 2.13.1
  */
-
-var almFilterTransition = function almFilterTransition(transition, speed, data, el, type) {
+function almFilterTransition(transition, speed, data, type, element) {
 	if (transition === 'fade' || transition === 'masonry') {
 		// Fade, Masonry transition
 
 		switch (type) {
 			case 'filter':
-				el.classList.add('alm-is-filtering');
-				(0, _fadeOut2.default)(el, speed);
-
+				element.classList.add('alm-is-filtering');
+				(0, _fadeOut2.default)(element, speed);
 				break;
 
 			case 'tab':
-				el.classList.add('alm-loading');
-				var new_el = el.querySelector('.alm-listing');
-				el.style.height = new_el.offsetHeight + 'px';
-				(0, _fadeOut2.default)(new_el, speed);
-
+				element.classList.add('alm-loading');
+				var new_element = element.querySelector('.alm-listing');
+				element.style.height = new_element.offsetHeight + 'px';
+				(0, _fadeOut2.default)(new_element, speed);
 				break;
 		}
 
 		// Move to next function
 		setTimeout(function () {
-			almCompleteFilterTransition(speed, data, el, type);
+			almCompleteFilterTransition(speed, data, type, element);
 		}, speed);
 	} else {
 		// No transition
-		el.classList.add('alm-is-filtering');
-		almCompleteFilterTransition(speed, data, el, type);
+		element.classList.add('alm-is-filtering');
+		almCompleteFilterTransition(speed, data, type, element);
 	}
-};
+}
 
 /**
  * Complete the filter transition
  *
- * @param {*} speed number;
- * @param {*} data obj;
- * @param {*} el element;
- * @param {*} type string;
+ * @param {number}  speed    Transition speed.
+ * @param {object}  data     Data object.
+ * @param {string}  type     Type of filter.
+ * @param {Element} element  Target element.
  * @since 3.3
  */
-var almCompleteFilterTransition = function almCompleteFilterTransition(speed, data, el, type) {
-	// Get `.alm-btn-wrap` element
-	var btnWrap = el.querySelector('.alm-btn-wrap');
+function almCompleteFilterTransition(speed, data, type, element) {
+	var btnWrap = element.querySelector('.alm-btn-wrap'); // Get `.alm-btn-wrap` element
+	var listing = element.querySelectorAll('.alm-listing'); // Get `.alm-listing` element
 
-	// Get `.alm-listing` element
-	var listing = el.querySelectorAll('.alm-listing');
+	if (!listing || !btnWrap) {
+		// Bail early if elements doesn't exist.
+		return false;
+	}
 
-	// Loop over all .alm-listing divs
+	// Loop over all .alm-listing divs and clear HTML.
 	[].concat(_toConsumableArray(listing)).forEach(function (e) {
-		e.innerHTML = ''; // Clear listings
+		e.innerHTML = '';
 	});
 
 	// Get Load More button
@@ -5710,28 +5882,24 @@ var almCompleteFilterTransition = function almCompleteFilterTransition(speed, da
 
 	// Reset Preloaded Amount
 	data.preloadedAmount = 0;
+
 	// Dispatch Filters
-	almSetFilters(speed, data, el, type);
-};
+	almSetFilters(speed, data, type, element);
+}
 
 /**
  * Set filter parameters on .alm-listing element.
  *
- * @param {*} speed number;
- * @param {*} el element;
- * @param {*} data string;
- * @param {*} type string;
+ * @param {number}  speed   Transition speed.
+ * @param {object}  data    Data object.
+ * @param {string}  type    Type of filter.
+ * @param {Element} element Target element.
  * @updated 3.3
  * @since 2.6.1
  */
-var almSetFilters = function almSetFilters() {
-	var speed = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 150;
-	var data = arguments[1];
-	var el = arguments[2];
-	var type = arguments[3];
-
-	// Get `alm-listing` container
-	var listing = el.querySelector('.alm-listing') || el.querySelector('.alm-comments');
+function almSetFilters(speed, data, type, element) {
+	// Get `alm-listing` container.
+	var listing = element.querySelector('.alm-listing') || element.querySelector('.alm-comments');
 	if (!listing) {
 		return false;
 	}
@@ -5772,7 +5940,7 @@ var almSetFilters = function almSetFilters() {
 				}
 			}
 
-			(0, _fadeIn2.default)(el, speed);
+			(0, _fadeIn2.default)(element, speed);
 			break;
 
 		case 'tab':
@@ -5784,7 +5952,7 @@ var almSetFilters = function almSetFilters() {
 			break;
 	}
 
-	// Re-initiate Ajax Load More
+	// Re-initiate Ajax Load More.
 	var target = '';
 	if (data.target) {
 		// Target has been specified
@@ -5817,106 +5985,7 @@ var almSetFilters = function almSetFilters() {
 			}
 			break;
 	}
-};
-
-/***/ }),
-
-/***/ "./core/src/js/modules/getButtonURL.js":
-/*!*********************************************!*\
-  !*** ./core/src/js/modules/getButtonURL.js ***!
-  \*********************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-	value: true
-});
-/**
- * Get the URL for Load More button.
- *
- * @param {object} alm The Ajax Load More object.
- * @param {string} rel The type of load more, `next` or `previous`.
- * @since 5.4.0
- */
-var getButtonURL = exports.getButtonURL = function getButtonURL(alm) {
-	var rel = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'next';
-
-	if (!alm || !alm.trigger) {
-		return false;
-	}
-	var button = alm.trigger.querySelector('.alm-load-more-btn');
-	if (rel === 'prev') {
-		button = document.querySelector('.alm-load-more-btn--prev');
-	}
-
-	var url = button ? button.dataset.url : '';
-	return url ? url : '';
-};
-
-/**
- * Set button dataset attributes.
- *
- * @param {*} button The HTML element.
- * @param {*} page The current page number.
- * @param {*} url The URL for updating.
- */
-var setButtonAtts = exports.setButtonAtts = function setButtonAtts(button, page, url) {
-	if (!button) {
-		return;
-	}
-
-	if (button.rel && button.rel === 'prev') {
-		button.href = url;
-	}
-
-	button.dataset.page = page; // Set Page.
-	button.dataset.url = url ? url : ''; // Set URL.
-};
-
-/***/ }),
-
-/***/ "./core/src/js/modules/getScrollPercentage.js":
-/*!****************************************************!*\
-  !*** ./core/src/js/modules/getScrollPercentage.js ***!
-  \****************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-	value: true
-});
-/**
- * getScrollPercentage
- * Get the scroll distance in pixels from a percentage
- * 
- * @param {Object} alm
- * @return {NUMBER} newdistance
- * @since 5.2
- */
-
-var getScrollPercentage = function getScrollPercentage(alm) {
-	if (!alm) {
-		return false;
-	}
-
-	var is_negative = alm.scroll_distance_orig.toString().indexOf("-") === -1 ? false : true; // Is this a negative number   
-	var raw_distance = alm.scroll_distance_orig.toString().replace("-", "").replace("%", ""); // Remove - and perc 	
-	var wh = alm.window.innerHeight; // window height
-
-	var height = Math.floor(wh / 100 * parseInt(raw_distance)); // Do math to get distance
-
-	var newdistance = is_negative ? "-" + height : height; // Set the distance	
-	//console.log(parseInt(newdistance));
-
-	return parseInt(newdistance);
-};
-exports.default = getScrollPercentage;
+}
 
 /***/ }),
 
@@ -5946,11 +6015,10 @@ function _interopRequireDefault(obj) {
  * insertScript
  * Search nodes for <script/> tags and run scripts.
  * Scripts cannot run with appendChild or innerHTML so this is necessary to function.
- * 
+ *
  * @since 5.0
  */
 var insertScript = {
-
 	init: function init(node) {
 		if (this.isScript(node) === true) {
 			node.parentNode.replaceChild(this.clone(node), node);
@@ -5990,14 +6058,13 @@ var insertScript = {
 	},
 
 	clone: function clone(node) {
-		var script = document.createElement("script");
+		var script = document.createElement('script');
 		script.text = node.innerHTML;
 		for (var i = node.attributes.length - 1; i >= 0; i--) {
 			script.setAttribute(node.attributes[i].name, node.attributes[i].value);
 		}
 		return script;
 	}
-
 };
 exports.default = insertScript;
 
@@ -6088,6 +6155,7 @@ function replaceSrc(img) {
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
+exports.default = loadImage;
 
 var _srcsetPolyfill = __webpack_require__(/*! ../helpers/srcsetPolyfill */ "./core/src/js/helpers/srcsetPolyfill.js");
 
@@ -6104,37 +6172,44 @@ var imagesLoaded = __webpack_require__(/*! imagesloaded */ "./node_modules/image
 /**
  * Load the image with imagesLoaded
  *
- * @param {HTMLElement} container The HTML container.
- * @param {HTMLElement} item      The element to load.
- * @param {string}      ua        Browser user-agent.
- * @param {string}      rel       The loading direction, next or prev.
+ * @param {Element} container     The HTML container.
+ * @param {Element} item          The element to load.
+ * @param {string}  ua            Browser user-agent.
+ * @param {string}  rel           The loading direction, next or prev.
+ * @param {boolean} waitForImages Wait for images to load before loading next item.
  */
-var loadImage = function loadImage(container, item, ua) {
+function loadImage(container, item, ua) {
 	var rel = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'next';
+	var waitForImages = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : true;
+
+	/**
+  * Append item to container.
+  */
+	function appendImage() {
+		if (rel === 'prev') {
+			container.insertBefore(item, container.childNodes[0]);
+		} else {
+			container.appendChild(item);
+		}
+
+		(0, _lazyImages.lazyImagesReplace)(item); // Lazy load image fix.
+		(0, _srcsetPolyfill2.default)(item, ua); // Safari/Firefox polyfills.
+	}
 
 	return new Promise(function (resolve) {
-		imagesLoaded(item, function () {
-			// Add CSS transition
-			item.style.transition = 'all 0.4s ease';
-			// Append to container
-			if (rel === 'prev') {
-				container.insertBefore(item, container.childNodes[0]);
-			} else {
-				container.appendChild(item);
-			}
+		item.style.transition = 'all 0.25s ease'; // Add CSS transition to each item.
 
-			// Lazy Load images
-			(0, _lazyImages.lazyImagesReplace)(item);
-
-			// Run srcset fix
-			(0, _srcsetPolyfill2.default)(item, ua);
-
-			// Send Promise callback
-			resolve(true);
-		});
+		if (waitForImages) {
+			imagesLoaded(item, function () {
+				appendImage();
+				resolve(true); // Send Promise callback
+			});
+		} else {
+			appendImage();
+			resolve(true); // Send Promise callback
+		}
 	});
-};
-exports.default = loadImage;
+}
 
 /***/ }),
 
@@ -6151,6 +6226,7 @@ exports.default = loadImage;
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
+exports.default = loadItems;
 
 var _loadImage = __webpack_require__(/*! ./loadImage */ "./core/src/js/modules/loadImage.js");
 
@@ -6187,18 +6263,22 @@ function _asyncToGenerator(fn) {
 }
 
 /**
- * Load all items.
+ * Load all items after Ajax request.
  *
- * @param {HTMLElement} container
- * @param {HTMLElement} items
- * @param {Object} alm
- * @param {string} pageTitle
- * @param {string} url
- * @param {string} className
+ * Note: The function is used with WooCommerce and Elementor add-ons.
+ *
+ * @param {Element} container     The HTML container
+ * @param {array}   items         Array of items.
+ * @param {Object}  alm	          The ALM object.
+ * @param {string}  pageTitle     Current page title.
+ * @param {string}  url           Current URL.
+ * @param {string}  className     Optional classnames.
+ * @param {boolean} waitForImages Wait for images to load before loading next item.
  */
-var loadItems = function loadItems(container, items, alm, pageTitle) {
+function loadItems(container, items, alm, pageTitle) {
 	var url = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : window.location;
 	var className = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : '';
+	var waitForImages = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : true;
 
 	return new Promise(function (resolve) {
 		var total = items.length;
@@ -6239,7 +6319,7 @@ var loadItems = function loadItems(container, items, alm, pageTitle) {
 									}
 
 									_context.next = 4;
-									return (0, _loadImage2.default)(container, items[index], alm.ua, rel);
+									return (0, _loadImage2.default)(container, items[index], alm.ua, rel, waitForImages);
 
 								case 4:
 
@@ -6254,7 +6334,7 @@ var loadItems = function loadItems(container, items, alm, pageTitle) {
 							}
 						}
 					}, _callee, this);
-				}))().catch(function (e) {
+				}))().catch(function () {
 					console.log('There was an error loading the items');
 				});
 			} else {
@@ -6278,9 +6358,7 @@ var loadItems = function loadItems(container, items, alm, pageTitle) {
 
 		loadItem();
 	});
-};
-
-exports.default = loadItems;
+}
 
 /***/ }),
 
@@ -6606,9 +6684,9 @@ function almMasonryConfig(alm) {
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
-/**  
+/**
  * Set the results text if required.
- * 
+ *
  * @param {*} target The target HTML element
  * @param {*} html The HTML
  * @since 5.1
@@ -6617,7 +6695,7 @@ var almNoResults = function almNoResults(target) {
 	var html = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
 
 	if (html === '') {
-		return false; // exit if empty	
+		return false; // exit if empty
 	}
 
 	// Remove empty <p/> tags
@@ -6699,26 +6777,36 @@ Object.defineProperty(exports, "__esModule", {
 exports.almResultsText = almResultsText;
 exports.almGetResultsText = almGetResultsText;
 exports.almInitResultsText = almInitResultsText;
+
+var _getTotals = __webpack_require__(/*! ../helpers/getTotals */ "./core/src/js/helpers/getTotals.js");
+
+var _getTotals2 = _interopRequireDefault(_getTotals);
+
+function _interopRequireDefault(obj) {
+	return obj && obj.__esModule ? obj : { default: obj };
+}
+
 /**
  * Set the results text if required.
  *
- * @param {object} alm  Global alm object.
+ * @param {object} alm  ALM object.
  * @param {string} type Type of results.
  * @since 5.1
  */
 function almResultsText(alm) {
 	var type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'standard';
 
-	if (!alm.resultsText || alm.nested === 'true') return false;
+	if (!alm.resultsText || alm.nested === 'true') {
+		return false;
+	}
 	var resultsType = type === 'nextpage' || type === 'woocommerce' ? type : 'standard';
-
 	almGetResultsText(alm, resultsType);
 }
 
 /**
  * Get values for showing results text.
  *
- * @param {object} alm  Global alm object.
+ * @param {object} alm  ALM object.
  * @param {string} type Type of results.
  * @since 4.1
  */
@@ -6733,8 +6821,6 @@ function almGetResultsText(alm) {
 	var pages = 0;
 	var post_count = 0;
 	var total_posts = 0;
-	var preloaded = alm.addons.preloaded === 'true' ? true : false;
-	var paging = alm.addons.paging ? true : false;
 	var posts_per_page = alm.orginal_posts_per_page;
 
 	switch (type) {
@@ -6754,15 +6840,10 @@ function almGetResultsText(alm) {
 			break;
 
 		default:
-			page = parseInt(alm.page) + 1;
-			pages = Math.ceil(alm.localize.total_posts / posts_per_page);
-			post_count = parseInt(alm.localize.post_count);
-			total_posts = parseInt(alm.localize.total_posts);
-
-			// Add 1 page if Preloaded
-			if (preloaded) {
-				page = paging ? alm.page + 1 : page + 1;
-			}
+			page = (0, _getTotals2.default)('page', alm.id);
+			pages = (0, _getTotals2.default)('pages', alm.id);
+			post_count = (0, _getTotals2.default)('post_count', alm.id);
+			total_posts = (0, _getTotals2.default)('total_posts', alm.id);
 
 			almRenderResultsText(alm.resultsText, page, pages, post_count, total_posts, posts_per_page);
 	}
@@ -6771,14 +6852,16 @@ function almGetResultsText(alm) {
 /**
  * Display `Showing {x} of {y} pages` text.
  *
- * @param {object} alm  Global alm object.
+ * @param {object} alm  ALM object.
  * @param {string} type Type of results.
  * @since 4.1
  */
 function almInitResultsText(alm) {
 	var type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'standard';
 
-	if (!alm.resultsText || !alm.localize || alm.nested === 'true') return false;
+	if (!alm.resultsText || !alm.localize || alm.nested === 'true') {
+		return false;
+	}
 
 	var page = 0;
 	var pages = Math.ceil(alm.localize.total_posts / alm.orginal_posts_per_page);
@@ -6786,22 +6869,22 @@ function almInitResultsText(alm) {
 	var total_posts = parseInt(alm.localize.total_posts);
 
 	switch (type) {
-		// Nextpage
 		case 'nextpage':
+			// Nextpage
 			page = alm.addons.nextpage_startpage;
 			post_count = page;
 			pages = total_posts;
 			almRenderResultsText(alm.resultsText, page, total_posts, post_count, total_posts, alm.posts_per_page);
 			break;
 
-		// Preloaded
 		case 'preloaded':
+			// Preloaded
 			page = alm.addons.paging && alm.addons.seo ? parseInt(alm.start_page) + 1 : parseInt(alm.page) + 1;
 			almRenderResultsText(alm.resultsText, page, pages, post_count, total_posts, alm.posts_per_page);
 			break;
 
-		// WooCommerce
 		case 'woocommerce':
+			// WooCommerce
 			// Don't do anything
 			break;
 
@@ -6864,16 +6947,14 @@ Object.defineProperty(exports, "__esModule", {
 	value: true
 });
 /**
- * setFocus
- * Set user focus to improve accessibility after load events
+ * Set user focus to improve accessibility after load events.
  *
- * @param {Object} alm
- * @param {HTMLElement} preloaded
- * @param {Number} total
- * @param {Boolean} is_filtering
+ * @param {object} alm ALM object
+ * @param {Element} element The element to focus on.
+ * @param {Number} total The total number of posts returned.
+ * @param {Boolean} is_filtering Is this a filtering event?
  * @since 5.1
  */
-
 var setFocus = function setFocus(alm) {
 	var element = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
 	var total = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
@@ -7000,6 +7081,7 @@ var moveFocus = function moveFocus() {
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
+exports.default = setLocalizedVars;
 
 var _resultsText = __webpack_require__(/*! ./resultsText */ "./core/src/js/modules/resultsText.js");
 
@@ -7017,37 +7099,37 @@ function _interopRequireWildcard(obj) {
 	}
 }
 
-/**  
+/**
  * Set localized variables
  *
- * @param {object} alm     Global alm object
- * @since 4.1 
+ * @param {object} alm ALM object
+ * @since 4.1
  */
-
-var setLocalizedVars = function setLocalizedVars(alm) {
-
+function setLocalizedVars(alm) {
 	return new Promise(function (resolve) {
-
 		var type = 'standard';
 
-		// Current Page `page`
-
-		// nextpage
 		if (alm.addons.nextpage) {
+			// Nextpage
 			type = 'nextpage';
 			if (alm.addons.paging) {
 				alm.AjaxLoadMore.setLocalizedVar('page', parseInt(alm.page) + 1);
 			} else {
 				alm.AjaxLoadMore.setLocalizedVar('page', parseInt(alm.page) + parseInt(alm.addons.nextpage_startpage) + 1);
 			}
+		} else if (alm.addons.woocommerce) {
+			// WooCommerce
+			type = 'woocommerce';
+			alm.AjaxLoadMore.setLocalizedVar('page', parseInt(alm.page) + 1);
+		} else {
+			// Standard ALM.
+			var page = alm.addons.preloaded === 'true' ? parseInt(alm.page) + 2 : parseInt(alm.page) + 1;
+			alm.AjaxLoadMore.setLocalizedVar('page', parseInt(page));
+
+			var pages = Math.ceil(alm.totalposts / alm.orginal_posts_per_page);
+			pages = alm.addons.preloaded === 'true' ? pages + 1 : pages;
+			alm.AjaxLoadMore.setLocalizedVar('pages', parseInt(pages));
 		}
-		// woocommerce
-		else if (alm.addons.woocommerce) {
-				type = 'woocommerce';
-				alm.AjaxLoadMore.setLocalizedVar('page', parseInt(alm.page) + 1);
-			} else {
-				alm.AjaxLoadMore.setLocalizedVar('page', parseInt(alm.page) + 1);
-			}
 
 		// Total Posts `total_posts`.
 		// Only update if !preloaded && !nextpage && !woocommerce
@@ -7055,30 +7137,26 @@ var setLocalizedVars = function setLocalizedVars(alm) {
 			alm.AjaxLoadMore.setLocalizedVar('total_posts', alm.totalposts);
 		}
 
-		// Viewing
+		// Viewing count.
 		alm.AjaxLoadMore.setLocalizedVar('post_count', almSetPostCount(alm));
 
-		// Set Results Text (if required)
+		// Set Results Text (if required).
 		resultsText.almResultsText(alm, type);
 
 		resolve(true);
 	});
-};
-
-exports.default = setLocalizedVars;
+}
 
 /**
- * almSetViewing
- * Get total post_count
+ * Get total post_count.
  */
-
 function almSetPostCount(alm) {
 	var pc = parseInt(alm.posts);
 	var pa = parseInt(alm.addons.preloaded_amount);
 	var count = pc + pa;
 	count = alm.start_page > 1 ? count - pa : count; // SEO
 	count = alm.addons.filters_startpage > 1 ? count - pa : count; // Filters
-	count = alm.addons.single_post ? count + 1 : count; // Single Posts	
+	count = alm.addons.single_post ? count + 1 : count; // Single Posts
 	count = alm.addons.nextpage ? count + 1 : count; // Next Page
 
 	return count;

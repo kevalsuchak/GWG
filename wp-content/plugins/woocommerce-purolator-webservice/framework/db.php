@@ -3,7 +3,7 @@
  Database Repo class
  purowebservice_db.php
  
- Copyright (c) 2017-2021 Jamez Picard
+ Copyright (c) 2017-2023 Jamez Picard
  
  */
 abstract class purowebservice_db

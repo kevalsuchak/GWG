@@ -3,7 +3,7 @@
  Product Options class
 woocommerce_purowebservice_products.php
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 abstract class purowebservice_products

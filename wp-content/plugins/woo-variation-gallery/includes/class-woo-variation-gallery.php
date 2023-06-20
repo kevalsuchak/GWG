@@ -77,6 +77,10 @@ if ( ! class_exists( 'Woo_Variation_Gallery' ) ):
 			return false;
 		}
 
+		public function get_pro_product_id() {
+			return 1850;
+		}
+
 		public function set_rtl_by_position( $position ) {
 			return ! in_array( $position, array( 'left', 'right' ) ) && is_rtl();
 		}

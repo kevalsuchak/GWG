@@ -6,7 +6,7 @@ purowebservice_packservice.php
 Requires Pack class for box packing
 (pack.php)
 
-Copyright (c) 2013-2022 Jamez Picard
+Copyright (c) 2013-2023 Jamez Picard
 
 */
 class purowebservice_packservice

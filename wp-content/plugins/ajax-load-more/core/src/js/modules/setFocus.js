@@ -1,15 +1,13 @@
 /**
- * setFocus
- * Set user focus to improve accessibility after load events
+ * Set user focus to improve accessibility after load events.
  *
- * @param {Object} alm
- * @param {HTMLElement} preloaded
- * @param {Number} total
- * @param {Boolean} is_filtering
+ * @param {object} alm ALM object
+ * @param {Element} element The element to focus on.
+ * @param {Number} total The total number of posts returned.
+ * @param {Boolean} is_filtering Is this a filtering event?
  * @since 5.1
  */
-
-let setFocus = (alm, element = null, total = 0, is_filtering = false) => {
+const setFocus = (alm, element = null, total = 0, is_filtering = false) => {
 	if (!alm_localize.a11y_focus) {
 		return false;
 	}
@@ -51,7 +49,7 @@ export default setFocus;
  * @since 5.1
  */
 
-let moveFocus = (init = true, preloaded = 'false', element, is_filtering = false, isSafari = false) => {
+const moveFocus = (init = true, preloaded = 'false', element, is_filtering = false, isSafari = false) => {
 	if (!is_filtering) {
 		if ((init || !element) && preloaded !== 'true') {
 			return false; // Exit if first run

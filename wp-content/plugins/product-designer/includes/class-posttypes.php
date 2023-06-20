@@ -1,9 +1,6 @@
 <?php
 
-/*
-* @Author 		ParaTheme
-* Copyright: 	2015 ParaTheme
-*/
+
 
 if ( ! defined('ABSPATH')) exit;  // if direct access 	
 
@@ -13,6 +10,7 @@ class class_product_designer_posttypes  {
 	
     public function __construct(){
 
+        add_filter( 'display_post_states', array( $this, '_post_states' ), 10, 2 );
 
 	    add_action('init', array( $this, 'posttype_pd_template' ));
         //add_action('init', array( $this, 'posttype_pd_pre_template' ));
@@ -28,10 +26,28 @@ class class_product_designer_posttypes  {
 		
     }
 
+    public function _post_states( $post_states, $post ){
+
+        if($post->post_type != 'product') return $post_states;
+
+
+        $is_customizable = product_designer_is_customizable($post->ID );
+
+        //var_dump($is_customizable);
+
+        if (   $is_customizable ) {
+
+            $post_states['pd_is_customizable'] = __( '<span title="Customizable Product" class="dashicons dashicons-admin-appearance"></span>', 'wishlist' );
+        }
+
+        return $post_states;
+    }
+
+
 	public function posttype_pd_template(){
 
 		$labels = array(
-			'name' => _x('Templates', 'product-designer'),
+			'name' => _x('Product Designer', 'product-designer'),
 			'singular_name' => _x('Template', 'product-designer'),
 			'add_new' => _x('Add Template', 'product-designer'),
 			'add_new_item' => __('Add Template', 'product-designer'),
@@ -54,9 +70,11 @@ class class_product_designer_posttypes  {
 			'rewrite' => true,
 			'capability_type' => 'post',
 			'hierarchical' => false,
-			'menu_position' => null,
+            'show_in_nav_menus' => true,
+
+            'menu_position' => null,
 			'supports' => array('title'),
-			//'show_in_menu' 	=> 'product_designer',
+			//'show_in_menu' 	=> 'admin.php?page=product_designer',
 
 		);
 
@@ -97,7 +115,9 @@ class class_product_designer_posttypes  {
             'menu_position' => null,
             'supports' => array('title'),
             //'show_in_menu' 	=> 'pd_template',
+            //'show_in_menu' 	=> 'product_designer',
             'show_in_menu' 	=> 'edit.php?post_type=pd_template',
+
 
 
         );
@@ -143,7 +163,7 @@ class class_product_designer_posttypes  {
                 'hierarchical' => false,
                 'menu_position' => null,
                 'supports' => array('title'),
-                //'show_in_menu' 	=> 'product_designer',
+            'show_in_menu' 	=> 'edit.php?post_type=pd_template',
 
 
         );
@@ -176,7 +196,7 @@ class class_product_designer_posttypes  {
 								'update_item' => __( 'Update Clip Art Categories', 'product-designer' ),
 								'add_new_item' => __( 'Add Clip Art Categories', 'product-designer' ),
 								'new_item_name' => __( 'New Clip Art Categories Name', 'product-designer' ),
-								'menu_name' => __( 'Clip Art Categories' ),
+								'menu_name' => __( 'Clip Art Categories', 'product-designer' ),
 								
 						),
 						// Control the slugs used for this taxonomy
@@ -226,7 +246,7 @@ class class_product_designer_posttypes  {
             'hierarchical' => false,
             'menu_position' => null,
             'supports' => array('title'),
-            //'show_in_menu' 	=> 'product_designer',
+            'show_in_menu' 	=> 'edit.php?post_type=pd_template',
 
 
         );

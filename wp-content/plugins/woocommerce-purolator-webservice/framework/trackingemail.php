@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 /**
  * A custom Order WooCommerce Email class
- * Copyright (c) 2013-2022 Jamez Picard
+ * Copyright (c) 2013-2023 Jamez Picard
  *
  * @extends \WC_Email
  */

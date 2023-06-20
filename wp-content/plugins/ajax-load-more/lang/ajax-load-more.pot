@@ -2,14 +2,14 @@
 # This file is distributed under the GPL.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ajax Load More 5.5.4.1\n"
+"Project-Id-Version: Ajax Load More 5.6.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ajax-load-more\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-01-06T14:11:42+00:00\n"
+"POT-Creation-Date: 2023-03-08T14:34:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: ajax-load-more\n"
@@ -39,13 +39,13 @@ msgid "https://connekthq.com"
 msgstr ""
 
 #: admin/admin.php:76
-#: admin/admin.php:550
+#: admin/admin.php:552
 #: admin/functions/layouts.php:19
 #: admin/functions/licensing.php:19
 #: admin/functions/repeater-templates.php:20
 #: admin/functions/repeater-templates.php:130
 #: _out/admin/admin.php:76
-#: _out/admin/admin.php:550
+#: _out/admin/admin.php:552
 #: _out/admin/functions/layouts.php:19
 #: _out/admin/functions/licensing.php:19
 #: _out/admin/functions/repeater-templates.php:20
@@ -54,13 +54,13 @@ msgid "You don't belong here."
 msgstr ""
 
 #: admin/admin.php:81
-#: admin/admin.php:555
+#: admin/admin.php:557
 #: admin/functions/layouts.php:24
 #: admin/functions/licensing.php:25
 #: admin/functions/repeater-templates.php:25
 #: admin/functions/repeater-templates.php:135
 #: _out/admin/admin.php:81
-#: _out/admin/admin.php:555
+#: _out/admin/admin.php:557
 #: _out/admin/functions/layouts.php:24
 #: _out/admin/functions/licensing.php:25
 #: _out/admin/functions/repeater-templates.php:25
@@ -75,19 +75,19 @@ msgstr ""
 
 #: admin/admin.php:111
 #: admin/editor/editor-build.php:69
-#: admin/views/licenses.php:92
+#: admin/views/licenses.php:105
 #: _out/admin/admin.php:111
 #: _out/admin/editor/editor-build.php:69
-#: _out/admin/views/licenses.php:92
+#: _out/admin/views/licenses.php:105
 msgid "Active"
 msgstr ""
 
 #: admin/admin.php:112
 #: admin/editor/editor-build.php:70
-#: admin/views/licenses.php:94
+#: admin/views/licenses.php:107
 #: _out/admin/admin.php:112
 #: _out/admin/editor/editor-build.php:70
-#: _out/admin/views/licenses.php:94
+#: _out/admin/views/licenses.php:107
 msgid "Inactive"
 msgstr ""
 
@@ -100,10 +100,10 @@ msgstr ""
 
 #: admin/admin.php:114
 #: admin/editor/editor-build.php:72
-#: admin/views/repeater-templates.php:439
+#: admin/views/repeater-templates.php:452
 #: _out/admin/admin.php:114
 #: _out/admin/editor/editor-build.php:72
-#: _out/admin/views/repeater-templates.php:439
+#: _out/admin/views/repeater-templates.php:452
 msgid "Template Updated"
 msgstr ""
 
@@ -188,30 +188,30 @@ msgstr ""
 
 #: admin/admin.php:169
 #: admin/admin.php:170
-#: ajax-load-more.php:275
+#: ajax-load-more.php:299
 #: _out/admin/admin.php:169
 #: _out/admin/admin.php:170
-#: _out/ajax-load-more.php:275
+#: _out/ajax-load-more.php:299
 msgid "Settings"
 msgstr ""
 
 #: admin/admin.php:178
 #: admin/admin.php:179
-#: admin/views/repeater-templates.php:14
-#: admin/views/repeater-templates.php:27
+#: admin/views/repeater-templates.php:23
+#: admin/views/repeater-templates.php:36
 #: _out/admin/admin.php:178
 #: _out/admin/admin.php:179
-#: _out/admin/views/repeater-templates.php:14
-#: _out/admin/views/repeater-templates.php:27
+#: _out/admin/views/repeater-templates.php:23
+#: _out/admin/views/repeater-templates.php:36
 msgid "Repeater Templates"
 msgstr ""
 
 #: admin/admin.php:187
 #: admin/admin.php:188
-#: admin/views/shortcode-builder.php:9
+#: admin/views/shortcode-builder.php:16
 #: _out/admin/admin.php:187
 #: _out/admin/admin.php:188
-#: _out/admin/views/shortcode-builder.php:9
+#: _out/admin/views/shortcode-builder.php:16
 msgid "Shortcode Builder"
 msgstr ""
 
@@ -219,12 +219,12 @@ msgstr ""
 #: admin/admin.php:198
 #: admin/shortcode-builder/shortcode-builder.php:18
 #: admin/shortcode-builder/shortcode-builder.php:38
-#: admin/views/add-ons.php:6
+#: admin/views/add-ons.php:16
 #: _out/admin/admin.php:197
 #: _out/admin/admin.php:198
 #: _out/admin/shortcode-builder/shortcode-builder.php:18
 #: _out/admin/shortcode-builder/shortcode-builder.php:38
-#: _out/admin/views/add-ons.php:6
+#: _out/admin/views/add-ons.php:16
 msgid "Add-ons"
 msgstr ""
 
@@ -232,21 +232,21 @@ msgstr ""
 #: admin/admin.php:208
 #: admin/shortcode-builder/shortcode-builder.php:21
 #: admin/shortcode-builder/shortcode-builder.php:69
-#: admin/views/extensions.php:5
+#: admin/views/extensions.php:14
 #: _out/admin/admin.php:207
 #: _out/admin/admin.php:208
 #: _out/admin/shortcode-builder/shortcode-builder.php:21
 #: _out/admin/shortcode-builder/shortcode-builder.php:69
-#: _out/admin/views/extensions.php:5
+#: _out/admin/views/extensions.php:14
 msgid "Extensions"
 msgstr ""
 
 #: admin/admin.php:216
 #: admin/admin.php:217
-#: admin/views/help.php:18
+#: admin/views/help.php:27
 #: _out/admin/admin.php:216
 #: _out/admin/admin.php:217
-#: _out/admin/views/help.php:18
+#: _out/admin/views/help.php:27
 msgid "Help"
 msgstr ""
 
@@ -256,27 +256,27 @@ msgid "License"
 msgstr ""
 
 #: admin/admin.php:223
-#: admin/views/licenses.php:2
+#: admin/views/licenses.php:11
 #: _out/admin/admin.php:223
-#: _out/admin/views/licenses.php:2
+#: _out/admin/views/licenses.php:11
 msgid "Licenses"
 msgstr ""
 
 #: admin/admin.php:241
 #: admin/admin.php:242
 #: admin/admin.php:250
-#: admin/views/go-pro.php:5
+#: admin/views/go-pro.php:14
 #: _out/admin/admin.php:241
 #: _out/admin/admin.php:242
 #: _out/admin/admin.php:250
-#: _out/admin/views/go-pro.php:5
+#: _out/admin/views/go-pro.php:14
 msgid "Pro"
 msgstr ""
 
 #: admin/admin.php:251
-#: admin/views/licenses.php:149
+#: admin/views/licenses.php:162
 #: _out/admin/admin.php:251
-#: _out/admin/views/licenses.php:149
+#: _out/admin/views/licenses.php:162
 msgid "Go Pro"
 msgstr ""
 
@@ -291,10 +291,10 @@ msgstr ""
 
 #: admin/admin.php:282
 #: admin/admin.php:283
-#: admin/shortcode-builder/components/filters.php:3
+#: admin/shortcode-builder/components/filters.php:10
 #: _out/admin/admin.php:282
 #: _out/admin/admin.php:283
-#: _out/admin/shortcode-builder/components/filters.php:3
+#: _out/admin/shortcode-builder/components/filters.php:10
 msgid "Filters"
 msgstr ""
 
@@ -387,9 +387,9 @@ msgid "Error Writing File"
 msgstr ""
 
 #: admin/functions/repeater-templates.php:112
-#: admin/views/repeater-templates.php:380
+#: admin/views/repeater-templates.php:393
 #: _out/admin/functions/repeater-templates.php:112
-#: _out/admin/views/repeater-templates.php:380
+#: _out/admin/views/repeater-templates.php:393
 msgid "Something went wrong and the data could not be saved."
 msgstr ""
 
@@ -399,16 +399,16 @@ msgid "Something isn't right here..."
 msgstr ""
 
 #: admin/functions/settings.php:37
-#: admin/shortcode-builder/shortcode-builder.php:167
+#: admin/shortcode-builder/shortcode-builder.php:170
 #: _out/admin/functions/settings.php:37
-#: _out/admin/shortcode-builder/shortcode-builder.php:167
+#: _out/admin/shortcode-builder/shortcode-builder.php:170
 msgid "Container Type"
 msgstr ""
 
 #: admin/functions/settings.php:45
-#: admin/shortcode-builder/shortcode-builder.php:197
+#: admin/shortcode-builder/shortcode-builder.php:200
 #: _out/admin/functions/settings.php:45
-#: _out/admin/shortcode-builder/shortcode-builder.php:197
+#: _out/admin/shortcode-builder/shortcode-builder.php:200
 msgid "Container Classes"
 msgstr ""
 
@@ -418,9 +418,9 @@ msgid "Disable CSS"
 msgstr ""
 
 #: admin/functions/settings.php:61
-#: admin/shortcode-builder/shortcode-builder.php:125
+#: admin/shortcode-builder/shortcode-builder.php:128
 #: _out/admin/functions/settings.php:61
-#: _out/admin/shortcode-builder/shortcode-builder.php:125
+#: _out/admin/shortcode-builder/shortcode-builder.php:128
 msgid "Button/Loading Style"
 msgstr ""
 
@@ -517,23 +517,23 @@ msgid "Select an Ajax loading style - you can choose between a <strong>Button</s
 msgstr ""
 
 #: admin/functions/settings.php:426
-#: admin/shortcode-builder/shortcode-builder.php:131
+#: admin/shortcode-builder/shortcode-builder.php:134
 #: _out/admin/functions/settings.php:426
-#: _out/admin/shortcode-builder/shortcode-builder.php:131
+#: _out/admin/shortcode-builder/shortcode-builder.php:134
 msgid "Button Style (Dark)"
 msgstr ""
 
 #: admin/functions/settings.php:433
-#: admin/shortcode-builder/shortcode-builder.php:138
+#: admin/shortcode-builder/shortcode-builder.php:141
 #: _out/admin/functions/settings.php:433
-#: _out/admin/shortcode-builder/shortcode-builder.php:138
+#: _out/admin/shortcode-builder/shortcode-builder.php:141
 msgid "Button Style (Light)"
 msgstr ""
 
 #: admin/functions/settings.php:438
-#: admin/shortcode-builder/shortcode-builder.php:142
+#: admin/shortcode-builder/shortcode-builder.php:145
 #: _out/admin/functions/settings.php:438
-#: _out/admin/shortcode-builder/shortcode-builder.php:142
+#: _out/admin/shortcode-builder/shortcode-builder.php:145
 msgid "Infinite Scroll (No Button)"
 msgstr ""
 
@@ -543,13 +543,13 @@ msgid "Click to Preview"
 msgstr ""
 
 #: admin/functions/settings.php:456
-#: admin/shortcode-builder/shortcode-builder.php:156
-#: admin/shortcode-builder/shortcode-builder.php:372
-#: core/classes/class-alm-shortcode.php:213
+#: admin/shortcode-builder/shortcode-builder.php:159
+#: admin/shortcode-builder/shortcode-builder.php:375
+#: core/classes/class-alm-shortcode.php:214
 #: _out/admin/functions/settings.php:456
-#: _out/admin/shortcode-builder/shortcode-builder.php:156
-#: _out/admin/shortcode-builder/shortcode-builder.php:372
-#: _out/core/classes/class-alm-shortcode.php:213
+#: _out/admin/shortcode-builder/shortcode-builder.php:159
+#: _out/admin/shortcode-builder/shortcode-builder.php:375
+#: _out/core/classes/class-alm-shortcode.php:214
 msgid "Load More"
 msgstr ""
 
@@ -614,20 +614,20 @@ msgid "* Database Tables, Options and Repeater Templates"
 msgstr ""
 
 #: admin/includes/components/example-list.php:2
-#: admin/views/repeater-templates.php:125
-#: admin/views/repeater-templates.php:164
+#: admin/views/repeater-templates.php:134
+#: admin/views/repeater-templates.php:173
 #: _out/admin/includes/components/example-list.php:2
-#: _out/admin/views/repeater-templates.php:125
-#: _out/admin/views/repeater-templates.php:164
+#: _out/admin/views/repeater-templates.php:134
+#: _out/admin/views/repeater-templates.php:173
 msgid "Collapse All"
 msgstr ""
 
 #: admin/includes/components/example-list.php:2
-#: admin/views/repeater-templates.php:126
-#: admin/views/repeater-templates.php:165
+#: admin/views/repeater-templates.php:135
+#: admin/views/repeater-templates.php:174
 #: _out/admin/includes/components/example-list.php:2
-#: _out/admin/views/repeater-templates.php:126
-#: _out/admin/views/repeater-templates.php:165
+#: _out/admin/views/repeater-templates.php:135
+#: _out/admin/views/repeater-templates.php:174
 msgid "Expand All"
 msgstr ""
 
@@ -772,9 +772,9 @@ msgid "Ajax Load More Demo Site"
 msgstr ""
 
 #: admin/includes/cta/resources.php:10
-#: admin/views/help.php:31
+#: admin/views/help.php:45
 #: _out/admin/includes/cta/resources.php:10
-#: _out/admin/views/help.php:31
+#: _out/admin/views/help.php:45
 msgid "Implementation Guide"
 msgstr ""
 
@@ -897,12 +897,12 @@ msgstr ""
 #: admin/shortcode-builder/components/cache.php:14
 #: admin/shortcode-builder/components/comments.php:14
 #: admin/shortcode-builder/components/cta.php:15
-#: admin/shortcode-builder/components/filters.php:15
-#: admin/shortcode-builder/components/filters.php:75
-#: admin/shortcode-builder/components/filters.php:96
-#: admin/shortcode-builder/components/filters.php:117
-#: admin/shortcode-builder/components/filters.php:158
-#: admin/shortcode-builder/components/filters.php:180
+#: admin/shortcode-builder/components/filters.php:22
+#: admin/shortcode-builder/components/filters.php:82
+#: admin/shortcode-builder/components/filters.php:103
+#: admin/shortcode-builder/components/filters.php:124
+#: admin/shortcode-builder/components/filters.php:165
+#: admin/shortcode-builder/components/filters.php:186
 #: admin/shortcode-builder/components/layouts.php:17
 #: admin/shortcode-builder/components/nextpage.php:17
 #: admin/shortcode-builder/components/nextpage.php:119
@@ -920,25 +920,25 @@ msgstr ""
 #: admin/shortcode-builder/components/term-query.php:15
 #: admin/shortcode-builder/components/term-query.php:79
 #: admin/shortcode-builder/components/users.php:14
-#: admin/shortcode-builder/shortcode-builder.php:221
-#: admin/shortcode-builder/shortcode-builder.php:258
-#: admin/shortcode-builder/shortcode-builder.php:281
-#: admin/shortcode-builder/shortcode-builder.php:419
-#: admin/shortcode-builder/shortcode-builder.php:478
-#: admin/shortcode-builder/shortcode-builder.php:501
-#: admin/shortcode-builder/shortcode-builder.php:676
-#: admin/shortcode-builder/shortcode-builder.php:752
-#: admin/shortcode-builder/shortcode-builder.php:1417
+#: admin/shortcode-builder/shortcode-builder.php:224
+#: admin/shortcode-builder/shortcode-builder.php:261
+#: admin/shortcode-builder/shortcode-builder.php:284
+#: admin/shortcode-builder/shortcode-builder.php:422
+#: admin/shortcode-builder/shortcode-builder.php:481
+#: admin/shortcode-builder/shortcode-builder.php:504
+#: admin/shortcode-builder/shortcode-builder.php:679
+#: admin/shortcode-builder/shortcode-builder.php:755
+#: admin/shortcode-builder/shortcode-builder.php:1420
 #: _out/admin/shortcode-builder/components/acf.php:14
 #: _out/admin/shortcode-builder/components/cache.php:14
 #: _out/admin/shortcode-builder/components/comments.php:14
 #: _out/admin/shortcode-builder/components/cta.php:15
-#: _out/admin/shortcode-builder/components/filters.php:15
-#: _out/admin/shortcode-builder/components/filters.php:75
-#: _out/admin/shortcode-builder/components/filters.php:96
-#: _out/admin/shortcode-builder/components/filters.php:117
-#: _out/admin/shortcode-builder/components/filters.php:158
-#: _out/admin/shortcode-builder/components/filters.php:180
+#: _out/admin/shortcode-builder/components/filters.php:22
+#: _out/admin/shortcode-builder/components/filters.php:82
+#: _out/admin/shortcode-builder/components/filters.php:103
+#: _out/admin/shortcode-builder/components/filters.php:124
+#: _out/admin/shortcode-builder/components/filters.php:165
+#: _out/admin/shortcode-builder/components/filters.php:186
 #: _out/admin/shortcode-builder/components/layouts.php:17
 #: _out/admin/shortcode-builder/components/nextpage.php:17
 #: _out/admin/shortcode-builder/components/nextpage.php:119
@@ -956,15 +956,15 @@ msgstr ""
 #: _out/admin/shortcode-builder/components/term-query.php:15
 #: _out/admin/shortcode-builder/components/term-query.php:79
 #: _out/admin/shortcode-builder/components/users.php:14
-#: _out/admin/shortcode-builder/shortcode-builder.php:221
-#: _out/admin/shortcode-builder/shortcode-builder.php:258
-#: _out/admin/shortcode-builder/shortcode-builder.php:281
-#: _out/admin/shortcode-builder/shortcode-builder.php:419
-#: _out/admin/shortcode-builder/shortcode-builder.php:478
-#: _out/admin/shortcode-builder/shortcode-builder.php:501
-#: _out/admin/shortcode-builder/shortcode-builder.php:676
-#: _out/admin/shortcode-builder/shortcode-builder.php:752
-#: _out/admin/shortcode-builder/shortcode-builder.php:1417
+#: _out/admin/shortcode-builder/shortcode-builder.php:224
+#: _out/admin/shortcode-builder/shortcode-builder.php:261
+#: _out/admin/shortcode-builder/shortcode-builder.php:284
+#: _out/admin/shortcode-builder/shortcode-builder.php:422
+#: _out/admin/shortcode-builder/shortcode-builder.php:481
+#: _out/admin/shortcode-builder/shortcode-builder.php:504
+#: _out/admin/shortcode-builder/shortcode-builder.php:679
+#: _out/admin/shortcode-builder/shortcode-builder.php:755
+#: _out/admin/shortcode-builder/shortcode-builder.php:1420
 msgid "True"
 msgstr ""
 
@@ -972,12 +972,12 @@ msgstr ""
 #: admin/shortcode-builder/components/cache.php:18
 #: admin/shortcode-builder/components/comments.php:18
 #: admin/shortcode-builder/components/cta.php:19
-#: admin/shortcode-builder/components/filters.php:19
-#: admin/shortcode-builder/components/filters.php:79
-#: admin/shortcode-builder/components/filters.php:100
-#: admin/shortcode-builder/components/filters.php:121
-#: admin/shortcode-builder/components/filters.php:162
-#: admin/shortcode-builder/components/filters.php:184
+#: admin/shortcode-builder/components/filters.php:26
+#: admin/shortcode-builder/components/filters.php:86
+#: admin/shortcode-builder/components/filters.php:107
+#: admin/shortcode-builder/components/filters.php:128
+#: admin/shortcode-builder/components/filters.php:169
+#: admin/shortcode-builder/components/filters.php:190
 #: admin/shortcode-builder/components/layouts.php:21
 #: admin/shortcode-builder/components/nextpage.php:21
 #: admin/shortcode-builder/components/nextpage.php:120
@@ -995,25 +995,25 @@ msgstr ""
 #: admin/shortcode-builder/components/term-query.php:19
 #: admin/shortcode-builder/components/term-query.php:80
 #: admin/shortcode-builder/components/users.php:18
-#: admin/shortcode-builder/shortcode-builder.php:225
-#: admin/shortcode-builder/shortcode-builder.php:262
-#: admin/shortcode-builder/shortcode-builder.php:285
-#: admin/shortcode-builder/shortcode-builder.php:423
-#: admin/shortcode-builder/shortcode-builder.php:482
-#: admin/shortcode-builder/shortcode-builder.php:505
-#: admin/shortcode-builder/shortcode-builder.php:680
-#: admin/shortcode-builder/shortcode-builder.php:756
-#: admin/shortcode-builder/shortcode-builder.php:1421
+#: admin/shortcode-builder/shortcode-builder.php:228
+#: admin/shortcode-builder/shortcode-builder.php:265
+#: admin/shortcode-builder/shortcode-builder.php:288
+#: admin/shortcode-builder/shortcode-builder.php:426
+#: admin/shortcode-builder/shortcode-builder.php:485
+#: admin/shortcode-builder/shortcode-builder.php:508
+#: admin/shortcode-builder/shortcode-builder.php:683
+#: admin/shortcode-builder/shortcode-builder.php:759
+#: admin/shortcode-builder/shortcode-builder.php:1424
 #: _out/admin/shortcode-builder/components/acf.php:18
 #: _out/admin/shortcode-builder/components/cache.php:18
 #: _out/admin/shortcode-builder/components/comments.php:18
 #: _out/admin/shortcode-builder/components/cta.php:19
-#: _out/admin/shortcode-builder/components/filters.php:19
-#: _out/admin/shortcode-builder/components/filters.php:79
-#: _out/admin/shortcode-builder/components/filters.php:100
-#: _out/admin/shortcode-builder/components/filters.php:121
-#: _out/admin/shortcode-builder/components/filters.php:162
-#: _out/admin/shortcode-builder/components/filters.php:184
+#: _out/admin/shortcode-builder/components/filters.php:26
+#: _out/admin/shortcode-builder/components/filters.php:86
+#: _out/admin/shortcode-builder/components/filters.php:107
+#: _out/admin/shortcode-builder/components/filters.php:128
+#: _out/admin/shortcode-builder/components/filters.php:169
+#: _out/admin/shortcode-builder/components/filters.php:190
 #: _out/admin/shortcode-builder/components/layouts.php:21
 #: _out/admin/shortcode-builder/components/nextpage.php:21
 #: _out/admin/shortcode-builder/components/nextpage.php:120
@@ -1031,15 +1031,15 @@ msgstr ""
 #: _out/admin/shortcode-builder/components/term-query.php:19
 #: _out/admin/shortcode-builder/components/term-query.php:80
 #: _out/admin/shortcode-builder/components/users.php:18
-#: _out/admin/shortcode-builder/shortcode-builder.php:225
-#: _out/admin/shortcode-builder/shortcode-builder.php:262
-#: _out/admin/shortcode-builder/shortcode-builder.php:285
-#: _out/admin/shortcode-builder/shortcode-builder.php:423
-#: _out/admin/shortcode-builder/shortcode-builder.php:482
-#: _out/admin/shortcode-builder/shortcode-builder.php:505
-#: _out/admin/shortcode-builder/shortcode-builder.php:680
-#: _out/admin/shortcode-builder/shortcode-builder.php:756
-#: _out/admin/shortcode-builder/shortcode-builder.php:1421
+#: _out/admin/shortcode-builder/shortcode-builder.php:228
+#: _out/admin/shortcode-builder/shortcode-builder.php:265
+#: _out/admin/shortcode-builder/shortcode-builder.php:288
+#: _out/admin/shortcode-builder/shortcode-builder.php:426
+#: _out/admin/shortcode-builder/shortcode-builder.php:485
+#: _out/admin/shortcode-builder/shortcode-builder.php:508
+#: _out/admin/shortcode-builder/shortcode-builder.php:683
+#: _out/admin/shortcode-builder/shortcode-builder.php:759
+#: _out/admin/shortcode-builder/shortcode-builder.php:1424
 msgid "False"
 msgstr ""
 
@@ -1250,11 +1250,11 @@ msgid "<strong>Note</strong>: <span>None</span> will use the default WordPress c
 msgstr ""
 
 #: admin/shortcode-builder/components/comments.php:105
-#: admin/shortcode-builder/shortcode-builder.php:571
-#: admin/shortcode-builder/shortcode-builder.php:657
+#: admin/shortcode-builder/shortcode-builder.php:574
+#: admin/shortcode-builder/shortcode-builder.php:660
 #: _out/admin/shortcode-builder/components/comments.php:105
-#: _out/admin/shortcode-builder/shortcode-builder.php:571
-#: _out/admin/shortcode-builder/shortcode-builder.php:657
+#: _out/admin/shortcode-builder/shortcode-builder.php:574
+#: _out/admin/shortcode-builder/shortcode-builder.php:660
 msgid "None"
 msgstr ""
 
@@ -1294,14 +1294,14 @@ msgstr ""
 #: admin/shortcode-builder/components/nextpage.php:135
 #: admin/shortcode-builder/components/single-post.php:63
 #: admin/shortcode-builder/components/single-post.php:326
-#: admin/shortcode-builder/shortcode-builder.php:689
-#: admin/shortcode-builder/shortcode-builder.php:1410
+#: admin/shortcode-builder/shortcode-builder.php:692
+#: admin/shortcode-builder/shortcode-builder.php:1413
 #: _out/admin/shortcode-builder/components/comments.php:135
 #: _out/admin/shortcode-builder/components/nextpage.php:135
 #: _out/admin/shortcode-builder/components/single-post.php:63
 #: _out/admin/shortcode-builder/components/single-post.php:326
-#: _out/admin/shortcode-builder/shortcode-builder.php:689
-#: _out/admin/shortcode-builder/shortcode-builder.php:1410
+#: _out/admin/shortcode-builder/shortcode-builder.php:692
+#: _out/admin/shortcode-builder/shortcode-builder.php:1413
 msgid "View Docs"
 msgstr ""
 
@@ -1370,133 +1370,133 @@ msgstr ""
 msgid "For example, if you set <strong>posts_per_page=\"5\"</strong> in your shortcode, 6 items will be displayed."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:8
-#: _out/admin/shortcode-builder/components/filters.php:8
+#: admin/shortcode-builder/components/filters.php:15
+#: _out/admin/shortcode-builder/components/filters.php:15
 msgid "Enable filters with this Ajax Load More instance."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:30
+#: admin/shortcode-builder/components/filters.php:37
 #: admin/shortcode-builder/components/single-post.php:47
-#: _out/admin/shortcode-builder/components/filters.php:30
+#: _out/admin/shortcode-builder/components/filters.php:37
 #: _out/admin/shortcode-builder/components/single-post.php:47
 msgid "Target"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:30
-#: _out/admin/shortcode-builder/components/filters.php:30
+#: admin/shortcode-builder/components/filters.php:37
+#: _out/admin/shortcode-builder/components/filters.php:37
 msgid "A target ID is not required but it is highly recommended to avoid issues with querystring parsing on page load."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:31
-#: _out/admin/shortcode-builder/components/filters.php:31
+#: admin/shortcode-builder/components/filters.php:38
+#: _out/admin/shortcode-builder/components/filters.php:38
 msgid "Connect Ajax Load More to a specific <a href=\"admin.php?page=ajax-load-more-filters\">filter instance</a> by selecting the filter ID."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:51
-#: _out/admin/shortcode-builder/components/filters.php:51
+#: admin/shortcode-builder/components/filters.php:57
+#: _out/admin/shortcode-builder/components/filters.php:57
 msgid "-- Select Filter --"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:55
-#: _out/admin/shortcode-builder/components/filters.php:55
+#: admin/shortcode-builder/components/filters.php:62
+#: _out/admin/shortcode-builder/components/filters.php:62
 msgid "You don't have any filters! The first step is to create one"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:67
-#: _out/admin/shortcode-builder/components/filters.php:67
+#: admin/shortcode-builder/components/filters.php:74
+#: _out/admin/shortcode-builder/components/filters.php:74
 msgid "URLs"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:67
-#: _out/admin/shortcode-builder/components/filters.php:67
+#: admin/shortcode-builder/components/filters.php:74
+#: _out/admin/shortcode-builder/components/filters.php:74
 msgid "Querystring URLs allow  users to share deep links to filtered content."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:68
-#: _out/admin/shortcode-builder/components/filters.php:68
+#: admin/shortcode-builder/components/filters.php:75
+#: _out/admin/shortcode-builder/components/filters.php:75
 msgid "Update the browser querystring with active filters values."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:88
-#: _out/admin/shortcode-builder/components/filters.php:88
+#: admin/shortcode-builder/components/filters.php:95
+#: _out/admin/shortcode-builder/components/filters.php:95
 msgid "Paging Parameters"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:88
-#: _out/admin/shortcode-builder/components/filters.php:88
+#: admin/shortcode-builder/components/filters.php:95
+#: _out/admin/shortcode-builder/components/filters.php:95
 msgid "Adding paging parameters will allow for deep linking to a paged filter."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:89
-#: _out/admin/shortcode-builder/components/filters.php:89
+#: admin/shortcode-builder/components/filters.php:96
+#: _out/admin/shortcode-builder/components/filters.php:96
 msgid "Add <span>?pg={x}</span> to the browser querystring as users load additional pages."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:109
+#: admin/shortcode-builder/components/filters.php:116
 #: admin/shortcode-builder/components/paging.php:56
-#: _out/admin/shortcode-builder/components/filters.php:109
+#: _out/admin/shortcode-builder/components/filters.php:116
 #: _out/admin/shortcode-builder/components/paging.php:56
 msgid "Scroll"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:109
-#: _out/admin/shortcode-builder/components/filters.php:109
+#: admin/shortcode-builder/components/filters.php:116
+#: _out/admin/shortcode-builder/components/filters.php:116
 msgid "When a user filters a list they will be auto scrolled back to the top."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:110
-#: _out/admin/shortcode-builder/components/filters.php:110
+#: admin/shortcode-builder/components/filters.php:117
+#: _out/admin/shortcode-builder/components/filters.php:117
 msgid "Automatically scroll users to the top of list after a filter update."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:131
+#: admin/shortcode-builder/components/filters.php:138
 #: admin/shortcode-builder/components/nextpage.php:125
 #: admin/shortcode-builder/components/paging.php:70
-#: _out/admin/shortcode-builder/components/filters.php:131
+#: _out/admin/shortcode-builder/components/filters.php:138
 #: _out/admin/shortcode-builder/components/nextpage.php:125
 #: _out/admin/shortcode-builder/components/paging.php:70
 msgid "Scroll Top"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:131
-#: _out/admin/shortcode-builder/components/filters.php:131
+#: admin/shortcode-builder/components/filters.php:138
+#: _out/admin/shortcode-builder/components/filters.php:138
 msgid "The Scroll Top value is the pixel position the window will be scrolled to."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:132
-#: _out/admin/shortcode-builder/components/filters.php:132
+#: admin/shortcode-builder/components/filters.php:139
+#: _out/admin/shortcode-builder/components/filters.php:139
 msgid "The offset top position of the window used with `Paging Parameters` and `Scroll`."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:137
-#: _out/admin/shortcode-builder/components/filters.php:137
+#: admin/shortcode-builder/components/filters.php:144
+#: _out/admin/shortcode-builder/components/filters.php:144
 msgid "Scroll Top Value"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:150
-#: _out/admin/shortcode-builder/components/filters.php:150
+#: admin/shortcode-builder/components/filters.php:157
+#: _out/admin/shortcode-builder/components/filters.php:157
 msgid "Analytics"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:150
-#: _out/admin/shortcode-builder/components/filters.php:150
+#: admin/shortcode-builder/components/filters.php:157
+#: _out/admin/shortcode-builder/components/filters.php:157
 msgid "Each time the filter is updated a pageview will be sent to Google Analytics."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:151
-#: _out/admin/shortcode-builder/components/filters.php:151
+#: admin/shortcode-builder/components/filters.php:158
+#: _out/admin/shortcode-builder/components/filters.php:158
 msgid "Send pageviews to Google Analytics."
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:172
+#: admin/shortcode-builder/components/filters.php:178
 #: admin/shortcode-builder/components/rest-api.php:97
-#: _out/admin/shortcode-builder/components/filters.php:172
+#: _out/admin/shortcode-builder/components/filters.php:178
 #: _out/admin/shortcode-builder/components/rest-api.php:97
 msgid "Debug Mode"
 msgstr ""
 
-#: admin/shortcode-builder/components/filters.php:173
-#: _out/admin/shortcode-builder/components/filters.php:173
+#: admin/shortcode-builder/components/filters.php:179
+#: _out/admin/shortcode-builder/components/filters.php:179
 msgid "Enable debugging of the Ajax Load More filter object in the browser console."
 msgstr ""
 
@@ -1659,10 +1659,10 @@ msgstr ""
 
 #: admin/shortcode-builder/components/nextpage.php:117
 #: admin/shortcode-builder/components/paging.php:62
-#: admin/shortcode-builder/shortcode-builder.php:411
+#: admin/shortcode-builder/shortcode-builder.php:414
 #: _out/admin/shortcode-builder/components/nextpage.php:117
 #: _out/admin/shortcode-builder/components/paging.php:62
-#: _out/admin/shortcode-builder/shortcode-builder.php:411
+#: _out/admin/shortcode-builder/shortcode-builder.php:414
 msgid "Enable Scrolling"
 msgstr ""
 
@@ -1861,29 +1861,29 @@ msgstr ""
 #: admin/shortcode-builder/components/rest-api.php:86
 #: admin/shortcode-builder/components/single-post.php:155
 #: admin/shortcode-builder/components/single-post.php:204
-#: admin/shortcode-builder/shortcode-builder.php:237
-#: admin/shortcode-builder/shortcode-builder.php:251
-#: admin/shortcode-builder/shortcode-builder.php:274
-#: admin/shortcode-builder/shortcode-builder.php:745
-#: admin/shortcode-builder/shortcode-builder.php:942
-#: admin/shortcode-builder/shortcode-builder.php:1036
-#: admin/shortcode-builder/shortcode-builder.php:1177
-#: admin/shortcode-builder/shortcode-builder.php:1218
-#: admin/shortcode-builder/shortcode-builder.php:1247
-#: admin/shortcode-builder/shortcode-builder.php:1278
+#: admin/shortcode-builder/shortcode-builder.php:240
+#: admin/shortcode-builder/shortcode-builder.php:254
+#: admin/shortcode-builder/shortcode-builder.php:277
+#: admin/shortcode-builder/shortcode-builder.php:748
+#: admin/shortcode-builder/shortcode-builder.php:945
+#: admin/shortcode-builder/shortcode-builder.php:1039
+#: admin/shortcode-builder/shortcode-builder.php:1180
+#: admin/shortcode-builder/shortcode-builder.php:1221
+#: admin/shortcode-builder/shortcode-builder.php:1250
+#: admin/shortcode-builder/shortcode-builder.php:1281
 #: _out/admin/shortcode-builder/components/rest-api.php:86
 #: _out/admin/shortcode-builder/components/single-post.php:155
 #: _out/admin/shortcode-builder/components/single-post.php:204
-#: _out/admin/shortcode-builder/shortcode-builder.php:237
-#: _out/admin/shortcode-builder/shortcode-builder.php:251
-#: _out/admin/shortcode-builder/shortcode-builder.php:274
-#: _out/admin/shortcode-builder/shortcode-builder.php:745
-#: _out/admin/shortcode-builder/shortcode-builder.php:942
-#: _out/admin/shortcode-builder/shortcode-builder.php:1036
-#: _out/admin/shortcode-builder/shortcode-builder.php:1177
-#: _out/admin/shortcode-builder/shortcode-builder.php:1218
-#: _out/admin/shortcode-builder/shortcode-builder.php:1247
-#: _out/admin/shortcode-builder/shortcode-builder.php:1278
+#: _out/admin/shortcode-builder/shortcode-builder.php:240
+#: _out/admin/shortcode-builder/shortcode-builder.php:254
+#: _out/admin/shortcode-builder/shortcode-builder.php:277
+#: _out/admin/shortcode-builder/shortcode-builder.php:748
+#: _out/admin/shortcode-builder/shortcode-builder.php:945
+#: _out/admin/shortcode-builder/shortcode-builder.php:1039
+#: _out/admin/shortcode-builder/shortcode-builder.php:1180
+#: _out/admin/shortcode-builder/shortcode-builder.php:1221
+#: _out/admin/shortcode-builder/shortcode-builder.php:1250
+#: _out/admin/shortcode-builder/shortcode-builder.php:1281
 msgid "View Example"
 msgstr ""
 
@@ -2001,10 +2001,10 @@ msgstr ""
 
 #: admin/shortcode-builder/components/single-post.php:110
 #: admin/shortcode-builder/components/term-query.php:39
-#: admin/shortcode-builder/shortcode-builder.php:1119
+#: admin/shortcode-builder/shortcode-builder.php:1122
 #: _out/admin/shortcode-builder/components/single-post.php:110
 #: _out/admin/shortcode-builder/components/term-query.php:39
-#: _out/admin/shortcode-builder/shortcode-builder.php:1119
+#: _out/admin/shortcode-builder/shortcode-builder.php:1122
 msgid "Taxonomy"
 msgstr ""
 
@@ -2019,31 +2019,31 @@ msgid "Query previous posts from the same taxonomy term(s)."
 msgstr ""
 
 #: admin/shortcode-builder/components/single-post.php:124
-#: admin/shortcode-builder/includes/tax-query-options.php:5
-#: admin/shortcode-builder/includes/tax-query-options.php:62
-#: admin/shortcode-builder/includes/tax-query-options.php:105
+#: admin/shortcode-builder/includes/tax-query-options.php:13
+#: admin/shortcode-builder/includes/tax-query-options.php:58
+#: admin/shortcode-builder/includes/tax-query-options.php:101
 #: _out/admin/shortcode-builder/components/single-post.php:124
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:5
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:62
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:105
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:13
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:58
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:101
 msgid "Select Taxonomy"
 msgstr ""
 
 #: admin/shortcode-builder/components/single-post.php:125
 #: admin/shortcode-builder/components/term-query.php:45
-#: admin/shortcode-builder/shortcode-builder.php:935
+#: admin/shortcode-builder/shortcode-builder.php:938
 #: _out/admin/shortcode-builder/components/single-post.php:125
 #: _out/admin/shortcode-builder/components/term-query.php:45
-#: _out/admin/shortcode-builder/shortcode-builder.php:935
+#: _out/admin/shortcode-builder/shortcode-builder.php:938
 msgid "Category"
 msgstr ""
 
 #: admin/shortcode-builder/components/single-post.php:126
 #: admin/shortcode-builder/components/term-query.php:46
-#: admin/shortcode-builder/shortcode-builder.php:1028
+#: admin/shortcode-builder/shortcode-builder.php:1031
 #: _out/admin/shortcode-builder/components/single-post.php:126
 #: _out/admin/shortcode-builder/components/term-query.php:46
-#: _out/admin/shortcode-builder/shortcode-builder.php:1028
+#: _out/admin/shortcode-builder/shortcode-builder.php:1031
 msgid "Tag"
 msgstr ""
 
@@ -2140,9 +2140,9 @@ msgid "Enter the hex color values of the reading progress bar"
 msgstr ""
 
 #: admin/shortcode-builder/components/single-post.php:265
-#: admin/shortcode-builder/shortcode-builder.php:771
+#: admin/shortcode-builder/shortcode-builder.php:774
 #: _out/admin/shortcode-builder/components/single-post.php:265
-#: _out/admin/shortcode-builder/shortcode-builder.php:771
+#: _out/admin/shortcode-builder/shortcode-builder.php:774
 msgid "Default:"
 msgstr ""
 
@@ -2247,13 +2247,13 @@ msgid "All Roles"
 msgstr ""
 
 #: admin/shortcode-builder/components/users.php:56
-#: admin/shortcode-builder/shortcode-builder.php:939
-#: admin/shortcode-builder/shortcode-builder.php:1032
-#: admin/shortcode-builder/shortcode-builder.php:1265
+#: admin/shortcode-builder/shortcode-builder.php:942
+#: admin/shortcode-builder/shortcode-builder.php:1035
+#: admin/shortcode-builder/shortcode-builder.php:1268
 #: _out/admin/shortcode-builder/components/users.php:56
-#: _out/admin/shortcode-builder/shortcode-builder.php:939
-#: _out/admin/shortcode-builder/shortcode-builder.php:1032
-#: _out/admin/shortcode-builder/shortcode-builder.php:1265
+#: _out/admin/shortcode-builder/shortcode-builder.php:942
+#: _out/admin/shortcode-builder/shortcode-builder.php:1035
+#: _out/admin/shortcode-builder/shortcode-builder.php:1268
 msgid "Include"
 msgstr ""
 
@@ -2263,13 +2263,13 @@ msgid "A comma separated list of users to be included by ID"
 msgstr ""
 
 #: admin/shortcode-builder/components/users.php:70
-#: admin/shortcode-builder/shortcode-builder.php:986
-#: admin/shortcode-builder/shortcode-builder.php:1081
-#: admin/shortcode-builder/shortcode-builder.php:1276
+#: admin/shortcode-builder/shortcode-builder.php:989
+#: admin/shortcode-builder/shortcode-builder.php:1084
+#: admin/shortcode-builder/shortcode-builder.php:1279
 #: _out/admin/shortcode-builder/components/users.php:70
-#: _out/admin/shortcode-builder/shortcode-builder.php:986
-#: _out/admin/shortcode-builder/shortcode-builder.php:1081
-#: _out/admin/shortcode-builder/shortcode-builder.php:1276
+#: _out/admin/shortcode-builder/shortcode-builder.php:989
+#: _out/admin/shortcode-builder/shortcode-builder.php:1084
+#: _out/admin/shortcode-builder/shortcode-builder.php:1279
 msgid "Exclude"
 msgstr ""
 
@@ -2299,16 +2299,16 @@ msgid "Sort users by Order and Orderby parameters"
 msgstr ""
 
 #: admin/shortcode-builder/components/users.php:102
-#: admin/shortcode-builder/shortcode-builder.php:1321
+#: admin/shortcode-builder/shortcode-builder.php:1324
 #: _out/admin/shortcode-builder/components/users.php:102
-#: _out/admin/shortcode-builder/shortcode-builder.php:1321
+#: _out/admin/shortcode-builder/shortcode-builder.php:1324
 msgid "Order"
 msgstr ""
 
 #: admin/shortcode-builder/components/users.php:109
-#: admin/shortcode-builder/shortcode-builder.php:1328
+#: admin/shortcode-builder/shortcode-builder.php:1331
 #: _out/admin/shortcode-builder/components/users.php:109
-#: _out/admin/shortcode-builder/shortcode-builder.php:1328
+#: _out/admin/shortcode-builder/shortcode-builder.php:1331
 msgid "Order By"
 msgstr ""
 
@@ -2347,42 +2347,42 @@ msgstr ""
 msgid "Type:"
 msgstr ""
 
-#: admin/shortcode-builder/includes/tax-query-options.php:3
-#: admin/shortcode-builder/includes/tax-query-options.php:59
-#: admin/shortcode-builder/includes/tax-query-options.php:102
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:3
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:59
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:102
+#: admin/shortcode-builder/includes/tax-query-options.php:11
+#: admin/shortcode-builder/includes/tax-query-options.php:55
+#: admin/shortcode-builder/includes/tax-query-options.php:98
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:11
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:55
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:98
 msgid "Taxonomy:"
 msgstr ""
 
-#: admin/shortcode-builder/includes/tax-query-options.php:12
-#: admin/shortcode-builder/includes/tax-query-options.php:69
-#: admin/shortcode-builder/includes/tax-query-options.php:112
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:12
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:69
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:112
+#: admin/shortcode-builder/includes/tax-query-options.php:20
+#: admin/shortcode-builder/includes/tax-query-options.php:65
+#: admin/shortcode-builder/includes/tax-query-options.php:108
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:20
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:65
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:108
 msgid "Taxonomy Terms:"
 msgstr ""
 
-#: admin/shortcode-builder/includes/tax-query-options.php:17
-#: admin/shortcode-builder/includes/tax-query-options.php:74
-#: admin/shortcode-builder/includes/tax-query-options.php:117
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:17
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:74
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:117
+#: admin/shortcode-builder/includes/tax-query-options.php:25
+#: admin/shortcode-builder/includes/tax-query-options.php:70
+#: admin/shortcode-builder/includes/tax-query-options.php:113
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:25
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:70
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:113
 msgid "Taxonomy Operator:"
 msgstr ""
 
-#: admin/shortcode-builder/includes/tax-query-options.php:48
-#: admin/shortcode-builder/shortcode-builder.php:1153
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:48
-#: _out/admin/shortcode-builder/shortcode-builder.php:1153
+#: admin/shortcode-builder/includes/tax-query-options.php:44
+#: admin/shortcode-builder/shortcode-builder.php:1156
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:44
+#: _out/admin/shortcode-builder/shortcode-builder.php:1156
 msgid "Relation:"
 msgstr ""
 
-#: admin/shortcode-builder/includes/tax-query-options.php:48
-#: _out/admin/shortcode-builder/includes/tax-query-options.php:48
+#: admin/shortcode-builder/includes/tax-query-options.php:44
+#: _out/admin/shortcode-builder/includes/tax-query-options.php:44
 msgid "The logical relationship between each taxonomy when there is more than one."
 msgstr ""
 
@@ -2394,16 +2394,16 @@ msgid "Display Settings"
 msgstr ""
 
 #: admin/shortcode-builder/shortcode-builder.php:24
-#: admin/shortcode-builder/shortcode-builder.php:799
+#: admin/shortcode-builder/shortcode-builder.php:802
 #: _out/admin/shortcode-builder/shortcode-builder.php:24
-#: _out/admin/shortcode-builder/shortcode-builder.php:799
+#: _out/admin/shortcode-builder/shortcode-builder.php:802
 msgid "Query Parameters"
 msgstr ""
 
 #: admin/shortcode-builder/shortcode-builder.php:25
-#: admin/shortcode-builder/shortcode-builder.php:1395
+#: admin/shortcode-builder/shortcode-builder.php:1398
 #: _out/admin/shortcode-builder/shortcode-builder.php:25
-#: _out/admin/shortcode-builder/shortcode-builder.php:1395
+#: _out/admin/shortcode-builder/shortcode-builder.php:1398
 msgid "Integrations"
 msgstr ""
 
@@ -2437,1169 +2437,1169 @@ msgstr ""
 msgid "Adding a unique ID will allow you target this specific Ajax Load More instance with the alm_query_args_id() filter"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:106
-#: _out/admin/shortcode-builder/shortcode-builder.php:106
+#: admin/shortcode-builder/shortcode-builder.php:107
+#: _out/admin/shortcode-builder/shortcode-builder.php:107
 msgid "Set a unique ID for this Ajax Load More instance."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:107
-#: admin/views/repeater-templates.php:142
-#: admin/views/repeater-templates.php:493
-#: _out/admin/shortcode-builder/shortcode-builder.php:107
-#: _out/admin/views/repeater-templates.php:142
-#: _out/admin/views/repeater-templates.php:493
+#: admin/shortcode-builder/shortcode-builder.php:110
+#: admin/views/repeater-templates.php:151
+#: admin/views/repeater-templates.php:506
+#: _out/admin/shortcode-builder/shortcode-builder.php:110
+#: _out/admin/views/repeater-templates.php:151
+#: _out/admin/views/repeater-templates.php:506
 msgid "Learn More"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:113
-#: _out/admin/shortcode-builder/shortcode-builder.php:113
-msgid "Generate Unique ID"
+#: admin/shortcode-builder/shortcode-builder.php:116
+#: _out/admin/shortcode-builder/shortcode-builder.php:116
+msgid "Generate ID"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:125
-#: _out/admin/shortcode-builder/shortcode-builder.php:125
+#: admin/shortcode-builder/shortcode-builder.php:128
+#: _out/admin/shortcode-builder/shortcode-builder.php:128
 msgid "You can define a global button/loading style on the Ajax Load More settings screen"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:126
-#: _out/admin/shortcode-builder/shortcode-builder.php:126
+#: admin/shortcode-builder/shortcode-builder.php:129
+#: _out/admin/shortcode-builder/shortcode-builder.php:129
 msgid "Select an Ajax loading style - you can choose between a Button or Infinite Scroll."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:154
-#: _out/admin/shortcode-builder/shortcode-builder.php:154
+#: admin/shortcode-builder/shortcode-builder.php:157
+#: _out/admin/shortcode-builder/shortcode-builder.php:157
 msgid "CLICK TO PREVIEW"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:167
-#: _out/admin/shortcode-builder/shortcode-builder.php:167
+#: admin/shortcode-builder/shortcode-builder.php:170
+#: _out/admin/shortcode-builder/shortcode-builder.php:170
 msgid "You can define a global container type on the Ajax Load More settings screen"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:168
-#: _out/admin/shortcode-builder/shortcode-builder.php:168
+#: admin/shortcode-builder/shortcode-builder.php:171
+#: _out/admin/shortcode-builder/shortcode-builder.php:171
 msgid "Override the global Container Type set in <a href=\"admin.php?page=ajax-load-more\">ALM Settings</a>."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:197
-#: _out/admin/shortcode-builder/shortcode-builder.php:197
+#: admin/shortcode-builder/shortcode-builder.php:200
+#: _out/admin/shortcode-builder/shortcode-builder.php:200
 msgid "You can define global container classes on the Ajax Load More settings screen"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:199
-#: _out/admin/shortcode-builder/shortcode-builder.php:199
+#: admin/shortcode-builder/shortcode-builder.php:202
+#: _out/admin/shortcode-builder/shortcode-builder.php:202
 msgid "Add custom CSS classes to the <span>.alm-listing</span> container."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:213
-#: _out/admin/shortcode-builder/shortcode-builder.php:213
+#: admin/shortcode-builder/shortcode-builder.php:216
+#: _out/admin/shortcode-builder/shortcode-builder.php:216
 msgid "Pause"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:214
-#: _out/admin/shortcode-builder/shortcode-builder.php:214
+#: admin/shortcode-builder/shortcode-builder.php:217
+#: _out/admin/shortcode-builder/shortcode-builder.php:217
 msgid "Do not load Ajax content until the user clicks or interacts with the <em>Load More</em> button."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:235
-#: _out/admin/shortcode-builder/shortcode-builder.php:235
+#: admin/shortcode-builder/shortcode-builder.php:238
+#: _out/admin/shortcode-builder/shortcode-builder.php:238
 msgid "Destroy After"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:236
-#: _out/admin/shortcode-builder/shortcode-builder.php:236
+#: admin/shortcode-builder/shortcode-builder.php:239
+#: _out/admin/shortcode-builder/shortcode-builder.php:239
 msgid "Remove Ajax Load More functionality after {<em>n</em>} number of pages have been loaded."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:249
-#: _out/admin/shortcode-builder/shortcode-builder.php:249
+#: admin/shortcode-builder/shortcode-builder.php:252
+#: _out/admin/shortcode-builder/shortcode-builder.php:252
 msgid "Images Loaded"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:249
-#: _out/admin/shortcode-builder/shortcode-builder.php:249
+#: admin/shortcode-builder/shortcode-builder.php:252
+#: _out/admin/shortcode-builder/shortcode-builder.php:252
 msgid "Background images are not supported."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:250
-#: _out/admin/shortcode-builder/shortcode-builder.php:250
+#: admin/shortcode-builder/shortcode-builder.php:253
+#: _out/admin/shortcode-builder/shortcode-builder.php:253
 msgid "Wait for all images to load before displaying ajax loaded content."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:272
-#: _out/admin/shortcode-builder/shortcode-builder.php:272
+#: admin/shortcode-builder/shortcode-builder.php:275
+#: _out/admin/shortcode-builder/shortcode-builder.php:275
 msgid "Loading Placeholder"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:272
-#: _out/admin/shortcode-builder/shortcode-builder.php:272
+#: admin/shortcode-builder/shortcode-builder.php:275
+#: _out/admin/shortcode-builder/shortcode-builder.php:275
 msgid "A loading placeholder can help the understand content is about to rendered."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:273
-#: _out/admin/shortcode-builder/shortcode-builder.php:273
+#: admin/shortcode-builder/shortcode-builder.php:276
+#: _out/admin/shortcode-builder/shortcode-builder.php:276
 msgid "Display a placeholder image while Ajax content is being loaded."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:291
-#: _out/admin/shortcode-builder/shortcode-builder.php:291
+#: admin/shortcode-builder/shortcode-builder.php:294
+#: _out/admin/shortcode-builder/shortcode-builder.php:294
 msgid "URL:"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:303
-#: _out/admin/shortcode-builder/shortcode-builder.php:303
+#: admin/shortcode-builder/shortcode-builder.php:306
+#: _out/admin/shortcode-builder/shortcode-builder.php:306
 msgid "No Results Text"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:303
-#: _out/admin/shortcode-builder/shortcode-builder.php:303
+#: admin/shortcode-builder/shortcode-builder.php:306
+#: _out/admin/shortcode-builder/shortcode-builder.php:306
 msgid "HTML is allowed, however when adding quote marks in classnames or IDs you must single quotes as shown in the example."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:304
-#: _out/admin/shortcode-builder/shortcode-builder.php:304
+#: admin/shortcode-builder/shortcode-builder.php:307
+#: _out/admin/shortcode-builder/shortcode-builder.php:307
 msgid "Add text/html to be displayed when no results are returned in the Ajax query."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:304
-#: _out/admin/shortcode-builder/shortcode-builder.php:304
+#: admin/shortcode-builder/shortcode-builder.php:307
+#: _out/admin/shortcode-builder/shortcode-builder.php:307
 msgid "e.g. &lt;div class='no-results'>Sorry, nothing found in this query&lt;/div>"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:321
-#: _out/admin/shortcode-builder/shortcode-builder.php:321
+#: admin/shortcode-builder/shortcode-builder.php:324
+#: _out/admin/shortcode-builder/shortcode-builder.php:324
 msgid "Template Selection"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:326
-#: _out/admin/shortcode-builder/shortcode-builder.php:326
+#: admin/shortcode-builder/shortcode-builder.php:329
+#: _out/admin/shortcode-builder/shortcode-builder.php:329
 msgid "Repeater Template"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:328
-#: _out/admin/shortcode-builder/shortcode-builder.php:328
+#: admin/shortcode-builder/shortcode-builder.php:331
+#: _out/admin/shortcode-builder/shortcode-builder.php:331
 msgid "Select which <a href=\"admin.php?page=ajax-load-more-repeaters\" target=\"_parent\">Repeater Template</a> you would like to use."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:362
-#: _out/admin/shortcode-builder/shortcode-builder.php:362
+#: admin/shortcode-builder/shortcode-builder.php:365
+#: _out/admin/shortcode-builder/shortcode-builder.php:365
 msgid "Button Labels"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:367
-#: _out/admin/shortcode-builder/shortcode-builder.php:367
+#: admin/shortcode-builder/shortcode-builder.php:370
+#: _out/admin/shortcode-builder/shortcode-builder.php:370
 msgid "Label"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:368
-#: _out/admin/shortcode-builder/shortcode-builder.php:368
+#: admin/shortcode-builder/shortcode-builder.php:371
+#: _out/admin/shortcode-builder/shortcode-builder.php:371
 msgid "Customize the text of the <em>Load More</em> button."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:379
-#: _out/admin/shortcode-builder/shortcode-builder.php:379
+#: admin/shortcode-builder/shortcode-builder.php:382
+#: _out/admin/shortcode-builder/shortcode-builder.php:382
 msgid "Loading Label"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:379
-#: _out/admin/shortcode-builder/shortcode-builder.php:379
+#: admin/shortcode-builder/shortcode-builder.php:382
+#: _out/admin/shortcode-builder/shortcode-builder.php:382
 msgid "Leave field empty to not update button text while loading content"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:380
-#: _out/admin/shortcode-builder/shortcode-builder.php:380
+#: admin/shortcode-builder/shortcode-builder.php:383
+#: _out/admin/shortcode-builder/shortcode-builder.php:383
 msgid "Update the text of the <em>Load More</em> button while content is loading."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:384
-#: _out/admin/shortcode-builder/shortcode-builder.php:384
+#: admin/shortcode-builder/shortcode-builder.php:387
+#: _out/admin/shortcode-builder/shortcode-builder.php:387
 msgid "Loading Posts..."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:391
-#: _out/admin/shortcode-builder/shortcode-builder.php:391
+#: admin/shortcode-builder/shortcode-builder.php:394
+#: _out/admin/shortcode-builder/shortcode-builder.php:394
 msgid "Done Label"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:391
-#: _out/admin/shortcode-builder/shortcode-builder.php:391
+#: admin/shortcode-builder/shortcode-builder.php:394
+#: _out/admin/shortcode-builder/shortcode-builder.php:394
 msgid "Leave field empty to not update button text"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:392
-#: _out/admin/shortcode-builder/shortcode-builder.php:392
+#: admin/shortcode-builder/shortcode-builder.php:395
+#: _out/admin/shortcode-builder/shortcode-builder.php:395
 msgid "Update the text of the <em>Load More</em> button when no content remains to be loaded."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:396
-#: _out/admin/shortcode-builder/shortcode-builder.php:396
+#: admin/shortcode-builder/shortcode-builder.php:399
+#: _out/admin/shortcode-builder/shortcode-builder.php:399
 msgid "No Posts Remain..."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:407
-#: _out/admin/shortcode-builder/shortcode-builder.php:407
+#: admin/shortcode-builder/shortcode-builder.php:410
+#: _out/admin/shortcode-builder/shortcode-builder.php:410
 msgid "Scrolling"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:412
-#: _out/admin/shortcode-builder/shortcode-builder.php:412
+#: admin/shortcode-builder/shortcode-builder.php:415
+#: _out/admin/shortcode-builder/shortcode-builder.php:415
 msgid "Load more posts as the user scrolls the page."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:438
-#: _out/admin/shortcode-builder/shortcode-builder.php:438
+#: admin/shortcode-builder/shortcode-builder.php:441
+#: _out/admin/shortcode-builder/shortcode-builder.php:441
 msgid "Scroll Distance"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:438
-#: _out/admin/shortcode-builder/shortcode-builder.php:438
+#: admin/shortcode-builder/shortcode-builder.php:441
+#: _out/admin/shortcode-builder/shortcode-builder.php:441
 msgid "Distance is based on the position of the loading button from the bottom of the screen"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:439
-#: _out/admin/shortcode-builder/shortcode-builder.php:439
+#: admin/shortcode-builder/shortcode-builder.php:442
+#: _out/admin/shortcode-builder/shortcode-builder.php:442
 msgid "The distance from the bottom of the screen to trigger loading of posts. (Default = 100)"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:440
-#: _out/admin/shortcode-builder/shortcode-builder.php:440
+#: admin/shortcode-builder/shortcode-builder.php:443
+#: _out/admin/shortcode-builder/shortcode-builder.php:443
 msgid "Pro-tip"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:440
-#: _out/admin/shortcode-builder/shortcode-builder.php:440
+#: admin/shortcode-builder/shortcode-builder.php:443
+#: _out/admin/shortcode-builder/shortcode-builder.php:443
 msgid "Use a negative number (-200) to trigger a post load before the button is in view"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:458
-#: _out/admin/shortcode-builder/shortcode-builder.php:458
+#: admin/shortcode-builder/shortcode-builder.php:461
+#: _out/admin/shortcode-builder/shortcode-builder.php:461
 msgid "Maximum Pages"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:458
-#: _out/admin/shortcode-builder/shortcode-builder.php:458
+#: admin/shortcode-builder/shortcode-builder.php:461
+#: _out/admin/shortcode-builder/shortcode-builder.php:461
 msgid "If using an Infinite Scroll button style you should set this to 0"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:459
-#: _out/admin/shortcode-builder/shortcode-builder.php:459
+#: admin/shortcode-builder/shortcode-builder.php:462
+#: _out/admin/shortcode-builder/shortcode-builder.php:462
 msgid "Maximum number of pages to load while scrolling. (0 = unlimited)"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:471
-#: _out/admin/shortcode-builder/shortcode-builder.php:471
+#: admin/shortcode-builder/shortcode-builder.php:474
+#: _out/admin/shortcode-builder/shortcode-builder.php:474
 msgid "Pause Override"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:472
-#: _out/admin/shortcode-builder/shortcode-builder.php:472
+#: admin/shortcode-builder/shortcode-builder.php:475
+#: _out/admin/shortcode-builder/shortcode-builder.php:475
 msgid "Override the <em>Pause</em> parameter and trigger the initial loading of posts on scroll."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:494
-#: _out/admin/shortcode-builder/shortcode-builder.php:494
+#: admin/shortcode-builder/shortcode-builder.php:497
+#: _out/admin/shortcode-builder/shortcode-builder.php:497
 msgid "Scroll Container"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:495
-#: _out/admin/shortcode-builder/shortcode-builder.php:495
+#: admin/shortcode-builder/shortcode-builder.php:498
+#: _out/admin/shortcode-builder/shortcode-builder.php:498
 msgid "Confine Ajax Load More scrolling to a parent container element."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:519
-#: _out/admin/shortcode-builder/shortcode-builder.php:519
+#: admin/shortcode-builder/shortcode-builder.php:522
+#: _out/admin/shortcode-builder/shortcode-builder.php:522
 msgid "Container Element"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:520
-#: _out/admin/shortcode-builder/shortcode-builder.php:520
+#: admin/shortcode-builder/shortcode-builder.php:523
+#: _out/admin/shortcode-builder/shortcode-builder.php:523
 msgid "Enter the ID or classname of the parent container element to be used as the scrolling container."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:532
-#: _out/admin/shortcode-builder/shortcode-builder.php:532
+#: admin/shortcode-builder/shortcode-builder.php:535
+#: _out/admin/shortcode-builder/shortcode-builder.php:535
 msgid "Scroll Direction"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:532
-#: _out/admin/shortcode-builder/shortcode-builder.php:532
+#: admin/shortcode-builder/shortcode-builder.php:535
+#: _out/admin/shortcode-builder/shortcode-builder.php:535
 msgid "Scroll Direction only works when using a Scroll Container."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:533
-#: _out/admin/shortcode-builder/shortcode-builder.php:533
+#: admin/shortcode-builder/shortcode-builder.php:536
+#: _out/admin/shortcode-builder/shortcode-builder.php:536
 msgid "Select the direction Ajax Load More should scroll to load posts."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:539
-#: _out/admin/shortcode-builder/shortcode-builder.php:539
+#: admin/shortcode-builder/shortcode-builder.php:542
+#: _out/admin/shortcode-builder/shortcode-builder.php:542
 msgid "Vertical"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:543
-#: _out/admin/shortcode-builder/shortcode-builder.php:543
+#: admin/shortcode-builder/shortcode-builder.php:546
+#: _out/admin/shortcode-builder/shortcode-builder.php:546
 msgid "Horizontal"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:558
-#: _out/admin/shortcode-builder/shortcode-builder.php:558
+#: admin/shortcode-builder/shortcode-builder.php:561
+#: _out/admin/shortcode-builder/shortcode-builder.php:561
 msgid "Transition"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:563
-#: _out/admin/shortcode-builder/shortcode-builder.php:563
+#: admin/shortcode-builder/shortcode-builder.php:566
+#: _out/admin/shortcode-builder/shortcode-builder.php:566
 msgid "Type"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:564
-#: _out/admin/shortcode-builder/shortcode-builder.php:564
+#: admin/shortcode-builder/shortcode-builder.php:567
+#: _out/admin/shortcode-builder/shortcode-builder.php:567
 msgid "Select a loading transition style."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:569
-#: _out/admin/shortcode-builder/shortcode-builder.php:569
+#: admin/shortcode-builder/shortcode-builder.php:572
+#: _out/admin/shortcode-builder/shortcode-builder.php:572
 msgid "Fade In"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:570
-#: _out/admin/shortcode-builder/shortcode-builder.php:570
+#: admin/shortcode-builder/shortcode-builder.php:573
+#: _out/admin/shortcode-builder/shortcode-builder.php:573
 msgid "Masonry"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:584
-#: _out/admin/shortcode-builder/shortcode-builder.php:584
+#: admin/shortcode-builder/shortcode-builder.php:587
+#: _out/admin/shortcode-builder/shortcode-builder.php:587
 msgid "Masonry Options"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:584
-#: _out/admin/shortcode-builder/shortcode-builder.php:584
+#: admin/shortcode-builder/shortcode-builder.php:587
+#: _out/admin/shortcode-builder/shortcode-builder.php:587
 msgid "Ajax Load More does not support all available Masonry options"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:585
-#: _out/admin/shortcode-builder/shortcode-builder.php:585
+#: admin/shortcode-builder/shortcode-builder.php:588
+#: _out/admin/shortcode-builder/shortcode-builder.php:588
 msgid "The following Masonry <a href=\"https://masonry.desandro.com/options.html\" target=\"_blank\">options</a> are supported by Ajax Load More."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:591
-#: _out/admin/shortcode-builder/shortcode-builder.php:591
+#: admin/shortcode-builder/shortcode-builder.php:594
+#: _out/admin/shortcode-builder/shortcode-builder.php:594
 msgid "Item Selector"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:591
-#: _out/admin/shortcode-builder/shortcode-builder.php:591
+#: admin/shortcode-builder/shortcode-builder.php:594
+#: _out/admin/shortcode-builder/shortcode-builder.php:594
 msgid "Item Selector is required for Masonry to target each element loaded with Ajax."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:592
-#: _out/admin/shortcode-builder/shortcode-builder.php:592
+#: admin/shortcode-builder/shortcode-builder.php:595
+#: _out/admin/shortcode-builder/shortcode-builder.php:595
 msgid "Enter the target classname of each masonry item."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:606
-#: _out/admin/shortcode-builder/shortcode-builder.php:606
+#: admin/shortcode-builder/shortcode-builder.php:609
+#: _out/admin/shortcode-builder/shortcode-builder.php:609
 msgid "Column Width"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:606
-#: _out/admin/shortcode-builder/shortcode-builder.php:606
+#: admin/shortcode-builder/shortcode-builder.php:609
+#: _out/admin/shortcode-builder/shortcode-builder.php:609
 msgid "If columnWidth is not set, Masonry will use the outer width of the first Item Selector."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:607
-#: _out/admin/shortcode-builder/shortcode-builder.php:607
+#: admin/shortcode-builder/shortcode-builder.php:610
+#: _out/admin/shortcode-builder/shortcode-builder.php:610
 msgid "Enter the <a href=\"https://masonry.desandro.com/options.html#columnwidth\" target=\"_blank\">columnWidth</a> of the masonry items."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:620
-#: _out/admin/shortcode-builder/shortcode-builder.php:620
+#: admin/shortcode-builder/shortcode-builder.php:623
+#: _out/admin/shortcode-builder/shortcode-builder.php:623
 msgid "Animation Type"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:620
-#: _out/admin/shortcode-builder/shortcode-builder.php:620
+#: admin/shortcode-builder/shortcode-builder.php:623
+#: _out/admin/shortcode-builder/shortcode-builder.php:623
 msgid "All Masonry animations include a fade-in effect as items are loaded."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:621
-#: _out/admin/shortcode-builder/shortcode-builder.php:621
+#: admin/shortcode-builder/shortcode-builder.php:624
+#: _out/admin/shortcode-builder/shortcode-builder.php:624
 msgid "Select a loading transition for Masonry items."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:629
-#: _out/admin/shortcode-builder/shortcode-builder.php:629
+#: admin/shortcode-builder/shortcode-builder.php:632
+#: _out/admin/shortcode-builder/shortcode-builder.php:632
 msgid "Default (Zoom)"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:630
-#: _out/admin/shortcode-builder/shortcode-builder.php:630
+#: admin/shortcode-builder/shortcode-builder.php:633
+#: _out/admin/shortcode-builder/shortcode-builder.php:633
 msgid "Items scale up from 50% to 100% size on load."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:636
-#: _out/admin/shortcode-builder/shortcode-builder.php:636
+#: admin/shortcode-builder/shortcode-builder.php:639
+#: _out/admin/shortcode-builder/shortcode-builder.php:639
 msgid "Zoom Out"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:637
-#: _out/admin/shortcode-builder/shortcode-builder.php:637
+#: admin/shortcode-builder/shortcode-builder.php:640
+#: _out/admin/shortcode-builder/shortcode-builder.php:640
 msgid "Items scale down from 125% to 100% size on load."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:643
-#: _out/admin/shortcode-builder/shortcode-builder.php:643
+#: admin/shortcode-builder/shortcode-builder.php:646
+#: _out/admin/shortcode-builder/shortcode-builder.php:646
 msgid "Slide Up"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:644
-#: _out/admin/shortcode-builder/shortcode-builder.php:644
+#: admin/shortcode-builder/shortcode-builder.php:647
+#: _out/admin/shortcode-builder/shortcode-builder.php:647
 msgid "Items animate up as they are loaded into view."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:650
-#: _out/admin/shortcode-builder/shortcode-builder.php:650
+#: admin/shortcode-builder/shortcode-builder.php:653
+#: _out/admin/shortcode-builder/shortcode-builder.php:653
 msgid "Slide Down"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:651
-#: _out/admin/shortcode-builder/shortcode-builder.php:651
+#: admin/shortcode-builder/shortcode-builder.php:654
+#: _out/admin/shortcode-builder/shortcode-builder.php:654
 msgid "Items animate down when loaded into view."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:667
-#: _out/admin/shortcode-builder/shortcode-builder.php:667
+#: admin/shortcode-builder/shortcode-builder.php:670
+#: _out/admin/shortcode-builder/shortcode-builder.php:670
 msgid "Horizontal Order"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:668
-#: _out/admin/shortcode-builder/shortcode-builder.php:668
+#: admin/shortcode-builder/shortcode-builder.php:671
+#: _out/admin/shortcode-builder/shortcode-builder.php:671
 msgid "Lays out items to maintain left-to-right order."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:688
-#: _out/admin/shortcode-builder/shortcode-builder.php:688
+#: admin/shortcode-builder/shortcode-builder.php:691
+#: _out/admin/shortcode-builder/shortcode-builder.php:691
 msgid "Don't see your favorite Masonry option listed? You can always add your own!"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:703
-#: _out/admin/shortcode-builder/shortcode-builder.php:703
+#: admin/shortcode-builder/shortcode-builder.php:706
+#: _out/admin/shortcode-builder/shortcode-builder.php:706
 msgid "Transition Container Classes"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:703
-#: _out/admin/shortcode-builder/shortcode-builder.php:703
+#: admin/shortcode-builder/shortcode-builder.php:706
+#: _out/admin/shortcode-builder/shortcode-builder.php:706
 msgid "This setting is not available with the Single Post or Next Page add-ons"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:704
-#: _out/admin/shortcode-builder/shortcode-builder.php:704
+#: admin/shortcode-builder/shortcode-builder.php:707
+#: _out/admin/shortcode-builder/shortcode-builder.php:707
 msgid "Add custom classes to the <span>.alm-reveal</span> loading container"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:716
-#: _out/admin/shortcode-builder/shortcode-builder.php:716
+#: admin/shortcode-builder/shortcode-builder.php:719
+#: _out/admin/shortcode-builder/shortcode-builder.php:719
 msgid "Transition Container"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:716
-#: _out/admin/shortcode-builder/shortcode-builder.php:716
+#: admin/shortcode-builder/shortcode-builder.php:719
+#: _out/admin/shortcode-builder/shortcode-builder.php:719
 msgid "Removing the transition container may have undesired results and is not recommended"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:717
-#: _out/admin/shortcode-builder/shortcode-builder.php:717
+#: admin/shortcode-builder/shortcode-builder.php:720
+#: _out/admin/shortcode-builder/shortcode-builder.php:720
 msgid "Remove the <span>.alm-reveal</span> loading container from Ajax Load More"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:724
-#: _out/admin/shortcode-builder/shortcode-builder.php:724
+#: admin/shortcode-builder/shortcode-builder.php:727
+#: _out/admin/shortcode-builder/shortcode-builder.php:727
 msgid "Remove Container"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:740
-#: _out/admin/shortcode-builder/shortcode-builder.php:740
+#: admin/shortcode-builder/shortcode-builder.php:743
+#: _out/admin/shortcode-builder/shortcode-builder.php:743
 msgid "Progress Bar"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:744
-#: _out/admin/shortcode-builder/shortcode-builder.php:744
+#: admin/shortcode-builder/shortcode-builder.php:747
+#: _out/admin/shortcode-builder/shortcode-builder.php:747
 msgid "Display progress bar indicator at the top of the window while loading Ajax content."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:769
-#: _out/admin/shortcode-builder/shortcode-builder.php:769
+#: admin/shortcode-builder/shortcode-builder.php:772
+#: _out/admin/shortcode-builder/shortcode-builder.php:772
 msgid "Color"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:770
-#: _out/admin/shortcode-builder/shortcode-builder.php:770
+#: admin/shortcode-builder/shortcode-builder.php:773
+#: _out/admin/shortcode-builder/shortcode-builder.php:773
 msgid "Enter the hex color of the progress bar"
-msgstr ""
-
-#: admin/shortcode-builder/shortcode-builder.php:800
-#: _out/admin/shortcode-builder/shortcode-builder.php:800
-msgid "When using Ajax Load More add-ons or extensions not all Query Parameters will be available in the query."
 msgstr ""
 
 #: admin/shortcode-builder/shortcode-builder.php:803
 #: _out/admin/shortcode-builder/shortcode-builder.php:803
+msgid "When using Ajax Load More add-ons or extensions not all Query Parameters will be available in the query."
+msgstr ""
+
+#: admin/shortcode-builder/shortcode-builder.php:806
+#: _out/admin/shortcode-builder/shortcode-builder.php:806
 msgid "Query Parameters allow you build a custom <b>WP_Query</b> based on Ajax Load More shortcode values."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:810
-#: _out/admin/shortcode-builder/shortcode-builder.php:810
+#: admin/shortcode-builder/shortcode-builder.php:813
+#: _out/admin/shortcode-builder/shortcode-builder.php:813
 msgid "Posts Per Page"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:814
-#: _out/admin/shortcode-builder/shortcode-builder.php:814
+#: admin/shortcode-builder/shortcode-builder.php:817
+#: _out/admin/shortcode-builder/shortcode-builder.php:817
 msgid "Select the number of posts to load with each Ajax request."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:834
-#: _out/admin/shortcode-builder/shortcode-builder.php:834
+#: admin/shortcode-builder/shortcode-builder.php:837
+#: _out/admin/shortcode-builder/shortcode-builder.php:837
 msgid "Post Type"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:839
-#: _out/admin/shortcode-builder/shortcode-builder.php:839
+#: admin/shortcode-builder/shortcode-builder.php:842
+#: _out/admin/shortcode-builder/shortcode-builder.php:842
 msgid "Select the Post Types to include in this Ajax Load More query."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:857
-#: _out/admin/shortcode-builder/shortcode-builder.php:857
+#: admin/shortcode-builder/shortcode-builder.php:860
+#: _out/admin/shortcode-builder/shortcode-builder.php:860
 msgid "Any"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:868
-#: _out/admin/shortcode-builder/shortcode-builder.php:868
+#: admin/shortcode-builder/shortcode-builder.php:871
+#: _out/admin/shortcode-builder/shortcode-builder.php:871
 msgid "Sticky Posts"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:868
-#: _out/admin/shortcode-builder/shortcode-builder.php:868
+#: admin/shortcode-builder/shortcode-builder.php:871
+#: _out/admin/shortcode-builder/shortcode-builder.php:871
 msgid "Sticky posts are only available for Posts"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:869
-#: _out/admin/shortcode-builder/shortcode-builder.php:869
+#: admin/shortcode-builder/shortcode-builder.php:872
+#: _out/admin/shortcode-builder/shortcode-builder.php:872
 msgid "Preserve the ordering of sticky posts by having them appear first in the Ajax listing."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:876
-#: _out/admin/shortcode-builder/shortcode-builder.php:876
+#: admin/shortcode-builder/shortcode-builder.php:879
+#: _out/admin/shortcode-builder/shortcode-builder.php:879
 msgid "Enable Sticky Posts"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:899
-#: _out/admin/shortcode-builder/shortcode-builder.php:899
+#: admin/shortcode-builder/shortcode-builder.php:902
+#: _out/admin/shortcode-builder/shortcode-builder.php:902
 msgid "Post Format"
-msgstr ""
-
-#: admin/shortcode-builder/shortcode-builder.php:903
-#: _out/admin/shortcode-builder/shortcode-builder.php:903
-msgid "Select a Post Format to query."
 msgstr ""
 
 #: admin/shortcode-builder/shortcode-builder.php:906
 #: _out/admin/shortcode-builder/shortcode-builder.php:906
+msgid "Select a Post Format to query."
+msgstr ""
+
+#: admin/shortcode-builder/shortcode-builder.php:909
+#: _out/admin/shortcode-builder/shortcode-builder.php:909
 msgid "Select Post Format"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:907
-#: _out/admin/shortcode-builder/shortcode-builder.php:907
+#: admin/shortcode-builder/shortcode-builder.php:910
+#: _out/admin/shortcode-builder/shortcode-builder.php:910
 msgid "Standard"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:939
-#: _out/admin/shortcode-builder/shortcode-builder.php:939
+#: admin/shortcode-builder/shortcode-builder.php:942
+#: _out/admin/shortcode-builder/shortcode-builder.php:942
 msgid "Get posts by category using a category_name or category__and query"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:940
-#: _out/admin/shortcode-builder/shortcode-builder.php:940
+#: admin/shortcode-builder/shortcode-builder.php:943
+#: _out/admin/shortcode-builder/shortcode-builder.php:943
 msgid "Comma separated list of categories to include by"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:940
-#: admin/shortcode-builder/shortcode-builder.php:1033
-#: _out/admin/shortcode-builder/shortcode-builder.php:940
-#: _out/admin/shortcode-builder/shortcode-builder.php:1033
+#: admin/shortcode-builder/shortcode-builder.php:943
+#: admin/shortcode-builder/shortcode-builder.php:1036
+#: _out/admin/shortcode-builder/shortcode-builder.php:943
+#: _out/admin/shortcode-builder/shortcode-builder.php:1036
 msgid "slug"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:976
-#: admin/shortcode-builder/shortcode-builder.php:1071
-#: _out/admin/shortcode-builder/shortcode-builder.php:976
-#: _out/admin/shortcode-builder/shortcode-builder.php:1071
+#: admin/shortcode-builder/shortcode-builder.php:979
+#: admin/shortcode-builder/shortcode-builder.php:1074
+#: _out/admin/shortcode-builder/shortcode-builder.php:979
+#: _out/admin/shortcode-builder/shortcode-builder.php:1074
 msgid "What's this"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:988
-#: _out/admin/shortcode-builder/shortcode-builder.php:988
+#: admin/shortcode-builder/shortcode-builder.php:991
+#: _out/admin/shortcode-builder/shortcode-builder.php:991
 msgid "Comma separated list of categories to exclude by ID."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1032
-#: _out/admin/shortcode-builder/shortcode-builder.php:1032
+#: admin/shortcode-builder/shortcode-builder.php:1035
+#: _out/admin/shortcode-builder/shortcode-builder.php:1035
 msgid "Get posts by tags using a tag or tag__and query"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1033
-#: _out/admin/shortcode-builder/shortcode-builder.php:1033
+#: admin/shortcode-builder/shortcode-builder.php:1036
+#: _out/admin/shortcode-builder/shortcode-builder.php:1036
 msgid "Comma separated list of tags to include by"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1083
-#: _out/admin/shortcode-builder/shortcode-builder.php:1083
+#: admin/shortcode-builder/shortcode-builder.php:1086
+#: _out/admin/shortcode-builder/shortcode-builder.php:1086
 msgid "Comma separated list of tags to exclude by ID"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1123
-#: _out/admin/shortcode-builder/shortcode-builder.php:1123
+#: admin/shortcode-builder/shortcode-builder.php:1126
+#: _out/admin/shortcode-builder/shortcode-builder.php:1126
 msgid "Select a taxonomy to query and then select the terms and operator."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1128
-#: admin/shortcode-builder/shortcode-builder.php:1162
-#: _out/admin/shortcode-builder/shortcode-builder.php:1128
-#: _out/admin/shortcode-builder/shortcode-builder.php:1162
+#: admin/shortcode-builder/shortcode-builder.php:1131
+#: admin/shortcode-builder/shortcode-builder.php:1165
+#: _out/admin/shortcode-builder/shortcode-builder.php:1131
+#: _out/admin/shortcode-builder/shortcode-builder.php:1165
 msgid "Add Another"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1139
-#: _out/admin/shortcode-builder/shortcode-builder.php:1139
+#: admin/shortcode-builder/shortcode-builder.php:1142
+#: _out/admin/shortcode-builder/shortcode-builder.php:1142
 msgid "Custom Fields (Meta_Query)"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1143
-#: _out/admin/shortcode-builder/shortcode-builder.php:1143
+#: admin/shortcode-builder/shortcode-builder.php:1146
+#: _out/admin/shortcode-builder/shortcode-builder.php:1146
 msgid "Query for <a href=\"https://developer.wordpress.org/reference/classes/wp_query/#custom-field-post-meta-parameters\" target=\"_blank\">custom fields</a> by entering a key, value and operator."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1153
-#: _out/admin/shortcode-builder/shortcode-builder.php:1153
+#: admin/shortcode-builder/shortcode-builder.php:1156
+#: _out/admin/shortcode-builder/shortcode-builder.php:1156
 msgid "The logical relationship between each custom field when there is more than one"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1172
-#: _out/admin/shortcode-builder/shortcode-builder.php:1172
+#: admin/shortcode-builder/shortcode-builder.php:1175
+#: _out/admin/shortcode-builder/shortcode-builder.php:1175
 msgid "Date"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1176
-#: _out/admin/shortcode-builder/shortcode-builder.php:1176
+#: admin/shortcode-builder/shortcode-builder.php:1179
+#: _out/admin/shortcode-builder/shortcode-builder.php:1179
 msgid "Enter a year, month(number) and day to query by date archive."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1183
-#: _out/admin/shortcode-builder/shortcode-builder.php:1183
+#: admin/shortcode-builder/shortcode-builder.php:1186
+#: _out/admin/shortcode-builder/shortcode-builder.php:1186
 msgid "Year:"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1187
-#: _out/admin/shortcode-builder/shortcode-builder.php:1187
+#: admin/shortcode-builder/shortcode-builder.php:1190
+#: _out/admin/shortcode-builder/shortcode-builder.php:1190
 msgid "Month:"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1191
-#: _out/admin/shortcode-builder/shortcode-builder.php:1191
+#: admin/shortcode-builder/shortcode-builder.php:1194
+#: _out/admin/shortcode-builder/shortcode-builder.php:1194
 msgid "Day:"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1212
-#: _out/admin/shortcode-builder/shortcode-builder.php:1212
+#: admin/shortcode-builder/shortcode-builder.php:1215
+#: _out/admin/shortcode-builder/shortcode-builder.php:1215
 msgid "Author"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1216
-#: _out/admin/shortcode-builder/shortcode-builder.php:1216
+#: admin/shortcode-builder/shortcode-builder.php:1219
+#: _out/admin/shortcode-builder/shortcode-builder.php:1219
 msgid "Select an Author to query(by ID)."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1241
-#: _out/admin/shortcode-builder/shortcode-builder.php:1241
+#: admin/shortcode-builder/shortcode-builder.php:1244
+#: _out/admin/shortcode-builder/shortcode-builder.php:1244
 msgid "Search"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1245
-#: _out/admin/shortcode-builder/shortcode-builder.php:1245
+#: admin/shortcode-builder/shortcode-builder.php:1248
+#: _out/admin/shortcode-builder/shortcode-builder.php:1248
 msgid "Enter a search term to query."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1246
-#: _out/admin/shortcode-builder/shortcode-builder.php:1246
+#: admin/shortcode-builder/shortcode-builder.php:1249
+#: _out/admin/shortcode-builder/shortcode-builder.php:1249
 msgid "Search uses the default WordPress search, however Ajax Load More does offer integrations with SearchWP and Relevanssi."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1251
-#: _out/admin/shortcode-builder/shortcode-builder.php:1251
+#: admin/shortcode-builder/shortcode-builder.php:1254
+#: _out/admin/shortcode-builder/shortcode-builder.php:1254
 msgid "Enter search term"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1261
-#: _out/admin/shortcode-builder/shortcode-builder.php:1261
+#: admin/shortcode-builder/shortcode-builder.php:1264
+#: _out/admin/shortcode-builder/shortcode-builder.php:1264
 msgid "Post Parameters"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1266
-#: _out/admin/shortcode-builder/shortcode-builder.php:1266
+#: admin/shortcode-builder/shortcode-builder.php:1269
+#: _out/admin/shortcode-builder/shortcode-builder.php:1269
 msgid "A comma separated list of post ID's to query."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1270
-#: _out/admin/shortcode-builder/shortcode-builder.php:1270
+#: admin/shortcode-builder/shortcode-builder.php:1273
+#: _out/admin/shortcode-builder/shortcode-builder.php:1273
 msgid "225, 340, 818, etc..."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1277
-#: _out/admin/shortcode-builder/shortcode-builder.php:1277
+#: admin/shortcode-builder/shortcode-builder.php:1280
+#: _out/admin/shortcode-builder/shortcode-builder.php:1280
 msgid "A comma separated list of post ID's to exclude from query."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1288
-#: _out/admin/shortcode-builder/shortcode-builder.php:1288
+#: admin/shortcode-builder/shortcode-builder.php:1291
+#: _out/admin/shortcode-builder/shortcode-builder.php:1291
 msgid "Post Status"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1288
-#: _out/admin/shortcode-builder/shortcode-builder.php:1288
+#: admin/shortcode-builder/shortcode-builder.php:1291
+#: _out/admin/shortcode-builder/shortcode-builder.php:1291
 msgid "Post Status parameters are only available for logged in (admin) users. Non logged in users will only have access to view content in a 'publish' or 'inherit' state."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1289
-#: _out/admin/shortcode-builder/shortcode-builder.php:1289
+#: admin/shortcode-builder/shortcode-builder.php:1292
+#: _out/admin/shortcode-builder/shortcode-builder.php:1292
 msgid "Select status of the post."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1294
-#: _out/admin/shortcode-builder/shortcode-builder.php:1294
+#: admin/shortcode-builder/shortcode-builder.php:1297
+#: _out/admin/shortcode-builder/shortcode-builder.php:1297
 msgid "Published"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1312
-#: _out/admin/shortcode-builder/shortcode-builder.php:1312
+#: admin/shortcode-builder/shortcode-builder.php:1315
+#: _out/admin/shortcode-builder/shortcode-builder.php:1315
 msgid "Ordering"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1316
-#: _out/admin/shortcode-builder/shortcode-builder.php:1316
+#: admin/shortcode-builder/shortcode-builder.php:1319
+#: _out/admin/shortcode-builder/shortcode-builder.php:1319
 msgid "Sort posts by Order and Orderby parameters."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1351
-#: _out/admin/shortcode-builder/shortcode-builder.php:1351
+#: admin/shortcode-builder/shortcode-builder.php:1354
+#: _out/admin/shortcode-builder/shortcode-builder.php:1354
 msgid "Offset"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1355
-#: _out/admin/shortcode-builder/shortcode-builder.php:1355
+#: admin/shortcode-builder/shortcode-builder.php:1358
+#: _out/admin/shortcode-builder/shortcode-builder.php:1358
 msgid "Offset the initial query by <em>'x'</em> number of posts"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1369
-#: _out/admin/shortcode-builder/shortcode-builder.php:1369
+#: admin/shortcode-builder/shortcode-builder.php:1372
+#: _out/admin/shortcode-builder/shortcode-builder.php:1372
 msgid "Custom Arguments"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1373
-#: _out/admin/shortcode-builder/shortcode-builder.php:1373
+#: admin/shortcode-builder/shortcode-builder.php:1376
+#: _out/admin/shortcode-builder/shortcode-builder.php:1376
 msgid "A semicolon separated list of custom value:pair arguments."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1373
-#: _out/admin/shortcode-builder/shortcode-builder.php:1373
+#: admin/shortcode-builder/shortcode-builder.php:1376
+#: _out/admin/shortcode-builder/shortcode-builder.php:1376
 msgid "Custom Arguments can be used to query by parameters not available in the Shortcode Builder"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1377
-#: _out/admin/shortcode-builder/shortcode-builder.php:1377
+#: admin/shortcode-builder/shortcode-builder.php:1380
+#: _out/admin/shortcode-builder/shortcode-builder.php:1380
 msgid "event_display:upcoming"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1397
-#: _out/admin/shortcode-builder/shortcode-builder.php:1397
+#: admin/shortcode-builder/shortcode-builder.php:1400
+#: _out/admin/shortcode-builder/shortcode-builder.php:1400
 msgid "Ajax Load More provides integrations for popular plugins and core WP functionality - when selecting an integration, Ajax Load More will automatically set various parameters on the server side to provide the best experience for users based on the selected integration."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1404
-#: _out/admin/shortcode-builder/shortcode-builder.php:1404
+#: admin/shortcode-builder/shortcode-builder.php:1407
+#: _out/admin/shortcode-builder/shortcode-builder.php:1407
 msgid "Archives"
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1408
-#: _out/admin/shortcode-builder/shortcode-builder.php:1408
+#: admin/shortcode-builder/shortcode-builder.php:1411
+#: _out/admin/shortcode-builder/shortcode-builder.php:1411
 msgid "Ajax Load More will automatically create an archive query while viewing site archives."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1409
-#: _out/admin/shortcode-builder/shortcode-builder.php:1409
+#: admin/shortcode-builder/shortcode-builder.php:1412
+#: _out/admin/shortcode-builder/shortcode-builder.php:1412
 msgid "Taxonomy, category, tag, date (year, month, day), post type and author archives are currently supported."
 msgstr ""
 
-#: admin/shortcode-builder/shortcode-builder.php:1427
-#: _out/admin/shortcode-builder/shortcode-builder.php:1427
+#: admin/shortcode-builder/shortcode-builder.php:1430
+#: _out/admin/shortcode-builder/shortcode-builder.php:1430
 msgid "<b>Note</b>: Do not select Query Parameters other than <b>Posts Per Page</b> and/or <b>Post Type</b> when using the Archives integration. Ajax Load More will automatically create the perfect shortcode for you based on the current archive page."
 msgstr ""
 
-#: admin/views/add-ons.php:7
-#: _out/admin/views/add-ons.php:7
+#: admin/views/add-ons.php:17
+#: _out/admin/views/add-ons.php:17
 msgid "Add-ons are available to extend and enhance the core functionality of Ajax Load More"
 msgstr ""
 
-#: admin/views/add-ons.php:45
-#: _out/admin/views/add-ons.php:45
+#: admin/views/add-ons.php:55
+#: _out/admin/views/add-ons.php:55
 msgid "Installed"
 msgstr ""
 
-#: admin/views/add-ons.php:47
-#: _out/admin/views/add-ons.php:47
+#: admin/views/add-ons.php:57
+#: _out/admin/views/add-ons.php:57
 msgid "Purchase"
 msgstr ""
 
-#: admin/views/add-ons.php:56
-#: _out/admin/views/add-ons.php:56
+#: admin/views/add-ons.php:66
+#: _out/admin/views/add-ons.php:66
 msgid "All add-ons are installed as stand alone plugins and with a valid license key will receive plugin update notifications directly within the <a href=\"plugins.php\">WordPress plugin dashboard</a>."
 msgstr ""
 
-#: admin/views/extensions.php:6
-#: _out/admin/views/extensions.php:6
+#: admin/views/extensions.php:15
+#: _out/admin/views/extensions.php:15
 msgid "Free extensions that provide compatibility with popular plugins and core WordPress functionality"
 msgstr ""
 
-#: admin/views/extensions.php:38
-#: _out/admin/views/extensions.php:38
+#: admin/views/extensions.php:47
+#: _out/admin/views/extensions.php:47
 msgid "Extensions are installed as stand alone plugins and receive update notifications in the <a href=\"plugins.php\">plugin dashboard</a>."
 msgstr ""
 
-#: admin/views/go-pro.php:6
-#: _out/admin/views/go-pro.php:6
+#: admin/views/go-pro.php:15
+#: _out/admin/views/go-pro.php:15
 msgid "All current and future add-ons in a single installation."
 msgstr ""
 
-#: admin/views/go-pro.php:19
-#: _out/admin/views/go-pro.php:19
+#: admin/views/go-pro.php:28
+#: _out/admin/views/go-pro.php:28
 msgid "The following products are included when you purchase Ajax Load More Pro:"
 msgstr ""
 
-#: admin/views/go-pro.php:53
-#: _out/admin/views/go-pro.php:53
+#: admin/views/go-pro.php:62
+#: _out/admin/views/go-pro.php:62
 msgid "About the Pro Bundle"
 msgstr ""
 
-#: admin/views/go-pro.php:55
-#: _out/admin/views/go-pro.php:55
+#: admin/views/go-pro.php:64
+#: _out/admin/views/go-pro.php:64
 msgid "The Ajax Load More Pro bundle is installed as a single add-on with one license and contains every add-on currently available."
 msgstr ""
 
-#: admin/views/go-pro.php:56
-#: _out/admin/views/go-pro.php:56
+#: admin/views/go-pro.php:65
+#: _out/admin/views/go-pro.php:65
 msgid "Once installed, add-ons are able to be activated and deactivated with ease from the Pro dashboard inside your WordPress admin."
 msgstr ""
 
-#: admin/views/go-pro.php:57
-#: _out/admin/views/go-pro.php:57
+#: admin/views/go-pro.php:66
+#: _out/admin/views/go-pro.php:66
 msgid "Please note:"
 msgstr ""
 
-#: admin/views/go-pro.php:57
-#: _out/admin/views/go-pro.php:57
+#: admin/views/go-pro.php:66
+#: _out/admin/views/go-pro.php:66
 msgid "The core Ajax Load More plugin is <u>still</u> required when using the Pro add-on."
 msgstr ""
 
-#: admin/views/go-pro.php:60
-#: _out/admin/views/go-pro.php:60
+#: admin/views/go-pro.php:69
+#: _out/admin/views/go-pro.php:69
 msgid "Get More Information"
 msgstr ""
 
-#: admin/views/help.php:4
-#: _out/admin/views/help.php:4
+#: admin/views/help.php:13
+#: _out/admin/views/help.php:13
 msgid "Get started with our four step guide to painless implementation!"
 msgstr ""
 
-#: admin/views/help.php:9
-#: _out/admin/views/help.php:9
+#: admin/views/help.php:18
+#: _out/admin/views/help.php:18
 msgid "A collection of everyday shortcode usages and implementation examples"
 msgstr ""
 
-#: admin/views/help.php:36
-#: _out/admin/views/help.php:36
+#: admin/views/help.php:55
+#: _out/admin/views/help.php:55
 msgid "Examples"
 msgstr ""
 
-#: admin/views/help.php:69
-#: _out/admin/views/help.php:69
+#: admin/views/help.php:90
+#: _out/admin/views/help.php:90
 msgid "Example Library"
 msgstr ""
 
-#: admin/views/help.php:71
-#: _out/admin/views/help.php:71
+#: admin/views/help.php:92
+#: _out/admin/views/help.php:92
 msgid "View the collection of over 30 real world Ajax Load More <a href=\"https://connekthq.com/plugins/ajax-load-more/examples/\" target=\"_blank\">examples</a> available on the plugin website"
 msgstr ""
 
-#: admin/views/help.php:74
-#: _out/admin/views/help.php:74
+#: admin/views/help.php:95
+#: _out/admin/views/help.php:95
 msgid "View All Examples"
 msgstr ""
 
-#: admin/views/licenses.php:2
-#: _out/admin/views/licenses.php:2
+#: admin/views/licenses.php:11
+#: _out/admin/views/licenses.php:11
 msgid "Pro License"
 msgstr ""
 
-#: admin/views/licenses.php:3
-#: _out/admin/views/licenses.php:3
+#: admin/views/licenses.php:12
+#: _out/admin/views/licenses.php:12
 msgid "Enter your Pro license key to enable updates from the plugins dashboard"
 msgstr ""
 
-#: admin/views/licenses.php:3
-#: _out/admin/views/licenses.php:3
+#: admin/views/licenses.php:12
+#: _out/admin/views/licenses.php:12
 msgid "Enter your license keys below to enable <a href=\"admin.php?page=ajax-load-more-add-ons\">add-on</a> updates from the plugins dashboard"
-msgstr ""
-
-#: admin/views/licenses.php:19
-#: _out/admin/views/licenses.php:19
-msgid "License Key"
-msgstr ""
-
-#: admin/views/licenses.php:21
-#: _out/admin/views/licenses.php:21
-msgid "License Keys"
 msgstr ""
 
 #: admin/views/licenses.php:28
 #: _out/admin/views/licenses.php:28
-msgid "Enter your Ajax Load More Pro license key to receive plugin update notifications directly within the <a href=\"plugins.php\">WP Plugins dashboard</a>."
+msgid "License Key"
 msgstr ""
 
 #: admin/views/licenses.php:30
 #: _out/admin/views/licenses.php:30
+msgid "License Keys"
+msgstr ""
+
+#: admin/views/licenses.php:37
+#: _out/admin/views/licenses.php:37
+msgid "Enter your Ajax Load More Pro license key to receive plugin update notifications directly within the <a href=\"plugins.php\">WP Plugins dashboard</a>."
+msgstr ""
+
+#: admin/views/licenses.php:39
+#: _out/admin/views/licenses.php:39
 msgid "Enter a key for each of your Ajax Load More add-ons to receive plugin update notifications directly within the <a href=\"plugins.php\">WP Plugins dashboard</a>."
 msgstr ""
 
-#: admin/views/licenses.php:76
-#: _out/admin/views/licenses.php:76
+#: admin/views/licenses.php:85
+#: _out/admin/views/licenses.php:85
 msgid "Don't have a license?"
 msgstr ""
 
-#: admin/views/licenses.php:77
-#: _out/admin/views/licenses.php:77
+#: admin/views/licenses.php:86
+#: _out/admin/views/licenses.php:86
 msgid "A valid license is required to activate and receive plugin updates directly in your WordPress dashboard"
 msgstr ""
 
-#: admin/views/licenses.php:77
-#: _out/admin/views/licenses.php:77
+#: admin/views/licenses.php:86
+#: _out/admin/views/licenses.php:86
 msgid "Purchase Now"
 msgstr ""
 
-#: admin/views/licenses.php:81
-#: admin/views/licenses.php:89
-#: _out/admin/views/licenses.php:81
-#: _out/admin/views/licenses.php:89
+#: admin/views/licenses.php:90
+#: admin/views/licenses.php:102
+#: _out/admin/views/licenses.php:90
+#: _out/admin/views/licenses.php:102
 msgid "Enter License Key"
 msgstr ""
 
-#: admin/views/licenses.php:94
-#: _out/admin/views/licenses.php:94
+#: admin/views/licenses.php:107
+#: _out/admin/views/licenses.php:107
 msgid "Expired"
 msgstr ""
 
-#: admin/views/licenses.php:115
-#: _out/admin/views/licenses.php:115
+#: admin/views/licenses.php:128
+#: _out/admin/views/licenses.php:128
 msgid "Activate License"
 msgstr ""
 
-#: admin/views/licenses.php:119
-#: _out/admin/views/licenses.php:119
+#: admin/views/licenses.php:132
+#: _out/admin/views/licenses.php:132
 msgid "Deactivate License"
 msgstr ""
 
-#: admin/views/licenses.php:123
-#: _out/admin/views/licenses.php:123
+#: admin/views/licenses.php:136
+#: _out/admin/views/licenses.php:136
 msgid "Refresh Status"
 msgstr ""
 
-#: admin/views/licenses.php:134
-#: _out/admin/views/licenses.php:134
+#: admin/views/licenses.php:147
+#: _out/admin/views/licenses.php:147
 msgid "Renew License"
-msgstr ""
-
-#: admin/views/licenses.php:149
-#: _out/admin/views/licenses.php:149
-msgid "You do not have any Ajax Load More add-ons installed"
-msgstr ""
-
-#: admin/views/licenses.php:149
-#: _out/admin/views/licenses.php:149
-msgid "Browse Add-ons"
-msgstr ""
-
-#: admin/views/licenses.php:158
-#: _out/admin/views/licenses.php:158
-msgid "About Licenses"
-msgstr ""
-
-#: admin/views/licenses.php:161
-#: _out/admin/views/licenses.php:161
-msgid "License keys are found in the purchase receipt email that was sent immediately after purchase and in the <a target=\"_blank\" href=\"https://connekthq.com/account/\">Account</a> section on our website"
 msgstr ""
 
 #: admin/views/licenses.php:162
 #: _out/admin/views/licenses.php:162
+msgid "You do not have any Ajax Load More add-ons installed"
+msgstr ""
+
+#: admin/views/licenses.php:162
+#: _out/admin/views/licenses.php:162
+msgid "Browse Add-ons"
+msgstr ""
+
+#: admin/views/licenses.php:171
+#: _out/admin/views/licenses.php:171
+msgid "About Licenses"
+msgstr ""
+
+#: admin/views/licenses.php:174
+#: _out/admin/views/licenses.php:174
+msgid "License keys are found in the purchase receipt email that was sent immediately after purchase and in the <a target=\"_blank\" href=\"https://connekthq.com/account/\">Account</a> section on our website"
+msgstr ""
+
+#: admin/views/licenses.php:175
+#: _out/admin/views/licenses.php:175
 msgid "If you cannot locate your key please open a support ticket by filling out the <a href=\"https://connekthq.com/contact/\">support form</a> and reference the email address used when you completed the purchase."
 msgstr ""
 
-#: admin/views/licenses.php:163
-#: _out/admin/views/licenses.php:163
+#: admin/views/licenses.php:176
+#: _out/admin/views/licenses.php:176
 msgid "Are you having issues updating an add-on?"
 msgstr ""
 
-#: admin/views/licenses.php:163
-#: _out/admin/views/licenses.php:163
+#: admin/views/licenses.php:176
+#: _out/admin/views/licenses.php:176
 msgid "Please try deactivating and then re-activating each license. Once you've done that, try running the update again."
 msgstr ""
 
-#: admin/views/licenses.php:168
-#: _out/admin/views/licenses.php:168
+#: admin/views/licenses.php:181
+#: _out/admin/views/licenses.php:181
 msgid "Your Account"
 msgstr ""
 
-#: admin/views/repeater-templates.php:15
-#: _out/admin/views/repeater-templates.php:15
+#: admin/views/repeater-templates.php:24
+#: _out/admin/views/repeater-templates.php:24
 msgid "The library of editable templates for use within your theme"
 msgstr ""
 
-#: admin/views/repeater-templates.php:32
-#: _out/admin/views/repeater-templates.php:32
+#: admin/views/repeater-templates.php:41
+#: _out/admin/views/repeater-templates.php:41
 msgid "Theme Repeaters"
 msgstr ""
 
-#: admin/views/repeater-templates.php:95
-#: admin/views/repeater-templates.php:263
-#: _out/admin/views/repeater-templates.php:95
-#: _out/admin/views/repeater-templates.php:263
+#: admin/views/repeater-templates.php:104
+#: admin/views/repeater-templates.php:272
+#: _out/admin/views/repeater-templates.php:104
+#: _out/admin/views/repeater-templates.php:272
 msgid "Location"
 msgstr ""
 
-#: admin/views/repeater-templates.php:137
-#: _out/admin/views/repeater-templates.php:137
+#: admin/views/repeater-templates.php:146
+#: _out/admin/views/repeater-templates.php:146
 msgid "Theme Repeaters Not Found!"
 msgstr ""
 
-#: admin/views/repeater-templates.php:139
-#: _out/admin/views/repeater-templates.php:139
+#: admin/views/repeater-templates.php:148
+#: _out/admin/views/repeater-templates.php:148
 msgid "You'll need to create and upload templates to your theme directory before you can access them with Ajax Load More"
 msgstr ""
 
-#: admin/views/repeater-templates.php:143
-#: _out/admin/views/repeater-templates.php:143
+#: admin/views/repeater-templates.php:152
+#: _out/admin/views/repeater-templates.php:152
 msgid "Manage Settings"
-msgstr ""
-
-#: admin/views/repeater-templates.php:202
-#: _out/admin/views/repeater-templates.php:202
-msgid "Default Template"
 msgstr ""
 
 #: admin/views/repeater-templates.php:211
 #: _out/admin/views/repeater-templates.php:211
+msgid "Default Template"
+msgstr ""
+
+#: admin/views/repeater-templates.php:220
+#: _out/admin/views/repeater-templates.php:220
 msgid "Template Code:"
 msgstr ""
 
-#: admin/views/repeater-templates.php:212
-#: _out/admin/views/repeater-templates.php:212
+#: admin/views/repeater-templates.php:221
+#: _out/admin/views/repeater-templates.php:221
 msgid "Enter the PHP and HTML markup for this template."
 msgstr ""
 
-#: admin/views/repeater-templates.php:245
-#: _out/admin/views/repeater-templates.php:245
+#: admin/views/repeater-templates.php:254
+#: _out/admin/views/repeater-templates.php:254
 msgid "Save Template"
 msgstr ""
 
-#: admin/views/repeater-templates.php:261
-#: _out/admin/views/repeater-templates.php:261
+#: admin/views/repeater-templates.php:270
+#: _out/admin/views/repeater-templates.php:270
 msgid "It appears you are loading the <a href=\"https://connekthq.com/plugins/ajax-load-more/docs/repeater-templates/#default-template\" target=\"_blank\"><b>default template</b></a> (<em>default.php</em>) from your current theme directory. To modify this template, you must edit the file directly on your server."
 msgstr ""
 
-#: admin/views/repeater-templates.php:272
-#: _out/admin/views/repeater-templates.php:272
+#: admin/views/repeater-templates.php:281
+#: _out/admin/views/repeater-templates.php:281
 msgid "Repeater Templates editing has been disabled for this instance of Ajax Load More. To enable the template editing, please remove the <strong>ALM_DISABLE_REPEATER_TEMPLATES</strong> PHP constant in your wp-config.php and then re-activate this plugin."
 msgstr ""
 
-#: admin/views/repeater-templates.php:347
-#: _out/admin/views/repeater-templates.php:347
+#: admin/views/repeater-templates.php:357
+#: _out/admin/views/repeater-templates.php:357
 msgid "Saving template..."
 msgstr ""
 
-#: admin/views/repeater-templates.php:418
-#: _out/admin/views/repeater-templates.php:418
+#: admin/views/repeater-templates.php:431
+#: _out/admin/views/repeater-templates.php:431
 msgid "Updating template..."
 msgstr ""
 
-#: admin/views/repeater-templates.php:488
-#: _out/admin/views/repeater-templates.php:488
+#: admin/views/repeater-templates.php:501
+#: _out/admin/views/repeater-templates.php:501
 msgid "What's a Repeater Template?"
 msgstr ""
 
-#: admin/views/repeater-templates.php:490
-#: _out/admin/views/repeater-templates.php:490
+#: admin/views/repeater-templates.php:503
+#: _out/admin/views/repeater-templates.php:503
 msgid "A <a href=\"https://connekthq.com/plugins/ajax-load-more/docs/repeater-templates/\" target=\"_blank\">Repeater Template</a> is a snippet of code that will execute over and over within a <a href=\"http://codex.wordpress.org/The_Loop\" target=\"_blank\">WordPress loop</a>"
 msgstr ""
 
-#: admin/views/settings.php:13
-#: _out/admin/views/settings.php:13
+#: admin/views/settings.php:20
+#: _out/admin/views/settings.php:20
 msgid "A powerful plugin to add infinite scroll functionality to your website."
 msgstr ""
 
-#: admin/views/settings.php:91
-#: admin/views/shortcode-builder.php:21
-#: _out/admin/views/settings.php:91
-#: _out/admin/views/shortcode-builder.php:21
+#: admin/views/settings.php:98
+#: admin/views/shortcode-builder.php:28
+#: _out/admin/views/settings.php:98
+#: _out/admin/views/shortcode-builder.php:28
 msgid "Back to Top"
 msgstr ""
 
-#: admin/views/shortcode-builder.php:10
-#: _out/admin/views/shortcode-builder.php:10
+#: admin/views/shortcode-builder.php:17
+#: _out/admin/views/shortcode-builder.php:17
 msgid "Create your own Ajax Load More <a href=\"http://en.support.wordpress.com/shortcodes/\" target=\"_blank\">shortcode</a> by adjusting the values below"
 msgstr ""
 
-#: admin/views/shortcode-builder.php:28
-#: _out/admin/views/shortcode-builder.php:28
+#: admin/views/shortcode-builder.php:35
+#: _out/admin/views/shortcode-builder.php:35
 msgid "Shortcode Output"
-msgstr ""
-
-#: admin/views/shortcode-builder.php:30
-#: _out/admin/views/shortcode-builder.php:30
-msgid "Place the following shortcode into the content editor or widget area of your theme."
-msgstr ""
-
-#: admin/views/shortcode-builder.php:36
-#: _out/admin/views/shortcode-builder.php:36
-msgid "Copied!"
-msgstr ""
-
-#: admin/views/shortcode-builder.php:36
-#: _out/admin/views/shortcode-builder.php:36
-msgid "Copy Shortcode"
 msgstr ""
 
 #: admin/views/shortcode-builder.php:37
 #: _out/admin/views/shortcode-builder.php:37
+msgid "Place the following shortcode into the content editor or widget area of your theme."
+msgstr ""
+
+#: admin/views/shortcode-builder.php:43
+#: _out/admin/views/shortcode-builder.php:43
+msgid "Copied!"
+msgstr ""
+
+#: admin/views/shortcode-builder.php:43
+#: _out/admin/views/shortcode-builder.php:43
+msgid "Copy Shortcode"
+msgstr ""
+
+#: admin/views/shortcode-builder.php:44
+#: _out/admin/views/shortcode-builder.php:44
 msgid "Reset"
 msgstr ""
 
-#: ajax-load-more.php:252
-#: _out/ajax-load-more.php:252
+#: ajax-load-more.php:276
+#: _out/ajax-load-more.php:276
 msgid "Error creating repeater template directory"
 msgstr ""
 
-#: ajax-load-more.php:351
-#: _out/ajax-load-more.php:351
+#: ajax-load-more.php:376
+#: _out/ajax-load-more.php:376
 msgid "Viewing {post_count} of {total_posts} results."
 msgstr ""
 
-#: ajax-load-more.php:352
-#: _out/ajax-load-more.php:352
+#: ajax-load-more.php:377
+#: _out/ajax-load-more.php:377
 msgid "No results found."
 msgstr ""
 

@@ -27,10 +27,6 @@ if ( ! class_exists( 'Woo_Variation_Gallery_Migrate_Request', false ) ):
 			// Uses unique prefix per blog so each blog has separate queue.
 			$this->prefix = 'wp_' . get_current_blog_id();
 			$this->action = 'woo_variation_gallery_wc_migrate';
-
-			// This is needed to prevent timeouts due to threading. See https://core.trac.wordpress.org/ticket/36534.
-			@putenv( 'MAGICK_THREAD_LIMIT=1' ); // @codingStandardsIgnoreLine.
-
 			parent::__construct();
 		}
 

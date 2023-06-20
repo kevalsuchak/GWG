@@ -21,7 +21,14 @@ class class_product_designer_shortcodes  {
             $atts
         );
 
-        $product_id = isset($_GET['product_id']) ? sanitize_text_field($_GET['product_id']) : '';
+//        global $product;
+//
+//        $product_id = $product->get_id();
+
+        $product_id = isset($atts['product_id']) ? sanitize_text_field($atts['product_id']) : '';
+        $product_id = isset($_GET['product_id']) ? sanitize_text_field($_GET['product_id']) : $product_id;
+
+
 
         if(empty($product_id)){
             echo __('Product is not selected. this is probably issue with site permalink settings, please select "Post name" on permalink settings','product-designer') ;
@@ -44,6 +51,9 @@ class class_product_designer_shortcodes  {
         $clipart_width = isset($product_designer_settings['clipart_width']) ? $product_designer_settings['clipart_width'] : '';
         $clipart_bg_color = isset($product_designer_settings['clipart_bg_color']) ? $product_designer_settings['clipart_bg_color'] : '';
         $hide_sections = isset($product_designer_settings['hide_sections']) ? $product_designer_settings['hide_sections'] : array();
+        $editor_bg_color = isset($product_designer_settings['editor_bg_color']) ? $product_designer_settings['editor_bg_color'] : '';
+        $section_bg_color = isset($product_designer_settings['section_bg_color']) ? $product_designer_settings['section_bg_color'] : '';
+        $section_title_bg_color = isset($product_designer_settings['section_title_bg_color']) ? $product_designer_settings['section_title_bg_color'] : '';
 
         $allow_upload_clipart = isset($product_designer_settings['allow_upload_clipart']) ? $product_designer_settings['allow_upload_clipart'] : array();
         $allow_upload_shape = isset($product_designer_settings['allow_upload_shape']) ? $product_designer_settings['allow_upload_shape'] : array();
@@ -67,6 +77,9 @@ class class_product_designer_shortcodes  {
         $atts['settings']['clipart_width'] = $clipart_width;
         $atts['settings']['clipart_bg_color'] = $clipart_bg_color;
         $atts['settings']['hide_sections'] = $hide_sections;
+        $atts['settings']['editor_bg_color'] = $editor_bg_color;
+        $atts['settings']['section_bg_color'] = $section_bg_color;
+        $atts['settings']['section_title_bg_color'] = $section_title_bg_color;
 
         $atts['settings']['allow_upload_clipart'] = $allow_upload_clipart;
         $atts['settings']['allow_upload_shape'] = $allow_upload_shape;
@@ -174,6 +187,9 @@ class class_product_designer_shortcodes  {
             $icon_cube = '<i class="fas fa-cube"></i>';
             $icon_upload = '<i class="fas fa-upload"></i>';
             $icon_shapes = '<i class="fas fa-shapes"></i>';
+            $icon_object_group = '<i class="fas fa-object-group"></i>';
+            $icon_object_ungroup = '<i class="fas fa-object-ungroup"></i>';
+
             $icon_undo = '<i class="fas fa-undo-alt"></i>';
             $icon_redo = '<i class="fas fa-redo-alt"></i>';
             $icon_rotation = '<i class="fas fa-sync-alt"></i>';
@@ -189,6 +205,7 @@ class class_product_designer_shortcodes  {
             $icon_cart = '<i class="fas fa-shopping-cart"></i>';
             $icon_spinner = '<i class="fas fa-spinner fa-spin"></i>';
             $icon_unsplash = '<i class="fab fa-unsplash"></i>';
+            $icon_check_circle = '<i class="fas fa-check-circle"></i>';
 
 
 
@@ -216,6 +233,10 @@ class class_product_designer_shortcodes  {
             $icon_cube = '<i class="fa fa-cube"></i>';
             $icon_upload = '<i class="fa fa-upload"></i>';
             $icon_shapes = '<i class="fa fa-codepen" ></i>';
+            $icon_object_group = '<i class="fa fa-object-group"></i>';
+            $icon_object_ungroup = '<i class="fa fa-object-ungroup"></i>';
+
+
             $icon_undo = '<i class="fa fa-undo"></i>';
             $icon_redo = '<i class="fa fa-repeat"></i>';
             $icon_rotation = '<i class="fa fa-refresh"></i>';
@@ -227,10 +248,13 @@ class class_product_designer_shortcodes  {
             $icon_text_italic = '<i class="fa fa-italic"></i>';
             $icon_text_underline = '<i class="fa fa-underline"></i>';
             $icon_text_strikethrough = '<i class="fa fa-strikethrough"></i>';
+
+
             $icon_keyboard = '<i class="fa fa-keyboard-o" aria-hidden="true"></i>';
             $icon_cart = '<i class="fa fa-shopping-cart" aria-hidden="true"></i>';
             $icon_spinner = '<i class="fa fa-spinner fa-spin"></i>';
             $icon_unsplash = '';
+            $icon_check_circle = '<i class="fa fa-check-circle"></i>';
 
 
             wp_enqueue_style('font-awesome-4');
@@ -257,6 +281,9 @@ class class_product_designer_shortcodes  {
             'cube' => $icon_cube,
             'upload' => $icon_upload,
             'shapes' => $icon_shapes,
+            'object_group' => $icon_object_group,
+            'object_ungroup' => $icon_object_ungroup,
+
             'undo' => $icon_undo,
             'redo' => $icon_redo,
             'rotation' => $icon_rotation,
@@ -272,6 +299,7 @@ class class_product_designer_shortcodes  {
             'keyboard' => $icon_keyboard,
             'spinner' => $icon_spinner,
             'unsplash' => $icon_unsplash,
+            'check_circle' => $icon_check_circle,
 
 
         );
@@ -302,14 +330,11 @@ class class_product_designer_shortcodes  {
 
 
         wp_enqueue_style('hint.min');
-        wp_enqueue_style('PickIcons');
         wp_enqueue_style('product-designer-editor');
         wp_enqueue_style('FontCPD');
         wp_enqueue_style('jquery.scrollbar');
-        wp_enqueue_style('product-designer-style');
         wp_enqueue_style('jquery-impromptu');
         wp_enqueue_script('plupload-all');
-        //wp_enqueue_script('product_designer_vue');
 
 
 
@@ -317,11 +342,7 @@ class class_product_designer_shortcodes  {
         wp_enqueue_script( 'jquery-ui-core' );
         wp_enqueue_script( 'jquery-ui-tabs' );
         wp_enqueue_script('jquery-ui-accordion');
-
-
-
         wp_enqueue_script('jquery.scrollbar');
-
         wp_enqueue_script('jquery-impromptu');
 
         wp_enqueue_script('jscolor');
