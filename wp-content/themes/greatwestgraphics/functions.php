@@ -829,7 +829,7 @@ function csm_template_loop_product_price() {
                          $term = get_term_by('slug', $val->slug, 'pa_color');
                          $color_code = get_term_meta($term->term_id, 'color', true);
                          ?>
-                         <span  product-id="<?php echo get_the_ID(); ?>" class="swatch swatch-color swatch-<?php echo $val->slug; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo $val->name; ?>" data-value="<?php echo $val->slug; ?>"><?php echo $val->name; ?></span> 
+                         <span  product-id="<?php echo get_the_ID(); ?>" class="swatch swatch-color swatch-<?php echo $val->slug; ?>" style="background-color:<?php echo $color_code; ?>" title="<?php echo $val->name; ?>" data-value="<?php echo $val->slug; ?>"></span> 
                      <?php } ?>
                 </div>
         </div>
