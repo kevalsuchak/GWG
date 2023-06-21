@@ -229,6 +229,7 @@ return true;
         <div class="middle-head">
             <div class="container">
                 <!--Logo-->
+				<?php // echo esc_url( wp_get_attachment_image_src( get_theme_mod( 'custom_logo' ), 'full' )[0] );  ?>
                 <div class="logo"><a href="<?php bloginfo('url');?>"><img
                             src="<?php bloginfo('template_directory');?>/images/logo.png" width="174" height="101"
                             alt="Custom Screen Printing North Vancouver"></a></div>
