@@ -7,13 +7,11 @@
  *
  * https://pantheon.io/docs
  */
-
 /**
  * Pantheon platform settings. Everything you need should already be set.
  */
 if (file_exists(dirname(__FILE__) . '/wp-config-pantheon.php') && isset($_ENV['PANTHEON_ENVIRONMENT'])) {
 	require_once(dirname(__FILE__) . '/wp-config-pantheon.php');
-
 /**
  * Local configuration information.
  *
@@ -24,7 +22,6 @@ if (file_exists(dirname(__FILE__) . '/wp-config-pantheon.php') && isset($_ENV['P
 } elseif (file_exists(dirname(__FILE__) . '/wp-config-local.php') && !isset($_ENV['PANTHEON_ENVIRONMENT'])){
 	# IMPORTANT: ensure your local config does not include wp-settings.php
 	require_once(dirname(__FILE__) . '/wp-config-local.php');
-
 /**
  * This block will be executed if you are NOT running on Pantheon and have NO
  * wp-config-local.php. Insert alternate config here if necessary.
@@ -47,10 +44,7 @@ if (file_exists(dirname(__FILE__) . '/wp-config-pantheon.php') && isset($_ENV['P
 	define('LOGGED_IN_SALT',   'put your unique phrase here');
 	define('NONCE_SALT',       'put your unique phrase here');
 }
-
-
 /** Standard wp-config.php stuff from here on down. **/
-
 /**
  * WordPress Database Table prefix.
  *
@@ -58,7 +52,6 @@ if (file_exists(dirname(__FILE__) . '/wp-config-pantheon.php') && isset($_ENV['P
  * prefix. Only numbers, letters, and underscores please!
  */
 $table_prefix = 'gwg_';
-
 /**
  * For developers: WordPress debugging mode.
  *
@@ -72,20 +65,12 @@ $table_prefix = 'gwg_';
 if ( ! defined( 'WP_DEBUG' ) ) {
 	define('WP_DEBUG', false);
 }
-
-
 /* That's all, stop editing! Happy Pressing. */
-
-
-
-
 /** Absolute path to the WordPress directory. */
 if ( !defined('ABSPATH') )
 	define('ABSPATH', dirname(__FILE__) . '/');
-
 /** Sets up WordPress vars and included files. */
 require_once(ABSPATH . 'wp-settings.php');
-
 if (isset($_ENV['PANTHEON_ENVIRONMENT']) && php_sapi_name() != 'cli') {
   // Redirect to https://$primary_domain in the Live environment
   if ($_ENV['PANTHEON_ENVIRONMENT'] === 'live') {
@@ -96,16 +81,13 @@ if (isset($_ENV['PANTHEON_ENVIRONMENT']) && php_sapi_name() != 'cli') {
     // Redirect to HTTPS on every Pantheon environment.
     $primary_domain = $_SERVER['HTTP_HOST'];
   }
-
   if ($_SERVER['HTTP_HOST'] != $primary_domain
       || !isset($_SERVER['HTTP_USER_AGENT_HTTPS'])
       || $_SERVER['HTTP_USER_AGENT_HTTPS'] != 'ON' ) {
-
     # Name transaction "redirect" in New Relic for improved reporting (optional)
     if (extension_loaded('newrelic')) {
       newrelic_name_transaction("redirect");
     }
-
     header('HTTP/1.0 301 Moved Permanently');
     header('Location: https://'. $primary_domain . $_SERVER['REQUEST_URI']);
     exit();

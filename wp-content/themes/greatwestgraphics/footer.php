@@ -149,7 +149,8 @@ if (is_single()) {
 if (is_product_category() || is_shop() || is_single() || is_front_page()) {
     ?>
 <script type="text/javascript">
-        jQuery(".swatch-color").click(function () {
+jQuery(document).delegate('.swatch-color', 'click', function()
+{
             jQuery(".swatch-color").removeClass("active");
             jQuery(this).addClass("active");
 
