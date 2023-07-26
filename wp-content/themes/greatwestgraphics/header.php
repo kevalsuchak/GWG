@@ -292,7 +292,7 @@ echo $cart_contents_count;
                                 'items_wrap' => '<ul class="nav">%3$s</ul>'
                             ));
                             ?>
-					<ul class="nav">
+<!-- 					<ul class="nav">
 					<li><a href="#"><img src="https://www.greatwestgraphics.com/wp-content/uploads/2021/03/images1-19x19.jpg" class="menu-image menu-image-title-after" alt="" width="21" height="19"><span class="menu-image-title-after menu-image-title">My account</span></a>
 <?php if(is_user_logged_in()) { echo '<ul class="">'?>
                                <?php foreach ( wc_get_account_menu_items() as $endpoint => $label ) : ?>
@@ -303,7 +303,7 @@ echo $cart_contents_count;
                                             <?php endforeach; ?>
 <?php echo "</ul>"; }?>					
 					</li>						
-                    </ul> 					
+                    </ul> 					 -->
                 </nav>
             </div>
             <!--Nav End-->
