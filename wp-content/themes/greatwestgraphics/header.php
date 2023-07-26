@@ -17,7 +17,6 @@
     <link rel="stylesheet" href="<?php bloginfo('template_directory');?>/css/style.css" />
 	
 	<span itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
-	<img src="https://www.greatwestgraphics.com/wp-content/uploads/2023/07/4.png" alt="4 Stars" class="stars" />
 	<meta itemprop="ratingValue" content="4" />
 	<meta itemprop="bestRating" content="5" />
 </span>
