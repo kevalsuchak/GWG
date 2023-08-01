@@ -1228,7 +1228,9 @@ function fr_show_prodduct_price() {
                 
                 foreach ($columns as $key => $field_data): ?>
                                             <?php $column_index ++; ?>
-                                        <td data-title="<?php echo $field_data['attributes']['attribute_pa_size'];?>"><?php if ($field_data) : ?>
+<!--  										<td data-title="<?php echo $field_data['attributes']['attribute_pa_size'];?>"> -->
+                                        <td data-title="<?php echo $key;?>">
+											<?php if ($field_data) : ?>
                                                 <?php
                                                 $variation = new WC_Product_Variation($field_data['variation_id']);
                                                 $managing_stock = WC_Bulk_Variations_Compatibility::is_wc_version_gte_2_7() ? $variation->get_manage_stock() : $variation->manage_stock;
