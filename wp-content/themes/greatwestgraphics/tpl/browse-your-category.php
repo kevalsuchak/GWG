@@ -34,9 +34,51 @@ get_header();
             if (count($fields)) {
                 ?>
                 <div class="category-row">
-                    <?php
+				<!--	//include category --->
+					<?php
                     $taxonomy = 'product_cat';
-                    $tax_terms = get_terms($taxonomy, array('parent' => 0));
+                    $tax_terms = get_terms($taxonomy, array('parent' => 0, 'include' => array('77','168','249','84','670','675'), 'orderby' => 'include'));
+                    if (count($tax_terms)) {
+                        $count = 1;
+                        foreach ($tax_terms as $tax_term) {
+                            ?>
+                            <div class="category-box"><a href="<?php echo esc_url(get_term_link($tax_term, $tax_term->taxonomy)); ?>">
+                                    <div class="lazy-image">
+
+                                        <?php
+                                        $image_id = get_term_meta($tax_term->term_id, 'thumbnail_id', true);
+                                        $image_data = wp_get_attachment_image_src($image_id, 'full');
+
+                                        $thumbnail_id = get_woocommerce_term_meta($tax_term->term_id, 'thumbnail_id', true);                                      
+
+                                        if(get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE))
+                                            $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', TRUE);
+                                        else
+                                            $alt = $tax_term->name;
+
+                                        if ($image_data[0]) {
+                                            ?>
+                                            <img data-src="<?php echo $image_data[0]; ?>" src="<?php echo $image_data[0]; ?>" width="1" height="1" alt="<?php echo $alt;?>" class="lazyFade">
+                                        <?php } else { ?>
+                                            <img data-src="<?php bloginfo('template_directory'); ?>/images/Caps-thumb.jpg" src="<?php bloginfo('template_directory'); ?>/images/loader.png" width="1" height="1" alt="<?php echo $alt;?>" class="lazyFade">
+                <?php } ?>
+
+
+
+                                    </div>
+                                    <div class="description">
+                                        <h3><?php echo $tax_term->name; ?></h3>
+                                        <p><?php echo $field['description']; ?></p>
+                                    </div>
+                                </a> </div>
+                        <?php $count++;
+                    }
+                }
+                ?> 
+					
+					<!--	----------------exclude category --->
+                    <?php
+                    $tax_terms = get_terms($taxonomy, array('parent' => 0, 'exclude'=> array('77','168','249','84','670','675')));
                     if (count($tax_terms)) {
                         $count = 1;
                         foreach ($tax_terms as $tax_term) {
