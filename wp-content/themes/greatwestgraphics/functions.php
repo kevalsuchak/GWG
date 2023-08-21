@@ -373,7 +373,7 @@ function twentyseventeen_excerpt_more($link) {
     $link = sprintf('<p class="link-more"><a href="%1$s" class="more-link">%2$s</a></p>', esc_url(get_permalink(get_the_ID())),
             /* translators: %s: Name of current post */ sprintf(__('Continue reading<span class="screen-reader-text"> "%s"</span>', 'twentyseventeen'), get_the_title(get_the_ID()))
     );
-    return ' &hellip; ' . $link;
+    return ' … ' . $link;
 }
 
 //add_filter('excerpt_more', 'twentyseventeen_excerpt_more');
@@ -824,7 +824,7 @@ function csm_template_loop_product_price() {
                 <div class="tawcvs-swatches" data-attribute_name="attribute_pa_color">
                      <?php
                      $values = wc_get_product_terms($product->id, 'pa_color', array('fields' => 'all'));
-                   
+                   $values = array_slice($values, 0, 5);
                      foreach ($values as $val) {
                          $term = get_term_by('slug', $val->slug, 'pa_color');
                          $color_code = get_term_meta($term->term_id, 'color', true);
@@ -1168,9 +1168,9 @@ function fr_show_prodduct_price() {
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td class="td-hide">&nbsp;</td>
-                                        <td class="td-hide">&nbsp;</td>
-                                        <td class="td-hide">&nbsp; </td>
+                                        <td class="td-hide"> </td>
+                                        <td class="td-hide"> </td>
+                                        <td class="td-hide">  </td>
                                         <td><input type="button" onclick="AddRow()" class="btn" value="Add" /></td>
                                     </tr>
                                 </tfoot>
@@ -1336,7 +1336,7 @@ function fr_show_prodduct_price() {
                                         <li><?php echo $field_data['variation_data']['sku']; ?></li>
                                     <?php endif; ?>
                                 </ul>
-                                <?php echo $field_data['variation_data']['availability_html'] ? $field_data['variation_data']['availability_html'] : '<p class="stock">&nbsp;</p>'; ?> </div>
+                                <?php echo $field_data['variation_data']['availability_html'] ? $field_data['variation_data']['availability_html'] : '<p class="stock"> </p>'; ?> </div>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -2001,5 +2001,3 @@ function gwg_rename_downloads( $menu_links ){
 }
 
 add_filter('use_block_editor_for_post', '__return_false', 10);
-
-
