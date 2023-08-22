@@ -799,26 +799,7 @@ function csm_template_loop_product_price() {
         <?php
         if (get_post_meta($product->id, '_bv_type', true)) {
         global $wpdb;
-        $sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=1";   
-        $fst_range_arr = $wpdb->get_results($sql, ARRAY_A);       
-        $markup_price_12=$fst_range_arr[0]['range_value'];        
-        $sql = "SELECT range_value FROM ".$wpdb->prefix."markup_range_type". " where `print_type`='Print' AND `garment_type`='coloured' AND `range_type`='markup_first' AND `number_of_rows`=4";   
-        $fourth_range_arr = $wpdb->get_results($sql, ARRAY_A);
-        $markup_price_144=$fourth_range_arr[0]['range_value'];
-        
-       
-        $product = wc_get_product($product->id);
-        
-        // Get children product variation IDs in an array
-        $price = $product->get_variation_regular_price('min');
-        //if($product->get_sale_price())
-         //   $price = $product->get_sale_price();
-        //else
-        //    $price = $product->get_regular_price();
-       
-        $srprice_12 = round(($price*12*$markup_price_12)/12,2);
-        $srprice_144 = round(($price*144*$markup_price_144)/144,2);
-        echo '<p class="price asd"><small>12 - '.$srprice_12.' CAD</small><small>144 - '.$srprice_144.' CAD</small></p>';
+//         range code here
         ?>
 <!-- 		color code here -->
 		<div class="color-wrap">
