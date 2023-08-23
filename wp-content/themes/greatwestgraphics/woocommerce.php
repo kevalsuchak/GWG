@@ -1,6 +1,6 @@
 <?php
 get_header();
-
+$per_page_post = 15;
 if (is_shop()) { ?>
 
 
@@ -35,9 +35,9 @@ if (is_shop()) { ?>
         <?php                        
           if($_REQUEST['s']){
             $term = $_REQUEST['s'];
-           echo do_shortcode('[ajax_load_more post_type="product" search="'. $term .'" transition_container_classes="col-3-products" posts_per_page="15" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
+           echo do_shortcode('[ajax_load_more post_type="product" search="'. $term .'" transition_container_classes="col-3-products" posts_per_page="'.$per_page_post.'" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
           } else 
-            echo do_shortcode('[ajax_load_more post_type="product" transition_container_classes="col-3-products" posts_per_page="15" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
+            echo do_shortcode('[ajax_load_more post_type="product" transition_container_classes="col-3-products" posts_per_page="'.$per_page_post.'" orderby="name" order="ASC"   scroll="true" button_label="Show More Results"]');
         ?>	                 
                    
         </div>
@@ -179,7 +179,7 @@ if($children) { ?>
 
                  
                                             
-                    echo do_shortcode('[ajax_load_more post_type="product" repeater="default" taxonomy="product_cat" taxonomy_terms="'.$term_slug.'"   transition_container_classes="col-3-products" posts_per_page="9" orderby="name" order="ASC"  scroll="true" taxonomy_operator="IN" button_label="Show More Results"]');
+                    echo do_shortcode('[ajax_load_more post_type="product" repeater="default" taxonomy="product_cat" taxonomy_terms="'.$term_slug.'"   transition_container_classes="col-3-products" posts_per_page="'.$per_page_post.'" orderby="name" order="ASC"  scroll="true" taxonomy_operator="IN" button_label="Show More Results"]');
                      
 		   else : ?>
 			<p><?php _e( 'Sorry we currently do not have any programs that match this criteria.' ); ?></p>
