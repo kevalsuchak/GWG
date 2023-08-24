@@ -79,6 +79,7 @@ $('#tshirt-custompicture').change(function(e){
     if(e.target.files[0]){
         reader.readAsDataURL(e.target.files[0]);
     }
+	$('#tshirt-custompicture').val('');
 });
 
 $(document).on('keydown', function(event) {
