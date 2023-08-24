@@ -26,7 +26,7 @@
     }
  }
 
- add_shortcode('product_designer', 'frontend_design_page');
+ add_shortcode('custom_product_designer_1206', 'frontend_design_page');
  
 //  add_action('init', '')
  
