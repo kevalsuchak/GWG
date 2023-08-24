@@ -99,6 +99,13 @@ $(document).on('keydown', function(event) {
 
 $('#captureButton').on('click', async function() {
 
+	canvasFrontSide.discardActiveObject();
+    canvasFrontSide.renderAll();
+    canvasBackSide.discardActiveObject();
+    canvasBackSide.renderAll();
+
+      $('#drawingArea').addClass('deSelect');
+	$('#drawingArea').addClass('deSelect');
     $('#loadingBtn').show();
     $('#captureButton').hide();
     if(canvasSide == "back"){
@@ -129,6 +136,7 @@ $('#captureButton').on('click', async function() {
     var link = document.createElement('a');
     link.href = '#designed_popup';
     link.click();
+	$('#drawingArea').removeClass('deSelect');
     $('#loadingBtn').hide();
     $('#captureButton').show();
 
