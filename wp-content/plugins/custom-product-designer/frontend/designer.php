@@ -1,0 +1,156 @@
+<?php
+$content = '';
+$product_ID = isset($_GET['designer_product']) ? sanitize_text_field($_GET['designer_product']) : null;
+$post = get_post($product_ID);
+$isDesigner = '0';
+$designer_front_side= null;
+$designer_back_side= null;
+$custom = get_post_custom($post->ID);
+    if($custom && array_key_exists("_is_designer", $custom)){
+        $isDesigner = $custom ? $custom["_is_designer"][0]: 0;
+    }
+    if($custom && array_key_exists("_designer_front_side", $custom)){
+        $designer_front_side = $custom["_designer_front_side"][0];
+    }
+    if($custom && array_key_exists("_designer_back_side", $custom)){
+        $designer_back_side = $custom["_designer_back_side"][0];
+    }
+if($isDesigner){
+// color details
+function get_color_variants_with_detail($product_id, $color_attribute) {
+    $color_variants = array();
+    $termID = array();
+    // Get the product object
+    $product = wc_get_product($product_id);
+
+    // Check if the product is variable (has variants)
+    if ($product && $product->is_type('variable')) {
+        // Get the variations (variants) of the product
+        $variations = $product->get_available_variations();
+        
+        foreach ($variations as $variation) {
+            // Get the variation object
+            $variation_id = $variation['variation_id'];
+            $variation_obj = wc_get_product($variation_id);
+            
+             
+            // Get the color attribute value for this variation
+            $color_value = $variation_obj->get_attribute($color_attribute);
+            $term = get_term_by('slug', $variation['attributes']['attribute_pa_color'], 'pa_color');
+            //  print_r($term_id ? intval($term_id) : 'false');
+
+            if ($color_value) {
+                if(!in_array($term->term_id, $termID)){
+                $termID[] = $term->term_id;
+                $color_hash = get_term_meta($term->term_id, 'color', true);
+                // Get variant details
+                $variant_data = array(
+                    'id' => $variation_id,
+                    'color' => $color_value,
+                    'color_hax' => $color_hash,
+                    'name' => $variation_obj->get_name(),
+                    'price' => $variation_obj->get_price(),
+                    'stock_quantity' => $variation_obj->get_stock_quantity(),
+                    // Add more details as needed
+                );
+
+                $color_variants[] = $variant_data;
+                }
+            }
+        }
+    }
+
+    return $color_variants;
+}
+
+// Usage example
+$color_attribute = 'pa_color'; // Replace with the slug of your color attribute
+$color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
+
+?>
+<h3>Product Name:<?php echo $post->post_title; ?></h3>
+<div class="designer-editor-row" data-post="<?= $post->post_name; ?>" id="design_post">
+<div class="designer-editor-col4">
+    <p>To remove a loaded picture on the T-Shirt select it and press the <kbd>DEL</kbd> key.</p>
+    <!-- The select that will allow the user to pick one of the static designs -->
+    <br>
+    
+
+    <!-- The Select that allows the user to change the color of the T-Shirt -->
+   
+    <label for="tshirt-color">Select color:</label>
+    
+    <div class="select-color">
+    <ul class="nav">
+        <?php
+        foreach ($color_variants as $color){
+            ?>
+            <li class="color-preview" title="<?= $color['color'] ?>" style="background-color:<?= $color['color_hax'] ?>;"></li>
+            
+        <?php } ?>
+        </ul>
+    </div>
+    <br><br>
+    <label for="tshirt-custompicture">Upload your own design:</label>
+    <input type="file" id="tshirt-custompicture" />
+</div>
+<div class="designer-editor-col8">
+<!-- <button id="captureButton">Capture Image</button> -->
+<div class="designer_sides">
+        <ul>
+            <li class="change_sides active" data-side="front">Front</li>
+            <li class="change_sides" data-side="back">Back</li>
+        </ul>
+    </div>
+    <div id="tshirt-div" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="enable">
+    
+            <img id="tshirt-backgroundpicture" src="<?= $designer_front_side??plugins_url( 'gallery-5d5afd3f1c7d6.png',__FILE__)?>"/>
+
+            <div id="drawingArea" class="drawing-area">					
+                <div class="canvas-container">
+                    <canvas id="tshirt-canvas-front" width="200" height="400"></canvas>
+                </div>
+            </div>
+    </div>
+    <div id="tshirt-div-back" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="disable">
+    
+            <img id="tshirt-backgroundpicture" src="<?= $designer_back_side??plugins_url( 'crew_back.png',__FILE__)?>"/>
+
+            <div id="drawingArea" class="drawing-area">					
+                <div class="canvas-container">
+                    <canvas id="tshirt-canvas-back" width="200" height="400"></canvas>
+                </div>
+            </div>
+    </div>
+    <div id="designed_popup" class="overlay">
+	<div class="popup">
+		<h2>Designed product</h2>
+		<a class="close" href="#">&times;</a>
+		<div class="content">
+            <div class="designer-editor-row" id="final-design">
+            <div class="designer-editor-col4">
+                <h4>Front</h4>
+                <img src="" alt="Designer Front Side" id="designed-final-front">
+            </div>
+            <div class="designer-editor-col4">
+                <h4>Back</h4>
+                <img src="" alt="Designer Front Side" id="designed-final-back">
+            </div>
+            
+            </div>
+            <button id="confirmDesign" class="customDesignerBtn">Continue</button>
+            <button id="loadingBtn" disabled style="display: none;" class="customDesignerBtn">Loading...</button>
+		</div>
+	</div>
+</div>
+    <button id="captureButton" class="customDesignerBtn">Save and Continue</button>
+    <a id="download-link" style="display: none;">Download Image</a>
+    <button id="loadingBtn" disabled style="display: none;" class="customDesignerBtn">Loading...</button>
+    <!-- <button id="allcaptureButton">all save</button> -->
+</div>
+
+</div>
+<?php
+}
+?>
+
