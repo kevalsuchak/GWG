@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
-console.log('run js');
+console.log('run');
+const $ = jQuery;
 
 // function updateTshirtImage(imageURL){
 //     let canvas = new fabric.Canvas('tshirt-canvas');
@@ -18,10 +19,12 @@ let canvasSide = 'front';
 let canvasFrontSide = new fabric.Canvas('tshirt-canvas-front');
 let canvasBackSide = new fabric.Canvas('tshirt-canvas-back');
 
+let selectedCanvas = canvasFrontSide;
+
     $(".change_sides").click(function(e) {
-        var side = $(this).data("side")
-		$(".change_sides").removeClass('active')
+        $(".change_sides").removeClass('active')
 		$(this).addClass('active')
+        var side = $(this).data("side")
         if(side == "front"){
             canvasSide = "front"
             $("#tshirt-div-back").attr('data-type','disable');
@@ -79,8 +82,145 @@ $('#tshirt-custompicture').change(function(e){
     if(e.target.files[0]){
         reader.readAsDataURL(e.target.files[0]);
     }
-	$('#tshirt-custompicture').val('');
+    $('#tshirt-custompicture').val('');
 });
+
+
+// Add custom Text start
+$("#upload_customText").click(function(){
+    const customText = $("#custom_TextData").val() === '' ? 'your text here...' : $('#custom_TextData').val();
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var text = new fabric.IText(customText, {
+        left: 0,
+        top: 100,
+        fontSize: 20,
+        fontFamily: 'arial black',
+        fill: 'grey'
+    });
+    canvas.add(text);
+})
+$("#setFont").change(function(e){
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var selectedFont = $(this).val();
+    var activeObject = canvas.getActiveObject();
+    if (activeObject && activeObject.type === 'i-text') {
+        activeObject.set('fontFamily', selectedFont);
+        canvas.renderAll();
+    }
+})
+
+$("#font_bold").click(function (e) {
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var activeObject = canvas.getActiveObject();
+    if (activeObject && activeObject.type === 'i-text') {
+        if(activeObject.fontWeight == 'bold') {
+            activeObject.fontWeight = 'normal';
+            $(this).removeClass('active');
+        }
+        else{
+            activeObject.fontWeight = 'bold'
+            $(this).addClass('active');
+        }
+        canvas.renderAll();
+    }
+})
+
+$("#font_italic").click(function (e) {
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var activeObject = canvas.getActiveObject();
+    if (activeObject && activeObject.type === 'i-text') {
+        if(activeObject.fontStyle == 'italic') {
+            activeObject.fontStyle = 'normal';
+            $(this).removeClass('active');
+        }
+        else{
+            activeObject.fontStyle = 'italic'
+            $(this).addClass('active');
+        }
+        canvas.renderAll();
+    }
+})
+
+$("#font_underline").click(function (e) {
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var activeObject = canvas.getActiveObject();
+    if (activeObject && activeObject.type === 'i-text') {
+        if(activeObject.textDecoration == 'underline') {
+            activeObject.textDecoration = 'normal';
+            $(this).removeClass('active');
+        }
+        else{
+            activeObject.textDecoration = 'underline'
+            $(this).addClass('active');
+        }
+        canvas.renderAll();
+    }
+})
+
+$('#fillColor-picker').on('input', function() {
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var activeObject = canvas.getActiveObject();
+    if (activeObject && activeObject.type === 'i-text') {
+        const color = $(this).val();
+        activeObject.set('fill', color);
+        canvas.renderAll();
+    }
+})
+$('#strokeColor-picker').on('input', function() {
+    let canvas = canvasFrontSide
+    if(canvasSide !== 'front'){
+        canvas = canvasBackSide;
+    }
+    var activeObject = canvas.getActiveObject();
+    if (activeObject && activeObject.type === 'i-text') {
+        const color = $(this).val();
+        activeObject.set('stroke', color);
+        canvas.renderAll();
+    }
+})
+
+
+// Listen for object selection event
+canvasFrontSide.on('selection:created', function(event) {
+    var selectedObject = event.target;
+    if (selectedObject.type === 'i-text') {
+        // Call your custom function here
+        $(".fonts_config").show();
+    }
+    else{
+        $(".fonts_config").hide();
+    }
+});
+
+canvasBackSide.on('selection:created', function(event) {
+    var selectedObject = event.target;
+    if (selectedObject.type === 'i-text') {
+        // Call your custom function here
+        $(".fonts_config").show();
+    }
+    else{
+        $(".fonts_config").hide();
+    }
+});
+// Add custom text end
 
 $(document).on('keydown', function(event) {
     let canvas = canvasFrontSide
@@ -98,14 +238,14 @@ $(document).on('keydown', function(event) {
 });
 
 $('#captureButton').on('click', async function() {
-
-	canvasFrontSide.discardActiveObject();
+    
+    canvasFrontSide.discardActiveObject();
     canvasFrontSide.renderAll();
     canvasBackSide.discardActiveObject();
     canvasBackSide.renderAll();
 
-      $('#drawingArea').addClass('deSelect');
-	$('#drawingArea').addClass('deSelect');
+      $('.drawing-area').addClass('deSelect');
+
     $('#loadingBtn').show();
     $('#captureButton').hide();
     if(canvasSide == "back"){
@@ -136,7 +276,7 @@ $('#captureButton').on('click', async function() {
     var link = document.createElement('a');
     link.href = '#designed_popup';
     link.click();
-	$('#drawingArea').removeClass('deSelect');
+    $('.drawing-area').removeClass('deSelect');
     $('#loadingBtn').hide();
     $('#captureButton').show();
 
@@ -204,4 +344,3 @@ $('#confirmDesign').on('click', function() {
 
 // Define as node the T-Shirt Div
 })
-	

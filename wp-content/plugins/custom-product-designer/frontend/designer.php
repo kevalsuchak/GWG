@@ -2,10 +2,11 @@
 $content = '';
 $product_ID = isset($_GET['designer_product']) ? sanitize_text_field($_GET['designer_product']) : null;
 $post = get_post($product_ID);
-$isDesigner = '0';
+$isDesigner = 0;
 $designer_front_side= null;
 $designer_back_side= null;
 $custom = get_post_custom($post->ID);
+echo $post->post_title;
     if($custom && array_key_exists("_is_designer", $custom)){
         $isDesigner = $custom ? $custom["_is_designer"][0]: 0;
     }
@@ -15,6 +16,7 @@ $custom = get_post_custom($post->ID);
     if($custom && array_key_exists("_designer_back_side", $custom)){
         $designer_back_side = $custom["_designer_back_side"][0];
     }
+
 if($isDesigner){
 // color details
 function get_color_variants_with_detail($product_id, $color_attribute) {
@@ -68,7 +70,8 @@ $color_attribute = 'pa_color'; // Replace with the slug of your color attribute
 $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
 
 ?>
-<h3>Product Name:<?php echo $post->post_title; ?></h3>
+<h3>Product Name:<?php echo $post->post_title ?></h3>
+
 <div class="designer-editor-row" data-post="<?= $post->post_name; ?>" id="design_post">
 <div class="designer-editor-col4">
     <p>To remove a loaded picture on the T-Shirt select it and press the <kbd>DEL</kbd> key.</p>
@@ -93,6 +96,32 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     <br><br>
     <label for="tshirt-custompicture">Upload your own design:</label>
     <input type="file" id="tshirt-custompicture" />
+    <br><br>
+    <label for="tshirt-text">Add custom Text</label>
+    <div id="tshirt-text">
+        <input type="text" class="custom_text_field" id="custom_TextData" placeholder="Your text here...">
+        <button type="button" class="upload_customText" id="upload_customText">save</button>
+    </div>
+
+    <div class="text_setting" style="margin-top: 10px;">
+        <label>Select font family: </label>
+        <select id="setFont" style="width: 150px; border: 1px solid #ccc;">
+            <option value="Arial">Arial</option>
+            <option value="Helvetica">Helvetica</option>
+            <option value="Myriad Pro">Myriad Pro</option>
+            <option value="Delicious">Delicious</option>
+            <option value="Verdana">Verdana</option>
+            <option class="Georgia" value="Georgia">Georgia</option>
+            <option class="Courier" value="Courier">Courier</li>
+            <option class="ComicSansMS" value="ComicSansMS">Comic Sans MS</option>
+            <option class="Impact" value="Impact">Impact</option>
+            <option class="Monaco" value="Monaco">Monaco</option>
+            <option class="Optima" value="Optima">Optima</option>
+        </select>
+        
+    </div>
+	<button id="captureButton" class="designerBtn">Save and Continue</button>
+    <button id="loadingBtn" class="designerBtn" disabled style="display: none;">Loading...</button>
 </div>
 <div class="designer-editor-col8">
 <!-- <button id="captureButton">Capture Image</button> -->
@@ -101,6 +130,16 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
             <li class="change_sides active" data-side="front">Front</li>
             <li class="change_sides" data-side="back">Back</li>
         </ul>
+    </div>
+    <div class="text_setting" style="float: right;">
+    <ul class="fonts_config" style="display: none;">
+            <li id="font_bold"><i class="fa fa-bold" aria-hidden="true"></i></li>
+            <li id="font_italic"><i class="fa fa-italic" aria-hidden="true"></i></li>
+            <li id="font_underline"><i class="fa fa-underline" aria-hidden="true"></i></li>
+            <li style="padding:4px;"><input type="color" id="fillColor-picker" style="width: 25px;"/></li>
+            <li style="padding:4px;"><input type="color" id="strokeColor-picker" style="width: 25px;"/></li>
+        </ul>
+        
     </div>
     <div id="tshirt-div" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="enable">
     
@@ -127,6 +166,8 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
 		<h2>Designed product</h2>
 		<a class="close" href="#">&times;</a>
 		<div class="content">
+			<button id="confirmDesign" class="designerBtn">Continue</button>
+            <button id="loadingBtn" disabled style="display: none;">Loading...</button>
             <div class="designer-editor-row" id="final-design">
             <div class="designer-editor-col4">
                 <h4>Front</h4>
@@ -138,14 +179,11 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
             </div>
             
             </div>
-            <button id="confirmDesign" class="customDesignerBtn">Continue</button>
-            <button id="loadingBtn" disabled style="display: none;" class="customDesignerBtn">Loading...</button>
+            
 		</div>
 	</div>
 </div>
-    <button id="captureButton" class="customDesignerBtn">Save and Continue</button>
     <a id="download-link" style="display: none;">Download Image</a>
-    <button id="loadingBtn" disabled style="display: none;" class="customDesignerBtn">Loading...</button>
     <!-- <button id="allcaptureButton">all save</button> -->
 </div>
 
