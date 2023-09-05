@@ -167,9 +167,9 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/back.png',__FILE__)?>"/>
 
-            <div id="drawingArea" class="drawing-area" style="height: <?= $canvas_height; ?>">					
+            <div id="drawingArea" class="drawing-area">					
                 <div class="canvas-container">
-                    <canvas id="tshirt-canvas-back" width="200" height="<?= $canvas_height; ?>"></canvas>
+                    <canvas id="tshirt-canvas-back" width="200" height="400"></canvas>
                 </div>
             </div>
     </div>
@@ -188,7 +188,7 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/rSleeve.png',__FILE__)?>" data-darkImg="<?= plugins_url( 'images/mens-hSleeve/rDarkSleeve.png',__FILE__)?>"/>
 
-            <div id="drawingArea" class="drawing-area" style="width: <?= $canvas_height; ?>">					
+            <div id="drawingArea" class="drawing-area" style="height: <?= $canvas_height; ?>">					
                 <div class="canvas-container">
                     <canvas id="tshirt-canvas-rSleeve" width="200" height="<?= $canvas_height; ?>"></canvas>
                 </div>
