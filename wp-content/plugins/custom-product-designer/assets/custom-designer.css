@@ -46,3 +46,11 @@
   width: 350px;
   height: 350px;
 }
+
+.garments_type{
+  margin-top: 15px;
+}
+.garments_type #garmentsType {
+  margin-left: 10px;
+  width: 250px;
+}

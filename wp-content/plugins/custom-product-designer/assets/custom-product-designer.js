@@ -18,6 +18,8 @@ const $ = jQuery;
 let canvasSide = 'front';
 let canvasFrontSide = new fabric.Canvas('tshirt-canvas-front');
 let canvasBackSide = new fabric.Canvas('tshirt-canvas-back');
+let canvas_lSleeve = new fabric.Canvas('tshirt-canvas-lSleeve');
+let canvas_rSleeve = new fabric.Canvas('tshirt-canvas-rSleeve');
 
 let selectedCanvas = canvasFrontSide;
 
@@ -27,13 +29,23 @@ let selectedCanvas = canvasFrontSide;
         var side = $(this).data("side")
         if(side == "front"){
             canvasSide = "front"
-            $("#tshirt-div-back").attr('data-type','disable');
+            $(".designer-tshirt-div").attr('data-type','disable');
             $("#tshirt-div").attr('data-type','enable');
         }
         else if(side == "back"){
             canvasSide = "back"
+            $(".designer-tshirt-div").attr('data-type','disable');
             $("#tshirt-div-back").attr('data-type','enable');
-            $("#tshirt-div").attr('data-type','disable');
+        }
+        else if(side == "lSleeve"){
+            canvasSide = "lSleeve"
+            $(".designer-tshirt-div").attr('data-type','disable');
+            $("#tshirt-div-lSleeve").attr('data-type','enable');
+        }
+        else if(side == "rSleeve"){
+            canvasSide = "rSleeve"
+            $(".designer-tshirt-div").attr('data-type','disable');
+            $("#tshirt-div-rSleeve").attr('data-type','enable');
         }
         
     })
@@ -42,9 +54,13 @@ let selectedCanvas = canvasFrontSide;
 $(".color-preview").click(function(e){
     // var canvas1 = new fabric.Canvas('fabric');
     var color = $(this).css("background-color");
+    // if(color === rgb(0 0 0)){
+    //     $("#tshirt-div-rSleeve img").src = $("#tshirt-div-rSleeve img").data("darkImg");
+    // }
     $(".designer-tshirt-div").css({
         'background-color': color
     });
+    
 });
 
 $('#tshirt-design').change(function(e){
@@ -56,8 +72,14 @@ $('#tshirt-design').change(function(e){
     // When the user clicks on upload a custom picture
 $('#tshirt-custompicture').change(function(e){
         let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     
     var reader = new FileReader();
@@ -90,8 +112,14 @@ $('#tshirt-custompicture').change(function(e){
 $("#upload_customText").click(function(){
     const customText = $("#custom_TextData").val() === '' ? 'your text here...' : $('#custom_TextData').val();
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var text = new fabric.IText(customText, {
         left: 0,
@@ -104,8 +132,14 @@ $("#upload_customText").click(function(){
 })
 $("#setFont").change(function(e){
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var selectedFont = $(this).val();
     var activeObject = canvas.getActiveObject();
@@ -117,8 +151,14 @@ $("#setFont").change(function(e){
 
 $("#font_bold").click(function (e) {
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var activeObject = canvas.getActiveObject();
     if (activeObject && activeObject.type === 'i-text') {
@@ -136,8 +176,14 @@ $("#font_bold").click(function (e) {
 
 $("#font_italic").click(function (e) {
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var activeObject = canvas.getActiveObject();
     if (activeObject && activeObject.type === 'i-text') {
@@ -155,8 +201,14 @@ $("#font_italic").click(function (e) {
 
 $("#font_underline").click(function (e) {
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var activeObject = canvas.getActiveObject();
     if (activeObject && activeObject.type === 'i-text') {
@@ -174,8 +226,14 @@ $("#font_underline").click(function (e) {
 
 $('#fillColor-picker').on('input', function() {
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var activeObject = canvas.getActiveObject();
     if (activeObject && activeObject.type === 'i-text') {
@@ -186,8 +244,14 @@ $('#fillColor-picker').on('input', function() {
 })
 $('#strokeColor-picker').on('input', function() {
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     var activeObject = canvas.getActiveObject();
     if (activeObject && activeObject.type === 'i-text') {
@@ -220,12 +284,39 @@ canvasBackSide.on('selection:created', function(event) {
         $(".fonts_config").hide();
     }
 });
+
+canvas_lSleeve.on('selection:created', function(event) {
+    var selectedObject = event.target;
+    if (selectedObject.type === 'i-text') {
+        // Call your custom function here
+        $(".fonts_config").show();
+    }
+    else{
+        $(".fonts_config").hide();
+    }
+});
+canvas_rSleeve.on('selection:created', function(event) {
+    var selectedObject = event.target;
+    if (selectedObject.type === 'i-text') {
+        // Call your custom function here
+        $(".fonts_config").show();
+    }
+    else{
+        $(".fonts_config").hide();
+    }
+});
 // Add custom text end
 
 $(document).on('keydown', function(event) {
     let canvas = canvasFrontSide
-    if(canvasSide !== 'front'){
+    if(canvasSide == 'back'){
         canvas = canvasBackSide;
+    }
+    else if(canvasSide == 'lSleeve'){
+        canvas = canvas_lSleeve;
+    }
+    else if(canvasSide == 'rSleeve'){
+        canvas = canvas_rSleeve;
     }
     // Check if the delete key (keyCode 46) is pressed
     // let canvas = new fabric.Canvas('tshirt-canvas-'+canvasSide);

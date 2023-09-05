@@ -5,8 +5,9 @@ $post = get_post($product_ID);
 $isDesigner = 0;
 $designer_front_side= null;
 $designer_back_side= null;
+$selected_garmentType = null;
+$garmentData = array();
 $custom = get_post_custom($post->ID);
-echo $post->post_title;
     if($custom && array_key_exists("_is_designer", $custom)){
         $isDesigner = $custom ? $custom["_is_designer"][0]: 0;
     }
@@ -16,7 +17,27 @@ echo $post->post_title;
     if($custom && array_key_exists("_designer_back_side", $custom)){
         $designer_back_side = $custom["_designer_back_side"][0];
     }
-
+    if($custom && array_key_exists("_garment_type", $custom)){
+        $selected_garmentType = $custom["_garment_type"][0];
+    }
+// if($selected_garmentType == "mens_hSleeve")
+// {
+//     $garmentData = array(
+//         'imgSrcfolder' => 'mens-hSleeve',
+//         'style' => array(
+//             'front' => '200',
+//         )
+//     );
+// }
+// if($selected_garmentType == "mens_hSleeve")
+// {
+//     $garmentData = array(
+//         'imgSrcfolder' => 'mens-hSleeve',
+//         'style' => array(
+//             'front' => '200',
+//         )
+//     );
+// }
 if($isDesigner){
 // color details
 function get_color_variants_with_detail($product_id, $color_attribute) {
@@ -120,7 +141,7 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
         </select>
         
     </div>
-	<button id="captureButton" class="designerBtn">Save and Continue</button>
+    <button id="captureButton" class="designerBtn">Save and Continue</button>
     <button id="loadingBtn" class="designerBtn" disabled style="display: none;">Loading...</button>
 </div>
 <div class="designer-editor-col8">
@@ -129,7 +150,10 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
         <ul>
             <li class="change_sides active" data-side="front">Front</li>
             <li class="change_sides" data-side="back">Back</li>
+            <li class="change_sides" data-side="lSleeve">Left Sleeve</li>
+            <li class="change_sides" data-side="rSleeve">Right Sleeve</li>
         </ul>
+        
     </div>
     <div class="text_setting" style="float: right;">
     <ul class="fonts_config" style="display: none;">
@@ -143,7 +167,7 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     </div>
     <div id="tshirt-div" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="enable">
     
-            <img id="tshirt-backgroundpicture" src="<?= $designer_front_side??plugins_url( 'gallery-5d5afd3f1c7d6.png',__FILE__)?>"/>
+            <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/front.png',__FILE__) ?>"/>
 
             <div id="drawingArea" class="drawing-area">					
                 <div class="canvas-container">
@@ -153,11 +177,32 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     </div>
     <div id="tshirt-div-back" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="disable">
     
-            <img id="tshirt-backgroundpicture" src="<?= $designer_back_side??plugins_url( 'crew_back.png',__FILE__)?>"/>
+            <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/back.png',__FILE__)?>"/>
 
             <div id="drawingArea" class="drawing-area">					
                 <div class="canvas-container">
                     <canvas id="tshirt-canvas-back" width="200" height="400"></canvas>
+                </div>
+            </div>
+    </div>
+    <div id="tshirt-div-lSleeve" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="disable">
+    
+            <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/lSleeve.png',__FILE__)?>"/>
+            <!-- <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'crew_back.png',__FILE__)?>"/> -->
+
+            <div id="drawingArea" class="drawing-area">					
+                <div class="canvas-container">
+                    <canvas id="tshirt-canvas-lSleeve" width="200" height="400"></canvas>
+                </div>
+            </div>
+    </div>
+    <div id="tshirt-div-rSleeve" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="disable">
+    
+            <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/rSleeve.png',__FILE__)?>" data-darkImg="<?= plugins_url( 'images/mens-hSleeve/rDarkSleeve.png',__FILE__)?>"/>
+
+            <div id="drawingArea" class="drawing-area">					
+                <div class="canvas-container">
+                    <canvas id="tshirt-canvas-rSleeve" width="200" height="400"></canvas>
                 </div>
             </div>
     </div>
@@ -166,8 +211,8 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
 		<h2>Designed product</h2>
 		<a class="close" href="#">&times;</a>
 		<div class="content">
-			<button id="confirmDesign" class="designerBtn">Continue</button>
-            <button id="loadingBtn" disabled style="display: none;">Loading...</button>
+        <button id="confirmDesign" class="designerBtn">Continue</button>
+            <button id="loadingBtn" class="designerBtn" disabled style="display: none;">Loading...</button>
             <div class="designer-editor-row" id="final-design">
             <div class="designer-editor-col4">
                 <h4>Front</h4>

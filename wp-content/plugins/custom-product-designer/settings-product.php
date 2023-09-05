@@ -2,8 +2,28 @@
 global $post;
 $fieldData = '';
 $isDesigner= 0;
+$garmentsTypes = array(
+    array(
+        "value" => "mens_hSleeve",
+        "title" => "Mens Half Sleeve"
+    ),
+    array(
+        "value" => "ladies_hSleeve",
+        "title" => "Ladies Half Sleeve"
+    ),
+    array(
+        "value" => "mens_fSleeve",
+        "title" => "Mens Full Sleeve"
+    ),
+    array(
+        "value" => "women_fSleeve",
+        "title" => "Women's Full Sleeve"
+    ),
+);
+
 $designer_front_side= null;
 $designer_back_side= null;
+$selected_garmentType = null;
 $custom = get_post_custom($post->ID);
 if($custom && array_key_exists("_is_designer", $custom)){
     $isDesigner = $custom["_is_designer"][0];
@@ -14,12 +34,28 @@ if($custom && array_key_exists("_designer_front_side", $custom)){
 if($custom && array_key_exists("_designer_back_side", $custom)){
     $designer_back_side = $custom["_designer_back_side"][0];
 }
+if($custom && array_key_exists("_garment_type", $custom)){
+    $selected_garmentType = $custom["_garment_type"][0];
+}
 ?>
 <h4>Customize your product</h4>
 <div class="design_toggle_switchDiv">
         <span>Enable Designer</span>
         <input type="checkbox" id="toggle-btn" name="_is_designer" value="<?= $isDesigner ?>" <?php echo $isDesigner == 1 ? 'checked' : '';?>>
     </div>
+<div class="garments_type">
+    <label for="garmentsType">Select Garments type*</label>
+    <select name="_garment_type" id="garmentsType" selected="<?= $selected_garmentType;?>">
+        <option value="null">Select type</option>
+        <?php
+            foreach ($garmentsTypes as $type) {
+                ?>
+                <option value="<?= $type["value"];?>" <?= $type["value"] == $selected_garmentType? "selected": ""?>><?=$type["title"]; ?></option>
+                <?php
+            }
+        ?>
+    </select>
+</div>
 <div class="custom-designer-row">
     
     <div class="custom-designer-col6">

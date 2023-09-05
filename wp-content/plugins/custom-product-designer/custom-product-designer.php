@@ -1,3 +1,4 @@
+
 <?php
 /*
  * Plugin Name:       Custom product designer
@@ -74,6 +75,7 @@ function save_settings_data(){
     }
     // update_post_meta($post->ID, "_product_designer_setting", sanitize_text_field($_POST['_product_designer_setting']));
     update_post_meta($post->ID, "_is_designer", sanitize_text_field($_POST['_is_designer']));
+    update_post_meta($post->ID, "_garment_type", sanitize_text_field($_POST['_garment_type']));
     update_post_meta($post->ID, "_designer_front_side", sanitize_text_field($_POST['_designer_front_side']));
     update_post_meta($post->ID, "_designer_back_side", sanitize_text_field($_POST['_designer_back_side']));
 }
@@ -114,9 +116,9 @@ function custom_add_button_to_product_page($content) {
     }
     if ($isDesigner) {
         
-        $content .= '<button class="custom-woocommerce-button" type="button" style="width:100%;"><a href="'.site_url().'/custom-designer-product?designer_product='.$post->ID.'&design_name='.$post->post_name.'" style="color:#fff;">Design Now</a></tton>';
+        $content .= '<a class="custom-woocommerce-button" href="'.site_url().'/custom-designer-product?designer_product='.$post->ID.'&design_name='.$post->post_name.'">Design Now</a>';
     }
     echo $content;
 }
-add_action('woocommerce_before_single_product_summary', 'custom_add_button_to_product_page', 25);
+add_action('woocommerce_single_product_summary', 'custom_add_button_to_product_page', 25);
  ?>
