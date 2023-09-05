@@ -6,6 +6,7 @@ $isDesigner = 0;
 $designer_front_side= null;
 $designer_back_side= null;
 $selected_garmentType = null;
+$canvas_height = '200px';
 $garmentData = array();
 $custom = get_post_custom($post->ID);
     if($custom && array_key_exists("_is_designer", $custom)){
@@ -20,24 +21,11 @@ $custom = get_post_custom($post->ID);
     if($custom && array_key_exists("_garment_type", $custom)){
         $selected_garmentType = $custom["_garment_type"][0];
     }
-// if($selected_garmentType == "mens_hSleeve")
-// {
-//     $garmentData = array(
-//         'imgSrcfolder' => 'mens-hSleeve',
-//         'style' => array(
-//             'front' => '200',
-//         )
-//     );
-// }
-// if($selected_garmentType == "mens_hSleeve")
-// {
-//     $garmentData = array(
-//         'imgSrcfolder' => 'mens-hSleeve',
-//         'style' => array(
-//             'front' => '200',
-//         )
-//     );
-// }
+if($selected_garmentType == "mens_fSleeve" || $selected_garmentType == "ladies_fSleeve")
+{
+    // $canvas_height = '400px';
+    $canvas_height = '400px';
+}
 if($isDesigner){
 // color details
 function get_color_variants_with_detail($product_id, $color_attribute) {
@@ -65,7 +53,7 @@ function get_color_variants_with_detail($product_id, $color_attribute) {
             if ($color_value) {
                 if(!in_array($term->term_id, $termID)){
                 $termID[] = $term->term_id;
-                $color_hash = get_term_meta($term->term_id, 'color', true);
+                $color_hash = get_term_meta($term->term_id, 'product_attribute_color', true);
                 // Get variant details
                 $variant_data = array(
                     'id' => $variation_id,
@@ -190,9 +178,9 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/lSleeve.png',__FILE__)?>"/>
             <!-- <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'crew_back.png',__FILE__)?>"/> -->
 
-            <div id="drawingArea" class="drawing-area">					
+            <div id="drawingArea" class="drawing-area" style="width: <?= $canvas_height; ?>">					
                 <div class="canvas-container">
-                    <canvas id="tshirt-canvas-lSleeve" width="200" height="400"></canvas>
+                    <canvas id="tshirt-canvas-lSleeve" width="200" height="<?= $canvas_height; ?>"></canvas>
                 </div>
             </div>
     </div>
@@ -200,9 +188,9 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/rSleeve.png',__FILE__)?>" data-darkImg="<?= plugins_url( 'images/mens-hSleeve/rDarkSleeve.png',__FILE__)?>"/>
 
-            <div id="drawingArea" class="drawing-area">					
+            <div id="drawingArea" class="drawing-area" style="width: <?= $canvas_height; ?>">					
                 <div class="canvas-container">
-                    <canvas id="tshirt-canvas-rSleeve" width="200" height="400"></canvas>
+                    <canvas id="tshirt-canvas-rSleeve" width="200" height="<?= $canvas_height; ?>"></canvas>
                 </div>
             </div>
     </div>
@@ -222,7 +210,14 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
                 <h4>Back</h4>
                 <img src="" alt="Designer Front Side" id="designed-final-back">
             </div>
-            
+            <div class="designer-editor-col4">
+                <h4>Left</h4>
+                <img src="" alt="Designer Left Side" id="designed-final-lSleeve">
+            </div>
+            <div class="designer-editor-col4">
+                <h4>Right</h4>
+                <img src="" alt="Designer Right Side" id="designed-final-rSleeve">
+            </div>
             </div>
             
 		</div>

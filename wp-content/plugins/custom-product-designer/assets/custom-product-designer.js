@@ -339,30 +339,20 @@ $('#captureButton').on('click', async function() {
 
     $('#loadingBtn').show();
     $('#captureButton').hide();
-    if(canvasSide == "back"){
-        var containersBack = document.getElementById('tshirt-div-back');
-        await captureDataCopy(containersBack, canvasSide)
 
-            canvasSide = "front"
+    $( ".designer_sides ul li:nth-child(1)" ).click()
+    var containersFront = document.getElementById('tshirt-div');
+    await captureDataCopy(containersFront, canvasSide)
+    $( ".designer_sides ul li:nth-child(2)" ).click()
+    var containersBack = document.getElementById('tshirt-div-back');
+    await captureDataCopy(containersBack, canvasSide)
+    $( ".designer_sides ul li:nth-child(3)" ).click()
+    var containerslSleeve = document.getElementById('tshirt-div-lSleeve');
+    await captureDataCopy(containerslSleeve, canvasSide)
+    $( ".designer_sides ul li:nth-child(4)" ).click()
+    var containersrSleeve = document.getElementById('tshirt-div-rSleeve');
+    await captureDataCopy(containersrSleeve, canvasSide)
 
-            // side change
-            $("#tshirt-div-back").attr('data-type','disable');
-            $("#tshirt-div").attr('data-type','enable');
-            var containersFront = document.getElementById('tshirt-div');
-            await captureDataCopy(containersFront, canvasSide)
-            
-    }
-    else {
-        var containersFront = document.getElementById('tshirt-div');
-        await captureDataCopy(containersFront, canvasSide)
-
-        canvasSide = "back"
-        // side change
-            $("#tshirt-div-back").attr('data-type','enable');
-            $("#tshirt-div").attr('data-type','disable');
-            var containersBack = document.getElementById('tshirt-div-back');
-            await captureDataCopy(containersBack, canvasSide)
-    }
 
     var link = document.createElement('a');
     link.href = '#designed_popup';
