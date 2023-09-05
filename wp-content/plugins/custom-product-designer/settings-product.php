@@ -16,8 +16,16 @@ $garmentsTypes = array(
         "title" => "Mens Full Sleeve"
     ),
     array(
-        "value" => "women_fSleeve",
-        "title" => "Women's Full Sleeve"
+        "value" => "ladies_fSleeve",
+        "title" => "Ladies Full Sleeve"
+    ),
+	array(
+        "value" => "mensPolo_hSleeve",
+        "title" => "Mens Polo Half Sleeve"
+    ),
+	array(
+        "value" => "ladiesPolo_hSleeve",
+        "title" => "Ladies Polo Half Sleeve"
     ),
 );
 
