@@ -2,7 +2,7 @@
     display: inline-block;
 	width: 100%;
     background-color: #0c3963;
-    color: #fff;
+    color: #fff !important;
     padding: 8px 10px;
     text-decoration: none;
     display: block !important;

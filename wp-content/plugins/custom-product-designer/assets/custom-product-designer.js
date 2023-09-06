@@ -334,6 +334,10 @@ $('#captureButton').on('click', async function() {
     canvasFrontSide.renderAll();
     canvasBackSide.discardActiveObject();
     canvasBackSide.renderAll();
+	canvas_lSleeve.discardActiveObject();
+    canvas_lSleeve.renderAll();
+    canvas_rSleeve.discardActiveObject();
+    canvas_rSleeve.renderAll();
 
       $('.drawing-area').addClass('deSelect');
 
