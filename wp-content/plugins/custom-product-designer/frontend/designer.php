@@ -21,7 +21,8 @@ $custom = get_post_custom($post->ID);
     if($custom && array_key_exists("_garment_type", $custom)){
         $selected_garmentType = $custom["_garment_type"][0];
     }
-if($selected_garmentType == "mens_fSleeve" || $selected_garmentType == "ladies_fSleeve")
+$folder_name = explode('_', $selected_garmentType)[1];
+if($folder_name == "fSleeve")
 {
     // $canvas_height = '400px';
     $canvas_height = '400px';
