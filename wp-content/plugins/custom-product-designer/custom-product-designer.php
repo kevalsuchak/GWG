@@ -1,9 +1,8 @@
-
 <?php
 /*
  * Plugin Name:       Custom product designer
  * Description:       Design a custom product. Place your design on the product
- * Version:           1.0.0
+ * Version:           2.0.0
  * Author:            Baljot Singh
  */
 
@@ -76,6 +75,7 @@ function save_settings_data(){
     // update_post_meta($post->ID, "_product_designer_setting", sanitize_text_field($_POST['_product_designer_setting']));
     update_post_meta($post->ID, "_is_designer", sanitize_text_field($_POST['_is_designer']));
     update_post_meta($post->ID, "_garment_type", sanitize_text_field($_POST['_garment_type']));
+    update_post_meta($post->ID, "_designer_sidesCount", sanitize_text_field($_POST['_designer_sidesCount']));
     update_post_meta($post->ID, "_designer_front_side", sanitize_text_field($_POST['_designer_front_side']));
     update_post_meta($post->ID, "_designer_back_side", sanitize_text_field($_POST['_designer_back_side']));
 }

@@ -6,6 +6,7 @@ $isDesigner = 0;
 $designer_front_side= null;
 $designer_back_side= null;
 $selected_garmentType = null;
+$no_sides = 1;
 $canvas_height = '200px';
 $garmentData = array();
 $custom = get_post_custom($post->ID);
@@ -20,6 +21,9 @@ $custom = get_post_custom($post->ID);
     }
     if($custom && array_key_exists("_garment_type", $custom)){
         $selected_garmentType = $custom["_garment_type"][0];
+    }
+    if($custom && array_key_exists("_designer_sidesCount", $custom)){
+        $no_sides = $custom["_designer_sidesCount"][0];
     }
 $folder_name = explode('_', $selected_garmentType)[1];
 if($folder_name == "fSleeve")

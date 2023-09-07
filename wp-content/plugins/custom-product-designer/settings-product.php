@@ -12,6 +12,10 @@ $garmentsTypes = array(
         "title" => "Ladies Half Sleeve"
     ),
     array(
+        "value" => "mensVneck_hSleeve",
+        "title" => "Mens V-neck Half Sleeve"
+    ),
+    array(
         "value" => "ladiesVneck_hSleeve",
         "title" => "Ladies V-neck Half Sleeve"
     ),
@@ -35,11 +39,29 @@ $garmentsTypes = array(
         "value" => "ladiesPolo_hSleeve",
         "title" => "Ladies Polo Half Sleeve"
     ),
+    array(
+        "value" => "mensBaseball_fSleeve",
+        "title" => "Mens Baseball Full Sleeve"
+    ),
+    array(
+        "value" => "mensTankTop_nSleeve",
+        "title" => "Mens Tank Top"
+    ),
+    array(
+        "value" => "mensHoodie_fSleeve",
+        "title" => "Mens Hoodie"
+    ),
+    array(
+        "value" => "mensCrewneckSweatshirt_fSleeve",
+        "title" => "Mens Crewneck Sweatshirt"
+    ),
+    
 );
 
 $designer_front_side= null;
 $designer_back_side= null;
 $selected_garmentType = null;
+$no_sides = 1;
 $custom = get_post_custom($post->ID);
 if($custom && array_key_exists("_is_designer", $custom)){
     $isDesigner = $custom["_is_designer"][0];
@@ -52,6 +74,9 @@ if($custom && array_key_exists("_designer_back_side", $custom)){
 }
 if($custom && array_key_exists("_garment_type", $custom)){
     $selected_garmentType = $custom["_garment_type"][0];
+}
+if($custom && array_key_exists("_designer_sidesCount", $custom)){
+    $no_sides = $custom["_designer_sidesCount"][0];
 }
 ?>
 <h4>Customize your product</h4>
@@ -72,7 +97,11 @@ if($custom && array_key_exists("_garment_type", $custom)){
         ?>
     </select>
 </div>
-<div class="custom-designer-row">
+<div class="sides">
+    <label for="sides">No of Sides</label>
+    <input type="number" name="_designer_sidesCount" id="sides" max="4" value="<?= $no_sides; ?>">
+</div>
+<div class="custom-designer-row" style="display: none;">
     
     <div class="custom-designer-col6">
         <h4>Front side</h4>
