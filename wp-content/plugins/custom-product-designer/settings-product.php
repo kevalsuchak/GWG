@@ -55,6 +55,18 @@ $garmentsTypes = array(
         "value" => "mensCrewneckSweatshirt_fSleeve",
         "title" => "Mens Crewneck Sweatshirt"
     ),
+    array(
+        "value" => "mensQuarterZipper_fSleeve",
+        "title" => "Mens Quarter Zipper Sweatshirt"
+    ),
+    array(
+        "value" => "ladiesQuarterZipper_fSleeve",
+        "title" => "Ladies Quarter Zipper Sweatshirt"
+    ),
+    array(
+        "value" => "mensFullZipHoodie_fSleeve",
+        "title" => "Mens Full Zip Hoodie"
+    ),
     
 );
 
