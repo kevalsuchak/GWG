@@ -6,7 +6,7 @@ $isDesigner = 0;
 $designer_front_side= null;
 $designer_back_side= null;
 $selected_garmentType = null;
-$no_sides = 1;
+$no_sides = 4;
 $canvas_height = '200px';
 $garmentData = array();
 $custom = get_post_custom($post->ID);
@@ -141,10 +141,22 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
 <!-- <button id="captureButton">Capture Image</button> -->
 <div class="designer_sides">
         <ul>
+            <?php 
+                if($no_sides == 2){
+
+            ?>
+            <li class="change_sides active" data-side="front">Front</li>
+            <li class="change_sides" data-side="back">Back</li>
+            <?php
+                } else {
+            ?>
             <li class="change_sides active" data-side="front">Front</li>
             <li class="change_sides" data-side="back">Back</li>
             <li class="change_sides" data-side="lSleeve">Left Sleeve</li>
             <li class="change_sides" data-side="rSleeve">Right Sleeve</li>
+            <?php
+                }
+            ?>
         </ul>
         
     </div>
@@ -207,7 +219,20 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
         <button id="confirmDesign" class="designerBtn">Continue</button>
             <button id="loadingBtn" class="designerBtn" disabled style="display: none;">Loading...</button>
             <div class="designer-editor-row" id="final-design">
+            <?php 
+                if($no_sides == 2){
+
+            ?>
             <div class="designer-editor-col4">
+                <h4>Front</h4>
+                <img src="" alt="Designer Front Side" id="designed-final-front">
+            </div>
+            <div class="designer-editor-col4">
+                <h4>Back</h4>
+                <img src="" alt="Designer Front Side" id="designed-final-back">
+            </div>
+            <?php } else { ?>
+                <div class="designer-editor-col4">
                 <h4>Front</h4>
                 <img src="" alt="Designer Front Side" id="designed-final-front">
             </div>
@@ -223,6 +248,7 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
                 <h4>Right</h4>
                 <img src="" alt="Designer Right Side" id="designed-final-rSleeve">
             </div>
+            <?php } ?>
             </div>
             
 		</div>

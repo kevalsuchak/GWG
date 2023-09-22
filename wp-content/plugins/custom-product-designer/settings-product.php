@@ -67,13 +67,17 @@ $garmentsTypes = array(
         "value" => "mensFullZipHoodie_fSleeve",
         "title" => "Mens Full Zip Hoodie"
     ),
+    array(
+        "value" => "mensJacket_fSleeve",
+        "title" => "Mens Jackets"
+    ),
     
 );
 
 $designer_front_side= null;
 $designer_back_side= null;
 $selected_garmentType = null;
-$no_sides = 1;
+$no_sides = 4;
 $custom = get_post_custom($post->ID);
 if($custom && array_key_exists("_is_designer", $custom)){
     $isDesigner = $custom["_is_designer"][0];
