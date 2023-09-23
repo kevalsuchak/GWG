@@ -68,8 +68,20 @@ $garmentsTypes = array(
         "title" => "Mens Full Zip Hoodie"
     ),
     array(
-        "value" => "mensJacket_fSleeve",
-        "title" => "Mens Jackets"
+        "value" => "mensFullZipJacket_fSleeve",
+        "title" => "Mens Full Zip Jackets"
+    ),
+    array(
+        "value" => "ladiesFullZipJacket_fSleeve",
+        "title" => "Ladies Full Zip Jackets"
+    ),
+    array(
+        "value" => "mensFullZipHoodedJacket_fSleeve",
+        "title" => "Mens Full Zip Hooded Jackets"
+    ),
+    array(
+        "value" => "simpleHat_headwear",
+        "title" => "Hat"
     ),
     
 );
