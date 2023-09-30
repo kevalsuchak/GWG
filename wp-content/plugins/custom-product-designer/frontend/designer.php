@@ -7,7 +7,10 @@ $designer_front_side= null;
 $designer_back_side= null;
 $selected_garmentType = null;
 $no_sides = 4;
-$canvas_height = '200px';
+$canvas_height = '400px';
+$canvas_width = '2000px';
+    $canvas_top = '60px';
+    $canvas_left = '122px';
 $garmentData = array();
 $custom = get_post_custom($post->ID);
     if($custom && array_key_exists("_is_designer", $custom)){
@@ -30,6 +33,12 @@ if($folder_name == "fSleeve")
 {
     // $canvas_height = '400px';
     $canvas_height = '400px';
+}
+elseif($folder_name == "headwear"){
+    $canvas_height = '296px';
+    $canvas_width = '360px';
+    $canvas_top = '165px';
+    $canvas_left = '50px';
 }
 if($isDesigner){
 // color details
@@ -58,7 +67,7 @@ function get_color_variants_with_detail($product_id, $color_attribute) {
             if ($color_value) {
                 if(!in_array($term->term_id, $termID)){
                 $termID[] = $term->term_id;
-                $color_hash = get_term_meta($term->term_id, 'color', true);
+                $color_hash = get_term_meta($term->term_id, 'product_attribute_color', true);
                 // Get variant details
                 $variant_data = array(
                     'id' => $variation_id,
@@ -174,9 +183,9 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/front.png',__FILE__) ?>"/>
 
-            <div id="drawingArea" class="drawing-area">					
+            <div id="drawingArea" class="drawing-area"  <?php if($folder_name == "headwear") { ?>style="height: <?= $canvas_height; ?>; width: <?= $canvas_width; ?>; top: <?= $canvas_top?>; left: <?= $canvas_left; ?>;" <?php } ?> >					
                 <div class="canvas-container">
-                    <canvas id="tshirt-canvas-front" width="200" height="400"></canvas>
+                    <canvas id="tshirt-canvas-front" <?php if($folder_name == "headwear") { ?> width="<?= $canvas_width?>" height="<?php $canvas_height?>" <?php } else { ?> width="200" height="400" <?php } ?>></canvas>
                 </div>
             </div>
     </div>
@@ -184,16 +193,16 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
     
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/back.png',__FILE__)?>"/>
 
-            <div id="drawingArea" class="drawing-area">					
+            <div id="drawingArea" class="drawing-area" <?php if($folder_name == "headwear") { ?>style="height: <?= $canvas_height; ?>; width: <?= $canvas_width; ?>; top: <?= $canvas_top?>; left: <?= $canvas_left; ?>;" <?php } ?>>					
                 <div class="canvas-container">
-                    <canvas id="tshirt-canvas-back" width="200" height="400"></canvas>
+                    <canvas id="tshirt-canvas-back" <?php if($folder_name == "headwear") { ?> width="<?= $canvas_width?>" height="<?php $canvas_height?>" <?php } else { ?> width="200" height="400" <?php } ?>></canvas>
                 </div>
             </div>
     </div>
     <div id="tshirt-div-lSleeve" class="designer-tshirt-div" style="background-color: <?= $color_variants[0]['color_hax']?>;" data-type="disable">
     
             <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'images/'.$selected_garmentType.'/lSleeve.png',__FILE__)?>"/>
-            <!-- <img id="tshirt-backgroundpicture" src="<?= plugins_url( 'crew_back.png',__FILE__)?>"/> -->
+            
 
             <div id="drawingArea" class="drawing-area" style="height: <?= $canvas_height; ?>">					
                 <div class="canvas-container">
