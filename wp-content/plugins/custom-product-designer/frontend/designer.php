@@ -67,7 +67,7 @@ function get_color_variants_with_detail($product_id, $color_attribute) {
             if ($color_value) {
                 if(!in_array($term->term_id, $termID)){
                 $termID[] = $term->term_id;
-                $color_hash = get_term_meta($term->term_id, 'product_attribute_color', true);
+                $color_hash = get_term_meta($term->term_id, 'color', true);
                 // Get variant details
                 $variant_data = array(
                     'id' => $variation_id,
