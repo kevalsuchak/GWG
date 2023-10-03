@@ -83,6 +83,14 @@ $garmentsTypes = array(
         "value" => "simpleHat_headwear",
         "title" => "Hat"
     ),
+    array(
+        "value" => "visorCap_headwear",
+        "title" => "Visor Cap"
+    ),
+    array(
+        "value" => "toque_headwear",
+        "title" => "Toques"
+    ),
     
 );
 
