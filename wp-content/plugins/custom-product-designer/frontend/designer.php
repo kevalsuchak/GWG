@@ -271,4 +271,3 @@ $color_variants = get_color_variants_with_detail($product_ID, $color_attribute);
 <?php
 }
 ?>
-

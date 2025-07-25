@@ -1,9 +1,8 @@
-
 <?php
 /*
  * Plugin Name:       Custom product designer
  * Description:       Design a custom product. Place your design on the product
- * Version:           2.1.0
+ * Version:           3.1.0
  * Author:            Baljot Singh
  */
 

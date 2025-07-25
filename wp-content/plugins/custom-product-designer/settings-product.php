@@ -157,4 +157,3 @@ if($custom && array_key_exists("_designer_sidesCount", $custom)){
         </div>
     </div>
 </div>
-    
