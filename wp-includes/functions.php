@@ -5653,53 +5653,55 @@ function _deprecated_argument( $function, $version, $message = '' ) {
 	 *
 	 * @param bool $trigger Whether to trigger the error for deprecated arguments. Default true.
 	 */
-	if ( WP_DEBUG && apply_filters( 'deprecated_argument_trigger_error', true ) ) {
-		if ( function_exists( '__' ) ) {
-			if ( $message ) {
-				trigger_error(
-					sprintf(
-						/* translators: 1: PHP function name, 2: Version number, 3: Optional message regarding the change. */
-						__( 'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s! %3$s' ),
-						$function,
-						$version,
-						$message
-					),
-					// E_USER_DEPRECATED
-				);
-			} else {
-				trigger_error(
-					sprintf(
-						/* translators: 1: PHP function name, 2: Version number. */
-						__( 'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s with no alternative available.' ),
-						$function,
-						$version
-					),
-					// E_USER_DEPRECATED
-				);
-			}
-		} else {
-			if ( $message ) {
-				trigger_error(
-					sprintf(
-						'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s! %3$s',
-						$function,
-						$version,
-						$message
-					),
-					E_USER_DEPRECATED
-				);
-			} else {
-				trigger_error(
-					sprintf(
-						'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s with no alternative available.',
-						$function,
-						$version
-					),
-					E_USER_DEPRECATED
-				);
-			}
-		}
-	}
+	
+	// optional functions
+	// if ( WP_DEBUG && apply_filters( 'deprecated_argument_trigger_error', true ) ) {
+	// 	if ( function_exists( '__' ) ) {
+	// 		if ( $message ) {
+	// 			trigger_error(
+	// 				sprintf(
+	// 					/* translators: 1: PHP function name, 2: Version number, 3: Optional message regarding the change. */
+	// 					__( 'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s! %3$s' ),
+	// 					$function,
+	// 					$version,
+	// 					$message
+	// 				),
+	// 				// E_USER_DEPRECATED
+	// 			);
+	// 		} else {
+	// 			trigger_error(
+	// 				sprintf(
+	// 					/* translators: 1: PHP function name, 2: Version number. */
+	// 					__( 'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s with no alternative available.' ),
+	// 					$function,
+	// 					$version
+	// 				),
+	// 				// E_USER_DEPRECATED
+	// 			);
+	// 		}
+	// 	} else {
+	// 		if ( $message ) {
+	// 			trigger_error(
+	// 				sprintf(
+	// 					'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s! %3$s',
+	// 					$function,
+	// 					$version,
+	// 					$message
+	// 				),
+	// 				E_USER_DEPRECATED
+	// 			);
+	// 		} else {
+	// 			trigger_error(
+	// 				sprintf(
+	// 					'Function %1$s was called with an argument that is <strong>deprecated</strong> since version %2$s with no alternative available.',
+	// 					$function,
+	// 					$version
+	// 				),
+	// 				E_USER_DEPRECATED
+	// 			);
+	// 		}
+	// 	}
+	// }
 }
 
 /**
