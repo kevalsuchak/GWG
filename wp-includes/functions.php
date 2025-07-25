@@ -5653,7 +5653,7 @@ function _deprecated_argument( $function, $version, $message = '' ) {
 	 *
 	 * @param bool $trigger Whether to trigger the error for deprecated arguments. Default true.
 	 */
-	
+
 	// optional functions
 	// if ( WP_DEBUG && apply_filters( 'deprecated_argument_trigger_error', true ) ) {
 	// 	if ( function_exists( '__' ) ) {
@@ -5813,50 +5813,52 @@ function _doing_it_wrong( $function, $message, $version ) {
 	 * @param string $message  A message explaining what has been done incorrectly.
 	 * @param string $version  The version of WordPress where the message was added.
 	 */
-	if ( WP_DEBUG && apply_filters( 'doing_it_wrong_trigger_error', true, $function, $message, $version ) ) {
-		if ( function_exists( '__' ) ) {
-			if ( $version ) {
-				/* translators: %s: Version number. */
-				$version = sprintf( __( '(This message was added in version %s.)' ), $version );
-			}
 
-			$message .= ' ' . sprintf(
-				/* translators: %s: Documentation URL. */
-				__( 'Please see <a href="%s">Debugging in WordPress</a> for more information.' ),
-				__( 'https://wordpress.org/support/article/debugging-in-wordpress/' )
-			);
+	// optional functions
+	// if ( WP_DEBUG && apply_filters( 'doing_it_wrong_trigger_error', true, $function, $message, $version ) ) {
+	// 	if ( function_exists( '__' ) ) {
+	// 		if ( $version ) {
+	// 			/* translators: %s: Version number. */
+	// 			$version = sprintf( __( '(This message was added in version %s.)' ), $version );
+	// 		}
 
-			trigger_error(
-				sprintf(
-					/* translators: Developer debugging message. 1: PHP function name, 2: Explanatory message, 3: WordPress version number. */
-					__( 'Function %1$s was called <strong>incorrectly</strong>. %2$s %3$s' ),
-					$function,
-					$message,
-					$version
-				),
-				E_USER_NOTICE
-			);
-		} else {
-			if ( $version ) {
-				$version = sprintf( '(This message was added in version %s.)', $version );
-			}
+	// 		$message .= ' ' . sprintf(
+	// 			/* translators: %s: Documentation URL. */
+	// 			__( 'Please see <a href="%s">Debugging in WordPress</a> for more information.' ),
+	// 			__( 'https://wordpress.org/support/article/debugging-in-wordpress/' )
+	// 		);
 
-			$message .= sprintf(
-				' Please see <a href="%s">Debugging in WordPress</a> for more information.',
-				'https://wordpress.org/support/article/debugging-in-wordpress/'
-			);
+	// 		trigger_error(
+	// 			sprintf(
+	// 				/* translators: Developer debugging message. 1: PHP function name, 2: Explanatory message, 3: WordPress version number. */
+	// 				__( 'Function %1$s was called <strong>incorrectly</strong>. %2$s %3$s' ),
+	// 				$function,
+	// 				$message,
+	// 				$version
+	// 			),
+	// 			E_USER_NOTICE
+	// 		);
+	// 	} else {
+	// 		if ( $version ) {
+	// 			$version = sprintf( '(This message was added in version %s.)', $version );
+	// 		}
 
-			trigger_error(
-				sprintf(
-					'Function %1$s was called <strong>incorrectly</strong>. %2$s %3$s',
-					$function,
-					$message,
-					$version
-				),
-				E_USER_NOTICE
-			);
-		}
-	}
+	// 		$message .= sprintf(
+	// 			' Please see <a href="%s">Debugging in WordPress</a> for more information.',
+	// 			'https://wordpress.org/support/article/debugging-in-wordpress/'
+	// 		);
+
+	// 		trigger_error(
+	// 			sprintf(
+	// 				'Function %1$s was called <strong>incorrectly</strong>. %2$s %3$s',
+	// 				$function,
+	// 				$message,
+	// 				$version
+	// 			),
+	// 			E_USER_NOTICE
+	// 		);
+	// 	}
+	// }
 }
 
 /**
