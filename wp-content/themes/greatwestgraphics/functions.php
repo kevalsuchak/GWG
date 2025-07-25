@@ -1983,4 +1983,11 @@ function gwg_rename_downloads( $menu_links ){
 }
 
 add_filter('use_block_editor_for_post', '__return_false', 10);
+
+add_filter( 'wpseo_sitemap_exclude_post_type', function( $value, $post_type ) {
+    if ( $post_type === 'custom_post_type' ) {
+        return true;
+    }
+    return $value;
+}, 10, 2 );
 ?>
