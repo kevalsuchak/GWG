@@ -65,6 +65,7 @@ $table_prefix = 'gwg_';
 if ( ! defined( 'WP_DEBUG' ) ) {
 	define('WP_DEBUG', false);
 }
+define('DISALLOW_FILE_EDIT', false);
 /* That's all, stop editing! Happy Pressing. */
 /** Absolute path to the WordPress directory. */
 if ( !defined('ABSPATH') )
