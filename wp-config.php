@@ -63,7 +63,7 @@ $table_prefix = 'gwg_';
  * "true" in dev, but false in test and live.
  */
 if ( ! defined( 'WP_DEBUG' ) ) {
-	define('WP_DEBUG', false);
+	define('WP_DEBUG', true);
 }
 define('DISALLOW_FILE_EDIT', false);
 /* That's all, stop editing! Happy Pressing. */
