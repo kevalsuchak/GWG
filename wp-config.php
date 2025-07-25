@@ -63,7 +63,7 @@ $table_prefix = 'gwg_';
  * "true" in dev, but false in test and live.
  */
 if ( ! defined( 'WP_DEBUG' ) ) {
-	define('WP_DEBUG', false);
+	define('WP_DEBUG', true);
 }
 /* That's all, stop editing! Happy Pressing. */
 /** Absolute path to the WordPress directory. */
