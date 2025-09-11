@@ -1026,3 +1026,10 @@ html[xmlns] .product-banner .slides { display: block; }
  @media all and (max-width:768px) {
 .yith-wcqv-main .summary { display: block !important; width: 100% !important }
 }
+
+
+/* accordion css */
+.custom_accordion .accordion_title {
+	background-color: #888888;
+	color: #fff;
+}

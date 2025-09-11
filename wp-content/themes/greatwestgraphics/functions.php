@@ -950,8 +950,8 @@ function gwg_show_prodduct_title_and_sku() {
             <?php } ?>
         </h1>
         <div class="overview">
-        <details>
-  <summary>Click to reveal content</summary>
+        <details class="custom_accordion">
+  <summary class="accordion_title">Product Detail:</summary>
   <p>This is the content that will be hidden or shown when the summary is clicked. You can include paragraphs, images, lists, or any other HTML elements here.</p>
   <ul>
     <li>Item 1</li>
