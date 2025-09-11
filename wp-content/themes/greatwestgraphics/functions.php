@@ -1300,7 +1300,11 @@ function fr_show_prodduct_price() {
                         </div>
                         <div class="price BG-P">Total Printed Product Price: <span id="total_col_printing_price_val"></span><input type="hidden" name="print_price_hidden_val" id="print_price_hidden_val"/></div>
                     </div>
-                    <p>“If you order fewer than 12 pieces, the price may vary. Kindly contact <a href="tel:6043213285">604-321-3285</a> for the correct pricing.” </p>
+                    <p style="color: #ff0000;
+    font-weight: bold;
+    text-align: end;
+    ">“If you order fewer than 12 pieces, the price may vary. Kindly contact <a href="tel:6043213285">604-321-3285</a> for the correct pricing.” 
+    </p>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
                     <div class="matrix-add-to-cart-wrap" style="display:none;">
                         <button type="submit" class="single_add_to_cart_button button alt"><?php echo apply_filters('single_add_to_cart_text', __('Add to cart', 'woocommerce'), 'variable'); ?></button>
