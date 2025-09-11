@@ -1303,7 +1303,7 @@ function fr_show_prodduct_price() {
                     <p style="color: #ff0000;
     font-weight: bold;
     text-align: end;
-    ">“If you order fewer than 12 pieces, the price may vary. Kindly contact <a href="tel:6043213285">604-321-3285</a> for the correct pricing.” 
+    ">“If you order fewer than 14 pieces, the price may vary. Kindly contact <a href="tel:6043213285">604-321-3285</a> for the correct pricing.” 
     </p>
                     <img class="loader_img" src="<?php echo get_bloginfo("template_directory"); ?>/images/preloader.gif" style="display:none;width:10%" /> 
                     <div class="matrix-add-to-cart-wrap" style="display:none;">
