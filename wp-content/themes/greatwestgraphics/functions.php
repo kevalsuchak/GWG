@@ -949,7 +949,7 @@ function gwg_show_prodduct_title_and_sku() {
                 <span class="Itemcode">Item code: <?php echo $product->get_sku(); ?></span>
             <?php } ?>
         </h1>
-        <div class="overview"> <?php echo get_the_content(); ?>
+        <div class="overview">dis start: <?php echo get_the_content(); ?> :sdis end
             
         </div>
         <?php 
