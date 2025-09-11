@@ -949,7 +949,17 @@ function gwg_show_prodduct_title_and_sku() {
                 <span class="Itemcode">Item code: <?php echo $product->get_sku(); ?></span>
             <?php } ?>
         </h1>
-        <div class="overview">dis start: <?php echo get_the_content(); ?> :sdis end
+        <div class="overview">
+        <details>
+  <summary>Click to reveal content</summary>
+  <p>This is the content that will be hidden or shown when the summary is clicked. You can include paragraphs, images, lists, or any other HTML elements here.</p>
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul>
+</details>    
+        dis start: <?php echo get_the_content(); ?> :sdis end
             
         </div>
         <?php 
