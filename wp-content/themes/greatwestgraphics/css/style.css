@@ -1032,4 +1032,5 @@ html[xmlns] .product-banner .slides { display: block; }
 .custom_accordion .accordion_title {
 	background-color: #888888;
 	color: #fff;
+    padding: 10px 15px;
 }
