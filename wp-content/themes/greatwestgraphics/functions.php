@@ -950,16 +950,13 @@ function gwg_show_prodduct_title_and_sku() {
             <?php } ?>
         </h1>
         <div class="overview">
-        <details class="custom_accordion">
+        <details class="custom_accordion" open>
   <summary class="accordion_title">Product Detail:</summary>
-  <p>This is the content that will be hidden or shown when the summary is clicked. You can include paragraphs, images, lists, or any other HTML elements here.</p>
-  <ul>
-    <li>Item 1</li>
-    <li>Item 2</li>
-    <li>Item 3</li>
-  </ul>
+            <div class="accordion_dis">
+                <?php echo get_the_content(); ?>
+            </div>
+  
 </details>    
-        dis start: <?php echo get_the_content(); ?> :sdis end
             
         </div>
         <?php 
