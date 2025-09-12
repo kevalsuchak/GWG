@@ -20,6 +20,26 @@
 	<meta itemprop="ratingValue" content="4" />
 	<meta itemprop="bestRating" content="5" />
 </span>
+<style>
+
+
+/* accordion css */
+.custom_accordion{
+    border: 1px solid #e1e1e1;
+    border-radius: 5px;
+}
+.custom_accordion .accordion_title {
+	    background-color: #e1e1e1;
+    color: #000000;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: bold;
+}
+
+.custom_accordion .accordion_dis {
+    padding-left: 5px;
+}
+    </style>
 <?php if(is_product()) { /*?>
 <script>
 //////////F12 disable code////////////////////////
